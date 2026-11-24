@@ -28,7 +28,7 @@ from experiments.cs8050.problem import Device, Instance, Plan, Setting, Stop
 
 __all__ = [
     "GridPoint",
-    "grid_device_id", "from_grid_graph", "plan_from_cycle", "is_grid_cycle",
+    "grid_device_id", "from_grid_graph", "plan_from_cycle", "is_grid_cycle", "from_euclidean_tsp",
     "item_device_id", "from_knapsack", "plan_from_items",
 ]
 
@@ -58,6 +58,19 @@ def _grid_points(vertices: Iterable[GridPoint]) -> Tuple[GridPoint, ...]:
     return tuple(out)
 
 
+def _connected(pts: Tuple[GridPoint, ...]) -> bool:
+    """True when the grid graph on ``pts`` is connected."""
+    left = set(pts)
+    stack = [left.pop()]
+    while stack:
+        x, y = stack.pop()
+        for nb in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if nb in left:
+                left.remove(nb)
+                stack.append(nb)
+    return not left
+
+
 def from_grid_graph(
     vertices: Sequence[GridPoint],
     *,
@@ -79,8 +92,18 @@ def from_grid_graph(
     The defaults are the proof's instance: unit spacing, no data, one setting
     of reach 1/2. ``size_bytes`` and ``settings`` show the hardness holds for
     equal data sizes and for FeRRy's own three settings (spacing above 232 m).
+
+    The graph must be connected with at least 3 points. Lemma 1 sends any
+    other graph to a fixed no-instance, since it has no Hamiltonian cycle;
+    here it is refused, because the construction would not be a no-instance
+    for it (two joined points are served by flying out and back).
     """
     pts = _grid_points(vertices)
+    if len(pts) < 3 or not _connected(pts):
+        raise ValueError(
+            "the conversion takes a connected grid graph of at least 3 points; any other "
+            "has no Hamiltonian cycle (Lemma 1 maps it to a fixed no-instance)"
+        )
     spacing = float(spacing_m)
     if not spacing > 0:
         raise ValueError(f"spacing_m must be > 0, got {spacing_m!r}")
@@ -145,6 +168,27 @@ def plan_from_cycle(instance: Instance, cycle: Sequence[GridPoint], spacing_m: f
         Stop((spacing * v[0], spacing * v[1]), (grid_device_id(v),)) for v in cyc
     )
     return Plan(setting.name, stops)
+
+
+def from_euclidean_tsp(cities: Sequence[Tuple[float, float]], bound: float) -> Tuple[Instance, float]:
+    """T1's Remark 3, for exact times: the Euclidean TSP with tour bound ``bound``.
+
+    One device of importance 1 on each city, no data, no deadline; the reach
+    is half the smallest distance between two cities, so each device is
+    served only at its own city; the sites are the cities and the dock is the
+    first. Speed 1, no upload, time limit = ``bound``. A tour no longer than
+    the bound exists exactly when a plan serves every city.
+    """
+    pts = tuple((float(x), float(y)) for x, y in cities)
+    if len(pts) < 2 or len(set(pts)) != len(pts):
+        raise ValueError("give at least two distinct cities")
+    gap = min(math.dist(a, b) for i, a in enumerate(pts) for b in pts[i + 1:])
+    devices = tuple(Device(f"c{i}", p, weight=1.0) for i, p in enumerate(pts))
+    instance = Instance(
+        devices=devices, settings=(Setting.constant("unit", gap / 2, 1.0),), dock=pts[0],
+        speed_m_s=1.0, time_limit_s=float(bound), upload_s=0.0, sites=pts,
+    )
+    return instance, float(len(pts))
 
 
 # --------------------------------------------------------------------------- #

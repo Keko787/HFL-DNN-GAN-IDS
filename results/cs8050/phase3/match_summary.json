@@ -1,0 +1,16 @@
+{
+ "step": "3.8",
+ "commit": "1820ad55faec478ef3913259ab359e2995a9e677",
+ "cases": 528,
+ "seconds": 14.882086500001606,
+ "planner_modes": [
+  "exact"
+ ],
+ "matches": 528,
+ "differences": [],
+ "planner_below_free": 14,
+ "planner_below_full": 260,
+ "mean_gap_free": 0.008432934926958832,
+ "mean_gap_full": 0.19176245210727969,
+ "max_gap_full": 1.0
+}

@@ -138,6 +138,19 @@ def test_a_setting_reaching_the_next_point_is_refused():
         from_grid_graph(GRID, settings=(Setting.constant("wide", 1.0, 1.0),))
 
 
+@pytest.mark.parametrize("vertices", [
+    ((0, 0),),                      # one point
+    ((0, 0), (1, 0)),               # two joined points: out and back would fit
+    ((0, 0), (1, 0), (5, 5)),       # disconnected
+])
+def test_graphs_lemma_1_sends_to_a_fixed_no_instance_are_refused(vertices):
+    # The proof's review (16 Nov) found the n <= 2 cases: with two joined
+    # points the trip out and back is 2 legs, within the limit, though there is
+    # no Hamiltonian cycle.
+    with pytest.raises(ValueError):
+        from_grid_graph(vertices)
+
+
 # --------------------------------------------------------------------------- #
 # Lemma 2: knapsack
 # --------------------------------------------------------------------------- #

@@ -1,0 +1,81 @@
+{
+ "step": "3.9",
+ "commit": "1820ad55faec478ef3913259ab359e2995a9e677",
+ "field_m": 300.0,
+ "limit_s": 60.0,
+ "max_cells": 40000000,
+ "largest_within_limit": 20,
+ "by_n": {
+  "6": {
+   "layouts": 20,
+   "finished": 20,
+   "median_s": 0.004700600024079904,
+   "max_s": 0.005622400029096752,
+   "too_large": 0
+  },
+  "8": {
+   "layouts": 20,
+   "finished": 20,
+   "median_s": 0.00942944994312711,
+   "max_s": 0.014649300021119416,
+   "too_large": 0
+  },
+  "10": {
+   "layouts": 20,
+   "finished": 20,
+   "median_s": 0.015579399972921237,
+   "max_s": 0.029806000064127147,
+   "too_large": 0
+  },
+  "12": {
+   "layouts": 20,
+   "finished": 20,
+   "median_s": 0.030081400007475168,
+   "max_s": 0.06451399996876717,
+   "too_large": 0
+  },
+  "14": {
+   "layouts": 20,
+   "finished": 20,
+   "median_s": 0.09203990001697093,
+   "max_s": 0.14986389997648075,
+   "too_large": 0
+  },
+  "16": {
+   "layouts": 20,
+   "finished": 20,
+   "median_s": 0.36687930003972724,
+   "max_s": 0.5367083999444731,
+   "too_large": 0
+  },
+  "18": {
+   "layouts": 20,
+   "finished": 20,
+   "median_s": 1.9879187000333332,
+   "max_s": 3.0075060999952257,
+   "too_large": 0
+  },
+  "20": {
+   "layouts": 20,
+   "finished": 20,
+   "median_s": 8.553143700031796,
+   "max_s": 11.71084009995684,
+   "too_large": 0
+  },
+  "22": {
+   "layouts": 20,
+   "finished": 0,
+   "median_s": null,
+   "max_s": null,
+   "too_large": 20
+  },
+  "24": {
+   "layouts": 20,
+   "finished": 0,
+   "median_s": null,
+   "max_s": null,
+   "too_large": 20
+  }
+ },
+ "seconds": 381.80122530000517
+}
