@@ -392,8 +392,11 @@ a polynomial in $n$. A pseudo-polynomial algorithm for \PLAN{} would
 therefore decide \textsc{Hamiltonian Cycle} in grid graphs in polynomial
 time, so both versions are NP-hard in the strong sense
 \cite[Section~4.2]{GareyJohnson1979}. Part 3 restates the instances of
-Lemmas~\ref{lem:routing} and~\ref{lem:packing}. Membership of
-$\PLAN_{\mathrm{ex}}$ is discussed in Remark~\ref{rem:exact}.
+Lemmas~\ref{lem:routing} and~\ref{lem:packing}. For part 2,
+Remark~\ref{rem:tsp} converts the Euclidean traveling salesman problem into
+$\PLAN_{\mathrm{ex}}$, so $\PLAN_{\mathrm{ex}}\in\mathrm{NP}$ would put that
+problem in NP, which is open \cite{GareyGrahamJohnson1976}.
+Remark~\ref{rem:exact} shows where the obvious check fails.
 \end{proof}
 
 \paragraph{What each conversion shows.} The two lemmas make different
@@ -452,6 +455,7 @@ must finish by its \emph{latest finish} $L_j=\min(D_j,\,T-\beta_p)$, and has
     At most one stop, equal data, $K$ rate steps & polynomial for fixed $K$; NP-hard if $K$ is unbounded & Prop.~\ref{prop:one-stop-equal}(b), (c) \\
     One site, repeat visits, deadlines & NP-hard (weakly); pseudo-polynomial & Prop.~\ref{prop:one-site}(a) \\
     One site, equal send times, deadlines & polynomial, greedy & Prop.~\ref{prop:one-site}(b) \\
+    One site, equal data, $K$ rate steps & polynomial for fixed $K$ & Prop.~\ref{prop:one-site}(c) \\
     At most $k$ stops, $k$ fixed & NP-hard (weakly) for $k\ge1$; pseudo-polynomial & Prop.~\ref{prop:k-stops} \\
     At most $k$ stops, equal send times & polynomial for fixed $k$ & Prop.~\ref{prop:k-stops} \\
     \bottomrule
@@ -495,8 +499,8 @@ most one stop.
     $O(|B|\,|P|\,n^2)$ time. Without deadlines, the best stop serves the
     most important devices in reach, as many as fit.
   \item[(b)] If every setting has at most $K$ rate steps, it is solved in
-    $O(|B|\,|P|\,K\,n^{K})$ time: polynomial for fixed $K$, such as the
-    planner's at most $15$ rates.
+    $O(|B|\,|P|\,(n^2+K(n+1)^{K}))$ time: polynomial for fixed $K$, such as
+    the planner's at most $15$ rates.
   \item[(c)] If the number of rate steps is part of the input, it is
     NP-hard, even with one site at the dock.
 \end{enumerate}
@@ -504,18 +508,22 @@ most one stop.
 
 \begin{proof}
 Fix $b$ and $p$, and order $R$ by decreasing room as in
-Proposition~\ref{prop:one-stop}. (a) Every send time is the same $\sigma$,
-so the best stop whose last device is $(t)$ serves $(t)$ and the
-$\lfloor E_{(t)}/\sigma\rfloor-1$ most important of $(1),\dots,(t-1)$ (none
-if $E_{(t)}<\sigma$). Keeping $(1),\dots,(t-1)$ sorted by importance with
-prefix sums gives each $t$ in $O(n)$ time. Without deadlines every room is
+Proposition~\ref{prop:one-stop}. (a) Every send time is the same $\sigma$.
+If $\sigma=0$, sending is free and the best stop serves every device with
+$E_j\ge0$. Otherwise, when $E_{(t)}\ge\sigma$, the best stop whose last
+device is $(t)$ serves $(t)$ and the
+$\min(\lfloor E_{(t)}/\sigma\rfloor-1,\,t-1)$ most important of
+$(1),\dots,(t-1)$; when $E_{(t)}<\sigma$, no valid stop ends with $(t)$.
+Keeping $(1),\dots,(t-1)$ sorted by importance with prefix sums gives each
+$t$ in $O(n)$ time. Without deadlines every room is
 $T-\beta_p-\alpha_p$, so the best stop takes the
 $\lfloor(T-\beta_p-\alpha_p)/\sigma\rfloor$ most important devices.
 (b) Send times now take at most $K$ values, one per step, so the devices
 fall into $K$ classes of equal send time. Taking $k$ devices from a class,
 the $k$ most important are best. For each $t$, try every count for $K-1$
-of the classes, at most $n^{K-1}$ choices, and take from the last class as
-many as still fit. With prefix sums per class this is $O(K)$ per choice.
+of the classes, at most $(n+1)^{K-1}$ choices, and take from the last class
+as many as still fit. With prefix sums per class this is $O(K)$ per choice,
+and keeping each class sorted as $t$ grows costs $O(n)$ per $t$.
 (c) Convert \textsc{Knapsack} as in Lemma~\ref{lem:packing}, but give every
 device data size $1$. Let $a^{(1)}<\dots<a^{(q)}$ be the distinct item
 sizes. The setting has reach $1$ and steps $d_i=i/q$ with rates
@@ -541,6 +549,9 @@ Let $P=\{p\}$, so the drone may stop at $p$ several times but nowhere else.
     consider the devices by decreasing importance, and keep each one if the
     kept devices can still all be served on time. It runs in $O(|B|\,n^2)$
     time.
+  \item[(c)] If every device has the same data size and every setting at
+    most $K$ rate steps, it is solved in $O(|B|\,n\,(n+1)^{K})$ time:
+    polynomial for fixed $K$.
 \end{enumerate}
 \end{proposition}
 
@@ -562,18 +573,18 @@ devices on time. (a) Lemma~\ref{lem:packing}'s instances have one site, so
 the problem is NP-hard. The dynamic program of Lawler and Moore
 \cite{LawlerMoore1969} goes through the devices by increasing $L_j$ and
 keeps the best value for each total send time, in $O(n\,T)$ time per
-setting. (b) With every send time $\sigma$, device $j$ can be the $t$-th
-served exactly when $t\le\ell_j=\lfloor E_j/\sigma\rfloor$. A set $S$ is
+setting. (b) If the common send time is $\sigma=0$, every device with
+$E_j\ge0$ is served. Otherwise device $j$ can be the $t$-th served exactly
+when $t\le\ell_j=\lfloor E_j/\sigma\rfloor$. A set $S$ is
 valid exactly when, for every $t$, at most $t$ of its devices have
 $\ell_j\le t$. These sets are the independent sets of a matroid
 \cite[Section~16.5]{CLRS2009}, so the greedy rule is optimal. Each test of
-a kept set takes $O(n)$ time.
+a kept set takes $O(n)$ time. (c) The send times at $p$ take at most $K$
+values, one per rate step, so the total send time of a set of devices is
+fixed by how many it takes from each class. Run the dynamic program of (a)
+with those counts as its state, at most $(n+1)^K$ of them, in place of the
+total send time.
 \end{proof}
-
-With equal data and $K$ rate steps the send times at one site take at most
-$K$ values. Running the same dynamic program with the number of devices
-taken from each class as its state gives $O(|B|\,n^{K+1})$ time:
-polynomial for fixed $K$.
 
 \begin{proposition}[At most $k$ stops]
 \label{prop:k-stops}
@@ -585,8 +596,11 @@ polynomial time.
 \end{proposition}
 
 \begin{proof}
-NP-hardness is Proposition~\ref{prop:one-stop}'s, since a plan with at most
-one stop has at most $k$. For the algorithms, try every setting and every
+For NP-hardness, take Lemma~\ref{lem:packing}'s instances again. Merging
+all the stops of a valid plan into one keeps it valid and keeps its value,
+so the best plan with at most $k$ stops is worth exactly as much as the best
+plan of any length, and the restricted problem has the same answer. For the
+algorithms, try every setting and every
 list of at most $k$ sites, at most $|B|\,|P|^k$ choices. That fixes the
 route: the flying time $\Lambda_l$ to stop $l$ and the time $\beta$ home
 with the upload. What is left is to give each served device a stop in reach
@@ -607,12 +621,13 @@ dynamic program over the other devices, whose state is $(y_1,\dots,y_k)$
 with each $y_l\le T$, decides each device's stop in $O(k\,T^k)$ time per
 device.
 \emph{With equal send times} $\sigma$, guess instead how many devices each
-stop serves, at most $(n+1)^k$ guesses. This fixes every finish $f_l$.
+stop serves, at most $(n+1)^k$ guesses. This fixes every finish $f_l$. Keep
+only the guesses that meet the time limit, $f_m+\beta\le T$.
 Device $j$ may go to stop $l$ when $p_l$ is in reach and $f_l\le D_j$. The
 best choice is a maximum-importance assignment of devices to stops within
 the guessed counts, a bipartite matching problem solved in polynomial time.
 Serving fewer than the guessed count only makes every later stop earlier,
-so every assignment found is valid.
+the return home included, so every assignment found is valid.
 \end{proof}
 
 \paragraph{What T1 says about FeRRy's planner.} The planner's problem, in
@@ -620,7 +635,7 @@ the simplified form, is strongly NP-hard, and so is the smaller set of plans
 the planner searches (Remark~\ref{rem:code-model}). The hardness is in the
 route. With equal data and at most $15$ rates, the planner's one-stop and
 one-site cases are polynomial (Propositions~\ref{prop:one-stop-equal}(b)
-and~\ref{prop:one-site}). Choosing among the three settings multiplies the
+and~\ref{prop:one-site}(c)). Choosing among the three settings multiplies the
 work by three and adds no hardness. So the planner's shortcuts that matter
 for Q2 are the ones that order and choose stops, its 2-opt start and local
 search. T2 and T3 measure and bound what they lose.

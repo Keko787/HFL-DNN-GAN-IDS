@@ -39,8 +39,8 @@ Each coding phase starts a week after the proofs it tests, and week 6 is writing
 | Phase | Weeks | Kind | Exit check | Status |
 | --- | --- | --- | --- | --- |
 | 1. Write the problem down precisely | 1 | Proofs | The plan checker is right on five hand-built plans, and the stop and travel-time choices are written down | Done |
-| 2. Hardness proofs (T1) | 1 to 2 | Proofs | Both conversions are written in both directions | In progress |
-| 3. Exact solver and test layouts (T2) | 2 to 3 | Code and runs | The solver equals enumeration, the planner's `exact` search equals the solver with the extra rules off, and the largest solvable size is known | Not started |
+| 2. Hardness proofs (T1) | 1 to 2 | Proofs | Both conversions are written in both directions | Done |
+| 3. Exact solver and test layouts (T2) | 2 to 3 | Code and runs | The solver equals enumeration, the planner's `exact` search equals the solver with the extra rules off, and the largest solvable size is known | Done |
 | 4. Shortcut limits and tipping point (T3, T4) | 3 to 4 | Proofs | The placement limit is proved or countered, one route-search bad case is measured, and the formula has a test | Not started |
 | 5. Experiments and parallel test | 4 to 5 | Code and runs | One command reruns the grid, and every chart is rebuilt from the saved tables | Not started |
 | 6. Report and presentation | 6 | Writing | A fresh clone reproduces the tables, and Q1 to Q3 each have a stated answer | Not started |
@@ -71,36 +71,40 @@ Exit check: the checker gives the right verdict on five hand-built plans (valid,
 
 Goal: a written proof that the problem is NP-hard, and a short list of simpler versions that can still be solved fast. This answers Q1.
 
-- [ ] **2.1 In NP.** Show that a proposed plan is checked in time polynomial in the input, following the Phase 1 checker step by step. Claim "in NP" only under the travel-time choice of step 1.6; otherwise claim NP-hard only.
-- [ ] **2.2 From the traveling salesman problem.** Shrink the reach below the smallest gap between devices, and set every data size to zero, every importance to 1 and every deadline to infinity. Then all n devices can be served within the time limit exactly when a tour no longer than the limit times the drone's speed exists. Cite Papadimitriou [7] for the Euclidean case.
-- [ ] **2.3 From knapsack.** Put every device within reach of one stop, so there is no routing. Data size over rate becomes an item's size, importance its value, and the time limit less the round trip the capacity. Cite Garey and Johnson [11].
-- [ ] **2.4 Both directions.** For each conversion, write the yes-to-yes and the no-to-no argument, and confirm the conversion itself takes polynomial time.
-- [ ] **2.5 What each proof shows.** State the two results separately: routing alone makes the problem hard even with one setting and no data, and packing alone makes it hard even with one stop.
-- [ ] **2.6 Simpler versions.** Settle each one. One stop: knapsack, solved by dynamic programming in time proportional to devices times the time limit. One stop with equal data sizes: serve the most important first, which is optimal. One setting: still hard, by 2.2. A fixed small number of stops: to work out (try every order, then a knapsack over time per stop).
-- [ ] **2.7 Write T1.** One theorem, two lemmas and one figure per conversion, in the report's LaTeX.
+- [x] **2.1 In NP.** Show that a proposed plan is checked in time polynomial in the input, following the Phase 1 checker step by step. Claim "in NP" only under the travel-time choice of step 1.6; otherwise claim NP-hard only.
+- [x] **2.2 From the traveling salesman problem.** Shrink the reach below the smallest gap between devices, and set every data size to zero, every importance to 1 and every deadline to infinity. Then all n devices can be served within the time limit exactly when a tour no longer than the limit times the drone's speed exists. Cite Papadimitriou [7] for the Euclidean case.
+- [x] **2.3 From knapsack.** Put every device within reach of one stop, so there is no routing. Data size over rate becomes an item's size, importance its value, and the time limit less the round trip the capacity. Cite Garey and Johnson [11].
+- [x] **2.4 Both directions.** For each conversion, write the yes-to-yes and the no-to-no argument, and confirm the conversion itself takes polynomial time.
+- [x] **2.5 What each proof shows.** State the two results separately: routing alone makes the problem hard even with one setting and no data, and packing alone makes it hard even with one stop.
+- [x] **2.6 Simpler versions.** Settle each one. One stop: knapsack, solved by dynamic programming in time proportional to devices times the time limit. One stop with equal data sizes: serve the most important first, which is optimal. One setting: still hard, by 2.2. A fixed small number of stops: to work out (try every order, then a knapsack over time per stop).
+- [x] **2.7 Write T1.** One theorem, two lemmas and one figure per conversion, in the report's LaTeX.
 
 Produces: the T1 section and the table of simpler versions.
 
 Exit check: both conversions are written in both directions. Their machine check on small cases is step 3.7.
 
+Done 16 Nov: `DeveloperDocs/cs8050/report/t1_hardness.tex` (code in `experiments/cs8050/reductions.py`). The route proof goes through Hamiltonian cycle in grid graphs (Itai, Papadimitriou, Szwarcfiter 1982, source [15]), which covers exact and rounded times in one proof; the plan's Euclidean TSP version (2.2) is kept as a remark, as it covers exact times only. Rounded times: NP-complete in the strong sense. Exact: NP-hard in the strong sense, membership in NP open. The knapsack hardness needs unequal send times, so the planner's own instances (equal data, at most 15 rates) are hard through the route only; their one-stop and one-site cases are polynomial. An independent review found one error (Prop. 5's equal-send-time case missed the time limit) and a few gaps; all are fixed.
+
 ### Phase 3 · Exact solver and test layouts, T2 (weeks 2 to 3)
 
 Goal: the true best plan for small cases, a repeatable set of layouts, and a harness that runs FeRRy's planner unchanged on them.
 
-- [ ] **3.1 Layout generator.** Write `layouts.py` with three seeded families. Spread out calls `device_positions`, so layouts match recorded trials. Clustered puts devices around a few centers. Tricky is hand-built and filled in Phase 4. Parameters: 6 to 96 devices, field size 200 to 500 m, data size, loose or tight time limit. Each layout saves as JSON with its seed.
-- [ ] **3.2 Exact solver.** Write `exact.py`: dynamic programming over (set of devices served, current stop), keeping the earliest time the drone can be there. Earlier is never worse, because every rule only gets harder to pass as time goes on. Run it once per radio setting and keep the best. Time grows like 2 to the power n.
-- [ ] **3.3 One-stop method.** Write the knapsack method from step 2.6 and test it against the exact solver on one-stop layouts.
-- [ ] **3.4 Solver tests.** Compare the solver with plain enumeration (`itertools` over every setting, device subset and stop order) on 500 random cases of at most 7 devices. Every plan returned must pass `check_plan`.
-- [ ] **3.5 Harness.** Write `harness.py`: build the planner's inputs for a layout the way `ClassWorld` does, call `plan_search` unchanged, and record the setting chosen, the stops, the devices served, the search used (`exact`, `stop_subsets` or `local`), the candidates scored and the planning time.
-- [ ] **3.6 Two stop lists.** Let the solver run on the planner's own offered stops and on the full list from step 1.5: those stops, the device positions, and every point where two devices' reach circles cross. The first measures what the route search loses. The second adds what stop placement loses.
-- [ ] **3.7 Check the conversions.** Turn small traveling salesman cases (up to 7 cities) and knapsack cases (up to 12 items) into planning cases, and confirm the solver gives the same yes or no.
-- [ ] **3.8 Match the real planner (Risk 2).** With the step 1.8 rules switched off, compare the planner's `exact` search with the solver on the same stops at 6 devices or fewer, over 500 layouts. Keep `coverage_rank = lexicographic`: with the age cap off it ranks by served importance first, which is the simplified goal. If the sending rate depends on distance (step 1.7), give the solver the planner's own stop times. List every difference with its cause before drawing any conclusion.
-- [ ] **3.9 How far the solver goes (Risk 1).** Time the solver from 6 to 24 devices, 20 layouts each. Record the largest size that finishes within 60 s per layout.
-- [ ] **3.10 Upper bound.** Write `bounds.py`: a linear-programming bound on the best plan for sizes the solver cannot reach (SciPy 1.17 with its HiGHS solver is installed). Confirm the bound is never below the exact best wherever both exist.
+- [x] **3.1 Layout generator.** Write `layouts.py` with three seeded families. Spread out calls `device_positions`, so layouts match recorded trials. Clustered puts devices around a few centers. Tricky is hand-built and filled in Phase 4. Parameters: 6 to 96 devices, field size 200 to 500 m, data size, loose or tight time limit. Each layout saves as JSON with its seed.
+- [x] **3.2 Exact solver.** Write `exact.py`: dynamic programming over (set of devices served, current stop), keeping the earliest time the drone can be there. Earlier is never worse, because every rule only gets harder to pass as time goes on. Run it once per radio setting and keep the best. Time grows like 2 to the power n.
+- [x] **3.3 One-stop method.** Write the knapsack method from step 2.6 and test it against the exact solver on one-stop layouts.
+- [x] **3.4 Solver tests.** Compare the solver with plain enumeration (`itertools` over every setting, device subset and stop order) on 500 random cases of at most 7 devices. Every plan returned must pass `check_plan`.
+- [x] **3.5 Harness.** Write `harness.py`: build the planner's inputs for a layout the way `ClassWorld` does, call `plan_search` unchanged, and record the setting chosen, the stops, the devices served, the search used (`exact`, `stop_subsets` or `local`), the candidates scored and the planning time.
+- [x] **3.6 Two stop lists.** Let the solver run on the planner's own offered stops and on the full list from step 1.5: those stops, the device positions, and every point where two devices' reach circles cross. The first measures what the route search loses. The second adds what stop placement loses.
+- [x] **3.7 Check the conversions.** Turn small traveling salesman cases (up to 7 cities) and knapsack cases (up to 12 items) into planning cases, and confirm the solver gives the same yes or no.
+- [x] **3.8 Match the real planner (Risk 2).** With the step 1.8 rules switched off, compare the planner's `exact` search with the solver on the same stops at 6 devices or fewer, over 500 layouts. Keep `coverage_rank = lexicographic`: with the age cap off it ranks by served importance first, which is the simplified goal. If the sending rate depends on distance (step 1.7), give the solver the planner's own stop times. List every difference with its cause before drawing any conclusion.
+- [x] **3.9 How far the solver goes (Risk 1).** Time the solver from 6 to 24 devices, 20 layouts each. Record the largest size that finishes within 60 s per layout.
+- [x] **3.10 Upper bound.** Write `bounds.py`: a linear-programming bound on the best plan for sizes the solver cannot reach (SciPy 1.17 with its HiGHS solver is installed). Confirm the bound is never below the exact best wherever both exist.
 
 Produces: the generator, solver, harness and bound with their tests, and a first dataset of layouts with their best plans.
 
 Exit check: the solver equals enumeration on every small case; the planner's `exact` search equals the solver with the extra rules off, or each difference is explained; the largest solvable size is known.
+
+Done 16 Nov: `DeveloperDocs/cs8050/phase3_results.md`, data in `results/cs8050/phase3/`. The solver equals enumeration on 500 random cases (and on 150 against plans with stops of any size). On 528 layouts of 3 to 6 devices the planner's `exact` search equals the best over its own set of plans every time, with no differences to explain. The solver finishes every layout up to 20 devices on the planner's stops (12 s at most); at 22 the table runs out of memory first, so Risk 1 did not happen. The full site list reaches 16 devices. First numbers at 6 devices or fewer: against any plan on its own stops the planner is below on 14 of 528 (mean gap 0.8 %); against the full site list on 260 (mean 19 %), almost all from stop placement under tight limits. Assumptions to confirm: field size is the half-width; loose and tight are 0.8 and 0.4 of a full tour until step 5.2; S3's deadlines never bind in these runs.
 
 ### Phase 4 · Shortcut limits and tipping point, T3 and T4 (weeks 3 to 4)
 
