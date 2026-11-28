@@ -19,6 +19,27 @@ Each to-do carries one of three tags:
 | **\[carry-over\]** | What the advisor asked of the abstract, applied to this section. |
 | **\[cleanup\]** | A typo or inconsistency found while reading the draft for this plan. |
 
+## Steps and schedule
+
+The revision runs in three steps. Steps 1 and 2 were both done on Sat 28 Nov, a day ahead of plan, so step 3 can start on Sun 29 Nov and finish before the deadline of Nov 30, 2026.
+
+| Step | When | Covers | Status | Commit |
+| --- | --- | --- | --- | --- |
+| **Step 1** | Sat 28 Nov | [Decisions](#decisions-to-make-before-rewriting) D1–D4; [Front matter](#front-matter-title-keywords-preamble): keywords and the abstract's baseline groups; [I. Introduction](#i-introduction-l188280-priority-1); [Table 1](#table-1-related-work-comparison-l292393) | Done | ceab830 |
+| **Step 2** | Sat 28 Nov (planned for Sun 29 Nov) | [III. Methodology](#iii-methodology-l4741136); [IV. Evaluation Methodology](#iv-evaluation-methodology-l11371376) with Table 2; [V. Results](#v-results-l15311769) with Table 3; [VI. Conclusion](#vi-conclusion-and-future-work-l17701800); the RL training details moved to Appendix B | Done | fd56fcc |
+| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | Not started | — |
+
+Step 3, in order:
+
+1. **The advisor's comments on the introduction**, folded in when they arrive. Confirm the title (D8) at the same time ([Front matter](#front-matter-title-keywords-preamble)).
+2. **[II. Related Works](#ii-related-works-l410472):** all six to-dos, including the UAV-to-drone note and the novelty sentence.
+3. **[Acknowledgment](#acknowledgment-l18031810):** check NOMS's AI-disclosure policy.
+4. **[Found while editing](#found-while-editing):** the five open items, including where Deadline-Heuristic comes from.
+5. **[Numbers that must agree everywhere](#numbers-that-must-agree-everywhere):** check Related Works and the appendix against the abstract.
+6. **[Page budget](#page-budget):** compile on Overleaf and make the remaining cuts until the main text fits in 8 pages. Add the overview figure (D7) only if there is room.
+7. **[Appendix](#appendix-l18152263-after-the-main-text-if-time-allows):** the terminology pass, only if time allows.
+8. **[Front matter](#front-matter-title-keywords-preamble):** hide the change notes, drop the blue, and submit.
+
 ## What the advisor asked
 
 The advisor made 13 points about the abstract. The new abstract answers each one, and each also applies to the rest of the paper.
@@ -39,9 +60,9 @@ The advisor made 13 points about the abstract. The new abstract answers each one
 | A12 | **Name the FL application first, then the dataset.** Intrusion detection is the FL application used to validate Ferry, and CICIoT2023 is its data. *Accuracy* means intrusion-detection accuracy. Say what each of the other experiments tests, such as how adaptation responds to the channel. | "We validate Ferry with intrusion detection as the FL application…". The result gives 69.3% and 83.7% *intrusion-detection* accuracy. | Section IV.A leads with the application, and IV.D defines accuracy. Each results subsection says what question it answers. |
 | A13 | Keep the message **simple and direct**. Don't assume the reader already knows the definitions. | — | Applies to every section. |
 
-## The abstract's nine-step arc
+## The abstract's nine-part arc
 
-The introduction and conclusion should follow the abstract's sentence order, which runs in nine steps.
+The introduction and conclusion should follow the abstract's sentence order, which runs in nine parts.
 
 1. **Setting:** data sources are spread over a large area. FL sends their model updates, not raw data, to a server, so each data source needs reliable connectivity to it.
 2. **Problem:** in disaster or disrupted environments (natural events, cyber attacks), some data sources lose that connectivity, and their updates never arrive.
@@ -53,7 +74,7 @@ The introduction and conclusion should follow the abstract's sentence order, whi
 8. **Result:** with no drone, FL reaches 69.3% and never hits the 71% target. Ferry reaches 83.7%, and hits the target 23–32% sooner than the baselines.
 9. **Why, and where the lead shrinks:** the band cuts travel from about 140 s to 18 s, and baselines on the same band match Ferry's plan. Choosing the band again at each stop adds 19 s, or 26 s under strong interference (exploratory runs). The lead shrinks at 10 MB and with two or three drones.
 
-| Introduction paragraph | Steps it covers |
+| Introduction paragraph | Parts it covers |
 | --- | --- |
 | P1 | 1–2 |
 | P2 | 3 |
@@ -63,7 +84,7 @@ The introduction and conclusion should follow the abstract's sentence order, whi
 | P6 | 6–9 |
 | Contributions | answers to the P4 challenges |
 
-The conclusion covers steps 4–9 in the past tense, then future work.
+The conclusion covers parts 4–9 in the past tense, then future work.
 
 ## Decisions to make before rewriting
 
@@ -120,7 +141,7 @@ The Introduction comes first, because the advisor reviews it next. Tick each ite
 
 ### I. Introduction (L188–280), priority 1
 
-- [x] **P1, setting and problem (L190–200):** rewrite as steps 1–2. Data sources are spread over a large area, and FL needs reliable connectivity to send their updates. That connectivity fails in disaster or disrupted environments (natural events, cyber attacks). Drop "tactical operations", "edge devices" and DDIL (D5). Keep the citations (zeng2016wireless, song2022comprehensive, gupta2015survey, mcmahan2017communication, kostage2025hifins, li2020federated). \[asked A3, A5\]
+- [x] **P1, setting and problem (L190–200):** rewrite as parts 1–2. Data sources are spread over a large area, and FL needs reliable connectivity to send their updates. That connectivity fails in disaster or disrupted environments (natural events, cyber attacks). Drop "tactical operations", "edge devices" and DDIL (D5). Keep the citations (zeng2016wireless, song2022comprehensive, gupta2015survey, mcmahan2017communication, kostage2025hifins, li2020federated). \[asked A3, A5\]
 - [x] **P2, drones as data mules (L202–212):** define the drone as a data mule and say *why* it restores connectivity. Distance and signal strength are the data source's problem, and a drone flying close solves it. **Remove** "However, a mule has limited flight time and energy…" (L204–206) from here; it moves to P4. Keep the prior-work gap sentence and its citations, in plain words. \[asked A6, A7\]
 - [x] **P3, Ferry and the claim (L214–224):** "We present Ferry, an RF-aware route planning framework that lets drones ferry model updates… so that FL stays fast and accurate under uncertain communication." Delete "a Federated RF-aware Routing framework" and "part of the mission decision". \[asked A1, A2, A8\]
 - [x] **P4, challenges (new):** present the drone's constraints as what Ferry must solve. \[asked A7\]
@@ -220,7 +241,7 @@ The Introduction comes first, because the advisor reviews it next. Tick each ite
 
 **IV.A Prototype and FL Workload (L1142–1176)**
 
-- [x] Reorder into five steps: \[asked A12\]
+- [x] Reorder into five parts: \[asked A12\]
   1. The FL application is intrusion detection. Optionally add one sentence on why: it is a security application whose data sit on many edge sensors, which ties back to the cyber-attack disruption in the motivation (inferred).
   2. The dataset: CICIoT2023, binary labels, 20,000 training and 6,000 test flows.
   3. The model and the 1 MB payload.
@@ -315,7 +336,7 @@ The Introduction comes first, because the advisor reviews it next. Tick each ite
 
 ### VI. Conclusion and Future Work (L1770–1800)
 
-- [x] **Rewrite it to mirror the new abstract.** It is still almost word for word the *old* abstract: "UAVs as data mules", "device deadlines, communication time, and the mission budget", "compared schedulers", "Under a tight mission budget… 71% of missions… 33 s". Cover steps 4–9 of the arc, with the same claim and numbers. \[carry-over A1–A12\]
+- [x] **Rewrite it to mirror the new abstract.** It is still almost word for word the *old* abstract: "UAVs as data mules", "device deadlines, communication time, and the mission budget", "compared schedulers", "Under a tight mission budget… 71% of missions… 33 s". Cover parts 4–9 of the arc, with the same claim and numbers. \[carry-over A1–A12\]
 - [x] Future work (L1796–1800): keep update readiness, channel uncertainty and the physical testbed. "measured UAV wireless links" becomes drone. \[carry-over A4\]
 
 ### Acknowledgment (L1803–1810)
@@ -376,13 +397,3 @@ Each figure the abstract states must read the same in the intro, the results and
 | Seven baselines | intro (twice), IV.C, Table 2 | Settle with D4. |
 
 **Checked 28 Nov:** the abstract, introduction, Section V and the conclusion agree on every row. The intro now says 18 s, and IV.C and Table 2 count the seven baselines. Related Works and the appendix are not checked yet.
-
-## Schedule to the 30 Nov deadline
-
-Steps 1 and 2 were both done on Sat 28 Nov, a day ahead of plan, so step 3 can start on Sun 29 Nov and finish before Monday's deadline.
-
-| Day | Work | Status |
-| --- | --- | --- |
-| Sat 28 Nov | Decisions D1–D4; **Introduction**, Table 1, keywords and the abstract's baseline groups (commit ceab830) | Done |
-| Sun 29 Nov (done Sat 28 Nov) | **Methodology**, **Evaluation Methodology**, **Results** and the **Conclusion**, with Tables 2 and 3; RL training moved to Appendix B (commit fd56fcc) | Done |
-| Sun 29 – Mon 30 Nov | Fold in the advisor's comments on the intro. Then **Related Works**, the Acknowledgment's AI-disclosure policy, the "Found while editing" items, and the numbers check against Related Works and the appendix. Compile on Overleaf, trim to the page limit, hide the notes, drop the blue, and submit. Do the appendix pass only if time allows. | Not started |
