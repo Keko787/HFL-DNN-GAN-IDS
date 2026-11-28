@@ -1,6 +1,6 @@
 # Ferry NOMS Paper: Revision Plan from the Abstract Feedback
 
-*28 Nov 2026. A copy of the live plan document, exported after steps 1 and 2; the author byline is left out.*
+*28 Nov 2026. A copy of the live plan document, exported during step 3; the author byline is left out.*
 
 ## Overview
 
@@ -27,7 +27,7 @@ The revision runs in three steps. Steps 1 and 2 were both done on Sat 28 Nov, a 
 | --- | --- | --- | --- | --- |
 | **Step 1** | Sat 28 Nov | [Decisions](#decisions-to-make-before-rewriting) D1–D4; [Front matter](#front-matter-title-keywords-preamble): keywords and the abstract's baseline groups; [I. Introduction](#i-introduction-l188280-priority-1); [Table 1](#table-1-related-work-comparison-l292393) | Done | ceab830 |
 | **Step 2** | Sat 28 Nov (planned for Sun 29 Nov) | [III. Methodology](#iii-methodology-l4741136); [IV. Evaluation Methodology](#iv-evaluation-methodology-l11371376) with Table 2; [V. Results](#v-results-l15311769) with Table 3; [VI. Conclusion](#vi-conclusion-and-future-work-l17701800); the RL training details moved to Appendix B | Done | fd56fcc |
-| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | Not started | — |
+| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4 (so far) |
 
 Step 3, in order:
 
@@ -39,6 +39,14 @@ Step 3, in order:
 6. **[Page budget](#page-budget):** compile on Overleaf and make the remaining cuts until the main text fits in 8 pages. Add the overview figure (D7) only if there is room.
 7. **[Appendix](#appendix-l18152263-after-the-main-text-if-time-allows):** the terminology pass, only if time allows.
 8. **[Front matter](#front-matter-title-keywords-preamble):** hide the change notes, drop the blue, and submit.
+
+**NOMS 2027 rules, as found on 28 Nov.** These come from web-search summaries of the official pages, which couldn't be opened from this session. Check them at noms2027.ieee-noms.org before submitting.
+
+- **Length:** 8 pages of main text. References and an optional appendix may follow, up to 12 pages in total. Longer papers are rejected without review.
+- **Review:** single-blind, so the PDF needs the author block, matching the submission system.
+- **AI use:** disclosed in a section titled "Use of AI Disclosure" before the references. It names the tool, the parts it was used for, and how. It counts toward the page limit.
+
+**Where the paper stands** (commit 8a775c4, notes hidden): the main text and the disclosure end halfway down page 8's right column, and the paper is 12 pages with about 13 lines spare. With a placeholder four-author block it runs to 13 pages, so the real author block may need a few more lines cut. `make_submission.py` writes the clean copy, `main_submission.tex`.
 
 ## What the advisor asked
 
@@ -174,18 +182,18 @@ The Introduction comes first, because the advisor reviews it next. Tick each ite
 
 ### II. Related Works (L410–472)
 
-- [ ] Add one line where drones first appear: prior work says UAV, and this paper says drone. \[carry-over A4\]
-- [ ] Use "data source" when describing *our* setting. Keep "client" when describing FL client-selection works, glossed once. \[carry-over A3\]
-- [ ] Replace "part of the mission decision itself" (L435) and "remaining mission budget" and "finite mission budget" (L460, L472) with route-planning and time-limit wording. \[carry-over A1, A10\]
-- [ ] **Align the novelty sentence with the abstract's claim.** \[carry-over A8\]
+- [x] Add one line where drones first appear: prior work says UAV, and this paper says drone. \[carry-over A4\]
+- [x] Use "data source" when describing *our* setting. Keep "client" when describing FL client-selection works, glossed once. \[carry-over A3\]
+- [x] Replace "part of the mission decision itself" (L435) and "remaining mission budget" and "finite mission budget" (L460, L472) with route-planning and time-limit wording. \[carry-over A1, A10\]
+- [x] **Align the novelty sentence with the abstract's claim.** \[carry-over A8\]
 
   L447–450 says Ferry "does not claim RF-aware trajectory planning itself as novel", and that its distinction is how the RF choice changes the feasibility and duration of carrying FL updates. Keep that honesty, but word it the way intro P3 and P4 do. What is new is choosing the band as part of the route for ferrying FL updates, judged by time to model accuracy. Otherwise a reviewer reads "RF-aware route planning framework" in the abstract and "not novel" here.
-- [ ] **Set up the fairness argument early:** end each paragraph by naming which baseline in IV.C comes from that line of work. \[carry-over A11\]
+- [x] **Set up the fairness argument early:** end each paragraph by naming which baseline in IV.C comes from that line of work. \[carry-over A11\]
   - participant selection: Oort and FedCS
   - physical transport: FedEx
   - learned trajectories: Model-Aided RL
   - freshness: MAX-AoI and Value-Aware FL
-- [ ] Grammar \[cleanup\]:
+- [x] Grammar \[cleanup\]:
   - "heteroge- neous" (L417)
   - "can eventually forwards a communication path" (L424–425)
   - "should be jointly optimize" (L438)
@@ -341,12 +349,12 @@ The Introduction comes first, because the advisor reviews it next. Tick each ite
 
 ### Acknowledgment (L1803–1810)
 
-- [ ] The comment above it cites **IPDPS 2027**'s AI-disclosure rule, but this is a NOMS submission. Check NOMS's policy, then keep or adapt the wording. \[cleanup\]
+- [x] The comment above it cites **IPDPS 2027**'s AI-disclosure rule, but this is a NOMS submission. Check NOMS's policy, then keep or adapt the wording. \[cleanup\]
 
 ### Appendix (L1815–2263), after the main text if time allows
 
-- [ ] Terminology pass using the sheet above. Live counts: device 13, UAV 4, mule 2, mission 23, budget 15, RF class 3. \[carry-over\]
-- [ ] "Age of updates is measured in mule missions" (the Table `tab:component-analysis` note) becomes rounds or flights. \[carry-over D1\]
+- [x] Terminology pass using the sheet above. Live counts: device 13, UAV 4, mule 2, mission 23, budget 15, RF class 3. \[carry-over\]
+- [x] "Age of updates is measured in mule missions" (the Table `tab:component-analysis` note) becomes rounds or flights. \[carry-over D1\]
 - [ ] **"A stricter contact model" paragraph (L2098):** the abstract now cites its result, so make its first sentence a plain definition that can be quoted. \[carry-over A10\]
 - [ ] Rename the column header "Additional Reference" in Table `tab:robustness`, and gloss its condition names. \[carry-over A13\]
 
@@ -354,7 +362,7 @@ The Introduction comes first, because the advisor reviews it next. Tick each ite
 
 Steps 1 and 2 turned up five items that are not in the section lists above.
 
-- [ ] **Deadline-Heuristic's origin:** the repo doesn't say where this baseline comes from. Table 2 now calls it a "deadline-ordered reference"; add a clause or a citation.
+- [x] **Deadline-Heuristic's origin:** the repo doesn't say where this baseline comes from. Table 2 now calls it a "deadline-ordered reference"; add a clause or a citation.
 - [ ] **Figure labels:** Figures 1 and 3 print "knee budget", "stress budget" and "mission time". The text keeps knee and stress as defined names, and the Figure 1 caption explains "mission time". To say "flight time" everywhere, regenerate the figures with `scripts/exp5/paper_figures.py`.
 - [ ] **Abstract change to report:** on 28 Nov the abstract's baseline groups gained "freshness-aware scheduling (e.g., MAX-AoI)". Tell the advisor, who hasn't seen it.
 - [ ] **Bibliography:** the test compiles used the repo's `biblio.bib`. Compile on Overleaf before submitting, in case its bibliography differs.
@@ -376,9 +384,9 @@ The cuts made so far, and those still available:
 - [x] The RL training details, moved to Appendix B (IV.C)
 - [x] The 2-OPT details (III.B)
 - [x] V.E cut to one paragraph
-- [ ] V.D cut further, to two sentences (the appendix has the table)
-- [ ] V.F's numbers moved to the appendix, keeping its four questions and their answers
-- [ ] The orange change notes, hidden before submitting (they don't count, but they hide the real length while editing)
+- [x] V.D cut further, to two sentences (the appendix has the table)
+- [x] V.F's numbers moved to the appendix, keeping its four questions and their answers
+- [x] The orange change notes, hidden before submitting (they don't count, but they hide the real length while editing)
 
 ## Numbers that must agree everywhere
 
