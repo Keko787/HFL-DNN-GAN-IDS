@@ -1004,7 +1004,7 @@ communication conditions, participant urgency, and a finite mission budget.
 % additive deadline law and no merge cutoff, and grows the field with $N$ in its
 % scale cells.
 
-% Section III: prior to revision on 11/29
+% Section III: prior to revision on 11/28 (step 2)
 % \sysname{} plans how UAV data mules collect and carry FL model updates when
 % devices cannot directly reach the edge server. We describe the mission workflow,
 % RF-aware planning, in-mission adaptation, and model aggregation.
@@ -1253,7 +1253,7 @@ communication conditions, participant urgency, and a finite mission budget.
 % \textsc{Pass~2}. Each device stores the model and its version before continuing
 % local training, and that version determines the age of its next update.
 
-% Section III: revised 29 Nov 2026 (step 2 of revision_plan_from_abstract.md): the
+% Section III: revised 28 Nov 2026 (step 2 of revision_plan_from_abstract.md): the
 % basis of the decisions first, data sources, drones, flights, bands, the time limit
 % defined. Equations are unchanged; the earlier text is kept, commented out, above.
 \textcolor{blue}{\sysname{} plans how drones collect and carry FL model updates
@@ -1529,7 +1529,7 @@ drones, data sources and the two passes; two grammar fixes.}
 
 \section{Evaluation Methodology}
 \label{sec:evaluation}
-% Section IV: prior to revision on 11/29
+% Section IV: prior to revision on 11/28 (step 2)
 % We evaluate \sysname{} using a prototype with model training and a simulator (FeRRYSim)
 % for learned decisions and larger deployments. Both use the same mission planner, feasibility test, RF model, and mission logic.
 %
@@ -1768,7 +1768,7 @@ drones, data sources and the two passes; two grammar fixes.}
 % The main scheduler and component studies use 40 paired trials per setting; the
 % remaining studies use 20 unless stated otherwise.
 
-% Section IV: revised 29 Nov 2026 (step 2 of revision_plan_from_abstract.md): the FL
+% Section IV: revised 28 Nov 2026 (step 2 of revision_plan_from_abstract.md): the FL
 % application first, data sources, drones, bands, the knee and stress budgets defined,
 % the fairness of the comparison, Table 2 grouped by origin, the learned policies'
 % training moved to the appendix. The earlier text is kept, commented out, above.
@@ -2175,7 +2175,7 @@ remaining studies use 20 unless stated otherwise.
 \begin{figure*}[h]
 \centering
 \includegraphics[width=\textwidth]{Figures/exp5/fig_exp5_mechanism.pdf}
-% Fig. 4 caption: prior to revision on 11/29
+% Fig. 1 (fig:mission-breakdown) caption: prior to revision on 11/28 (step 2)
 % \caption{Source of \sysname{}'s performance gain. (a) Mean mission time divided into transit, communication dwell, and return/upload/dock time at (N=6) and the knee budget. (b) Time to the target accuracy for the same configurations. (c) RF classes selected by \sysname{}-Plan as the device population and mission budget change.}
 \caption{\textcolor{blue}{Source of \sysname{}'s performance gain at $N=6$. (a) Mean
 flight time (``mission time'' in the plot) split into transit, transfer (dwell),
@@ -2189,7 +2189,7 @@ time, bands and data sources; ``(N=6)'' set as math.}}
 \section{Evaluation Results and Discussion}
 \label{sec:results}
 
-% Section V opening: prior to revision on 11/29
+% Section V opening: prior to revision on 11/28 (step 2)
 % We compare \sysname{} with existing schedulers, identify the source of its
 % gains, study scalability and evaluate the contribution of its individual components. effects. We then evaluate learning,
 % channel variation, data heterogeneity, payload size, field geometry, and
@@ -2208,7 +2208,7 @@ reports the supporting experiments in detail.}\changenote{Rewritten. Why: says
 what question each experiment answers; a stray word and a repeated sentence
 removed.}
 
-% V.A title: prior to revision on 11/29
+% V.A title: prior to revision on 11/28 (step 2)
 % \subsection{Comparison with Existing Schedulers}
 \subsection{\textcolor{blue}{Comparison with Baselines}}
 \label{sec:comparison}
@@ -2216,7 +2216,7 @@ removed.}
 \begin{table}[h]
 \centering
 \small
-% Table 3 caption: prior to revision on 11/29
+% Table 3 caption: prior to revision on 11/28 (step 2)
 % \caption{
 % Scheduler comparison at \(N=6\). Times are averaged over trials that
 % reach the target; parentheses report target reach when below 100\%.
@@ -2233,7 +2233,7 @@ sources; overrun and yield defined.}}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{l rrr rr rr}
 \toprule
-% Table 3 header: prior to revision on 11/29
+% Table 3 header: prior to revision on 11/28 (step 2)
 %  & \multicolumn{3}{c}{$K=1$ mule} &
 %    \multicolumn{2}{c}{$K=3$ mules} &
 %    \multicolumn{2}{c}{$K=1$, stress} \\
@@ -2294,7 +2294,7 @@ Model-Aided RL
 }
 \end{table}
 
-% V.A text: prior to revision on 11/29
+% V.A text: prior to revision on 11/28 (step 2)
 % Table~\ref{tab:scheduler_comparison} compares the evaluated approaches at
 % \(N=6\). With one mule and the knee budget, \sysname{}-Plan reaches the target
 % accuracy in 179~s, compared with 232--263~s for the baselines at a reduction of
@@ -2339,7 +2339,7 @@ decisions help.}
 
 \subsection{Source of the Performance Gain}
 \label{sec:source-gain}
-% V.B text: prior to revision on 11/29
+% V.B text: prior to revision on 11/28 (step 2)
 % Figure~\ref{fig:mission-breakdown} shows that the main gain comes from shorter
 % missions. At the \(N=6\) knee budget, wide-band baselines spend about 140~s traveling between contact locations, while \sysname{}-Plan selects the narrow class in 83\% of missions and
 % reduces transit to about 18~s. The additional communication time is smaller than the
@@ -2406,7 +2406,7 @@ reach the target.}\changenote{Changed. Why: the figure is now fig\_exp5\_scale\_
 \label{fig:scalability}
 \end{figure*}
 
-% V.C text: prior to revision on 11/29
+% V.C text: prior to revision on 11/28 (step 2)
 % \textcolor{blue}{The one-mule bars of Figure~\ref{fig:scalability}, from panel (a)
 % to panel (c), show} how performance changes as the device
 % population increases. At \(N=24\), \sysname{}-Plan reaches
@@ -2463,7 +2463,7 @@ figure; ``at $N=12$ the approaches are close'' made precise.}
 \subsection{Component Analysis}
 \label{sec:components}
 
-% V.D text: prior to revision on 11/29
+% V.D text: prior to revision on 11/28 (step 2)
 % Coverage has the clearest
 % effect on participant service. Detailed component results are reported in
 % Appendix~\ref{app:components} and Table~\ref{tab:component-analysis}.
@@ -2492,7 +2492,7 @@ settings.}\changenote{Rewritten. Why: each component named in plain words.}
 \subsection{Learning and Decisions During Flight}
 \label{sec:learning}
 
-% V.E text: prior to revision on 11/29
+% V.E text: prior to revision on 11/28 (step 2)
 % Detailed learning and energy results are provided in
 % Appendix~\ref{app:learning} and Figure~\ref{fig:learning-comparison}.
 % \sysname{}-RL does not outperform \sysname{}-Adapt, and at \(N=6\),
@@ -2522,7 +2522,7 @@ is attributed to the band; ``faster than Model-Aided RL'' made explicit.}
 
 \subsection{Robustness and Limitations}
 \label{sec:robustness}
-% V.F text: prior to revision on 11/29
+% V.F text: prior to revision on 11/28 (step 2)
 % With strongly non-IID data, only about half of the trials reach the target, but
 % \sysname{}-Plan and \sysname{}-Adapt remain faster among the successful trials. Detailed robustness results are reported in
 % Appendix~\ref{app:robustness} and Table~\ref{tab:robustness}.
@@ -2599,7 +2599,7 @@ model defined where they appear; drones and flights.}
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
 
-% Conclusion: prior to revision on 11/29
+% Conclusion: prior to revision on 11/28 (step 2)
 % This paper presented \sysname{}, a framework for federated learning in
 % disconnected environments using UAVs as data mules. \sysname{} selects the
 % communication band and UAV route before each mission based on device deadlines,
