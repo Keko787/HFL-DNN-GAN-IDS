@@ -98,7 +98,6 @@
 \makeatother
 
 \begin{document}
-% TODO(title): the paper now presents FeRRy; the old title named HERMES.
 \title{\sysname{}: RF-Aware Route Planning for Federated Learning with Drones as Data Mules}
 % Authors: omitted for double-anonymous review. The \author block (names,
 % affiliations, emails) is kept in the Overleaf copy, not in this public repo;
@@ -164,9 +163,9 @@ detection as the FL application, training a detection model on the} CICIoT2023
 \textcolor{blue}{dataset in a prototype where the server, drones, and data sources}
 run as separate processes \textcolor{blue}{and drone movement and channel conditions
 are} simulated. We compare \textcolor{blue}{it} with seven \textcolor{blue}{baselines
-drawn from FL participant selection (e.g., Oort, FedCS) and drone-based update
-collection (e.g., FedEx), each adapted to fly the same drone over the same layouts,
-channel conditions, and time limit}. With six \textcolor{blue}{data sources}, one
+drawn from FL participant selection (e.g., Oort, FedCS), freshness-aware
+scheduling (e.g., MAX-AoI), and drone-based update collection (e.g., FedEx), each adapted to fly the same drone over the same layouts,
+channel conditions, and time limit}\changenote{Changed 28 Nov. Why: freshness-aware scheduling added, so the three groups cover all seven baselines.}. With six \textcolor{blue}{data sources}, one
 \textcolor{blue}{drone}, and a 1~MB model update, \textcolor{blue}{FL without a drone
 ends at 69.3\% intrusion-detection accuracy and never reaches the 71\% target, while}
 \sysname{} \textcolor{blue}{ends at 83.7\% and} reaches the target 23--32\% sooner
@@ -182,102 +181,219 @@ statistically significant, \textcolor{blue}{and} with two or three
 \end{abstract}
 
 \begin{IEEEkeywords}
-Decentralized learning, federated learning, UAV data mules, tactical edge computing, mobile relay networks
+% Earlier keywords: Decentralized learning, federated learning, UAV data mules, tactical edge computing, mobile relay networks
+\textcolor{blue}{Federated learning, drone data mules, RF-aware route planning, disrupted networks, intrusion detection}
 \end{IEEEkeywords}
 
 \section{Introduction}
 \label{sec:introduction}
-Disaster response, wildfire monitoring, agricultural sensing and tactical
-operations increasingly rely on edge devices where fixed infrastructure is
-sparse, damaged or absent~\cite{zeng2016wireless, song2022comprehensive}.
-These settings are also prone to denied, disrupted, intermittent and limited
-(DDIL) connectivity~\cite{gupta2015survey}. Federated learning (FL) is useful
-because devices exchange model updates rather than raw
-data~\cite{mcmahan2017communication, kostage2025hifins}, but it still requires
-devices to reach the server. When a device cannot connect, its update may be
-missed and a round may complete with too few updates or fail to produce a
-usable model~\cite{li2020federated}. The challenge is therefore continuing
-federation when the network itself is fragmented.
+% Introduction: prior to revision on 11/28
+% Disaster response, wildfire monitoring, agricultural sensing and tactical
+% operations increasingly rely on edge devices where fixed infrastructure is
+% sparse, damaged or absent~\cite{zeng2016wireless, song2022comprehensive}.
+% These settings are also prone to denied, disrupted, intermittent and limited
+% (DDIL) connectivity~\cite{gupta2015survey}. Federated learning (FL) is useful
+% because devices exchange model updates rather than raw
+% data~\cite{mcmahan2017communication, kostage2025hifins}, but it still requires
+% devices to reach the server. When a device cannot connect, its update may be
+% missed and a round may complete with too few updates or fail to produce a
+% usable model~\cite{li2020federated}. The challenge is therefore continuing
+% federation when the network itself is fragmented.
+%
+% UAVs acting as data mules can bridge disconnected regions by carrying model
+% updates between devices and servers~\cite{zhang2025latency, arsalaan2024uavs}.
+% However, a mule has limited flight time and energy, and a contact is useful only
+% if an update is ready and the link can complete the transfer when the mule
+% arrives. Hierarchical FL, UAV-assisted FL, physical model transport, RF-aware
+% networking, and client selection each address part of this
+% problem~\cite{liu2020client, lin2023delay, parasnis2023connectivity,
+% yemini2023robust, mestoukirdi2022uav, bian2025indirect, wang2018deep,
+% cui2019multi, nishio2019client, lai2021oort}, but they generally assume
+% persistent reachability, fixed aggregation points, or communication choices
+% that are separate from the UAV route.
+%
+% We present \sysname{}, a Federated RF-aware Routing framework that treats
+% communication range as part of the mission decision. A narrow band reaches
+% farther but transfers more slowly, while a wider band transfers faster but may
+% require the UAV to fly closer to each device. \sysname{} therefore selects the
+% RF class and route before each flight based on device deadlines,
+% communication time, and the mission budget. During flight, \sysname{} uses the observed channel to change the RF class,
+% reconsider the next stop, and revise the remaining route when needed. It also
+% prioritizes devices that have waited longer for service. We evaluate three
+% variants: \sysname{}-Plan follows the route selected before takeoff,
+% \sysname{}-Adapt adds deterministic in-mission decisions, and
+% \sysname{}-RL uses a learned rule.
+%
+% In a multi-process prototype that trains an intrusion-detection model on
+% CICIoT2023~\cite{CiCIoT2023}, with mission time, wireless conditions, and
+% energy simulated, we compare \sysname{} with seven scheduling approaches.
+% With six devices, one mule, and a 1~MB update, \sysname{} reaches the target
+% accuracy 23--32\% sooner than the baselines by selecting a narrow band that
+% reduces travel between stops from about 140\,s to under 20\,s. When FedEx and
+% Deadline-Heuristic use the same narrow band, their time to target is not
+% significantly different, showing that RF-class selection drives the main gain
+% in this setting. Under tighter budgets, \sysname{} also improves update
+% freshness. Its advantage becomes smaller as update size or the number of mules
+% increases; at 10~MB it selects the wide band and its lead is no longer
+% statistically significant.
+%
+% The contributions of this paper are:
+%
+% \begin{itemize}
+%
+% \item 
+% % \textbf{Communication range as a mission decision.}
+%
+% We treat the communication band, which determines both contact range and
+% transfer rate, as part of the route-planning decision under a finite mission
+% budget.
+%
+% \item 
+% % \textbf{Mission planning with in-flight adaptation.}
+%
+% \sysname{} uses the same feasibility test before and during flight to account
+% for device deadlines, participant coverage, communication time, and the
+% remaining mission budget. We evaluate both deterministic and learned in-mission
+% decisions.
+%
+% \item
+% % \textbf{A prototype and simulator with shared mission logic.}
+%
+% Our multi-process prototype trains and exchanges a real model, while FerrySim
+% uses the same planner, feasibility test, RF model, and mission logic for learned
+% policies and larger deployments of up to 96 devices.
+%
+% \item
+% % \textbf{A controlled comparison with existing approaches.}
+%
+% We compare \sysname{} with seven scheduling approaches using paired random
+% seeds, confidence intervals, and multiplicity-corrected statistical tests. We
+% report where \sysname{} improves performance, which parts of the design
+% contribute to those gains, and where its advantage becomes smaller.
+%
+%
+% \end{itemize}
+%
+% The remainder of the paper is organized as follows.  Section~\ref{sec:related_works} reviews related work,
+% Section~\ref{sec:method} presents \sysname{}'s design,
+% Section~\ref{sec:evaluation} the experimental setup and design,
+% Section~\ref{sec:results} the results, and Section~\ref{sec:conclusion}
+% concludes.
 
-UAVs acting as data mules can bridge disconnected regions by carrying model
-updates between devices and servers~\cite{zhang2025latency, arsalaan2024uavs}.
-However, a mule has limited flight time and energy, and a contact is useful only
-if an update is ready and the link can complete the transfer when the mule
-arrives. Hierarchical FL, UAV-assisted FL, physical model transport, RF-aware
-networking, and client selection each address part of this
-problem~\cite{liu2020client, lin2023delay, parasnis2023connectivity,
-yemini2023robust, mestoukirdi2022uav, bian2025indirect, wang2018deep,
-cui2019multi, nishio2019client, lai2021oort}, but they generally assume
-persistent reachability, fixed aggregation points, or communication choices
-that are separate from the UAV route.
+% Introduction: revised 28 Nov 2026 to follow the 19 Nov abstract (its nine steps,
+% data sources, drones, route planning, a challenges paragraph, the basis of the
+% decisions). The earlier introduction is kept, commented out, above.
+\textcolor{blue}{Federated learning (FL) trains a central model from data sources
+spread over a large area, such as sensors for wildfire monitoring or agricultural
+sensing, by sending model updates rather than raw data to a
+server~\cite{mcmahan2017communication, kostage2025hifins}. Every data source
+therefore needs reliable connectivity to that server. In disaster or disrupted
+environments, where natural events or cyber attacks degrade the network, fixed
+infrastructure can be damaged or absent~\cite{zeng2016wireless,
+song2022comprehensive}, and some data sources lose that connectivity. Their
+updates never reach the server, and a round may close with too few updates to
+produce a usable model~\cite{li2020federated}.}\changenote{Rewritten. Why: data
+sources, not devices; disaster or disrupted environments from natural events or
+cyber attacks, not tactical, remote or DDIL; the need for connectivity comes first.}
 
-We present \sysname{}, a Federated RF-aware Routing framework that treats
-communication range as part of the mission decision. A narrow band reaches
-farther but transfers more slowly, while a wider band transfers faster but may
-require the UAV to fly closer to each device. \sysname{} therefore selects the
-RF class and route before each flight based on device deadlines,
-communication time, and the mission budget. During flight, \sysname{} uses the observed channel to change the RF class,
-reconsider the next stop, and revise the remaining route when needed. It also
-prioritizes devices that have waited longer for service. We evaluate three
-variants: \sysname{}-Plan follows the route selected before takeoff,
-\sysname{}-Adapt adds deterministic in-mission decisions, and
-\sysname{}-RL uses a learned rule.
+\textcolor{blue}{Drones can restore this connectivity by acting as data
+mules~\cite{gupta2015survey, zhang2025latency, arsalaan2024uavs}. A data source
+that is too far from the server for a usable signal can still reach a drone that
+flies close to it: the drone collects the update, carries it back to the server,
+and later returns the new global model. Hierarchical and connectivity-aware FL,
+drone-assisted FL, physical model transport, RF-aware networking, and client
+selection each address part of this problem~\cite{liu2020client, lin2023delay,
+parasnis2023connectivity, yemini2023robust, mestoukirdi2022uav, bian2025indirect,
+wang2018deep, cui2019multi, nishio2019client, lai2021oort}, but they generally
+assume that data sources stay reachable, that aggregation points are fixed, or
+that radio settings are chosen apart from the drone's route.}\changenote{Rewritten.
+Why: drones, not UAVs, as data mules, and why they restore connectivity, before
+Ferry is introduced; the drones' own limits move to the challenges below.}
 
-In a multi-process prototype that trains an intrusion-detection model on
-CICIoT2023~\cite{CiCIoT2023}, with mission time, wireless conditions, and
-energy simulated, we compare \sysname{} with seven scheduling approaches.
-With six devices, one mule, and a 1~MB update, \sysname{} reaches the target
-accuracy 23--32\% sooner than the baselines by selecting a narrow band that
-reduces travel between stops from about 140\,s to under 20\,s. When FedEx and
-Deadline-Heuristic use the same narrow band, their time to target is not
-significantly different, showing that RF-class selection drives the main gain
-in this setting. Under tighter budgets, \sysname{} also improves update
-freshness. Its advantage becomes smaller as update size or the number of mules
-increases; at 10~MB it selects the wide band and its lead is no longer
-statistically significant.
+\textcolor{blue}{We present \sysname{}, an RF-aware route planning framework that
+lets drones ferry model updates between disconnected data sources and the server,
+so that FL stays fast and accurate under uncertain communication. It addresses
+three challenges. First, the radio band and the route depend on each other: a
+narrower band reaches data sources from farther away but transfers each update
+more slowly, so the band decides where the drone must stop and how long each
+transfer takes. Second, the drone's battery limits each flight, so not every data
+source can be visited on every flight. Third, the channel during a flight can
+differ from the one the plan assumed.}\changenote{Rewritten. Why: Ferry is an
+RF-aware route planning framework, with no expansion of its name; the challenges
+follow the claim, as the drones' limits belong to the solution, not the problem.}
 
-The contributions of this paper are:
+\textcolor{blue}{\sysname{} therefore plans the band together with the route.
+Before each flight, it uses a model of each band's range and transfer rate,
+derived from path loss and the expected signal-to-noise ratio, to choose the band
+and the stops that collect the most urgent updates within a flight time limit,
+which stands in for the drone's battery. After each stop, it compares the measured
+signal with the plan and can switch bands or revise the remaining stops. These
+decisions come from the radio model and one feasibility check, not from learning.
+We evaluate three variants: \sysname{}-Plan follows the plan made before takeoff,
+\sysname{}-Adapt adds the in-flight decisions, and \sysname{}-RL makes them with a
+learned rule.}\changenote{Rewritten. Why: how Ferry decides and on what basis, in
+plain words; a flight time limit, standing in for the battery, replaces device
+deadlines, communication time and the mission budget.}
+
+\textcolor{blue}{We validate \sysname{} with intrusion detection as the FL
+application, training a detection model on CICIoT2023~\cite{CiCIoT2023} in a
+prototype where the server, drones, and data sources run as separate processes,
+and drone movement and channel conditions are simulated. We compare it with seven
+baselines drawn from FL participant selection, freshness-aware scheduling, and
+drone-based update collection, each adapted to fly the same drone over the same
+layouts, channel conditions, and time limit. With six data sources, one drone, and
+a 1~MB update, FL without a drone ends at 69.3\% intrusion-detection accuracy and
+never reaches the 71\% target, while \sysname{}-Plan ends at 83.7\% and reaches
+the target 23--32\% sooner than the baselines. The gain comes from choosing a
+longer-range band, which cuts drone travel between stops from about 140~s to
+18~s: baselines fixed to that band match \sysname{}-Plan. Choosing the band again
+at each stop adds a further 19--26~s lead over them in exploratory runs with a
+more detailed radio model. The advantage shrinks as updates grow or drones are
+added: at 10~MB \sysname{} selects the wide band and its lead is no longer
+statistically significant, and with two or three drones most approaches perform
+similarly.}\changenote{Rewritten. Why: intrusion detection named as the FL
+application before the dataset, the baselines' fairness stated, and the results
+given in the abstract's order and numbers.}
+
+\textcolor{blue}{The contributions of this paper are:}\changenote{Rewritten. Why:
+each contribution answers one of the three challenges; in-flight revision is part
+of the planner, not a contribution of its own.}
 
 \begin{itemize}
 
-\item 
-% \textbf{Communication range as a mission decision.}
-
-We treat the communication band, which determines both contact range and
-transfer rate, as part of the route-planning decision under a finite mission
-budget.
-
-\item 
-% \textbf{Mission planning with in-flight adaptation.}
-
-\sysname{} uses the same feasibility test before and during flight to account
-for device deadlines, participant coverage, communication time, and the
-remaining mission budget. We evaluate both deterministic and learned in-mission
-decisions.
+\item
+% \textbf{The radio band as a route-planning decision.}
+\textcolor{blue}{We treat the radio band, which sets both how far a drone reaches
+and how fast it transfers, as part of planning the drone's route within a flight
+time limit.}
 
 \item
-% \textbf{A prototype and simulator with shared mission logic.}
-
-Our multi-process prototype trains and exchanges a real model, while FerrySim
-uses the same planner, feasibility test, RF model, and mission logic for learned
-policies and larger deployments of up to 96 devices.
+% \textbf{A model-based planner with in-flight revision.}
+\textcolor{blue}{\sysname{} chooses the band and the stops from a range and
+transfer-rate model, favoring data sources that have waited longest, and applies
+the same feasibility check during the flight to switch bands or revise the
+remaining stops.}
 
 \item
-% \textbf{A controlled comparison with existing approaches.}
+% \textbf{A prototype and simulator with shared planning logic.}
+\textcolor{blue}{Our prototype trains and exchanges a real intrusion-detection
+model, while FerrySim runs the same planner and flight logic for learned decisions
+and up to 96 data sources.}
 
-We compare \sysname{} with seven scheduling approaches using paired random
-seeds, confidence intervals, and multiplicity-corrected statistical tests. We
-report where \sysname{} improves performance, which parts of the design
-contribute to those gains, and where its advantage becomes smaller.
-
+\item
+% \textbf{A fair comparison with adapted baselines.}
+\textcolor{blue}{We compare \sysname{} with seven adapted baselines using paired
+random seeds, confidence intervals, and multiplicity-corrected statistical tests,
+and report where its advantage comes from and where it shrinks.}
 
 \end{itemize}
 
-The remainder of the paper is organized as follows.  Section~\ref{sec:related_works} reviews related work,
+\textcolor{blue}{The remainder of the paper is organized as follows.
+Section~\ref{sec:related_works} reviews related work,
 Section~\ref{sec:method} presents \sysname{}'s design,
-Section~\ref{sec:evaluation} the experimental setup and design,
-Section~\ref{sec:results} the results, and Section~\ref{sec:conclusion}
-concludes.
+Section~\ref{sec:evaluation} describes how we evaluate it,
+Section~\ref{sec:results} reports the results, and
+Section~\ref{sec:conclusion} concludes.}
 
 \definecolor{goodgreen}{RGB}{178,210,150}
 \definecolor{ferrygreen}{RGB}{105,160,90}
@@ -290,7 +406,7 @@ concludes.
 \newcommand{\cmarkF}{\cellcolor{ferrygreen}\textcolor{white}{\textbf{\scriptsize$\checkmark$}}}
 
 \begin{table*}[!t]
-\caption{\small \textsc{Comparison of Related FL, UAV Mobility, and RF-Aware Coordination Approaches}}
+\caption{\small \textsc{Comparison of Related FL, \textcolor{blue}{Drone} Mobility, and RF-Aware Coordination Approaches}}
 \label{tab:ferry-comparison}
 \centering
 \resizebox{\textwidth}{!}{%
@@ -306,7 +422,7 @@ concludes.
 &
 \begin{tabular}[c]{@{}c@{}}Deadline /\\ Freshness Aware\end{tabular}
 &
-\begin{tabular}[c]{@{}c@{}}In-Mission\\ Replanning\end{tabular}
+\begin{tabular}[c]{@{}c@{}}\textcolor{blue}{In-Flight}\\ Replanning\end{tabular}
 &
 \begin{tabular}[c]{@{}c@{}}Joint FL--Mobility/RF\\ Coordination\end{tabular}
 \\
@@ -328,7 +444,7 @@ Oort
 {\scriptsize \cite{lai2021oort}}
 & \xmarkc & \xmarkc & \xmarkc & \cmarkc & \xmarkc & \xmarkc \\
 
-UAV Multi-Community FL
+\textcolor{blue}{Drone} Multi-Community FL
 {\scriptsize \cite{mestoukirdi2022uav}}
 & \xmarkc & \xmarkc & \cmarkc & \tmarkc & \xmarkc & \cmarkc \\
 
@@ -336,11 +452,11 @@ FedEx
 {\scriptsize \cite{bian2025indirect}}
 & \cmarkc & \xmarkc & \cmarkc & \tmarkc & \xmarkc & \cmarkc \\
 
-Model-Aided Multi-UAV RL
+Model-Aided Multi-\textcolor{blue}{Drone} RL
 {\scriptsize \cite{chen2023model}}
 & \xmarkc & \tmarkc & \cmarkc & \xmarkc & \cmarkc & \xmarkc \\
 
-Deadline-Sensitive Multi-UAV
+Deadline-Sensitive Multi-\textcolor{blue}{Drone}
 {\scriptsize \cite{mondal2025deep}}
 & \xmarkc & \tmarkc & \cmarkc & \cmarkc & \cmarkc & \xmarkc \\
 
@@ -348,15 +464,15 @@ DRL Multichannel Access
 {\scriptsize \cite{wang2018deep}}
 & \xmarkc & \cmarkc & \xmarkc & \xmarkc & \xmarkc & \xmarkc \\
 
-MARL UAV Resource Allocation
+MARL \textcolor{blue}{Drone} Resource Allocation
 {\scriptsize \cite{cui2019multi}}
 & \xmarkc & \cmarkc & \tmarkc & \xmarkc & \xmarkc & \xmarkc \\
 
-Value-Aware UAV FL
+Value-Aware \textcolor{blue}{Drone} FL
 {\scriptsize \cite{cui2023data}}
 & \xmarkc & \xmarkc & \xmarkc & \cmarkc & \xmarkc & \xmarkc \\
 
-UAV-Enabled Asynchronous FL
+\textcolor{blue}{Drone}-Enabled Asynchronous FL
 {\scriptsize \cite{zhai2024uav}}
 & \xmarkc & \tmarkc & \cmarkc & \cmarkc & \xmarkc & \cmarkc \\
 
@@ -389,6 +505,7 @@ Async-HFL
 \xmarkc\ Absent
 \quad
 \tmarkc\ Partial / indirect
+\changenote{Changed. Why: drone, not UAV, in the caption and row labels, and In-Flight, not In-Mission, Replanning, as in the abstract.}
 }
 \end{table*}
 
