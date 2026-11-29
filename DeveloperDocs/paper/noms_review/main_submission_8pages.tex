@@ -2204,6 +2204,108 @@ route planning. \\
 \end{tabular}
 \end{table}
 
+% Table III is defined here, before its page, so that it prints at the top of a page.
+\begin{table*}[t]
+\centering
+% Table 3 size: prior to revision on 11/29 (full width)
+% \small
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+% Table 3 caption: prior to revision on 11/28 (step 2)
+% \caption{
+% Scheduler comparison at \(N=6\). Times are averaged over trials that
+% reach the target; parentheses report target reach when below 100\%.
+% \(^{\dagger}\) represent significant difference
+% from \sysname{}-Plan and \(^{\S}\) is for exploratory.}
+% Table 3 caption: prior to revision on 11/29 (full width, energy columns)
+% \caption{\textcolor{blue}{Comparison with the baselines at six data sources ($N=6$),
+% with one or three drones. Times are averaged over trials that reach the target;
+% parentheses give the share of trials that reach it when below 100\%. Overrun is
+% the share of flights whose collection pass exceeds the budget, and yield the mean
+% number of updates merged per round. Accuracy is the mean final accuracy after
+% four flights with one drone, over all trials. $^{\dagger}$: significantly different from
+% \sysname{}-Plan; $^{\S}$: exploratory. Ranges in the text leave out FedEx-Merge, a
+% variant of FedEx.}\changenote{Changed. Why: drones and data
+% sources; overrun and yield defined. Accuracy columns added 29 Nov: they show whether
+% the faster times cost accuracy.}}
+\caption{Comparison with the baselines at six data sources ($N=6$).
+Times are averaged over trials that reach the target; parentheses give the share of
+trials that reach it when below 100\%. Accuracy (after four flights) and energy
+(propulsion, per flight) are means over all trials. $^{\dagger}$: significantly different from \sysname{}-Plan;
+$^{\S}$: exploratory. Ranges in the text leave out FedEx-Merge, a variant of
+FedEx.}
+\label{tab:scheduler_comparison}
+% Table 3 column spec: prior to revision on 11/29 (accuracy columns added)
+% \begin{tabular}{l rrr rr rr}
+% Table 3 column spec: prior to revision on 11/29 (full width, energy columns)
+% \resizebox{\columnwidth}{!}{%
+% \begin{tabular}{l rrr rr rr rr}
+\begin{tabular}{l rrr rr rr rr rr}
+\toprule
+% Table 3 header: prior to revision on 11/28 (step 2)
+%  & \multicolumn{3}{c}{$K=1$ mule} &
+%    \multicolumn{2}{c}{$K=3$ mules} &
+%    \multicolumn{2}{c}{$K=1$, stress} \\
+ & \multicolumn{3}{c}{1 drone} &
+   \multicolumn{2}{c}{3 drones} &
+   \multicolumn{2}{c}{1 drone, stress} &
+   \multicolumn{2}{c}{accuracy (\%)} &
+   \multicolumn{2}{c}{energy (kJ)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+\textbf{Approach} & knee & stress & 300\,s & knee & stress & overrun & yield
+& knee & stress
+& knee & stress \\
+\midrule
+\sysname{}-Plan
+& \textbf{179\,s} & \textbf{168\,s} & \textbf{179\,s}
+& \textbf{53\,s} & \textbf{53\,s} & 29\% & 3.1 & 83.7 & 83.3 & 22.7 & 20.2 \\
+
+\sysname{}-Adapt
+& 168\,s & 165\,s & 168\,s
+& 53\,s & 53\,s & 21\% & 3.1 & 83.7 & 83.2 & 20.1$^{\dagger}$ & 18.1$^{\dagger}$ \\
+
+\sysname{}-RL$^{\S}$
+& 169\,s & 166\,s & 168\,s
+& 62\,s & 61\,s & 20\% & 3.1 & 83.8 & 83.2 & 20.5$^{\dagger}$ & 18.7$^{\dagger}$ \\
+\midrule
+
+Deadline-Heuristic
+& 254\,s$^{\dagger}$ & 209\,s {\scriptsize(92\%)}
+& 247\,s$^{\dagger}$ & 60\,s & 60\,s & 1\% & 2.0 & 83.7 & 80.0 & 28.0$^{\dagger}$ & 20.1 \\
+
+MAX-AoI
+& 263\,s$^{\dagger}$ & 232\,s
+& 247\,s$^{\dagger}$ & 60\,s & 60\,s & 2\% & 2.3 & 83.9 & 81.2 & 28.0$^{\dagger}$ & 20.8 \\
+
+Oort
+& 235\,s$^{\dagger}$ & 236\,s {\scriptsize(95\%)}
+& 238\,s$^{\dagger}$ & 64\,s & 64\,s & 4\% & 2.2 & 83.7 & 80.7 & 28.3$^{\dagger}$ & 20.8 \\
+
+Value-Aware FL
+& 262\,s$^{\dagger}$ & 213\,s
+& 244\,s$^{\dagger}$ & 63\,s & 63\,s & 2\% & 2.3 & 83.7 & 83.3 & 28.2$^{\dagger}$ & 21.2 \\
+
+FedEx
+& 232\,s$^{\dagger}$ & 232\,s$^{\dagger}$
+& 232\,s$^{\dagger}$ & 60\,s & 60\,s & 84\% & 3.4 & 83.8 & 83.8 & 26.8$^{\dagger}$ & 26.8$^{\dagger}$ \\
+
+FedEx-Merge
+& 296\,s {\scriptsize(92\%)}$^{\dagger}$
+& 296\,s {\scriptsize(92\%)}$^{\dagger}$
+& 296\,s {\scriptsize(92\%)}$^{\dagger}$
+& 111\,s$^{\dagger}$ & 111\,s$^{\dagger}$ & 84\% & 3.4 & 78.6$^{\dagger}$ & 78.6$^{\dagger}$ & 26.8$^{\dagger}$ & 26.8$^{\dagger}$ \\
+
+FedCS
+& 236\,s$^{\dagger}$ & 206\,s {\scriptsize(98\%)}
+& 229\,s$^{\dagger}$ & 60\,s & 60\,s & 2\% & 2.4 & 83.7 & 81.9 & 27.0$^{\dagger}$ & 21.3 \\
+
+Model-Aided RL
+& 252\,s$^{\dagger}$ & 201\,s {\scriptsize(98\%)}
+& 248\,s$^{\dagger}$ & 63\,s & 63\,s & 6\% & 2.6 & 83.6 & 82.4 & 28.2$^{\dagger}$ & 21.8 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 FedEx follows a visit-all route and does not drop data sources
 when the route exceeds the budget; with several drones, it assigns data sources to
 drones with its CARP rule~\cite{bian2025indirect}.
@@ -2424,8 +2526,8 @@ stated otherwise.
 \caption{Source of \sysname{}'s performance gain at $N=6$ and the
 knee budget. (a) Mean flight time over both passes (the budget covers only the
 collection pass), split into transit, transfer (dwell), and return, upload, and dock
-time; (b) time to the target accuracy. Rows marked ``only'' fix the band, FedEx and
-Deadline-Heuristic included; \sysname{}-RL is exploratory.}
+time; (b) time to the target accuracy. Rows marked ``only'' fix the band;
+\sysname{}-RL is exploratory.}
 \label{fig:mission-breakdown}
 \end{figure*}
 
@@ -2458,92 +2560,8 @@ Deadline-Heuristic included; \sysname{}-RL is exploratory.}
 \subsection{Comparison with Baselines}
 \label{sec:comparison}
 
-\begin{table}[h]
-\centering
-\small
-% Table 3 caption: prior to revision on 11/28 (step 2)
-% \caption{
-% Scheduler comparison at \(N=6\). Times are averaged over trials that
-% reach the target; parentheses report target reach when below 100\%.
-% \(^{\dagger}\) represent significant difference
-% from \sysname{}-Plan and \(^{\S}\) is for exploratory.}
-\caption{Comparison with the baselines at six data sources ($N=6$),
-with one or three drones. Times are averaged over trials that reach the target;
-parentheses give the share of trials that reach it when below 100\%. Overrun is
-the share of flights whose collection pass exceeds the budget, and yield the mean
-number of updates merged per round. Accuracy is the mean final accuracy after
-four flights with one drone, over all trials. $^{\dagger}$: significantly different from
-\sysname{}-Plan; $^{\S}$: exploratory. Ranges in the text leave out FedEx-Merge, a
-variant of FedEx.}
-\label{tab:scheduler_comparison}
-\resizebox{\columnwidth}{!}{%
-% Table 3 column spec: prior to revision on 11/29 (accuracy columns added)
-% \begin{tabular}{l rrr rr rr}
-\begin{tabular}{l rrr rr rr rr}
-\toprule
-% Table 3 header: prior to revision on 11/28 (step 2)
-%  & \multicolumn{3}{c}{$K=1$ mule} &
-%    \multicolumn{2}{c}{$K=3$ mules} &
-%    \multicolumn{2}{c}{$K=1$, stress} \\
- & \multicolumn{3}{c}{1 drone} &
-   \multicolumn{2}{c}{3 drones} &
-   \multicolumn{2}{c}{1 drone, stress} &
-   \multicolumn{2}{c}{accuracy (\%)} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
-\textbf{Approach} & knee & stress & 300\,s & knee & stress & overrun & yield
-& knee & stress \\
-\midrule
-\sysname{}-Plan
-& \textbf{179\,s} & \textbf{168\,s} & \textbf{179\,s}
-& \textbf{53\,s} & \textbf{53\,s} & 29\% & 3.1 & 83.7 & 83.3 \\
-
-\sysname{}-Adapt
-& 168\,s & 165\,s & 168\,s
-& 53\,s & 53\,s & 21\% & 3.1 & 83.7 & 83.2 \\
-
-\sysname{}-RL$^{\S}$
-& 169\,s & 166\,s & 168\,s
-& 62\,s & 61\,s & 20\% & 3.1 & 83.8 & 83.2 \\
-\midrule
-
-Deadline-Heuristic
-& 254\,s$^{\dagger}$ & 209\,s {\scriptsize(92\%)}
-& 247\,s$^{\dagger}$ & 60\,s & 60\,s & 1\% & 2.0 & 83.7 & 80.0 \\
-
-MAX-AoI
-& 263\,s$^{\dagger}$ & 232\,s
-& 247\,s$^{\dagger}$ & 60\,s & 60\,s & 2\% & 2.3 & 83.9 & 81.2 \\
-
-Oort
-& 235\,s$^{\dagger}$ & 236\,s {\scriptsize(95\%)}
-& 238\,s$^{\dagger}$ & 64\,s & 64\,s & 4\% & 2.2 & 83.7 & 80.7 \\
-
-Value-Aware FL
-& 262\,s$^{\dagger}$ & 213\,s
-& 244\,s$^{\dagger}$ & 63\,s & 63\,s & 2\% & 2.3 & 83.7 & 83.3 \\
-
-FedEx
-& 232\,s$^{\dagger}$ & 232\,s$^{\dagger}$
-& 232\,s$^{\dagger}$ & 60\,s & 60\,s & 84\% & 3.4 & 83.8 & 83.8 \\
-
-FedEx-Merge
-& 296\,s {\scriptsize(92\%)}$^{\dagger}$
-& 296\,s {\scriptsize(92\%)}$^{\dagger}$
-& 296\,s {\scriptsize(92\%)}$^{\dagger}$
-& 111\,s$^{\dagger}$ & 111\,s$^{\dagger}$ & 84\% & 3.4 & 78.6$^{\dagger}$ & 78.6$^{\dagger}$ \\
-
-FedCS
-& 236\,s$^{\dagger}$ & 206\,s {\scriptsize(98\%)}
-& 229\,s$^{\dagger}$ & 60\,s & 60\,s & 2\% & 2.4 & 83.7 & 81.9 \\
-
-Model-Aided RL
-& 252\,s$^{\dagger}$ & 201\,s {\scriptsize(98\%)}
-& 248\,s$^{\dagger}$ & 63\,s & 63\,s & 6\% & 2.6 & 83.6 & 82.4 \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
+% Table III: moved on 11/29 to Section IV.C and set at full width (table*), so it
+% prints at the top of a page at about 8 pt; it was resized to one column (about 5 pt).
 % V.A text: prior to revision on 11/28 (step 2)
 % Table~\ref{tab:scheduler_comparison} compares the evaluated approaches at
 % \(N=6\). With one mule and the knee budget, \sysname{}-Plan reaches the target
@@ -2571,10 +2589,10 @@ Table~\ref{tab:scheduler_comparison} compares the approaches at $N=6$. With one
 drone and the knee budget, \sysname{}-Plan reaches the target in 179~s, against
 232--263~s for the baselines, 23--32\% sooner. After four flights, all
 approaches except FedEx-Merge end at 83.6--83.9\%, so at this budget \sysname{}'s
-gain is speed, not a higher final accuracy. \sysname{}-Adapt and \sysname{}-RL reach
-it in 168 and 169~s, but neither is significantly faster than \sysname{}-Plan, so
-in-flight decisions add little to the plan in this setting; they help more under
-a harsher channel and when each drone covers a smaller region.
+gain is speed, not a higher final accuracy. \sysname{}-Adapt and \sysname{}-RL are
+not significantly faster than \sysname{}-Plan, so in-flight decisions add little
+here; they help more under a harsher channel and when each drone covers a smaller
+region.
 
 Under the stress budget, only FedEx and FedEx-Merge remain
 significantly slower; most baselines stay within the budget by serving fewer data
@@ -2622,8 +2640,8 @@ about 140~s traveling between stops, while \sysname{}-Plan chooses the narrow ba
 in 83\% of flights (Figure~\ref{fig:scalability}(d)) and cuts travel to
 about 18~s. The extra transfer time is smaller than the travel saved, so flights
 are 21--25\% shorter. Hovering draws 17\% more power than flying, yet these
-flights use 15--20\% less propulsion energy (22.7 against 26.8--28.3~kJ, all
-significant); under the stress budget, only FedEx, which overruns, uses
+flights use 15--20\% less propulsion energy
+(Table~\ref{tab:scheduler_comparison}); under the stress budget, only FedEx, which overruns, uses
 significantly more.
 
 Fixing the band separates the band from the route and gives the
@@ -2660,11 +2678,17 @@ everywhere.
 % budget. Bars show means with 95\% bootstrap confidence intervals over 20 trials
 % (40 for six data sources); a star marks a setting in which some trials do not
 % reach the target.}
+% Figure 4 caption: prior to revision on 11/29 (shortened for the full-width Table III)
+% \caption{\textcolor{blue}{Scaling with data sources, drones, and budget. (a)--(c)
+% Time to the target accuracy with one to three drones serving 6, 12, and 24 data
+% sources at each knee budget: means with 95\% bootstrap confidence intervals over 20
+% trials (40 for six data sources); a star: some trials miss the target. (d) Share of
+% \sysname{}-Plan's flights on each band (narrow 1.4, medium 5, wide 20~MHz) by setting.}
 \caption{Scaling with data sources, drones, and budget. (a)--(c)
-Time to the target accuracy with one to three drones serving 6, 12, and 24 data
-sources at each knee budget: means with 95\% bootstrap confidence intervals over 20
-trials (40 for six data sources); a star: some trials miss the target. (d) Share of
-\sysname{}-Plan's flights on each band (narrow 1.4, medium 5, wide 20~MHz) by setting.
+Time to target with one to three drones serving 6, 12, and 24 data sources at each
+knee budget: means with 95\% bootstrap CIs over 20 trials (40 for $N=6$); a star:
+some trials miss the target. (d) Share of \sysname{}-Plan's flights on each band, by
+setting.
 }
 \label{fig:scalability}
 \end{figure*}
@@ -2702,9 +2726,11 @@ for Value-Aware FL, and 752~s for FedEx. Under the stress budget, \sysname{}-Pla
 \sysname{}-Adapt, Deadline-Heuristic, and Value-Aware FL are close (651--662~s) and
 FedEx does not differ significantly; at $N=12$, no baseline differs significantly
 from \sysname{}-Plan, and FedEx's mean is lower.
-
-Planning stays cheap: its mean time rises from 0.04~s at $N=6$
-to 1.53~s at $N=96$ (95th percentile 2.0~s).
+% V.C, planning time: prior to revision on 11/29 (folded into the paragraph above)
+% \textcolor{blue}{Planning stays cheap: its mean time rises from 0.04~s at $N=6$
+% to 1.53~s at $N=96$ (95th percentile 2.0~s).}
+Planning stays cheap: 0.04~s on average at $N=6$ and 1.53~s at
+$N=96$.
 
 % V.C, more drones: prior to revision on 11/29 (shortened to make room for the two new figures)
 % \textcolor{blue}{Adding drones is another way to cut collection time. At $N=6$,
@@ -2891,14 +2917,20 @@ battery limits is still needed.
 % contact model}\changenote{Added. Why: the future work on channel uncertainty now cites the first attempt, reported in the appendix.}. Future work will incorporate update readiness and channel
 % variation into mission planning and evaluate \sysname{} with measured UAV
 % wireless links and battery limits in a physical testbed.
+% VI, summary: prior to revision on 11/29 (shortened for the full-width Table III)
+% \textcolor{blue}{This paper presented \sysname{}, an RF-aware route planning
+% framework that lets drones ferry FL model updates between disconnected data
+% sources and the server, so that FL stays fast and accurate when disasters or
+% disruptions cut data sources off. \sysname{} plans the radio band together with
+% the route: before each flight, a model of each band's range and transfer rate
+% chooses the band and the stops that fit the flight time limit, and during the
+% flight \sysname{} can switch bands or revise the remaining stops when the measured
+% channel differs from the plan.}
 This paper presented \sysname{}, an RF-aware route planning
-framework that lets drones ferry FL model updates between disconnected data
-sources and the server, so that FL stays fast and accurate when disasters or
-disruptions cut data sources off. \sysname{} plans the radio band together with
-the route: before each flight, a model of each band's range and transfer rate
-chooses the band and the stops that fit the flight time limit, and during the
-flight \sysname{} can switch bands or revise the remaining stops when the measured
-channel differs from the plan.
+framework that lets drones ferry FL model updates between disconnected data sources
+and the server. \sysname{} plans the radio band together with the route before each
+flight, and switches bands or revises the remaining stops when the measured channel
+differs from the plan.
 
 Validated with intrusion detection as the FL application,
 \sysname{} reached 83.7\% accuracy where FL without a drone stopped at 69.3\%, and
@@ -2908,10 +2940,14 @@ to 18~s; baselines fixed to that band matched \sysname{}-Plan, and choosing the
 band again at each stop gained a further 19--26~s in exploratory runs with a
 stricter contact model. The advantage shrank with larger updates and more drones.
 
-The current planner does not account for when local training will
-finish, or for channel uncertainty before takeoff; a first variant that prices
-this uncertainty removed budget overruns but delayed the target under a stricter
-contact model. Future work will add update readiness and channel variation to the
+% VI, future work: prior to revision on 11/29 (the limitations already give the pricing variant)
+% \textcolor{blue}{The current planner does not account for when local training will
+% finish, or for channel uncertainty before takeoff; a first variant that prices
+% this uncertainty removed budget overruns but delayed the target under a stricter
+% contact model. Future work will add update readiness and channel variation to the
+% plan and evaluate \sysname{} with measured drone links and battery limits in a
+% physical testbed.}
+Future work will add update readiness and channel uncertainty to the
 plan and evaluate \sysname{} with measured drone links and battery limits in a
 physical testbed.
 

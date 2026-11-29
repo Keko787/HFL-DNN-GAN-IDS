@@ -580,9 +580,10 @@ def fig_scale_bands(out: Path) -> None:
     population's knee, as in fig_scale_bars, and (d) F's band by cell, moved here from
     the mechanism figure, so every panel that varies N, K or the budget sits together."""
     plt.rcParams["hatch.linewidth"] = 0.5
-    W, H = COL2, 2.16
+    # 0.20 in shorter since 29 Nov 2026, to make room for the full-width Table III
+    W, H = COL2, 1.96
     fig = plt.figure(figsize=(W, H))
-    bottom, height = 0.53, 1.40
+    bottom, height = 0.53, 1.20
     axes = [_axes_in(fig, W, H, 0.48 + i * 1.40, bottom, 1.30, height) for i in range(3)]
     cx = _axes_in(fig, W, H, 5.62, bottom, 1.46, height)
     ks = [1, 2, 3]
@@ -987,9 +988,10 @@ def fig_mechanism(out: Path) -> None:
     to each class, against the baselines (all fly the wide band). F's band by cell,
     once panel (c) here, is panel (d) of fig_exp5_scale_bands since 29 Nov 2026. The
     panel letters sit in the axis labels and one legend row tops the figure."""
-    H = 2.62                                   # 15 rows, a little tighter than 12 were
+    # 15 rows; 0.29 in shorter since 29 Nov 2026, to make room for the full-width Table III
+    H = 2.33
     fig = plt.figure(figsize=(COL2, H))
-    bottom, height = 0.36, 1.99
+    bottom, height = 0.36, 1.70
     ax = _axes_in(fig, COL2, H, 1.22, bottom, 2.80, height)
     bx = _axes_in(fig, COL2, H, 4.22, bottom, 2.62, height)
     n = len(MECH_ROWS)

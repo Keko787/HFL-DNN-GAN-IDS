@@ -119,15 +119,17 @@ def table_span(s: str, label: str):
     """Start and end of the table environment that holds \\label{label}."""
     k = s.index("\\label{%s}" % label)
     i = s.rindex("\\begin{table", 0, k)
-    j = s.index("\\end{table}", k) + len("\\end{table}")
+    end = "\\end{table*}" if s.startswith("\\begin{table*}", i) else "\\end{table}"
+    j = s.index(end, k) + len(end)
     return i, j
 
 
 def whole_table(old: str, new: str, label: str):
     """Show a regrouped table whole: its old version in grey, then the new one in blue.
 
-    Cell-by-cell markup breaks the tabular when rows are regrouped, so the table
-    is taken out of the comparison and both versions are shown, unmarked by latexdiff.
+    Cell-by-cell markup breaks the tabular when rows are regrouped (and latexdiff passes
+    a resized or moved table through unmarked), so the table is taken out of the
+    comparison and both versions are shown where the new one stands.
     """
     i, j = table_span(old, label)
     old_t = old[i:j]
@@ -140,32 +142,6 @@ def whole_table(old: str, new: str, label: str):
     new = (new[:i] + "\\begin{DIFnomarkup}\n" + grey + "\n\\end{DIFnomarkup}\n\n"
            + "\\begin{DIFnomarkup}\n" + blue + "\n\\end{DIFnomarkup}" + new[j:])
     return old, new
-
-
-def keep_blue(new: str, label: str) -> str:
-    """Keep the review copy's blue in the tabular of the table labelled label.
-
-    latexdiff passes a table resized with \\resizebox through as its new version,
-    unmarked, so new cells would print black; the review copy's blue spans there are
-    turned into {\\color{blue}...} groups, which clean() leaves in place.
-    """
-    i, j = table_span(new, label)
-    a = new.index("\\begin{tabular", i)
-    b = new.index("\\end{tabular}", a)
-    out, k = [], a
-    while k < b:
-        if new.startswith(BLUE, k):
-            e = group_end(new, k + len(BLUE))
-            out.append("{\\color{blue}" + new[k + len(BLUE):e - 1] + "}")
-            k = e
-            continue
-        if new[k] == "\\":
-            out.append(new[k:k + 2])
-            k += 2
-            continue
-        out.append(new[k])
-        k += 1
-    return new[:a] + "".join(out) + new[b:]
 
 
 # Figures and tables removed since the base: (label, text in the current draft to place
@@ -224,10 +200,11 @@ def main() -> None:
     old = strip_comments(old)
     new = strip_comments(new)
     old_notes = notes(old)
-    new = keep_blue(new, "tab:scheduler_comparison")
     old = clean(old, lambda t: True)
     new = clean(new, lambda t: norm(t) in old_notes)
     old, new = whole_table(old, new, "tab:arms")
+    # Table III moved to Section IV.C at full width with new columns: shown whole too
+    old, new = whole_table(old, new, "tab:scheduler_comparison")
     for label, anchor in DELETED_FIGURES:
         old, new = deleted_figure(old, new, label, anchor)
 
