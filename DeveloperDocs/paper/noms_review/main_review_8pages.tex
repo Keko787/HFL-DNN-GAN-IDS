@@ -165,46 +165,70 @@
 % \end{abstract}
 
 \begin{abstract}
-Federated learning (FL) \textcolor{blue}{trains a central model from data sources
-spread over a large area by sending} model updates\textcolor{blue}{, rather than raw
-data, to} a server\textcolor{blue}{, so every data source needs reliable connectivity
-to that server}. In disaster \textcolor{blue}{or} disrupted environments,
-\textcolor{blue}{where natural events or cyber attacks degrade the network,} some
-\textcolor{blue}{data sources lose that connectivity and} their updates
-\textcolor{blue}{never reach the server}. \textcolor{blue}{Drones} can
-\textcolor{blue}{restore it by acting} as data mules\textcolor{blue}{: a data source
-that is too far from the server for a usable signal can still reach a drone that
-flies close to it, and the drone collects the update,} carries \textcolor{blue}{it}
-back to the server, and later \textcolor{blue}{returns the new} global model. In this
-paper, \textcolor{blue}{we} present \sysname{}, \textcolor{blue}{an} RF-aware
-\textcolor{blue}{route planning} framework that \textcolor{blue}{lets drones ferry
-model updates between disconnected data sources and the server, so that FL stays
-fast and accurate under uncertain communication}. \textcolor{blue}{\sysname{} plans
-the radio band together with the route: a narrower band reaches data sources from
-farther away but transfers each update more slowly, so before each flight \sysname{}
-uses a model of each band's range and transfer rate to choose the band and the stops
-that collect the updates within the flight's time limit, and during the flight it
-can switch bands or revise the remaining stops if the channel differs from the
-plan.} We \textcolor{blue}{validate} \sysname{} \textcolor{blue}{with intrusion
-detection as the FL application, training a detection model on the} CICIoT2023
-\textcolor{blue}{dataset in a prototype where the server, drones, and data sources}
-run as separate processes \textcolor{blue}{and drone movement and channel conditions
-are} simulated. We compare \textcolor{blue}{it} with seven \textcolor{blue}{baselines
-drawn from FL participant selection (e.g., Oort, FedCS), freshness-aware
-scheduling (e.g., MAX-AoI), and drone-based update collection (e.g., FedEx), each adapted to fly the same drone over the same layouts,
-channel conditions, and time limit}\changenote{Changed 28 Nov. Why: freshness-aware scheduling added, so the three groups cover all seven baselines.}. With six \textcolor{blue}{data sources}, one
-\textcolor{blue}{drone}, and a 1~MB model update, \textcolor{blue}{FL without a drone
-ends at 69.3\% intrusion-detection accuracy and never reaches the 71\% target, while}
-\sysname{} \textcolor{blue}{ends at 83.7\% and} reaches the target 23--32\% sooner
-than the baselines. \textcolor{blue}{The gain comes from choosing a longer-range
-band, which cuts drone travel between stops from about 140~s to 18~s: baselines
-fixed to that same band match \sysname{}'s pre-flight plan. Choosing the band again
-at each stop during the flight adds a further lead over them of 19~s, and 26~s under
-strong interference, in exploratory runs with a more detailed radio model.} The
-advantage \textcolor{blue}{shrinks} as updates grow or \textcolor{blue}{drones} are
-added: at 10~MB \sysname{} selects the wide band and its lead is no longer
-statistically significant, \textcolor{blue}{and} with two or three
-\textcolor{blue}{drones} most approaches perform similarly.
+% Abstract: prior to revision on 11/29 (replaced by the 249-word version, final review)
+% Federated learning (FL) \textcolor{blue}{trains a central model from data sources
+% spread over a large area by sending} model updates\textcolor{blue}{, rather than raw
+% data, to} a server\textcolor{blue}{, so every data source needs reliable connectivity
+% to that server}. In disaster \textcolor{blue}{or} disrupted environments,
+% \textcolor{blue}{where natural events or cyber attacks degrade the network,} some
+% \textcolor{blue}{data sources lose that connectivity and} their updates
+% \textcolor{blue}{never reach the server}. \textcolor{blue}{Drones} can
+% \textcolor{blue}{restore it by acting} as data mules\textcolor{blue}{: a data source
+% that is too far from the server for a usable signal can still reach a drone that
+% flies close to it, and the drone collects the update,} carries \textcolor{blue}{it}
+% back to the server, and later \textcolor{blue}{returns the new} global model. In this
+% paper, \textcolor{blue}{we} present \sysname{}, \textcolor{blue}{an} RF-aware
+% \textcolor{blue}{route planning} framework that \textcolor{blue}{lets drones ferry
+% model updates between disconnected data sources and the server, so that FL stays
+% fast and accurate under uncertain communication}. \textcolor{blue}{\sysname{} plans
+% the radio band together with the route: a narrower band reaches data sources from
+% farther away but transfers each update more slowly, so before each flight \sysname{}
+% uses a model of each band's range and transfer rate to choose the band and the stops
+% that collect the updates within the flight's time limit, and during the flight it
+% can switch bands or revise the remaining stops if the channel differs from the
+% plan.} We \textcolor{blue}{validate} \sysname{} \textcolor{blue}{with intrusion
+% detection as the FL application, training a detection model on the} CICIoT2023
+% \textcolor{blue}{dataset in a prototype where the server, drones, and data sources}
+% run as separate processes \textcolor{blue}{and drone movement and channel conditions
+% are} simulated. We compare \textcolor{blue}{it} with seven \textcolor{blue}{baselines
+% drawn from FL participant selection (e.g., Oort, FedCS), freshness-aware
+% scheduling (e.g., MAX-AoI), and drone-based update collection (e.g., FedEx), each adapted to fly the same drone over the same layouts,
+% channel conditions, and time limit}\changenote{Changed 28 Nov. Why: freshness-aware scheduling added, so the three groups cover all seven baselines.}. With six \textcolor{blue}{data sources}, one
+% \textcolor{blue}{drone}, and a 1~MB model update, \textcolor{blue}{FL without a drone
+% ends at 69.3\% intrusion-detection accuracy and never reaches the 71\% target, while}
+% \sysname{} \textcolor{blue}{ends at 83.7\% and} reaches the target 23--32\% sooner
+% than the baselines. \textcolor{blue}{The gain comes from choosing a longer-range
+% band, which cuts drone travel between stops from about 140~s to 18~s: baselines
+% fixed to that same band match \sysname{}'s pre-flight plan. Choosing the band again
+% at each stop during the flight adds a further lead over them of 19~s, and 26~s under
+% strong interference, in exploratory runs with a more detailed radio model.} The
+% advantage \textcolor{blue}{shrinks} as updates grow or \textcolor{blue}{drones} are
+% added: at 10~MB \sysname{} selects the wide band and its lead is no longer
+% statistically significant, \textcolor{blue}{and} with two or three
+% \textcolor{blue}{drones} most approaches perform similarly.
+\textcolor{blue}{Federated learning (FL) needs every data source to reach the server, but
+disasters and cyber attacks can cut data sources off, so their updates never
+arrive. Drones can act as data mules, carrying updates to the server and the new
+model back. We present \sysname{}, an RF-aware route planning framework for such
+drones. A narrower radio band reaches data sources from farther away but transfers
+more slowly, so \sysname{} plans the band together with the route. Before each
+flight, a range and transfer-rate model chooses the band and stops that fit the
+flight's time limit; during the flight, \sysname{} can switch bands or revise the
+remaining stops. We evaluate \sysname{} on intrusion detection with CICIoT2023, in a
+prototype with simulated drone movement and channels, against seven baselines: six
+adapted from FL participant selection, freshness-aware scheduling, and drone-based
+update collection, and a deadline-based reference scheduler of our own. With six
+data sources, one drone, and a 1~MB update, FL without a drone ends at 69.3\%
+accuracy and never reaches the 71\% target, while \sysname{} ends at 83.7\% and
+reaches it 23--32\% sooner than the baselines. The gain comes from choosing a
+longer-range band, which cuts travel between stops from about 140~s to 18~s;
+baselines fixed to that band match \sysname{}'s plan, and choosing the band again at
+each stop gains a further 19--26~s in exploratory runs with a stricter contact
+model. The lead is not significant from 2~MB updates or with two or three
+drones.}\changenote{Replaced 29 Nov (final review) by the 249-word version: within
+IEEE's 150--250 words; the lead is not significant from 2~MB, as the appendix shows;
+the seventh baseline named as our own reference scheduler; ``stricter contact model'',
+as in the results.}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -409,9 +433,9 @@ replaces device deadlines, communication time and the mission budget.}
 \textcolor{blue}{We validate \sysname{} with intrusion detection as the FL
 application, training a detection model on CICIoT2023~\cite{CiCIoT2023} in a
 prototype with simulated drone movement and channels. We compare it with seven
-baselines from FL participant selection, freshness-aware scheduling, and
-drone-based update collection, each adapted to fly the same drone under the same
-conditions. With six data sources, one drone, and a 1~MB update, FL without a drone
+baselines, six adapted from FL participant selection, freshness-aware scheduling,
+and drone-based update collection and one deadline-based reference scheduler of our
+own, all flying the same drone under the same conditions. With six data sources, one drone, and a 1~MB update, FL without a drone
 ends at 69.3\% intrusion-detection accuracy and never reaches the 71\% target,
 while \sysname{}-Plan ends at 83.7\% and reaches the target 23--32\% sooner than
 the baselines. The gain comes from choosing a longer-range band, which cuts travel
@@ -451,7 +475,7 @@ and to measure planning time at up to 96 data sources.}\changenote{Final review 
 
 \item
 % \textbf{A fair comparison with adapted baselines.}
-\textcolor{blue}{We compare \sysname{} with seven adapted baselines using paired
+\textcolor{blue}{We compare \sysname{} with seven baselines using paired
 random seeds, confidence intervals, and multiplicity-corrected statistical tests,
 and report where its advantage comes from and where it shrinks.}
 
@@ -2927,7 +2951,7 @@ channel differs from the plan.}
 
 \textcolor{blue}{Validated with intrusion detection as the FL application,
 \sysname{} reached 83.7\% accuracy where FL without a drone stopped at 69.3\%, and
-reached the 71\% target 23--32\% sooner than seven adapted baselines. The gain came
+reached the 71\% target 23--32\% sooner than seven baselines. The gain came
 from choosing a longer-range band, which cut travel between stops from about 140~s
 to 18~s; baselines fixed to that band matched \sysname{}-Plan, and choosing the
 band again at each stop gained a further 19--26~s in exploratory runs with a
