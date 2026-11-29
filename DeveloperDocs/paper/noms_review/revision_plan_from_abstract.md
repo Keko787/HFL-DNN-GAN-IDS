@@ -27,7 +27,7 @@ The revision runs in three steps. Steps 1 and 2 were both done on Sat 28 Nov, a 
 | --- | --- | --- | --- | --- |
 | **Step 1** | Sat 28 Nov | [Decisions](#decisions-to-make-before-rewriting) D1–D4; [Front matter](#front-matter-title-keywords-preamble): keywords and the abstract's baseline groups; [I. Introduction](#i-introduction-l188280-priority-1); [Table 1](#table-1-related-work-comparison-l292393) | Done | ceab830 |
 | **Step 2** | Sat 28 Nov (planned for Sun 29 Nov) | [III. Methodology](#iii-methodology-l4741136); [IV. Evaluation Methodology](#iv-evaluation-methodology-l11371376) with Table 2; [V. Results](#v-results-l15311769) with Table 3; [VI. Conclusion](#vi-conclusion-and-future-work-l17701800); the RL training details moved to Appendix B | Done | fd56fcc |
-| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d (so far) |
+| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d, 5797a20, 16ab42f (so far) |
 
 Step 3, in order:
 
@@ -36,7 +36,7 @@ Step 3, in order:
 - [x] **[Acknowledgment](#acknowledgment-l18031810):** check NOMS's AI-disclosure policy.
 - [ ] **[Found while editing](#found-while-editing):** the five open items, including where Deadline-Heuristic comes from.
 - [x] **[Numbers that must agree everywhere](#numbers-that-must-agree-everywhere):** check Related Works and the appendix against the abstract.
-- [ ] **[Page budget](#page-budget):** compile on Overleaf and make the remaining cuts until the main text fits in 8 pages. Add the overview figure (D7) only if there is room.
+- [ ] **[Page budget](#page-budget):** compile on Overleaf and make the remaining cuts until the main text fits in 8 pages. The overview figure (D7) and a concept figure went in on 29 Nov, and the paper fits without the author block; the author block still needs a few more cuts.
 - [x] **[Appendix](#appendix-l18152263-after-the-main-text-if-time-allows):** the terminology pass, only if time allows.
 - [ ] **[Front matter](#front-matter-title-keywords-preamble):** hide the change notes, drop the blue, and submit.
 
@@ -46,7 +46,7 @@ Step 3, in order:
 - **Review:** single-blind, so the PDF needs the author block, matching the submission system.
 - **AI use:** disclosed in a section titled "Use of AI Disclosure" before the references. It names the tool, the parts it was used for, and how. It counts toward the page limit.
 
-**Where the paper stands** (commit 1be485d, notes hidden): the main text and the AI disclosure end in page 8's right column, and the paper is 12 pages with about 13 lines spare. With a placeholder four-author block it runs to 13 pages, so the real author block may need a few more lines cut. Three versions are kept in step:
+**Where the paper stands** (commit 16ab42f, notes hidden): with the two new figures in, the main text and the AI disclosure end in page 8's right column and the paper is 12 pages, with no lines spare. A placeholder four-author block, set in two rows, pushes the AI disclosure about 9 lines onto page 9 and the paper to 13 pages, so the real author block will need more cuts, mostly from the appendix. Three versions are kept in step:
 
 - `main_with_Risk_price_dwell_step2.tex`, the review copy, with changes in blue and reasons in orange.
 - `main_submission.tex`, the clean copy, built by `make_submission.py`.
@@ -61,9 +61,11 @@ Step 3, in order:
 - The freshness result restored in V.A, narrowed to what study s58 shows: under the stress budget at N = 6, Ferry-Plan's update age is 0.78 flights against 1.06 for MAX-AoI and 1.07 for Value-Aware FL; FedEx's 0.72 is not significantly different. The 109 s detail stays out.
 - Appendix A corrected: the stress-budget update ages are at N = 6, not N = 12.
 - Table V's last column renamed from "Additional Reference" to "Other Baselines" (29 Nov), because it lists the other baselines' times to target.
-- Figure 1's caption now gives each panel's setting (29 Nov): (a) and (b) are at N = 6 and the knee budget, while (c) covers 6, 12 and 24 data sources at both budgets and 12 data sources with three drones. V.B cites (a), (b) and (c) where it uses each. The main text moved down about two lines but still ends on page 8.
+- The mechanism figure's caption (now Figure 3) gives each panel's setting (29 Nov): (a) and (b) are at N = 6 and the knee budget, while (c) covers 6, 12 and 24 data sources at both budgets and 12 data sources with three drones. V.B cites (a), (b) and (c) where it uses each. The main text moved down about two lines but still ends on page 8.
+- Two new figures (29 Nov): your drafts, redrawn as vector PDFs with the paper's terms by `figures/make_figures.js`. Figure 1, the setting, is in the Introduction at column width, 68 pt tall with labels about 6.8 pt. Figure 2, the overview (D7), is at full width at the start of Section III. The old Figures 1–3 are now Figures 3–5.
+- Text cut to make room (29 Nov): 20 main-text paragraphs shortened, with the old text kept as comments, and the Section IV opening paragraph removed. The cuts come from what the figures now show, the intro's related-work citations (kept in Related Works), setup details the appendix has, the per-population times Figure 4 shows, and the conclusion's restatement of the intro. Headline numbers are unchanged; V.B now gives the band-fixed times as 184–192 s.
 
-**Still open:** the advisor's comments on the intro and the title; the author block in Overleaf and a page check; checking the NOMS rules; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
+**Still open:** the advisor's comments on the intro and the title; uploading the two figure PDFs to Overleaf's Figures folder; the author block in Overleaf and the cuts it needs; checking the NOMS rules; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
 
 ## What the advisor asked
 
@@ -113,7 +115,7 @@ The conclusion covers parts 4–9 in the past tense, then future work.
 
 ## Decisions to make before rewriting
 
-Six of the eight are settled. You chose D1–D4 on 28 Nov, and D5 and D6 followed the recommendations; D7 and D8 are still open.
+Seven of the eight are settled. You chose D1–D4 on 28 Nov and D7 on 29 Nov, and D5 and D6 followed the recommendations; D8 is still open.
 
 | # | Decision | Chosen | Why |
 | --- | --- | --- | --- |
@@ -123,7 +125,7 @@ Six of the eight are settled. You chose D1–D4 on 28 Nov, and D5 and D6 followe
 | D4 | **"Seven baselines"** and their groups | Three groups in the abstract and intro (participant selection, freshness-aware scheduling, drone-based collection). Table 2 groups all seven by origin, plus FedEx-Merge and Live-FL. | MAX-AoI, Value-Aware FL, Model-Aided RL and Deadline-Heuristic fit neither of the abstract's first two groups. |
 | D5 | Keep **DDIL** in the intro? | Dropped | A5 and A13 |
 | D6 | Weight of **in-flight adaptation** and **Ferry-RL** | Secondary: part of the planner contribution. Ferry-RL is one paragraph in V.E, and its training is in Appendix B. | Not significant in the main comparison (168 against 179 s); +19 to 26 s only under the stricter contact model. |
-| D7 | An **overview figure** (Fig. 1) | Open: not drawn. Worth adding only if the page budget allows. | The main text still runs onto page 9. |
+| D7 | An **overview figure** (Fig. 2) | Adopted 29 Nov: your overview figure, redrawn with the paper's terms, is Figure 2 at the start of Section III, and your concept figure is Figure 1 in the Introduction. | Room was made by shortening 20 main-text paragraphs; the paper fits 8 + 12 pages without the author block. |
 | D8 | **Title** | Open: "Ferry: RF-Aware Route Planning for Federated Learning with Drones as Data Mules" kept, to confirm with the advisor. | The advisor asked for a better title and suggested *route planning*. |
 
 ## Terminology sheet
@@ -150,7 +152,7 @@ Do this as one pass over every section once D1–D3 are settled. Counts are for 
 
 When the pass is done, grep the live text for `device|UAV|\bmule|mission|RF class|budget|FeRR`. Every remaining hit should be justified, for example a cited work's own name.
 
-**Status, 28 Nov:** applied to the abstract, Table 1 and Sections I and III–VI, and the grep over Sections III–VI is clean. Related Works and the appendix still use the old terms. One exception, from D1: "budget", "knee" and "stress" stay as defined names, and the Figure 1 caption explains the plotted "mission time".
+**Status, 28 Nov:** applied to the abstract, Table 1 and Sections I and III–VI, and the grep over Sections III–VI is clean. Related Works and the appendix still use the old terms. One exception, from D1: "budget", "knee" and "stress" stay as defined names, and the mechanism figure's caption (now Figure 3) explains the plotted "mission time".
 
 ## To-dos by section
 
@@ -226,7 +228,7 @@ The Introduction comes first, because the advisor reviews it next. Tick each ite
   - a search over bands and stop orders, scored by Eq. 4
   - in flight, a deterministic rule driven by the measured SNR
   - a learned ranking, evaluated only as an alternative
-- [ ] Point to Fig. 1 here if D7 is adopted.
+- [x] Point to the overview figure here if D7 is adopted. Done 29 Nov: the opening cites Figure 2.
 
 **III.A System Model and Mission Workflow (L893–916)**, to become *System Model and Flight Workflow*
 
@@ -336,7 +338,7 @@ The Introduction comes first, because the advisor reviews it next. Tick each ite
 - [x] This section is the abstract's core claim, so it needs terminology changes only: RF class becomes band, and "contact locations" become stops. Fix "Ferry-Plan, restricted to the wide class reaches" (L1641). \[carry-over\]
 - [x] Spell out the fairness reading: with the band fixed, the baselines' routes are as good as Ferry's, so the gain is the band choice. \[asked A11\]
 - [x] Fig. `fig:mission-breakdown` caption (L1527): "Mean mission time" becomes flight time, "(N=6)" needs math mode, and "RF classes" become bands. \[carry-over, cleanup\]
-- [x] Figure 1's caption put all three panels at N = 6, but only (a) and (b) share that setting; (c) shows the band choice across 6, 12 and 24 data sources, both budgets and three drones. Give each panel's setting in the caption, and cite (a), (b) and (c) where V.B uses them. \[found 29 Nov\]
+- [x] The mechanism figure's caption (now Figure 3) put all three panels at N = 6, but only (a) and (b) share that setting; (c) shows the band choice across 6, 12 and 24 data sources, both budgets and three drones. Give each panel's setting in the caption, and cite (a), (b) and (c) where V.B uses them. \[found 29 Nov\]
 
 **V.C Scalability (L1659–1699)**
 
@@ -382,7 +384,7 @@ The Introduction comes first, because the advisor reviews it next. Tick each ite
 Steps 1 and 2 turned up five items that are not in the section lists above.
 
 - [x] **Deadline-Heuristic's origin:** the repo doesn't say where this baseline comes from. Table 2 now calls it a "deadline-ordered reference"; add a clause or a citation.
-- [ ] **Figure labels:** Figures 1 and 3 print "knee budget", "stress budget" and "mission time". The text keeps knee and stress as defined names, and the Figure 1 caption explains "mission time". To say "flight time" everywhere, regenerate the figures with `scripts/exp5/paper_figures.py`.
+- [ ] **Figure labels:** Figures 3 and 5 (the mechanism and learning figures) print "knee budget", "stress budget" and "mission time". The text keeps knee and stress as defined names, and the Figure 3 caption explains "mission time". To say "flight time" everywhere, regenerate the figures with `scripts/exp5/paper_figures.py`.
 - [ ] **Abstract change to report:** on 28 Nov the abstract's baseline groups gained "freshness-aware scheduling (e.g., MAX-AoI)". Tell the advisor, who hasn't seen it.
 - [ ] **Bibliography:** the test compiles used the repo's `biblio.bib`. Compile on Overleaf before submitting, in case its bibliography differs.
 - [ ] **Old text kept as comments:** each rewritten section keeps its earlier text, commented out. Delete those blocks once the advisor approves, so the source stays readable.
@@ -397,6 +399,7 @@ The main text now fits in 8 pages and the paper in 12, by the NOMS limits as rep
 | After step 1 (ceab830) | page 9, right column, 326 pt down |
 | After step 2 (fd56fcc) | page 9, left column, 683 pt down (near its foot) |
 | After step 3 (1a56bc7) | page 8, right column, with the AI disclosure; 12 pages in total, about 13 lines spare |
+| With the two new figures (16ab42f) | page 8, right column, with the AI disclosure; 12 pages in total, no lines spare |
 
 The cuts made so far, and those still available:
 
@@ -409,6 +412,8 @@ The cuts made so far, and those still available:
 - [x] The orange change notes, hidden before submitting (they don't count, but they hide the real length while editing)
 
 Step 3 made the rest of the cuts (commit 8a775c4). It moved reproducibility details to a new Appendix D, tightened the Results, Related Works and the Conclusion, set Table 2 in a smaller font, and cut appendix text that repeated the main text. The author block still to come may need a few more lines.
+
+On 29 Nov the two new figures pushed the main text about a column past page 8; a flatter Figure 1 and shorter text in 20 paragraphs brought it back within 8 + 12 pages. The author block is the remaining risk: with four authors in two rows, the AI disclosure runs about 9 lines onto page 9 and the paper to 13 pages.
 
 ## Numbers that must agree everywhere
 
