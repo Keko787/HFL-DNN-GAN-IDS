@@ -27,7 +27,7 @@ The revision runs in three steps. Steps 1 and 2 were both done on Sat 28 Nov, a 
 | --- | --- | --- | --- | --- |
 | **Step 1** | Sat 28 Nov | [Decisions](#decisions-to-make-before-rewriting) D1–D4; [Front matter](#front-matter-title-keywords-preamble): keywords and the abstract's baseline groups; [I. Introduction](#i-introduction-l188280-priority-1); [Table 1](#table-1-related-work-comparison-l292393) | Done | ceab830 |
 | **Step 2** | Sat 28 Nov (planned for Sun 29 Nov) | [III. Methodology](#iii-methodology-l4741136); [IV. Evaluation Methodology](#iv-evaluation-methodology-l11371376) with Table 2; [V. Results](#v-results-l15311769) with Table 3; [VI. Conclusion](#vi-conclusion-and-future-work-l17701800); the RL training details moved to Appendix B | Done | fd56fcc |
-| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d, 5797a20, 16ab42f, 21e9122, 29e94cd, b6e2811, 92d71dc, 4a24182, 49badc9, 7d46173, 0596f23, 24828fa, fbc9f6b (so far) |
+| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d, 5797a20, 16ab42f, 21e9122, 29e94cd, b6e2811, 92d71dc, 4a24182, 49badc9, 7d46173, 0596f23, 24828fa, fbc9f6b, 320749f (so far) |
 
 Step 3, in order:
 
@@ -46,7 +46,7 @@ Step 3, in order:
 - **Review:** single-blind, so the PDF needs the author block, matching the submission system.
 - **AI use:** disclosed in a section titled "Use of AI Disclosure" before the references. It names the tool, the parts it was used for, and how. It counts toward the page limit.
 
-**Where the paper stands** (commit fbc9f6b, the 8-page set, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with about 5 lines spare, and page 12 has about a quarter of a column free. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is three files, kept in step; the older main\_with\_Risk\_price\_dwell\_step2 set stays as it was:
+**Where the paper stands** (commit 320749f, the 8-page set after the final review, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with about 3 lines spare, and page 12 has about 5 lines spare. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is three files, kept in step; the older main\_with\_Risk\_price\_dwell\_step2 set stays as it was:
 
 - `main_review_8pages.tex`, the review copy, with changes in blue and reasons in orange. Edit this one.
 - `main_submission_8pages.tex`, the clean copy, built from it by `make_submission.py`.
@@ -69,8 +69,36 @@ Step 3, in order:
 - Figures 3–5 revised (29 Nov), all built by `scripts/exp5/paper_figures.py` and now in Arial like Figures 1–2. Figure 3 prints "flight time", has a Ferry-RL row, and keeps only (a) and (b) at N = 6. Its band panel is now Figure 4(d), beside the scalability bars in one full-width figure. The appendix's learning figure is removed, as Table III and Figure 3 hold its numbers. Table VI is now Figure 5, a dumbbell chart from the recorded to the stricter contact model that shows Ferry-Adapt's 19–26 s lead over the narrow-band baselines.
 - Kept on purpose: the feasibility-check equations (3)–(5) stay in the main text, as they define the method; Ferry-RL is not added to Figure 4, as it was flown in only 2 of its 9 settings.
 - Narrow-band baselines shown (29 Nov). Figure 3 has rows for FedEx and Deadline-Heuristic flown on the narrow band, beside Ferry-Plan's; all three take 184 s to target, so the main text now shows that baselines given Ferry's band match it. Figure 5 gives the narrow-band baselines rows of their own, as they had been read as other baselines when drawn on the wide-band rows. V.B's Deadline-Heuristic medium-band time is corrected from 192 to 191 s (mean 191.49 s).
+- Final review (29 Nov): every text-level finding of two independent reviews is fixed; the open decisions are in the Final review section below.
 
-**Still open:** the advisor's comments on the intro and the title; uploading five figure PDFs to Overleaf (fig\_ferry\_concept and fig\_ferry\_overview to Figures; fig\_exp5\_mechanism, fig\_exp5\_scale\_bands and fig\_exp5\_contact\_model to Figures/exp5); filling in the eight-author block from the template; checking the review type and the AI-use rule, which the call's text doesn't state; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
+**Still open:** the advisor's comments on the intro and the title; uploading five figure PDFs to Overleaf (fig\_ferry\_concept and fig\_ferry\_overview to Figures; fig\_exp5\_mechanism, fig\_exp5\_scale\_bands and fig\_exp5\_contact\_model to Figures/exp5); filling in the eight-author block from the template; the five decisions from the final review; pasting the 249-word abstract into the submission form if it limits length; checking the review type and the AI-use rule, which the call's text doesn't state; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
+
+## Final review (29 Nov)
+
+Two independent reviews of the submission copy, a skeptical NOMS reviewer and a line-by-line consistency check, found 6 errors and about 30 smaller issues. Every text-level finding is fixed in commit 320749f; five decisions remain for you and the advisor. The reviewer scored the paper as it stood a weak reject, borderline once its must-fix items were addressed.
+
+**Fixed:**
+
+- **Claims made exact.** The lead is not significant from 2 MB, not only at 10 MB. FedEx-Merge is a variant, so there are seven baselines. Ferry-Plan's own 29% stress overruns sit beside FedEx's 84%. The 19–26 s lead carries its CIs and p-value in the main text. The learned-policy claim is softened.
+- **Terms defined.** Occupied bandwidths (18, 4.5, 1.08 MHz) behind the 6.0 and 12.2 dB; the channel's symbols; the recorded contact model; the time-varying backhaul; four flights per trial; the dock position and upload time; the plan score renamed J, as V is the model version.
+- **Inconsistencies fixed.** The outage estimate feeds the plan score, not the feasibility check. The coverage ablation removes the served-weight priority as well as U. FedBuff is 218 s slower, not similar. The straggler is 1 of 6, not 20%. Figure 3's flight time covers both passes, which is why it exceeds the budget.
+- **Limitations and related work.** The 5 m/s speed and one bandwidth per flight are stated as limitations. Data MULEs, message ferrying, and Gong et al. (JSAC 2018) are cited.
+- **Layout and references.** Table II's width, IEEE caption style, and Figure 5's label. Issue years for six references, the right journal for Yemini et al., McMahan's and Agüera y Arcas's names, and acronym and venue capitals.
+- **Room for the fixes.** The Section V opening paragraph, two redundant sentences, and two caption lengths were cut.
+
+**Open decisions:**
+
+| Issue | Reviewer's concern | Recommendation |
+| --- | --- | --- |
+| Abstract (the advisor's) | The lead is not significant from 2 MB, not only at 10 MB; "seven baselines drawn from" three lines of work includes our own scheduler; "a more detailed radio model" differs from the results' "stricter contact model"; 450 words against IEEE's 150–250. | Agree wording with the advisor. The 249-word version below fixes all four and would free about 10 lines. |
+| Accuracy evidence | τ = 0.71 is 4 points above labelling everything benign (0.667) and is reached in about one flight; the baselines' final accuracy and F1 are not reported. | Prepare a rebuttal answer. Optionally add a final-accuracy column to Table III: the data exists, but it costs space. |
+| Operating point | The 5 m/s speed and 60 m reference range are never varied, and the narrow band covers the whole default field. | Now stated as limitations. Varying them needs new runs, after submission. |
+| Energy | Ferry trades travel for hovering, which draws more power; energy appears only in the appendix. | Optionally add energy per flight to Table III; otherwise keep it for the rebuttal. |
+| Table III legibility | Resizing prints the main results table at about 6 pt. | A full-width table costs about 10 lines of main text we don't have; leave it unless the abstract is shortened. |
+
+**Short abstract for the submission form (249 words):**
+
+> Federated learning (FL) needs every data source to reach the server, but disasters and cyber attacks can cut data sources off, so their updates never arrive. Drones can act as data mules, carrying updates to the server and the new model back. We present Ferry, an RF-aware route planning framework for such drones. A narrower radio band reaches data sources from farther away but transfers more slowly, so Ferry plans the band together with the route. Before each flight, a range and transfer-rate model chooses the band and stops that fit the flight's time limit; during the flight, Ferry can switch bands or revise the remaining stops. We evaluate Ferry on intrusion detection with CICIoT2023, in a prototype with simulated drone movement and channels, against seven baselines: six adapted from FL participant selection, freshness-aware scheduling, and drone-based update collection, and a deadline-based reference scheduler of our own. With six data sources, one drone, and a 1 MB update, FL without a drone ends at 69.3% accuracy and never reaches the 71% target, while Ferry ends at 83.7% and reaches it 23–32% sooner than the baselines. The gain comes from choosing a longer-range band, which cuts travel between stops from about 140 s to 18 s; baselines fixed to that band match Ferry's plan, and choosing the band again at each stop gains a further 19–26 s in exploratory runs with a stricter contact model. The lead is not significant from 2 MB updates or with two or three drones.
 
 ## What the advisor asked
 
@@ -408,6 +436,7 @@ The main text now fits in 8 pages and the paper in 12, by the NOMS limits as rep
 | Figure 2 shorter, key text restored (21e9122) | foot of page 8, right column, with the AI disclosure; 12 pages in total, about 2 lines spare |
 | 8-page set, figures revised (0596f23) | page 8, right column, about 8 lines spare; 12 pages in total, half a column free on page 12 |
 | Narrow-band rows in Figures 3 and 5 (fbc9f6b) | page 8, right column, about 5 lines spare; 12 pages in total, a quarter of a column free on page 12 |
+| Final review fixes (320749f) | page 8, right column, about 3 lines spare; 12 pages in total, about 5 lines spare on page 12 |
 
 The cuts made so far, and those still available:
 
