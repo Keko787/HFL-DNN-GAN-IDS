@@ -3,8 +3,8 @@
 % Edit main_review_8pages.tex and rerun; edits here are lost.
 \documentclass[conference]{IEEEtran}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL /tmp/tmpc3fwp1qy/old.tex   Sun Nov 29 09:55:26 2026
-%DIF ADD /tmp/tmpc3fwp1qy/new.tex   Sun Nov 29 09:55:26 2026
+%DIF DEL /tmp/tmpvv80993m/old.tex   Sun Nov 29 09:59:49 2026
+%DIF ADD /tmp/tmpvv80993m/new.tex   Sun Nov 29 09:59:49 2026
 \IEEEoverridecommandlockouts
 
 \usepackage[utf8]{inputenc}
@@ -667,7 +667,7 @@ energy-aware \DIFdelbegin \DIFdel{multi-UAV trajectory learning is already well 
 therefore does not claim RF-aware trajectory
 planning itself as novel. Its distinction is that the RF choice changes the
 feasibility and duration of physically transporting FL updates, while
-participant urgency also affects which contact should be served.}\DIFdelend \DIFaddbegin \DIFadd{drone trajectory planning is therefore well studied, and \sysname{}
+participant urgency also affects which contact should be served. }\DIFdelend \DIFaddbegin \DIFadd{drone trajectory planning is therefore well studied, and \sysname{}
 does not claim it as new. What is new is applying it to ferrying FL updates:
 \sysname{} chooses the radio band as part of the route, because the band decides
 which data sources a drone can reach from each stop and how long each update takes
@@ -1668,15 +1668,20 @@ fair.}
 \subsection{Metrics and Statistical Analysis}
 \label{sec:metrics}
 
-Our primary metric is \DIFdelbegin \DIFdel{simulated time from the first UAV takeoff until the global model first reaches target accuracy \(\tau=0.71\),
-set before the main
+Our primary metric is \DIFdelbegin \DIFdel{simulated time from the first UAV takeoff until the global model first reaches target accuracy \(\tau=0.71\),set before the main
 experiments. This is }\DIFdelend \DIFaddbegin \DIFadd{the simulated time from the first drone
 takeoff until the global model first reaches the target accuracy $\tau=0.71$,
 measured as intrusion-detection accuracy on the held-out test set of 6,000 flows.
 We set $\tau$ before the main experiments as }\DIFaddend the largest value on a 0.01 grid \DIFdelbegin \DIFdel{reached by }\DIFdelend \DIFaddbegin \DIFadd{that
 }\DIFaddend at least 80\% of \DIFdelbegin \DIFdel{the }\DIFdelend Deadline-Heuristic trials \DIFdelbegin \DIFdel{at every knee budget, while predicting every test sample as
 benign gives }\DIFdelend \DIFaddbegin \DIFadd{reach at every knee budget; labeling
-every test flow benign scores }\DIFaddend 0.667\DIFdelbegin \DIFdel{accuracy. We also report final accuracy when some methods do not consistently reach \(\tau\).We use several mission metrics to explain time to target}\DIFdelend . \DIFaddbegin \DIFadd{We also report the share of trials that reach
+every test flow benign scores }\DIFaddend 0.667\DIFdelbegin \DIFdel{accuracy. We also
+report final accuracy when some methods do not consistently reach \(\tau\).We use several mission metrics to explain time to target}\DIFdelend . \DIFaddbegin \DIFadd{At a stricter 82\% target, also fixed in
+advance, \sysname{}-Plan is significantly faster than every baseline (by
+92--153~s at the knee budget, over trials where both reach it).\changenote{Added
+29 Nov. Why: shows that the result does not depend on how close $\tau$ is to the
+all-benign 66.7\%; 82\% was the original target, scored for every trial since 5 Oct
+(scripts/exp5/accuracy\_energy\_stats.py).} We also report the share of trials that reach
 $\tau$, since some methods do not reach it in every trial, and the final accuracy
 after the four flights of each trial.\changenote{Final review 29 Nov: the promise
 matches what is reported, the reach rates and each method's final accuracy
@@ -1788,7 +1793,7 @@ Table~\ref{tab:scheduler_comparison}, which gives their 168 and 169~s.}
 significantly slower\DIFdelbegin \DIFdel{than \sysname{}-Plan, while the others are not. Most
 baselines stay within budget by serving fewer devices, whereas FedEx keeps a
 higher yield but overruns }\DIFdelend \DIFaddbegin \DIFadd{; most baselines stay within the budget by serving fewer data
-sources, whereas FedEx overruns it in }\DIFaddend 84\% of \DIFdelbegin \DIFdel{missions. With three mules, most
+sources, whereas FedEx overruns it in }\DIFaddend 84\% of \DIFdelbegin \DIFdel{missions.With three mules, most
 approaches reach the target within }\DIFdelend \DIFaddbegin \DIFadd{flights and \sysname{}-Plan in 29\%. The mean final accuracy of Deadline-Heuristic,
 MAX-AoI, Oort, and FedCS falls to 80.0--81.9\%, against 83.3\% for
 \sysname{}-Plan, although after the Holm correction only FedEx-Merge's
@@ -1892,7 +1897,8 @@ reworded.}
 \label{fig:scalability}
 \end{figure*}
 
-\DIFdelbegin \DIFdel{The one-mule bars of Figure~\ref{fig:scalability}, from panel (a)to panel (c), show how performance changes as the device
+\DIFdelbegin \DIFdel{The one-mule bars of Figure~\ref{fig:scalability}, from panel (a)
+to panel (c), show how performance changes as the device
 population increases. At \(N=24\)}\DIFdelend \DIFaddbegin \DIFadd{With one drone (Figure~\ref{fig:scalability})}\DIFaddend , \sysname{}-Plan
 reaches the target \DIFaddbegin \DIFadd{at $N=24$ }\DIFaddend in 749~s, \DIFdelbegin \DIFdel{compared with }\DIFdelend \DIFaddbegin \DIFadd{against }\DIFaddend 951~s for Deadline-Heuristic\DIFdelbegin \DIFdel{and }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend 911~s
 for Value-Aware FL, and 752~s for FedEx. Under the stress budget, \sysname{}-Plan,
@@ -1999,7 +2005,7 @@ is significantly faster than \sysname{}-Plan in any of nine channel settings. Pi
 \sysname{}-Plan's narrow band, Deadline-Heuristic and FedEx match it, so that lead
 comes from the band\DIFdelbegin \DIFdel{, while }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend \sysname{}-Adapt\DIFdelbegin \DIFdel{stays 19--26~s faster
 }\DIFdelend \DIFaddbegin \DIFadd{, which chooses the band again at each stop, stays
-19~s }\DIFaddend (\DIFdelbegin \DIFdel{Appendix~\ref{app:robustness}).}\DIFdelend \DIFaddbegin \DIFadd{95\% CI 9--31~s) and 26~s (10--47~s) faster than them, Holm $p<0.01$, in these
+19~s (95\% CI 9--31~s) and 26~s }\DIFaddend (\DIFdelbegin \DIFdel{Appendix~\ref{app:robustness}).}\DIFdelend \DIFaddbegin \DIFadd{10--47~s) faster than them, Holm $p<0.01$, in these
 exploratory runs (Figure~\ref{fig:contact-model}).\changenote{Final review 29 Nov: the 19--26~s lead carries its CIs and $p$ here, so the main text stands without the appendix.}
 }\DIFaddend 
 
@@ -2653,7 +2659,7 @@ channel's uncertainty
 removes the overruns in the 17~dB test above, but at a cost in time to target
 under the stricter contact model, so how best to account for it remains open.
 Validation with measured UAV channels and battery limits remains
-necessary before drawing conclusions about physical deployment. }\DIFdelend \DIFaddbegin \DIFadd{thus tolerates training delay, but its planner does not
+necessary before drawing conclusions about physical deployment.}\DIFdelend \DIFaddbegin \DIFadd{thus tolerates training delay, but its planner does not
 use training readiness.\changenote{Shortened 29 Nov for margin on page 12; the
 limitations in Section~\ref{sec:robustness} state the same.}
 }

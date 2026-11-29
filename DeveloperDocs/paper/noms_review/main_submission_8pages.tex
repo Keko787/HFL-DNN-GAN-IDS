@@ -2329,7 +2329,9 @@ takeoff until the global model first reaches the target accuracy $\tau=0.71$,
 measured as intrusion-detection accuracy on the held-out test set of 6,000 flows.
 We set $\tau$ before the main experiments as the largest value on a 0.01 grid that
 at least 80\% of Deadline-Heuristic trials reach at every knee budget; labeling
-every test flow benign scores 0.667. We also report the share of trials that reach
+every test flow benign scores 0.667. At a stricter 82\% target, also fixed in
+advance, \sysname{}-Plan is significantly faster than every baseline (by
+92--153~s at the knee budget, over trials where both reach it). We also report the share of trials that reach
 $\tau$, since some methods do not reach it in every trial, and the final accuracy
 after the four flights of each trial.
 
