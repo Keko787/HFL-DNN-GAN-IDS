@@ -223,8 +223,11 @@ flight, a range and transfer-rate model chooses the band and stops that fit the
 flight's time limit; during the flight, \sysname{} can switch bands or revise the
 remaining stops. We evaluate \sysname{} on intrusion detection with CICIoT2023, in a
 prototype with simulated drone movement and channels, against seven baselines: six
+% Abstract, baselines: prior to revision on 11/29 (shortened to make room for energy)
+% adapted from FL participant selection, freshness-aware scheduling, and drone-based
+% update collection, and a deadline-based reference scheduler of our own. With six
 adapted from FL participant selection, freshness-aware scheduling, and drone-based
-update collection, and a deadline-based reference scheduler of our own. With six
+update collection, plus our own deadline-based scheduler. With six
 data sources, one drone, and a 1~MB update, FL without a drone ends at 69.3\%
 accuracy and never reaches the 71\% target, while \sysname{} ends at 83.7\% and
 reaches it 23--32\% sooner than the baselines.
@@ -235,17 +238,25 @@ reaches it 23--32\% sooner than the baselines.
 % each stop gains a further 19--26~s in exploratory runs with a stricter contact
 % model. The lead is not significant from 2~MB updates or with two or three
 % drones.
+% Abstract, band result: prior to revision on 11/29 (energy added)
+% By choosing a longer-range band, \sysname{} cuts travel between stops by 87\%, from
+% about 140~s to 18~s; baselines given that band match its plan, and choosing the band
+% again at each stop gains a further 19--26~s in exploratory runs with a stricter
+% contact model.
 By choosing a longer-range band, \sysname{} cuts travel between stops by 87\%, from
-about 140~s to 18~s; baselines given that band match its plan, and choosing the band
-again at each stop gains a further 19--26~s in exploratory runs with a stricter
-contact model. From 2~MB updates or with two or three drones, \sysname{} stays on par
+about 140~s to 18~s, and uses 15--20\% less energy per flight; baselines given that
+band match its plan, and per-stop band choice gains a further 19--26~s in exploratory
+runs with a stricter contact model. From 2~MB updates or with two or three drones, \sysname{} stays on par
 with the baselines.}\changenote{Replaced 29 Nov (final review) by the 249-word version: within
 IEEE's 150--250 words; the lead is not significant from 2~MB, as the appendix shows;
 the seventh baseline named as our own reference scheduler; ``stricter contact model'',
 as in the results. Last two sentences reworded the same day to read more positively,
 still 249 words: \sysname{} is the subject of the band result, which gives the 87\% cut
 in travel; ``stays on par'' states the same limit, since no baseline is significantly
-faster from 2~MB or with more drones.}
+faster from 2~MB or with more drones. Energy added the same day (Table~\ref{tab:scheduler_comparison}:
+15--20\% less per flight at the knee budget, every baseline significantly more), as
+drone papers are asked about battery; the baseline list and the per-stop result say
+the same in fewer words; still 249 words.}
 \end{abstract}
 
 \begin{IEEEkeywords}
