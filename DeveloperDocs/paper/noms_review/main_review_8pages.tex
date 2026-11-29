@@ -2418,14 +2418,15 @@ stated otherwise.}
 % Fig. 1 caption revised 29 Nov 2026: (a) and (b) are one setting, (c) spans several,
 % so the caption says which settings each panel covers.
 \caption{\textcolor{blue}{Source of \sysname{}'s performance gain. (a, b) At $N=6$
-and the knee budget: (a) mean flight time (``mission time'' in the plot) split
-into transit, transfer (dwell), and return, upload, and dock time; (b) time to the
-target accuracy for the same configurations. (c) Share of flights on each band
-chosen by \sysname{}-Plan with 6, 12, and 24 data sources at the knee and stress
-budgets, and with 12 data sources and three drones (``K=3'' in the
-plot).}\changenote{Changed. Why: flight time, bands and data sources; (a) and (b)
-share one setting but (c) covers several, so the caption no longer puts all three
-at $N=6$.}}
+and the knee budget: (a) mean flight time split into transit, transfer (dwell),
+and return, upload, and dock time; (b) time to the target accuracy for the same
+configurations. (c) Share of flights on each band chosen by \sysname{}-Plan with
+6, 12, and 24 data sources at the knee and stress budgets, and with 12 data sources
+and three drones.}\changenote{Changed. Why: flight time, bands and data sources;
+(a) and (b) share one setting but (c) covers several, so the caption no longer puts
+all three at $N=6$. On 29 Nov the figure was regenerated to print ``flight time''
+and ``3 drones'' (it printed ``mission time'' and ``K=3''), so the caption no
+longer explains them.}}
 \label{fig:mission-breakdown}
 \end{figure*}
 
@@ -3088,8 +3089,13 @@ limit; the conclusions are unchanged.}
 \caption{Effect of learning inside the \sysname{} plan.
 (a) Time to target for \sysname{}-Plan, \sysname{}-Adapt, \sysname{}-RL,
 and Model-Aided RL under the knee and stress budgets.
-(b) Mean flight time (``mission time'' in the plot) at the knee budget divided into transit,
-communication, and return/upload/dock time.}
+% Fig. fig:learning-comparison caption (b): prior to revision on 11/29
+% (b) Mean flight time (``mission time'' in the plot) at the knee budget divided into transit,
+% communication, and return/upload/dock time.}
+(b) Mean flight time at the knee budget divided into transit,
+communication, and return/upload/dock time.\changenote{Changed. Why: the figure was
+regenerated on 29 Nov to print ``flight time'', so the caption no longer explains
+``mission time''.}}
 \label{fig:learning-comparison}
 \end{figure*}
 

@@ -120,7 +120,7 @@ COL1, COL2 = 3.5, 7.16                      # IEEE column and page widths (in)
 def style() -> None:
     plt.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": ["Segoe UI", "Arial", "DejaVu Sans"],
+        "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],  # as the paper's Figures 1-2
         "font.size": 7.5, "axes.titlesize": 7.5, "axes.labelsize": 7.5,
         "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 6.8,
         "axes.edgecolor": AXIS, "axes.linewidth": 0.6, "axes.labelcolor": INK2,
@@ -818,7 +818,7 @@ def _axes_in(fig, w_in: float, h_in: float, left: float, bottom: float,
 
 
 def fig_mechanism(out: Path) -> None:
-    """Where F's time goes (N = 6, one mule, knee): (a) mission-time anatomy and
+    """Where F's time goes (N = 6, one mule, knee): (a) flight-time anatomy and
     (b) time to tau, with F's band pinned to each class, against the baselines
     (all fly the wide band); (c) F's band class by cell. The panel letters sit in
     the axis labels and one legend row tops the figure, to keep it short."""
@@ -864,7 +864,7 @@ def fig_mechanism(out: Path) -> None:
     bx.tick_params(axis="y", length=0)
     ax.set_xlim(0, 250)
     ax.set_xticks([0, 100, 200])
-    ax.set_xlabel("(a) mission time (s), mean")
+    ax.set_xlabel("(a) flight time (s), mean")
     bx.set_xlim(0, 420)
     bx.set_xticks([0, 200, 400])
     bx.set_xlabel("(b) time to target accuracy (s), 95% CI")
@@ -885,7 +885,8 @@ def fig_mechanism(out: Path) -> None:
                         color=ink, zorder=4)
             left += w
     cx.set_yticks(range(nc))
-    cx.set_yticklabels([c[0].replace("N = ", "N=").replace("K = ", "K=").replace(",", "")
+    # "N = 12, knee, 3 drones" -> "N=12 knee" over "3 drones"
+    cx.set_yticklabels([c[0].replace("N = ", "N=").replace(", ", " ", 1).replace(", ", "\n")
                         for c in reversed(BAND_CELLS)])
     cx.tick_params(axis="y", labelcolor=INK2)
     cx.set_xlim(0, 1)
@@ -912,7 +913,7 @@ BAND_CELLS = [  # (label, stage, study, cell)
     ("N = 12, stress", "batch2", "s59x", "n12k1_stress"),
     ("N = 24, knee", "batch1", "s59", "n24k1_knee"),
     ("N = 24, stress", "batch2", "s59x", "n24k1_stress"),
-    ("N = 12, K = 3, knee", "batch1", "s511b", "n12k3_knee"),
+    ("N = 12, knee, 3 drones", "batch1", "s511b", "n12k3_knee"),
 ]
 
 
@@ -1086,8 +1087,8 @@ def fig_learning(out: Path) -> None:
     ax.set_title("(a) time to target accuracy, mean and 95% CI", color=INK2, loc="left")
     ax.grid(axis="y", visible=False)
     bx.set_xlim(0, 330)
-    bx.set_xlabel("simulated mission time at the knee (s), mean")
-    bx.set_title("(b) where a mission's time goes", color=INK2, loc="left")
+    bx.set_xlabel("simulated flight time at the knee (s), mean")
+    bx.set_title("(b) where a flight's time goes", color=INK2, loc="left")
     bx.grid(axis="y", visible=False)
     handles = [Line2D([], [], color=INK2, marker="o", lw=1.3, ms=4.5, label="knee budget"),
                Line2D([], [], color=INK2, marker="o", mfc=SURFACE, lw=1.3, ms=4.5,
