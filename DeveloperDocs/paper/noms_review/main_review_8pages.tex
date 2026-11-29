@@ -3386,14 +3386,14 @@ compare.}\changenote{Added, with the table that is now Figure~\ref{fig:contact-m
 % \end{table*}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.94\textwidth]{Figures/exp5/fig_exp5_contact_model.pdf}
+\includegraphics[width=0.98\textwidth]{Figures/exp5/fig_exp5_contact_model.pdf}
 \caption{\textcolor{blue}{Time to the target accuracy under the recorded and the
 stricter contact model at $N=6$ and the knee budget, (a) on the default channel,
 (b) with 17~dB interference, and (c) with path-loss exponent $n=2.7$: hollow markers
 recorded, filled stricter, 20 paired trials on the same seeds (exploratory).
-Diamonds: Deadline-Heuristic and FedEx flown on the narrow band, the one
-\sysname{}-Plan chooses, under the stricter model (not flown at $n=2.7$); the
-bracket marks \sysname{}-Adapt's lead over them. Times are averaged over trials that
+The ``narrow only'' rows are Deadline-Heuristic and FedEx flown on the narrow band,
+the one \sysname{}-Plan chooses, under the stricter model only (not flown at
+$n=2.7$); the bracket marks \sysname{}-Adapt's lead over them. Times are averaged over trials that
 reach the target; a star marks a setting in which some trials do not.}}
 \label{fig:contact-model}
 \end{figure*}
@@ -3401,7 +3401,8 @@ reach the target; a star marks a setting in which some trials do not.}}
 its finding is a change, from the recorded to the stricter model, which a figure
 shows at a glance: \sysname{}'s times fall while the baselines' barely move, the
 narrow-band baselines land on \sysname{}-Plan, and \sysname{}-Adapt's 19--26~s lead
-over them, an abstract claim, is visible.}
+over them, an abstract claim, is visible. The narrow-band baselines have rows of their
+own since 29 Nov, so they are not read as part of the wide-band rows.}
 
 \textcolor{blue}{\textbf{Pricing channel risk in the plan.} We also tested
 whether pricing this risk in the plan removes the overruns (exploratory, 20
