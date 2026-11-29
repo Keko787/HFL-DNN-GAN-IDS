@@ -142,8 +142,10 @@ def whole_table(old: str, new: str, label: str):
     return old, new
 
 
-# Figures removed since the base: (label, text in the current draft to place it before).
-DELETED_FIGURES = [("fig:learning-comparison", "\\changenote{Removed: the learning figure")]
+# Figures and tables removed since the base: (label, text in the current draft to place
+# it before).
+DELETED_FIGURES = [("fig:learning-comparison", "\\changenote{Removed: the learning figure"),
+                   ("tab:session", "\\changenote{Replaced: the contact-model table")]
 
 
 def deleted_figure(old: str, new: str, label: str, anchor: str):
@@ -156,13 +158,14 @@ def deleted_figure(old: str, new: str, label: str, anchor: str):
     if tag not in old or tag in new or anchor not in new:
         return old, new
     k = old.index(tag)
-    i = old.rindex("\\begin{figure", 0, k)
-    env = "figure*" if old.startswith("\\begin{figure*}", i) else "figure"
+    i = max(old.rfind("\\begin{figure", 0, k), old.rfind("\\begin{table", 0, k))
+    kind = "figure" if old.startswith("\\begin{figure", i) else "table"
+    env = kind + "*" if old.startswith("\\begin{%s*}" % kind, i) else kind
     j = old.index("\\end{%s}" % env, k) + len("\\end{%s}" % env)
-    fig = old[i:j]
+    fig = old[i:j].replace("\\centering\n\\color{blue}", "\\centering", 1)
     old = old[:i] + old[j:]
     grey = (fig.replace("\\centering", "\\centering\n\\color{black!40}", 1)
-               .replace("\\caption{", "\\caption{Deleted figure: ", 1))
+               .replace("\\caption{", "\\caption{Deleted %s: " % kind, 1))
     a = new.index(anchor)
     new = new[:a] + "\\begin{DIFnomarkup}\n" + grey + "\n\\end{DIFnomarkup}\n" + new[a:]
     return old, new

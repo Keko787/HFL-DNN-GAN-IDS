@@ -2846,8 +2846,8 @@ nine channel settings under a stricter contact model, in which a transfer's rate
 follows the channel and a transfer fails after 10~s below $\gamma_{\min}$. Fixed to
 \sysname{}-Plan's narrow band, Deadline-Heuristic and FedEx match it, so that lead
 comes from the band; \sysname{}-Adapt, which chooses the band again at each stop, stays 19--26~s faster
-than them in these exploratory runs (Tables~\ref{tab:robustness}
-and~\ref{tab:session}).}
+than them in these exploratory runs (Table~\ref{tab:robustness} and
+Figure~\ref{fig:contact-model}).}
 
 \textcolor{blue}{\textbf{Where the advantage shrinks.} The advantage depends on how
 strongly range changes the flight. It shrinks with path-loss exponent $n=2.7$, in
@@ -3310,7 +3310,7 @@ follows the SNR in 1~s steps; a transfer that stays below $\gamma_{\min}$ for
 $\gamma_{\min}$ at arrival is solicited again when the stop's other transfers
 end; the bands share one interference term; and the planner estimates the
 channel's spread from the drone's own arrival readings instead of being given it.
-Table~\ref{tab:session} sets each approach's time to target beside the recorded
+Figure~\ref{fig:contact-model} sets each approach's time to target beside the recorded
 one. The 17~dB weakness of \sysname{}-Plan was mostly the fixed-rate
 simplification: under the stricter model it reaches the target in 151 instead
 of 261~s (95\% CI of the paired difference 55--163~s), no longer exceeds the
@@ -3343,40 +3343,60 @@ model, \sysname{}-RL, trained on the recorded model, behaves like
 setting. Retraining it on the stricter model, by the same procedure, changes
 nothing measurable, and \sysname{}-Adapt remains 17~s faster than the retrained policy on the default
 channel. At \(N=12\), too few trials reach the target within four flights to
-compare.}\changenote{Added, with Table~\ref{tab:session}. Why: tests whether \sysname{}-Plan's 17~dB weakness came from the contact model's two simplifications (the fixed transfer rate largely did, though most of the gain needs the periodic interference to rise above its mean), whether the comparison with the baselines holds without them (it does, and pinned to narrow they match \sysname{}-Plan, so its lead is the band), and whether the learned policy needs retraining for the stricter model (it does not).}
+compare.}\changenote{Added, with the table that is now Figure~\ref{fig:contact-model}. Why: tests whether \sysname{}-Plan's 17~dB weakness came from the contact model's two simplifications (the fixed transfer rate largely did, though most of the gain needs the periodic interference to rise above its mean), whether the comparison with the baselines holds without them (it does, and pinned to narrow they match \sysname{}-Plan, so its lead is the band), and whether the learned policy needs retraining for the stricter model (it does not).}
 
-\begin{table*}[t]
+% Table tab:session (recorded / stricter contact model): prior to revision on 11/29,
+% replaced by Fig. fig:contact-model (fig_exp5_contact_model, scripts/exp5/paper_figures.py)
+% \begin{table*}[t]
+% \centering
+% \color{blue}
+% \caption{Time to target (s) under the recorded and the stricter contact model
+% (recorded / stricter): main-setting backhaul, \(N=6\), knee budget, 20 paired
+% trials on the same seeds. Exploratory.}
+% \label{tab:session}
+% \small
+% \setlength{\tabcolsep}{5pt}
+%
+% \begin{tabular}{lccccc}
+% \hline
+% \textbf{Condition} &
+% \textbf{\sysname{}-Plan} &
+% \textbf{\sysname{}-Adapt} &
+% \textbf{Deadline-Heuristic} &
+% \textbf{FedEx} &
+% \textbf{MAX-AoI, Oort, Value-Aware FL, FedCS} \\
+% \hline
+% Default & 194 / 167 & 178 / 148 & 282 / 286 (167) & 264 / 246 (167) & 266--282 / 266--290 \\
+% \(A=17\) dB & 261 / 151 & 215 / 125 & 265 / 277 (151) & 244 / 216 (151) & 260--277 / 246--288\(^{\ast}\) \\
+% \(n=2.7\) & 221 / 184 & 211 / 173 & 269 / 273 & 243 / 243 & 263--276 / 262--272 \\
+% \hline
+% \end{tabular}
+%
+% \vspace{2pt}
+% \footnotesize
+% \(^{\ast}\)Oort and Value-Aware FL reach the target in 95\% of trials under the
+% stricter model; every other entry is 100\%. In parentheses: the baseline pinned
+% to the narrow band, the one \sysname{}-Plan chooses, under the stricter model (not
+% flown at \(n=2.7\)). Times are averaged over trials that reach the target. \changenote{Added table. Why: sets each approach's time to target under the recorded and the stricter contact model side by side, with Deadline-Heuristic and FedEx pinned to narrow in parentheses.}
+% \end{table*}
+\begin{figure*}[t]
 \centering
-\color{blue}
-\caption{Time to target (s) under the recorded and the stricter contact model
-(recorded / stricter): main-setting backhaul, \(N=6\), knee budget, 20 paired
-trials on the same seeds. Exploratory.}
-\label{tab:session}
-\small
-\setlength{\tabcolsep}{5pt}
-
-\begin{tabular}{lccccc}
-\hline
-\textbf{Condition} &
-\textbf{\sysname{}-Plan} &
-\textbf{\sysname{}-Adapt} &
-\textbf{Deadline-Heuristic} &
-\textbf{FedEx} &
-\textbf{MAX-AoI, Oort, Value-Aware FL, FedCS} \\
-\hline
-Default & 194 / 167 & 178 / 148 & 282 / 286 (167) & 264 / 246 (167) & 266--282 / 266--290 \\
-\(A=17\) dB & 261 / 151 & 215 / 125 & 265 / 277 (151) & 244 / 216 (151) & 260--277 / 246--288\(^{\ast}\) \\
-\(n=2.7\) & 221 / 184 & 211 / 173 & 269 / 273 & 243 / 243 & 263--276 / 262--272 \\
-\hline
-\end{tabular}
-
-\vspace{2pt}
-\footnotesize
-\(^{\ast}\)Oort and Value-Aware FL reach the target in 95\% of trials under the
-stricter model; every other entry is 100\%. In parentheses: the baseline pinned
-to the narrow band, the one \sysname{}-Plan chooses, under the stricter model (not
-flown at \(n=2.7\)). Times are averaged over trials that reach the target. \changenote{Added table. Why: sets each approach's time to target under the recorded and the stricter contact model side by side, with Deadline-Heuristic and FedEx pinned to narrow in parentheses.}
-\end{table*}
+\includegraphics[width=0.94\textwidth]{Figures/exp5/fig_exp5_contact_model.pdf}
+\caption{\textcolor{blue}{Time to the target accuracy under the recorded and the
+stricter contact model at $N=6$ and the knee budget, (a) on the default channel,
+(b) with 17~dB interference, and (c) with path-loss exponent $n=2.7$: hollow markers
+recorded, filled stricter, 20 paired trials on the same seeds (exploratory).
+Diamonds: Deadline-Heuristic and FedEx flown on the narrow band, the one
+\sysname{}-Plan chooses, under the stricter model (not flown at $n=2.7$); the
+bracket marks \sysname{}-Adapt's lead over them. Times are averaged over trials that
+reach the target; a star marks a setting in which some trials do not.}}
+\label{fig:contact-model}
+\end{figure*}
+\changenote{Replaced: the contact-model table, by Figure~\ref{fig:contact-model}. Why:
+its finding is a change, from the recorded to the stricter model, which a figure
+shows at a glance: \sysname{}'s times fall while the baselines' barely move, the
+narrow-band baselines land on \sysname{}-Plan, and \sysname{}-Adapt's 19--26~s lead
+over them, an abstract claim, is visible.}
 
 \textcolor{blue}{\textbf{Pricing channel risk in the plan.} We also tested
 whether pricing this risk in the plan removes the overruns (exploratory, 20

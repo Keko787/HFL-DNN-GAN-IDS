@@ -620,6 +620,96 @@ def fig_scale_bands(out: Path) -> None:
     save(fig, out, "fig_exp5_scale_bands")
 
 
+# The contact-model comparison (the paper's appendix figure since 29 Nov 2026, in place
+# of its table): the recorded model (P1, mission backhaul), the stricter one (the DDIL1
+# probe, "step 1", same seeds) and the baselines pinned to narrow under it (DDIL1N).
+CM_RECORDED = REPO / "results/exp5_p1mbh/b3/s515"
+CM_STRICT = REPO / "results/exp5_ddil1/b3/s515"
+CM_NARROW = REPO / "results/exp5_ddil1_bnarrow/b3/s515"
+CM_CELLS = [  # (panel title, recorded cell, stricter cell, narrow-pinned baselines flown)
+    ("(a) default channel", "n6k1_knee_base", "n6k1_knee_d1base", True),
+    ("(b) 17 dB interference", "n6k1_knee_ampharsh", "n6k1_knee_d1ampharsh", True),
+    ("(c) path-loss exponent 2.7", "n6k1_knee_npl", "n6k1_knee_d1npl", False)]
+CM_ARMS = [("Ferry-Plan", "F"), ("Ferry-Adapt", "FX"), ("Deadline-Heuristic", "H1"),
+           ("FedEx", "D4"), ("MAX-AoI", "D1"), ("Oort", "D2"), ("Value-Aware FL", "D3"),
+           ("FedCS", "D5")]
+
+
+def _ddil_time(root: Path, cell: str, arm: str) -> Tuple[float, float]:
+    """(mean time to tau over the trials that reach it, reach rate) from a DDIL-scored file."""
+    with (root / f"{cell}__{arm}_scored_ddil.csv").open(newline="", encoding="utf-8") as fh:
+        rows = [r for r in csv.DictReader(fh) if r.get("status", "ok") == "ok"]
+    ts = [float(r[TAU_COL]) for r in rows if (r.get(TAU_COL) or "").strip()]
+    return statistics.fmean(ts), len(ts) / len(rows)
+
+
+def fig_contact_model(out: Path) -> None:
+    """Time to tau under the recorded and the stricter contact model (N = 6, one mule,
+    knee, 20 paired trials; exploratory), each approach as a dumbbell from recorded
+    (hollow) to stricter (filled); H1 and D4 pinned to narrow under the stricter model
+    as diamonds, and FX's lead over them bracketed."""
+    W, H = COL2, 2.05
+    fig = plt.figure(figsize=(W, H))
+    bottom, height = 0.50, 1.30
+    axes = [_axes_in(fig, W, H, 1.10 + i * 2.00, bottom, 1.86, height) for i in range(3)]
+    n = len(CM_ARMS)
+    for ax, (title, rec, strict, pinned) in zip(axes, CM_CELLS):
+        fx_strict, pin_times = None, []
+        for i, (label, arm) in enumerate(CM_ARMS):
+            y = n - 1 - i
+            r, _ = _ddil_time(CM_RECORDED, rec, arm)
+            t, reach = _ddil_time(CM_STRICT, strict, arm)
+            color = ARM_COLOR[arm] if arm in ("F", "FX") else INK2
+            ax.plot([r, t], [y, y], color=color, lw=1.2, alpha=0.55, zorder=2,
+                    solid_capstyle="butt")
+            ax.scatter([r], [y], s=20, color=SURFACE, edgecolor=color, linewidth=1.1, zorder=3)
+            ax.scatter([t], [y], s=24, color=color, edgecolor=color, linewidth=0.6, zorder=4)
+            if reach < 0.995:
+                ax.text(t, y + 0.18, "*", ha="center", va="bottom", fontsize=7, color=INK)
+            if arm == "FX":
+                fx_strict, y_fx = t, y
+            if pinned and arm in ("H1", "D4"):
+                p_t, _ = _ddil_time(CM_NARROW, strict, arm)
+                pin_times.append(p_t)
+                ax.scatter([p_t], [y], s=26, marker="D", color=BAND_RAMP["narrow"],
+                           edgecolor=BAND_RAMP["wide"], linewidth=0.7, zorder=5)
+        if pin_times:                          # FX's lead over the baselines on narrow
+            lead = min(pin_times)
+            yb = y_fx - 0.5
+            ax.plot([fx_strict, fx_strict, lead, lead], [yb + 0.12, yb, yb, yb + 0.12],
+                    color=ARM_COLOR["FX"], lw=0.8, zorder=3)
+            ax.text(fx_strict - 3, yb + 0.04, f"{lead - fx_strict:.0f} s", ha="right",
+                    va="center", fontsize=6.2, color=ARM_COLOR["FX"])
+        ax.set_ylim(-0.6, n - 0.4)
+        ax.set_yticks(range(n))
+        if ax is axes[0]:
+            ax.set_yticklabels([a[0] for a in reversed(CM_ARMS)])
+            ax.tick_params(axis="y", labelcolor=INK2, length=0)
+            for lbl in ax.get_yticklabels():
+                if lbl.get_text() in ("Ferry-Plan", "Ferry-Adapt"):
+                    lbl.set_color(INK)
+                    lbl.set_fontweight("bold")
+        else:
+            ax.set_yticklabels([])
+            ax.tick_params(axis="y", length=0)
+        ax.set_xlim(100, 320)
+        ax.set_xticks([100, 200, 300])
+        ax.grid(axis="y", visible=False)
+        ax.set_title(title, color=INK2, loc="left")
+    axes[1].set_xlabel("time to target accuracy (s)")
+    handles = [Line2D([], [], ls="none", marker="o", ms=4.5, mfc=SURFACE, mec=INK2, mew=1.1,
+                      label="recorded contact model"),
+               Line2D([], [], ls="none", marker="o", ms=4.5, mfc=INK2, mec=INK2,
+                      label="stricter contact model"),
+               Line2D([], [], ls="none", marker="D", ms=4.5, mfc=BAND_RAMP["narrow"],
+                      mec=BAND_RAMP["wide"], mew=0.7, label="baseline on the narrow band (stricter)"),
+               Line2D([], [], ls="none", marker="$*$", ms=5, mfc=INK, mec=INK, mew=0.2,
+                      label="some trials miss")]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=4,
+               handletextpad=0.4, columnspacing=1.4, fontsize=6.6)
+    save(fig, out, "fig_exp5_contact_model")
+
+
 def fig_systems(out: Path) -> None:
     fig, axes = plt.subplots(1, 3, figsize=(COL2, 2.2))
     # (a) planner wall time per plan, alone on the host (the 7 Oct rerun)
@@ -1280,7 +1370,7 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     style()
     figs = {"convergence": fig_convergence, "tau": fig_tau, "scale": fig_scale,
-            "scale_bars": fig_scale_bars, "scale_bands": fig_scale_bands, "systems": fig_systems, "claims": fig_claims, "compute": fig_compute,
+            "scale_bars": fig_scale_bars, "scale_bands": fig_scale_bands, "contact_model": fig_contact_model, "systems": fig_systems, "claims": fig_claims, "compute": fig_compute,
             "mechanism": fig_mechanism, "bands": fig_bands, "paired": fig_paired,
             "budget": fig_budget, "learning": fig_learning}
     for name, fn in figs.items():
