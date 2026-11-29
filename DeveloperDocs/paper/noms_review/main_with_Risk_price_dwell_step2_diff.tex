@@ -3,8 +3,8 @@
 % Edit main_with_Risk_price_dwell_step2.tex and rerun; edits here are lost.
 \documentclass[conference]{IEEEtran}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL /tmp/tmpibvdr3c_/old.tex   Sun Nov 29 03:11:13 2026
-%DIF ADD /tmp/tmpibvdr3c_/new.tex   Sun Nov 29 03:11:13 2026
+%DIF DEL /tmp/tmpskzol8qk/old.tex   Sun Nov 29 04:15:12 2026
+%DIF ADD /tmp/tmpskzol8qk/new.tex   Sun Nov 29 04:15:12 2026
 \IEEEoverridecommandlockouts
 
 \usepackage[utf8]{inputenc}
@@ -752,7 +752,7 @@ sources, flights and the time limit. Shortened 29 Nov to make room for Figures~\
 
 
 \sysname{} plans how \DIFdelbegin \DIFdel{UAV data mules collect and carry FL model updates
-when devices cannot directly reach the edge server . We describe the mission workflow, RF-aware planning, in-mission adaptation, and model aggregation. }\DIFdelend \DIFaddbegin \DIFadd{drones collect and carry FL model updates
+when devices cannot directly reach the edge server . We describe the mission workflow, RF-aware planning, in-mission adaptation, and model aggregation.}\DIFdelend \DIFaddbegin \DIFadd{drones collect and carry FL model updates
 when data sources cannot reach the server directly
 (Figure~\ref{fig:overview}). Its decisions rest on a radio
 model, not on learning: a range model for each band~\eqref{eq:contact-range}, a
@@ -1811,13 +1811,15 @@ Figure~\ref{fig:mission-breakdown} is cited where it is used.}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{Figures/exp5/fig_exp5_scale_bars.pdf}
-\caption{Time to the target accuracy with one, two, and three
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=\textwidth]{Figures/exp5/fig_exp5_scale_bars.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=0.72\textwidth]{Figures/exp5/fig_exp5_scale_bars.pdf}
+\DIFaddendFL \caption{Time to the target accuracy with one, two, and three
 drones serving (a) 6, (b) 12, and (c) 24 data sources at each population's knee
 budget. Bars show means with 95\% bootstrap confidence intervals over 20 trials
 (40 for six data sources); a star marks a setting in which some trials do not
-reach the target.
-}
+reach the target.\DIFaddbeginFL \DIFaddFL{\changenote{Changed. Why: the figure is now fig\_exp5\_scale\_bars, grouped bars with one panel per population and a new two-drone cell at six data sources; it has no planner-time panel, so the caption and the references to its panels are reworded. Since 29 Nov it prints at 0.72 of the text width to save space.}
+}\DIFaddendFL }
 \label{fig:scalability}
 \end{figure*}
 
