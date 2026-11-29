@@ -798,6 +798,9 @@ def _band_shares(e) -> Dict[str, float]:
 MECH_ROWS = [  # (label, stage, study, cell, variant, kind); labels are the paper's names
     ("Ferry-Plan", S53, "s53x", "n6k1_knee", "F", "F"),
     ("Ferry-Adapt", S53, "s53x", "n6k1_knee", "FX", "FX"),
+    # Ferry-RL, from the exploratory FQ run on the same 40 seeds (it replaced the
+    # separate learning figure, fig_exp5_learning, in the paper on 29 Nov 2026)
+    ("Ferry-RL", "batch2fq", "s53x", "n6k1_knee", "FQ-g75", "FQ"),
     ("Ferry-Plan, narrow only", PINS, "s54", "n6k1_knee_1mb", "FBpnarrow", "pin"),
     ("Ferry-Plan, medium only", PINS, "s54", "n6k1_knee_1mb", "FBpmedium", "pin"),
     ("Ferry-Plan, wide only", PINS, "s54", "n6k1_knee_1mb", "FBpwide", "pin"),
@@ -819,12 +822,13 @@ def _axes_in(fig, w_in: float, h_in: float, left: float, bottom: float,
 
 def fig_mechanism(out: Path) -> None:
     """Where F's time goes (N = 6, one mule, knee): (a) flight-time anatomy and
-    (b) time to tau, with F's band pinned to each class, against the baselines
+    (b) time to tau for F, FX and FQ (Ferry-RL, hollow marker), with F's band pinned
+    to each class, against the baselines
     (all fly the wide band); (c) F's band class by cell. The panel letters sit in
     the axis labels and one legend row tops the figure, to keep it short."""
-    H = 2.35
+    H = 2.49                                   # 13 rows at the 12-row figure's spacing
     fig = plt.figure(figsize=(COL2, H))
-    bottom, height = 0.36, 1.72
+    bottom, height = 0.36, 1.86
     ax = _axes_in(fig, COL2, H, 1.22, bottom, 1.93, height)
     bx = _axes_in(fig, COL2, H, 3.25, bottom, 1.58, height)
     cx = _axes_in(fig, COL2, H, 5.57, bottom, 1.36, height)
@@ -841,12 +845,17 @@ def fig_mechanism(out: Path) -> None:
             left += width
         ax.text(total + 4, y, f"{total:.0f}", va="center", fontsize=6.2, color=INK2)
         m, lo, hi = mean_ci(values(e, TAU_COL))
-        color = ARM_COLOR.get(kind, INK2) if kind in ("F", "FX") else INK2
+        color = (ARM_COLOR["F"] if kind == "FQ" else ARM_COLOR.get(kind, INK2)
+                 if kind in ("F", "FX", "FQ") else INK2)
         bx.plot([lo, hi], [y, y], color=color, lw=1.3, zorder=3)
-        bx.scatter([m], [y], s=18, color=color, zorder=4, edgecolor=SURFACE, linewidth=0.9,
-                   marker=ARM_MARKER.get(var, "o") if kind != "pin" else "o")
+        if kind == "FQ":                       # Ferry-RL: F's colour, hollow
+            bx.scatter([m], [y], s=18, color=SURFACE, zorder=4, edgecolor=color, linewidth=1.1,
+                       marker="o")
+        else:
+            bx.scatter([m], [y], s=18, color=color, zorder=4, edgecolor=SURFACE, linewidth=0.9,
+                       marker=ARM_MARKER.get(var, "o") if kind != "pin" else "o")
         bx.text(hi + 9, y, f"{m:.0f}", va="center", fontsize=6.2, color=INK2)
-    for k in (1.5, 4.5):                       # separate F/FX, the pinned F, the baselines
+    for k in (2.5, 5.5):                       # separate F/FX/FQ, the pinned F, the baselines
         ax.axhline(n - 1 - k, color=GRID, lw=0.8)
         bx.axhline(n - 1 - k, color=GRID, lw=0.8)
     for a in (ax, bx):
@@ -856,7 +865,7 @@ def fig_mechanism(out: Path) -> None:
     ax.set_yticklabels([r[0] for r in reversed(MECH_ROWS)])
     ax.tick_params(axis="y", labelcolor=INK2)
     for lbl in ax.get_yticklabels():
-        if lbl.get_text() in ("Ferry-Plan", "Ferry-Adapt"):
+        if lbl.get_text() in ("Ferry-Plan", "Ferry-Adapt", "Ferry-RL"):
             lbl.set_color(INK)
             lbl.set_fontweight("bold")
     bx.set_yticks(range(n))

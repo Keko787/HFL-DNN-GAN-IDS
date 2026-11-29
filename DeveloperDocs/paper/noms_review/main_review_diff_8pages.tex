@@ -3,8 +3,8 @@
 % Edit main_review_8pages.tex and rerun; edits here are lost.
 \documentclass[conference]{IEEEtran}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL /tmp/tmpmryowdf_/old.tex   Sun Nov 29 05:55:35 2026
-%DIF ADD /tmp/tmpmryowdf_/new.tex   Sun Nov 29 05:55:35 2026
+%DIF DEL /tmp/tmpkdy_coy7/old.tex   Sun Nov 29 06:03:53 2026
+%DIF ADD /tmp/tmpkdy_coy7/new.tex   Sun Nov 29 06:03:53 2026
 \IEEEoverridecommandlockouts
 
 \usepackage[utf8]{inputenc}
@@ -1551,13 +1551,14 @@ stated otherwise.
 \caption{Source of \sysname{}'s performance gain. (a\DIFaddbeginFL \DIFaddFL{, b}\DIFaddendFL ) \DIFdelbeginFL \DIFdelFL{Mean mission }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{At $N=6$
 and the knee budget: (a) mean flight }\DIFaddendFL time \DIFdelbeginFL \DIFdelFL{divided }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{split }\DIFaddendFL into transit, \DIFdelbeginFL \DIFdelFL{communication }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{transfer (}\DIFaddendFL dwell\DIFaddbeginFL \DIFaddFL{)}\DIFaddendFL ,
 and return\DIFdelbeginFL \DIFdelFL{/}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{, }\DIFaddendFL upload\DIFdelbeginFL \DIFdelFL{/}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{, and }\DIFaddendFL dock time\DIFdelbeginFL \DIFdelFL{at (N=6) and the knee budget. }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{; }\DIFaddendFL (b) \DIFdelbeginFL \DIFdelFL{Time }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{time }\DIFaddendFL to the target accuracy for the same
-configurations. (c) \DIFdelbeginFL \DIFdelFL{RF classes selected }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Share of flights on each band chosen }\DIFaddendFL by \sysname{}-Plan \DIFdelbeginFL \DIFdelFL{as }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{with
+configurations\DIFaddbeginFL \DIFaddFL{, with \sysname{}-RL exploratory}\DIFaddendFL . (c) \DIFdelbeginFL \DIFdelFL{RF classes selected }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Share of flights on each band chosen }\DIFaddendFL by \sysname{}-Plan \DIFdelbeginFL \DIFdelFL{as }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{with
 6, 12, and 24 data sources at }\DIFaddendFL the \DIFdelbeginFL \DIFdelFL{device population }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{knee }\DIFaddendFL and \DIFdelbeginFL \DIFdelFL{mission budget change}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{stress budgets, and with 12 data sources
 and three drones}\DIFaddendFL .\DIFaddbeginFL \DIFaddFL{\changenote{Changed. Why: flight time, bands and data sources;
 (a) and (b) share one setting but (c) covers several, so the caption no longer puts
 all three at $N=6$. On 29 Nov the figure was regenerated to print ``flight time''
 and ``3 drones'' (it printed ``mission time'' and ``K=3''), so the caption no
-longer explains them.}}\DIFaddendFL }
+longer explains them, and with a \sysname{}-RL row, which replaces the separate
+learning figure.}}\DIFaddendFL }
 \label{fig:mission-breakdown}
 \end{figure*}
 
@@ -1888,7 +1889,8 @@ other components' effects are smaller
 \DIFdelbegin \DIFdel{Detailed learning and energy results are provided in
 Appendix~\ref{app:learning} and Figure~\ref{fig:learning-comparison}.
 }\DIFdelend \DIFaddbegin \DIFadd{Learning does not improve the in-flight decisions
-(Figure~\ref{fig:learning-comparison}): }\DIFaddend \sysname{}-RL does not outperform
+(Figure~\ref{fig:mission-breakdown} and Table~\ref{tab:scheduler_comparison}):
+}\DIFaddend \sysname{}-RL does not outperform
 \sysname{}-Adapt, \DIFdelbegin \DIFdel{and at \(N=6\),
 \sysname{}-Plan also performs similarly. At the knee budget, \sysname{}-RL reaches the target in }\DIFdelend \DIFaddbegin \DIFadd{also under the stricter contact model below, with or without
 retraining. Its }\DIFaddend 169~s \DIFdelbegin \DIFdel{compared with }\DIFdelend \DIFaddbegin \DIFadd{against }\DIFaddend 252~s for Model-Aided RL \DIFdelbegin \DIFdel{, but this difference mainly reflects the RF-aware mission plan}\DIFdelend \DIFaddbegin \DIFadd{at the knee budget
@@ -1900,7 +1902,9 @@ advantage from adding learning to the \sysname{} plan, under the evaluated
 conditions, the deterministic rule is sufficient, also under the
 stricter contact model of Section~\ref{sec:robustness}, with or without
 retraining the policy for it.}\DIFdelend \DIFaddbegin \DIFadd{on the wide band.\changenote{Rewritten. Why: leads with the answer; the gap to Model-Aided RL
-is attributed to the band; ``faster than Model-Aided RL'' made explicit.}
+is attributed to the band; ``faster than Model-Aided RL'' made explicit. Since 29 Nov
+the evidence is Figure~\ref{fig:mission-breakdown}, which now has a \sysname{}-RL row, in
+place of the separate learning figure.}
 }\DIFaddend 
 
 \subsection{Robustness and Limitations}
@@ -2160,76 +2164,82 @@ misses from about 43\% to 49\%, \DIFdelbegin \DIFdel{while }\DIFdelend removing 
 from 428 to 461~s\DIFdelbegin \DIFdel{. Backhaul selection also improves
 freshness when the backhaul changes over time, reducing }\DIFdelend \DIFaddbegin \DIFadd{, and backhaul selection lowers }\DIFaddend mean update age from 0.88 to 0.69
 \DIFdelbegin \DIFdel{missions.
-}%DIFDELCMD < 
-
-%DIFDELCMD < %%%
-\DIFdel{Other components have little effect in the evaluated settings. The age cap and dwell term have no measurable effect, and several alternative aggregation rules perform similarly because
-most collected updates are still current.Therefore,
-RF-class selection provides the largest mission-level gain, while coverage,
-deadline handling, and decisions during flight improve participant service in
-specific settings.
 }\DIFdelend \DIFaddbegin \DIFadd{flights when the backhaul varies. The age cap and the dwell term have no
 measurable effect, and alternative aggregation rules perform similarly because
 most collected updates are still current.\changenote{Shortened for the 12-page
 limit; the conclusions are unchanged.}
 }\DIFaddend 
 
-\subsection{Learning and Decisions During Flight}
+\DIFdelbegin \DIFdel{Other components have little effect in the evaluated settings. The age cap and dwell term have no measurable effect}\DIFdelend \DIFaddbegin \subsection{\DIFadd{Learning and Decisions During Flight}}
 \label{app:learning}
 
+\begin{DIFnomarkup}
 \begin{figure*}[t]
 \centering
+\color{black!40}
 \includegraphics[width=\textwidth]{Figures/exp5/fig_exp5_learning.pdf}
-\caption{Effect of learning inside the \sysname{} \DIFdelbeginFL \DIFdelFL{mission }\DIFdelendFL plan.
+\caption{Deleted figure: Effect of learning inside the \sysname{} mission plan.
 (a) Time to target for \sysname{}-Plan, \sysname{}-Adapt, \sysname{}-RL,
 and Model-Aided RL under the knee and stress budgets.
-(b) Mean \DIFdelbeginFL \DIFdelFL{mission }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{flight }\DIFaddendFL time at the knee budget divided into transit,
-communication, and return/upload/dock time.\DIFaddbeginFL \DIFaddFL{\changenote{Changed. Why: the figure was
-regenerated on 29 Nov to print ``flight time'', so the caption no longer explains
-``mission time''.}}\DIFaddendFL }
+(b) Mean mission time at the knee budget divided into transit,
+communication, and return/upload/dock time.}
 \label{fig:learning-comparison}
 \end{figure*}
+\end{DIFnomarkup}
+\DIFadd{\changenote{Removed: the learning figure (time to target and flight time for \sysname{}-Plan, -Adapt, -RL and Model-Aided RL). Why: its numbers repeat Table~\ref{tab:scheduler_comparison} and Figure~\ref{fig:mission-breakdown}, which now has the \sysname{}-RL row.}
+}
 
-\DIFaddbegin \DIFadd{\textbf{Training the learned policies.} \sysname{}-RL and
+\DIFadd{\textbf{Training the learned policies.} \sysname{}-RL and
 Model-Aided RL use double DQNs in FerrySim with two hidden layers of 64 tanh units
 and one Q-value for each candidate action. Both use Huber loss, batch size 64, a
-50,000-transition replay buffer, target updates every 500 steps, and at most
+50}\DIFaddend ,\DIFaddbegin \DIFadd{000-transition replay buffer, target updates every 500 steps, and at most
 10,000 episodes with early stopping. \sysname{}-RL ranks each feasible
 $(b_t,s_{t+1})$ pair using 36 features that describe SNR, transfer time, travel,
 deadline slack, update age, remaining time, and recent channel state. Its reward
 is the collected merge weight minus 0.1 times the time spent beyond
 $T_{\mathrm{nom}}$, with a coverage penalty at the end of the flight. We use Adam
 with learning rate $10^{-3}$, train ten seeds for each of six discount factors
-from 0 to 0.99 at $N=6$ and $N=12$, and keep the median-validation seed of the best
+from 0 to 0.99 at $N=6$ }\DIFaddend and \DIFdelbegin \DIFdel{several alternative aggregation rules perform similarly because
+most collected updates are still current.Therefore, RF-class selection provides the largest mission-level gain, while coverage }\DIFdelend \DIFaddbegin \DIFadd{$N=12$, and keep the median-validation seed of the best
 factor, 0.75. Training uses FerrySim's additive deadline update, while prototype
 evaluation uses the prototype's multiplicative deadline rule.
 Model-Aided RL ranks the remaining stops using ten features adapted from
 Chen~\cite{chen2023model}. Its reward is the fraction of updates collected at the
-stop, with Adam at $5\times10^{-4}$, discount 0.99, $\epsilon=1$, and five training
-seeds on the wide band.\changenote{Moved from the main text for space,
-with drone, flight and band wording; ``between and 0 to 0.99'' corrected.}
-}
-
-\DIFaddend Figure~\ref{fig:learning-comparison} compares the planned,
-deterministic, and learned \sysname{} variants with Model-Aided RL. \sysname{}-RL
-does not outperform \sysname{}-Adapt\DIFdelbegin \DIFdel{. At \(N=6\), }\DIFdelend \DIFaddbegin \DIFadd{, and at $N=6$ }\DIFaddend \sysname{}-Plan \DIFdelbegin \DIFdel{also performs
-similarly, showing that the learned rule does not explain the main gain.
-}%DIFDELCMD < 
+stop, with Adam at $5\times10^{-4}$, discount 0.99}\DIFaddend , \DIFdelbegin \DIFdel{deadline handling, and decisions during flight improve participant service in
+specific settings.}%DIFDELCMD < 
 
 %DIFDELCMD < %%%
-\DIFdel{At the \(N=6\) knee budget, }\DIFdelend \DIFaddbegin \DIFadd{performs
-similarly, so learning does not explain the main gain; }\DIFaddend \sysname{}-RL\DIFdelbegin \DIFdel{reaches the target in 169~s,
-compared with 252~s for }\DIFdelend \DIFaddbegin \DIFadd{'s lead over
-}\DIFaddend Model-Aided RL \DIFdelbegin \DIFdel{. \sysname{}-RL inherits the RF-aware
-planand spends about 17~s in transit, whereas Model-Aided RL uses the wide
-class and spends about 142~s . Under stress, the difference is not significant .
+\subsection{\DIFdel{Learning and Decisions During Flight}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < \label{app:learning}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{$\epsilon=1$, and five training
+seeds on the wide band.\changenote{Moved from the main text for space,
+with drone, flight and band wording; ``between and 0 to 0.99'' corrected.}
+}\DIFaddend 
+
+Figure~\DIFdelbegin \DIFdel{\ref{fig:learning-comparison} compares }\DIFdelend \DIFaddbegin \DIFadd{\ref{fig:mission-breakdown} and
+Table~\ref{tab:scheduler_comparison} compare }\DIFaddend the planned, deterministic, and learned
+\sysname{} variants with Model-Aided RL. \sysname{}-RL does not outperform
+\sysname{}-Adapt\DIFdelbegin \DIFdel{. At \(N=6\), }\DIFdelend \DIFaddbegin \DIFadd{, and at $N=6$ }\DIFaddend \sysname{}-Plan \DIFdelbegin \DIFdel{also performs similarly, showing that the learned rule does
+not explain the main gain. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{At the \(N=6\) knee budget, }\DIFdelend \DIFaddbegin \DIFadd{performs similarly, so learning does
+not explain the main gain. \sysname{}-Adapt and }\DIFaddend \sysname{}-RL \DIFdelbegin \DIFdel{reaches the target in
+169~s, compared with 252~s for Model-Aided RL. }\DIFdelend \DIFaddbegin \DIFadd{fly the narrow band in
+54\% and 56\% of flights, and }\DIFaddend \sysname{}-RL\DIFdelbegin \DIFdel{inherits the RF-aware
+plan and spends about 17~s in transit, whereas }\DIFdelend \DIFaddbegin \DIFadd{'s lead over }\DIFaddend Model-Aided RL \DIFdelbegin \DIFdel{uses the wide
+class and spends about 142~s. Under stress, the difference is not significant .
 This comparison therefore reflects the benefit of the RF-aware mission plan
 rather than an advantage of the learned rule alone.
 }%DIFDELCMD < 
 
 %DIFDELCMD < %%%
 \DIFdel{At \(N=12\), we also vary the channel period around the pace of the decisions.
-}\DIFdelend \DIFaddbegin \DIFadd{comes from the plan's band (not significant under stress). At $N=12$, with the channel period varied around the pace of the
+}\DIFdelend \DIFaddbegin \DIFadd{comes from
+that band (not significant under stress). At $N=12$, with the channel period varied around the pace of the
 decisions, }\DIFaddend \sysname{}-Adapt \DIFdelbegin \DIFdel{remains }\DIFdelend \DIFaddbegin \DIFadd{stays }\DIFaddend significantly faster than Model-Aided RL at the
 knee budget\DIFaddbegin \DIFadd{, }\DIFaddend by 78--89~s, \DIFdelbegin \DIFdel{while the differences under stressare not statistically
 supported. These results do not show an advantage from adding learning to the

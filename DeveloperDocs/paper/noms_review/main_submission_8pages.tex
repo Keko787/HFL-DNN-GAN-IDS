@@ -2377,7 +2377,7 @@ stated otherwise.
 \caption{Source of \sysname{}'s performance gain. (a, b) At $N=6$
 and the knee budget: (a) mean flight time split into transit, transfer (dwell),
 and return, upload, and dock time; (b) time to the target accuracy for the same
-configurations. (c) Share of flights on each band chosen by \sysname{}-Plan with
+configurations, with \sysname{}-RL exploratory. (c) Share of flights on each band chosen by \sysname{}-Plan with
 6, 12, and 24 data sources at the knee and stress budgets, and with 12 data sources
 and three drones.}
 \label{fig:mission-breakdown}
@@ -2696,7 +2696,8 @@ other components' effects are smaller
 % stricter contact model of Section~\ref{sec:robustness}, with or without
 % retraining the policy for it}.\changenote{Added. Why: \sysname{}-RL was also flown, and retrained, under the stricter contact model; the conclusion is unchanged.}
 Learning does not improve the in-flight decisions
-(Figure~\ref{fig:learning-comparison}): \sysname{}-RL does not outperform
+(Figure~\ref{fig:mission-breakdown} and Table~\ref{tab:scheduler_comparison}):
+\sysname{}-RL does not outperform
 \sysname{}-Adapt, also under the stricter contact model below, with or without
 retraining. Its 169~s against 252~s for Model-Aided RL at the knee budget
 comes from the band, not from learning: \sysname{}-RL spends about 17~s in transit
@@ -3017,19 +3018,24 @@ most collected updates are still current.
 \subsection{Learning and Decisions During Flight}
 \label{app:learning}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{Figures/exp5/fig_exp5_learning.pdf}
-\caption{Effect of learning inside the \sysname{} plan.
-(a) Time to target for \sysname{}-Plan, \sysname{}-Adapt, \sysname{}-RL,
-and Model-Aided RL under the knee and stress budgets.
-% Fig. fig:learning-comparison caption (b): prior to revision on 11/29
-% (b) Mean flight time (``mission time'' in the plot) at the knee budget divided into transit,
-% communication, and return/upload/dock time.}
-(b) Mean flight time at the knee budget divided into transit,
-communication, and return/upload/dock time.}
-\label{fig:learning-comparison}
-\end{figure*}
+% Fig. fig:learning-comparison (fig_exp5_learning): prior to revision on 11/29 (removed;
+% its numbers are in Table tab:scheduler_comparison and Figure fig:mission-breakdown)
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\textwidth]{Figures/exp5/fig_exp5_learning.pdf}
+% \caption{Effect of learning inside the \sysname{} plan.
+% (a) Time to target for \sysname{}-Plan, \sysname{}-Adapt, \sysname{}-RL,
+% and Model-Aided RL under the knee and stress budgets.
+% % Fig. fig:learning-comparison caption (b): prior to revision on 11/29
+% % (b) Mean flight time (``mission time'' in the plot) at the knee budget divided into transit,
+% % communication, and return/upload/dock time.}
+% (b) Mean flight time at the knee budget divided into transit,
+% communication, and return/upload/dock time.\changenote{Changed. Why: the figure was
+% regenerated on 29 Nov to print ``flight time'', so the caption no longer explains
+% ``mission time''.}}
+% \label{fig:learning-comparison}
+% \end{figure*}
+
 
 \textbf{Training the learned policies.} \sysname{}-RL and
 Model-Aided RL use double DQNs in FerrySim with two hidden layers of 64 tanh units
@@ -3068,11 +3074,13 @@ seeds on the wide band.
 % supported. These results do not show an advantage from adding learning to the
 % \sysname{} plan. For the conditions we evaluate, the deterministic rule is
 % sufficient.
-Figure~\ref{fig:learning-comparison} compares the planned,
-deterministic, and learned \sysname{} variants with Model-Aided RL. \sysname{}-RL
-does not outperform \sysname{}-Adapt, and at $N=6$ \sysname{}-Plan performs
-similarly, so learning does not explain the main gain; \sysname{}-RL's lead over
-Model-Aided RL comes from the plan's band (not significant under stress). At $N=12$, with the channel period varied around the pace of the
+Figure~\ref{fig:mission-breakdown} and
+Table~\ref{tab:scheduler_comparison} compare the planned, deterministic, and learned
+\sysname{} variants with Model-Aided RL. \sysname{}-RL does not outperform
+\sysname{}-Adapt, and at $N=6$ \sysname{}-Plan performs similarly, so learning does
+not explain the main gain. \sysname{}-Adapt and \sysname{}-RL fly the narrow band in
+54\% and 56\% of flights, and \sysname{}-RL's lead over Model-Aided RL comes from
+that band (not significant under stress). At $N=12$, with the channel period varied around the pace of the
 decisions, \sysname{}-Adapt stays significantly faster than Model-Aided RL at the
 knee budget, by 78--89~s, but not under stress. For the conditions we evaluate, the
 deterministic rule is sufficient.

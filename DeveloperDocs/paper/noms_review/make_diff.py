@@ -142,6 +142,32 @@ def whole_table(old: str, new: str, label: str):
     return old, new
 
 
+# Figures removed since the base: (label, text in the current draft to place it before).
+DELETED_FIGURES = [("fig:learning-comparison", "\\changenote{Removed: the learning figure")]
+
+
+def deleted_figure(old: str, new: str, label: str, anchor: str):
+    """Show a figure that the current draft removed, whole and in grey, where it was.
+
+    Without it, latexdiff drops the figure and its label, and the deleted text that
+    cites it prints "??". Nothing changes if the label is still in the draft.
+    """
+    tag = "\\label{%s}" % label
+    if tag not in old or tag in new or anchor not in new:
+        return old, new
+    k = old.index(tag)
+    i = old.rindex("\\begin{figure", 0, k)
+    env = "figure*" if old.startswith("\\begin{figure*}", i) else "figure"
+    j = old.index("\\end{%s}" % env, k) + len("\\end{%s}" % env)
+    fig = old[i:j]
+    old = old[:i] + old[j:]
+    grey = (fig.replace("\\centering", "\\centering\n\\color{black!40}", 1)
+               .replace("\\caption{", "\\caption{Deleted figure: ", 1))
+    a = new.index(anchor)
+    new = new[:a] + "\\begin{DIFnomarkup}\n" + grey + "\n\\end{DIFnomarkup}\n" + new[a:]
+    return old, new
+
+
 def notes(s: str) -> set:
     found, i = set(), 0
     while True:
@@ -172,6 +198,8 @@ def main() -> None:
     old = clean(old, lambda t: True)
     new = clean(new, lambda t: norm(t) in old_notes)
     old, new = whole_table(old, new, "tab:arms")
+    for label, anchor in DELETED_FIGURES:
+        old, new = deleted_figure(old, new, label, anchor)
 
     with tempfile.TemporaryDirectory() as tmp:
         a, b, pre = Path(tmp, "old.tex"), Path(tmp, "new.tex"), Path(tmp, "pre.tex")
