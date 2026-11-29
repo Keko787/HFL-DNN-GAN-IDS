@@ -3,8 +3,8 @@
 % Edit main_with_Risk_price_dwell_step2.tex and rerun; edits here are lost.
 \documentclass[conference]{IEEEtran}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL /tmp/tmpw7f2xjt2/old.tex   Sun Nov 29 01:37:46 2026
-%DIF ADD /tmp/tmpw7f2xjt2/new.tex   Sun Nov 29 01:37:46 2026
+%DIF DEL /tmp/tmpppmee7pu/old.tex   Sun Nov 29 01:56:53 2026
+%DIF ADD /tmp/tmpppmee7pu/new.tex   Sun Nov 29 01:56:53 2026
 \IEEEoverridecommandlockouts
 
 \usepackage[utf8]{inputenc}
@@ -641,7 +641,7 @@ energy-aware \DIFdelbegin \DIFdel{multi-UAV trajectory learning is already well 
 therefore does not claim RF-aware trajectory
 planning itself as novel. Its distinction is that the RF choice changes the
 feasibility and duration of physically transporting FL updates, while
-participant urgency also affects which contact should be served.}\DIFdelend \DIFaddbegin \DIFadd{drone trajectory planning is therefore well studied, and \sysname{}
+participant urgency also affects which contact should be served. }\DIFdelend \DIFaddbegin \DIFadd{drone trajectory planning is therefore well studied, and \sysname{}
 does not claim it as new. What is new is applying it to ferrying FL updates:
 \sysname{} chooses the radio band as part of the route, because the band decides
 which data sources a drone can reach from each stop and how long each update takes
@@ -1264,38 +1264,56 @@ reported, not imposed as a limit.}
 \subsection{Compared Approaches}
 \label{sec:baselines}
 
-\DIFdelbegin \DIFdel{We compare \sysname{} with closely related approaches that share similar design goals, in terms of scheduling, freshness, UAV routing, }\DIFdelend \DIFaddbegin \DIFadd{None of the baselines was designed for drones that ferry FL
-updates, so we adapt each to this setting while keeping its own rule for choosing
-and ordering data sources. All fly the same drone at the same speed over the same
-layouts, channel conditions, budgets, }\DIFaddend and \DIFdelbegin \DIFdel{physical
+\DIFdelbegin \DIFdel{We compare \sysname{} with closely related approaches that share similar design goals, in terms of scheduling, freshness, UAV routing, and physical
 model transport. All methods summarized in Table~\ref{tab:arms} use identical device layouts, channel conditions, mission budgets, and paired random seeds. }%DIFDELCMD < 
 
 %DIFDELCMD < %%%
 \DIFdel{We evaluate three \sysname{} variants which separate planning from decisions during flight. \textbf{\sysname{}-Plan} follows the RF class and route selected before takeoff. \textbf{\sysname{}-Adapt} adds the
 deterministic decisions from Section~\ref{sec:inmission}.
 \textbf{\sysname{}-RL} ranks feasible RF-class
-}\DIFdelend \DIFaddbegin \DIFadd{paired random seeds. The seven baselines
-come from four lines of work (Table~\ref{tab:arms}): FL participant selection
-(Oort, FedCS), freshness-aware scheduling (MAX-AoI, Value-Aware FL), drone-based
-update collection (FedEx and the learned Model-Aided RL), }\DIFaddend and \DIFdelbegin \DIFdel{next-stop choices using a learned policy.
-}\DIFdelend \DIFaddbegin \DIFadd{a deadline-based
-reference scheduler of our own (Deadline-Heuristic), which admits a data source
-only if the drone can reach it before its deadline and within the budget. FedEx-Merge is FedEx with its original aggregation
-rule, and Live-FL, with no drone, shows what FL achieves over the degraded network
-alone.
-}\DIFaddend 
+and next-stop choices using a learned policy.
+}%DIFDELCMD < 
 
-\DIFdelbegin \DIFdel{\sysname{}-RL and Model-Aided RL use double DQNs in FerrySim with two hidden
+%DIFDELCMD < %%%
+\DIFdel{\sysname{}-RL and Model-Aided RL use double DQNs in FerrySim with two hidden
 layers of 64 tanh units, and one Q-value for each candidate action. Both use Huber loss, batch size 64, a 50,000-transition replay
-buffer, target updates every 500 steps, and at most 10,000 episodes with early
+buffer, target updates every 500 steps, and at most 10}\DIFdelend \DIFaddbegin \DIFadd{None of the baselines was designed for drones that ferry FL
+updates, so we adapt each to this setting while keeping its own rule for choosing
+and ordering data sources. All fly the same drone at the same speed over the same
+layouts, channel conditions, budgets}\DIFaddend , \DIFdelbegin \DIFdel{000 episodes with early
 stopping. \sysname{}-RL ranks each feasible $(b_t,s_{t+1})$ pair using 36 features
 that describe SNR, communication time, travel, deadline slack, update age, remaining time,
 and recent channel state. Its reward is collected merge weight minus 0.1 times
 time spent beyond \(T_{\mathrm{nom}}\), with a coverage penalty at the end of the mission. We use Adam with learning rate
-\(10^{-3}\), train ten seeds for six discount factors between and 0 to 0.99 at \(N=6\) and \(N=12\), and the median-validation seed from the best factor, 0.75. Training
+\(10^{-3}\), train ten seeds for six discount factors between and 0 to 0.99 at \(N=6\) }\DIFdelend and \DIFdelbegin \DIFdel{\(N=12\), and the median-validation seed from the best factor, 0.75. Training
 uses FerrySim's additive deadline update, while prototype evaluation uses the deadline rule from
 Section~\ref{sec:mission-planning}.
-}\DIFdelend \DIFaddbegin \begin{DIFnomarkup}
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Model-Aided RL ranks remaining stops using ten features adapted from
+Chen~\cite{chen2023model}. Its reward is the fraction of updates collected at
+the stop, with Adam at \(5\times10^{-4}\), discount 0.99,
+\(\epsilon=1\), and five training seeds on the wide RF class. Thus, the learned methods
+share the simulator, DQN structure, and training limit but retain their
+respective states, rewards, learning rates, and training seeds.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{paired random seeds. The seven baselines
+come from four lines of work (Table~\ref{tab:arms}): FL participant selection
+(Oort, FedCS), freshness-aware scheduling (}\DIFaddend MAX-AoI, \DIFdelbegin \DIFdel{Oort, }\DIFdelend \DIFaddbegin \DIFadd{Value-Aware FL), drone-based
+update collection (FedEx and the learned Model-Aided RL), }\DIFaddend and \DIFdelbegin \DIFdel{Value-Aware FL rank candidate
+contacts using their respective age or utility measures. FedCS uses a round deadline, while }\DIFdelend \DIFaddbegin \DIFadd{a deadline-based
+reference scheduler of our own (}\DIFaddend Deadline-Heuristic\DIFdelbegin \DIFdel{uses device
+deadlines and distance.
+}\DIFdelend \DIFaddbegin \DIFadd{), which admits a data source
+only if the drone can reach it before its deadline and within the budget. FedEx-Merge is FedEx with its original aggregation
+rule, and Live-FL, with no drone, shows what FL achieves over the degraded network
+alone.
+}
+
+\begin{DIFnomarkup}
 \begin{table}[t]
 \centering
 \color{black!40}
@@ -1352,15 +1370,8 @@ Chen~\cite{chen2023model}, without \sysname{}'s RF and route plan. \\
 \end{tabular}
 \end{table}
 \end{DIFnomarkup}
-\DIFaddend 
 
-\DIFdelbegin \DIFdel{Model-Aided RL ranks remaining stops using ten features adapted from
-Chen~\cite{chen2023model}. Its reward is the fraction of updates collected at
-the stop, with Adam at \(5\times10^{-4}\), discount 0.99,
-\(\epsilon=1\), and five training seeds on the wide RF class. Thus, the learned methods
-share the simulator, DQN structure, and training limit but retain their
-respective states, rewards, learning rates, and training seeds.
-}\DIFdelend \DIFaddbegin \begin{DIFnomarkup}
+\begin{DIFnomarkup}
 \begin{table}[t]
 \centering
 \color{blue}
@@ -1441,12 +1452,8 @@ route planning. \\
 \end{tabular}
 \end{table}
 \end{DIFnomarkup}
-\DIFaddend 
 
-\DIFdelbegin \DIFdel{MAX-AoI, Oort, and Value-Aware FL rank candidate
-contacts using their respective age or utility measures. FedCS uses a round deadline, while Deadline-Heuristic uses device
-deadlines and distance.
-}\DIFdelend FedEx follows a visit-all route and does not \DIFdelbegin \DIFdel{remove devices when the route exceeds the mission budget. With multiple mules, FedEx's CARP rule~\cite{bian2025indirect}uses annealed Gibbs sampling to minimize
+\DIFaddend FedEx follows a visit-all route and does not \DIFdelbegin \DIFdel{remove devices when the route exceeds the mission budget. With multiple mules, FedEx's CARP rule~\cite{bian2025indirect}uses annealed Gibbs sampling to minimize
 \(\sum_k R_kT_k^2\), where \(R_k\) is the number of devices assigned to mule
 \(k\) and \(T_k\) is its round-trip time, consisting of its 2-OPT tour and
 device transfer times. We compute this assignment once per trial from
@@ -1534,12 +1541,15 @@ stated otherwise.
 \begin{figure*}[h]
 \centering
 \includegraphics[width=\textwidth]{Figures/exp5/fig_exp5_mechanism.pdf}
-\caption{Source of \sysname{}'s performance gain \DIFaddbeginFL \DIFaddFL{at $N=6$}\DIFaddendFL . (a) Mean
-\DIFaddbeginFL \DIFaddFL{flight time (``}\DIFaddendFL mission time\DIFdelbeginFL \DIFdelFL{divided }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{'' in the plot) split }\DIFaddendFL into transit, \DIFdelbeginFL \DIFdelFL{communication }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{transfer (}\DIFaddendFL dwell\DIFaddbeginFL \DIFaddFL{)}\DIFaddendFL ,
-and return\DIFdelbeginFL \DIFdelFL{/}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{, }\DIFaddendFL upload\DIFdelbeginFL \DIFdelFL{/}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{, and }\DIFaddendFL dock time at \DIFdelbeginFL \DIFdelFL{(N=6) and }\DIFdelendFL the knee budget. (b) Time to the target
-accuracy for the same configurations. (c) \DIFdelbeginFL \DIFdelFL{RF classes selected }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Band chosen }\DIFaddendFL by \sysname{}-Plan as the
-\DIFdelbeginFL \DIFdelFL{device population }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{number of data sources }\DIFaddendFL and \DIFdelbeginFL \DIFdelFL{mission }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{the }\DIFaddendFL budget change.\DIFaddbeginFL \DIFaddFL{\changenote{Changed. Why: flight
-time, bands and data sources; ``(N=6)'' set as math.}}\DIFaddendFL }
+\caption{Source of \sysname{}'s performance gain. (a\DIFaddbeginFL \DIFaddFL{, b}\DIFaddendFL ) \DIFdelbeginFL \DIFdelFL{Mean }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{At $N=6$
+and the knee budget: (a) mean flight time (``}\DIFaddendFL mission time\DIFdelbeginFL \DIFdelFL{divided }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{'' in the plot) split
+}\DIFaddendFL into transit, \DIFdelbeginFL \DIFdelFL{communication }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{transfer (}\DIFaddendFL dwell\DIFaddbeginFL \DIFaddFL{)}\DIFaddendFL , and return\DIFdelbeginFL \DIFdelFL{/}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{, }\DIFaddendFL upload\DIFdelbeginFL \DIFdelFL{/}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{, and }\DIFaddendFL dock time\DIFdelbeginFL \DIFdelFL{at (N=6) and the knee budget. }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{; }\DIFaddendFL (b) \DIFdelbeginFL \DIFdelFL{Time }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{time }\DIFaddendFL to the
+target accuracy for the same configurations. (c) \DIFdelbeginFL \DIFdelFL{RF classes selected }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Share of flights on each band
+chosen }\DIFaddendFL by \sysname{}-Plan \DIFdelbeginFL \DIFdelFL{as }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{with 6, 12, and 24 data sources at }\DIFaddendFL the \DIFdelbeginFL \DIFdelFL{device population }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{knee }\DIFaddendFL and \DIFdelbeginFL \DIFdelFL{mission budget change}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{stress
+budgets, and with 12 data sources and three drones (``K=3'' in the
+plot)}\DIFaddendFL .\DIFaddbeginFL \DIFaddFL{\changenote{Changed. Why: flight time, bands and data sources; (a) and (b)
+share one setting but (c) covers several, so the caption no longer puts all three
+at $N=6$.}}\DIFaddendFL }
 \label{fig:mission-breakdown}
 \end{figure*}
 
@@ -1723,7 +1733,7 @@ baselines }\DIFaddend 229--248~s. Under the \DIFdelbegin \DIFdel{tighter stress 
 significantly slower\DIFdelbegin \DIFdel{than \sysname{}-Plan, while the others are not. Most
 baselines stay within budget by serving fewer devices, whereas FedEx keeps a
 higher yield but overruns }\DIFdelend \DIFaddbegin \DIFadd{; most baselines stay within the budget by serving fewer data
-sources, whereas FedEx overruns it in }\DIFaddend 84\% of \DIFdelbegin \DIFdel{missions. With three mules, most
+sources, whereas FedEx overruns it in }\DIFaddend 84\% of \DIFdelbegin \DIFdel{missions.With three mules, most
 approaches reach the target within }\DIFdelend \DIFaddbegin \DIFadd{flights. \sysname{}-Plan also keeps
 updates fresher than the freshness-aware baselines: its mean update age is 0.78
 flights, against 1.06 for MAX-AoI and 1.07 for Value-Aware FL, while FedEx is as
@@ -1742,17 +1752,19 @@ decisions help.}
 
 \subsection{Source of the Performance Gain}
 \label{sec:source-gain}
-\DIFdelbegin \DIFdel{Figure~\ref{fig:mission-breakdown} shows that the main gain comes from shorter missions. At the \(N=6\) knee budget, wide-band baselines }\DIFdelend \DIFaddbegin \DIFadd{The gain comes from shorter flights, because \sysname{} chooses
-the band (Figure~\ref{fig:mission-breakdown}). At the $N=6$ knee budget, the
-baselines on the wide band }\DIFaddend spend about 140~s traveling between \DIFdelbegin \DIFdel{contact locations}\DIFdelend \DIFaddbegin \DIFadd{stops}\DIFaddend , while
-\sysname{}-Plan \DIFdelbegin \DIFdel{selects the narrow class }\DIFdelend \DIFaddbegin \DIFadd{chooses the narrow band }\DIFaddend in 83\% of \DIFdelbegin \DIFdel{missions and reduces transit }\DIFdelend \DIFaddbegin \DIFadd{flights and cuts travel }\DIFaddend to
+\DIFdelbegin \DIFdel{Figure~\ref{fig:mission-breakdown} shows that the main gain comes from shorter missions. At the \(N=6\) knee budget
+, wide-band baselines }\DIFdelend \DIFaddbegin \DIFadd{The gain comes from shorter flights, because \sysname{} chooses
+the band. At the $N=6$ knee budget
+(Figure~\ref{fig:mission-breakdown}(a)), the baselines on the wide band }\DIFaddend spend
+about 140~s traveling between \DIFdelbegin \DIFdel{contact locations}\DIFdelend \DIFaddbegin \DIFadd{stops}\DIFaddend , while \sysname{}-Plan \DIFdelbegin \DIFdel{selects the narrow class }\DIFdelend \DIFaddbegin \DIFadd{chooses the narrow band
+}\DIFaddend in 83\% of \DIFdelbegin \DIFdel{missions and reduces transit }\DIFdelend \DIFaddbegin \DIFadd{flights (Figure~\ref{fig:mission-breakdown}(c)) and cuts travel }\DIFaddend to
 about 18~s. The \DIFdelbegin \DIFdel{additional communication time is smaller than the travel time saved, producing missions }\DIFdelend \DIFaddbegin \DIFadd{extra transfer time is smaller than the travel saved, so flights
 are }\DIFaddend 21--25\% shorter.
 
 \DIFdelbegin \DIFdel{Fixed-band experiments isolate RF choice from route planning.
 \sysname{}}\DIFdelend \DIFaddbegin \DIFadd{Fixing the band separates the band from the route and gives the
 baselines \sysname{}'s band. Fixed to the wide band, \sysname{}}\DIFaddend -Plan \DIFdelbegin \DIFdel{, restricted to the wide class }\DIFdelend reaches the
-target in 232~s, matching FedEx. On the medium and narrow \DIFdelbegin \DIFdel{classes}\DIFdelend \DIFaddbegin \DIFadd{bands}\DIFaddend , \sysname{}-Plan
+target in 232~s, matching FedEx \DIFdelbegin \DIFdel{. On the medium and narrow classes}\DIFdelend \DIFaddbegin \DIFadd{(Figure~\ref{fig:mission-breakdown}(b)). On the medium and narrow bands}\DIFaddend , \sysname{}-Plan
 \DIFdelbegin \DIFdel{requires }\DIFdelend \DIFaddbegin \DIFadd{takes }\DIFaddend 190 and 184~s, FedEx 190 and 184~s, and Deadline-Heuristic 192 and 184~s\DIFdelbegin \DIFdel{. On the narrow class, all three are identicalbecause one contact location serves every device. \sysname{}'s automatically selected plan }\DIFdelend \DIFaddbegin \DIFadd{;
 on the narrow band all three are identical, because one stop serves every data
 source. \sysname{}'s own choice of band }\DIFaddend reaches the target in 179~s, \DIFdelbegin \DIFdel{but this difference
@@ -1781,10 +1793,12 @@ grows or the budget tightens,
 shifts toward medium and wide classes as
 communication time becomes more important. There is therefore no single RF class that is best
 across all settings.}\DIFdelend \DIFaddbegin \DIFadd{As the number of data sources grows or the budget tightens,
-\sysname{}-Plan shifts toward wider bands, so no single band is best
+\sysname{}-Plan shifts toward wider bands
+(Figure~\ref{fig:mission-breakdown}(c)), so no single band is best
 everywhere.\changenote{Rewritten.
 Why: bands, stops and flights; says plainly that with the band fixed the
-baselines match \sysname{}, which is what makes the comparison fair.}
+baselines match \sysname{}, which is what makes the comparison fair; each panel of
+Figure~\ref{fig:mission-breakdown} is cited where it is used.}
 }\DIFaddend 
 
 \subsection{Scalability}

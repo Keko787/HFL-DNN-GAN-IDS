@@ -2227,12 +2227,17 @@ stated otherwise.}
 \includegraphics[width=\textwidth]{Figures/exp5/fig_exp5_mechanism.pdf}
 % Fig. 1 (fig:mission-breakdown) caption: prior to revision on 11/28 (step 2)
 % \caption{Source of \sysname{}'s performance gain. (a) Mean mission time divided into transit, communication dwell, and return/upload/dock time at (N=6) and the knee budget. (b) Time to the target accuracy for the same configurations. (c) RF classes selected by \sysname{}-Plan as the device population and mission budget change.}
-\caption{\textcolor{blue}{Source of \sysname{}'s performance gain at $N=6$. (a) Mean
-flight time (``mission time'' in the plot) split into transit, transfer (dwell),
-and return, upload, and dock time at the knee budget. (b) Time to the target
-accuracy for the same configurations. (c) Band chosen by \sysname{}-Plan as the
-number of data sources and the budget change.}\changenote{Changed. Why: flight
-time, bands and data sources; ``(N=6)'' set as math.}}
+% Fig. 1 caption revised 29 Nov 2026: (a) and (b) are one setting, (c) spans several,
+% so the caption says which settings each panel covers.
+\caption{\textcolor{blue}{Source of \sysname{}'s performance gain. (a, b) At $N=6$
+and the knee budget: (a) mean flight time (``mission time'' in the plot) split
+into transit, transfer (dwell), and return, upload, and dock time; (b) time to the
+target accuracy for the same configurations. (c) Share of flights on each band
+chosen by \sysname{}-Plan with 6, 12, and 24 data sources at the knee and stress
+budgets, and with 12 data sources and three drones (``K=3'' in the
+plot).}\changenote{Changed. Why: flight time, bands and data sources; (a) and (b)
+share one setting but (c) covers several, so the caption no longer puts all three
+at $N=6$.}}
 \label{fig:mission-breakdown}
 \end{figure*}
 
@@ -2410,15 +2415,16 @@ decisions help.}
 % communication time becomes more important. There is therefore no single RF class that is best
 % across all settings.
 \textcolor{blue}{The gain comes from shorter flights, because \sysname{} chooses
-the band (Figure~\ref{fig:mission-breakdown}). At the $N=6$ knee budget, the
-baselines on the wide band spend about 140~s traveling between stops, while
-\sysname{}-Plan chooses the narrow band in 83\% of flights and cuts travel to
+the band. At the $N=6$ knee budget
+(Figure~\ref{fig:mission-breakdown}(a)), the baselines on the wide band spend
+about 140~s traveling between stops, while \sysname{}-Plan chooses the narrow band
+in 83\% of flights (Figure~\ref{fig:mission-breakdown}(c)) and cuts travel to
 about 18~s. The extra transfer time is smaller than the travel saved, so flights
 are 21--25\% shorter.}
 
 \textcolor{blue}{Fixing the band separates the band from the route and gives the
 baselines \sysname{}'s band. Fixed to the wide band, \sysname{}-Plan reaches the
-target in 232~s, matching FedEx. On the medium and narrow bands, \sysname{}-Plan
+target in 232~s, matching FedEx (Figure~\ref{fig:mission-breakdown}(b)). On the medium and narrow bands, \sysname{}-Plan
 takes 190 and 184~s, FedEx 190 and 184~s, and Deadline-Heuristic 192 and 184~s;
 on the narrow band all three are identical, because one stop serves every data
 source. \sysname{}'s own choice of band reaches the target in 179~s, not
@@ -2431,10 +2437,12 @@ fixed.}
 budget: on the same narrow band, FedEx overruns the budget in 52\% of flights
 against 28\% for \sysname{}-Plan, and Deadline-Heuristic reaches the target in only
 19 of 40 trials. As the number of data sources grows or the budget tightens,
-\sysname{}-Plan shifts toward wider bands, so no single band is best
+\sysname{}-Plan shifts toward wider bands
+(Figure~\ref{fig:mission-breakdown}(c)), so no single band is best
 everywhere.}\changenote{Rewritten.
 Why: bands, stops and flights; says plainly that with the band fixed the
-baselines match \sysname{}, which is what makes the comparison fair.}
+baselines match \sysname{}, which is what makes the comparison fair; each panel of
+Figure~\ref{fig:mission-breakdown} is cited where it is used.}
 
 \subsection{Scalability}
 \label{sec:scalability}
