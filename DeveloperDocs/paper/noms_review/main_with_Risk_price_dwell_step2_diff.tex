@@ -3,8 +3,8 @@
 % Edit main_with_Risk_price_dwell_step2.tex and rerun; edits here are lost.
 \documentclass[conference]{IEEEtran}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL /tmp/tmppjr7q62p/old.tex   Sat Nov 28 05:00:33 2026
-%DIF ADD /tmp/tmppjr7q62p/new.tex   Sat Nov 28 05:00:33 2026
+%DIF DEL /tmp/tmpdiutkjp_/old.tex   Sun Nov 29 01:31:16 2026
+%DIF ADD /tmp/tmpdiutkjp_/new.tex   Sun Nov 29 01:31:16 2026
 \IEEEoverridecommandlockouts
 
 \usepackage[utf8]{inputenc}
@@ -330,15 +330,16 @@ and report where its advantage comes from and where it shrinks}\DIFaddend .
 
 \end{itemize}
 
-The remainder of the paper is organized as follows.
-Section~\ref{sec:related_works} reviews related work,
-Section~\ref{sec:method} presents \sysname{}'s design,
-Section~\ref{sec:evaluation} \DIFdelbegin \DIFdel{the experimental setup and design,
-Section~\ref{sec:results} }\DIFdelend \DIFaddbegin \DIFadd{describes how we evaluate it,
-Section~\ref{sec:results} reports }\DIFaddend the results, and
-Section~\ref{sec:conclusion} concludes.
 
-\definecolor{goodgreen}{RGB}{178,210,150}
+\DIFdelbegin \DIFdel{The remainder of the paper is organized as follows.  Section~\ref{sec:related_works} reviews related work,
+Section~\ref{sec:method} presents \sysname{}'s design,
+Section~\ref{sec:evaluation} the experimental setup and design,
+Section~\ref{sec:results} the results, and Section~\ref{sec:conclusion}
+concludes.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \definecolor{goodgreen}{RGB}{178,210,150}
 \definecolor{ferrygreen}{RGB}{105,160,90}
 \definecolor{badred}{RGB}{230,170,160}
 \definecolor{nayellow}{RGB}{240,210,120}
@@ -612,8 +613,7 @@ transporters' travel time, but plans its tours in advance under fixed
 communication conditions, without adapting to the channel, to each data source's
 deadline, or to contact opportunities during the flight. \sysname{} plans the radio
 band, the stops, and the data sources' urgency together, and revises them in
-flight. FedEx and FedEx-Merge are our drone-based collection baselines
-(Section~\ref{sec:baselines}).\changenote{Rewritten. Why: drones, with prior
+flight. FedEx and FedEx-Merge are our drone-based collection baselines.\changenote{Rewritten. Why: drones, with prior
 work's ``UAVs'' noted once; names the baselines this line of work supplies.}
 }\DIFaddend 
 
@@ -641,7 +641,7 @@ energy-aware \DIFdelbegin \DIFdel{multi-UAV trajectory learning is already well 
 therefore does not claim RF-aware trajectory
 planning itself as novel. Its distinction is that the RF choice changes the
 feasibility and duration of physically transporting FL updates, while
-participant urgency also affects which contact should be served. }\DIFdelend \DIFaddbegin \DIFadd{drone trajectory planning is therefore well studied, and \sysname{}
+participant urgency also affects which contact should be served.}\DIFdelend \DIFaddbegin \DIFadd{drone trajectory planning is therefore well studied, and \sysname{}
 does not claim it as new. What is new is applying it to ferrying FL updates:
 \sysname{} chooses the radio band as part of the route, because the band decides
 which data sources a drone can reach from each stop and how long each update takes
@@ -747,15 +747,13 @@ Why: drones, data sources, flights and the time limit.}
 
 
 \sysname{} plans how \DIFdelbegin \DIFdel{UAV data mules collect and carry FL model updates
-when devices cannot directly reach the edge server . We describe the mission workflow, RF-aware planning, in-mission adaptation, and model aggregation. }\DIFdelend \DIFaddbegin \DIFadd{drones collect and carry FL model updates
+when devices cannot directly reach the edge server . We describe the mission workflow, RF-aware planning, in-mission adaptation, and model aggregation.}\DIFdelend \DIFaddbegin \DIFadd{drones collect and carry FL model updates
 when data sources cannot reach the server directly. Its decisions rest on a radio
 model, not on learning: a range model for each band~\eqref{eq:contact-range}, a
 transfer-time model~\eqref{eq:dwell}, and an outage estimate~\eqref{eq:outage}
 feed one feasibility check. Before the flight, a search over bands and stop orders
-uses that check and a plan score~\eqref{eq:mission-score}
-(Section~\ref{sec:mission-planning}); after each stop, a deterministic rule
-applies the same check to the measured channel
-(Section~\ref{sec:inmission}).\changenote{Rewritten. Why: states the basis of every decision first (a
+uses that check and a plan score~\eqref{eq:mission-score}; after each stop, a
+deterministic rule applies the same check to the measured channel.\changenote{Rewritten. Why: states the basis of every decision first (a
 radio model and one feasibility check, not learning).}
 }\DIFaddend 
 
@@ -769,13 +767,13 @@ server maintains the global model and each device's location and participation
 state. Each device trains on its local data between mule visits and stores
 its update until the next contact. When multiple mules are used, we divide the devices into
 separate service
-regions around a shared dock . We sort the devices by their angle from the dock,
+regions around a shared dock. We sort the devices by their angle from the dock,
 starting after the widest empty arc, and divide them into contiguous sectors differing by at most one device. and
 plan independently, while the server combines their returned }\DIFdelend \DIFaddbegin \DIFadd{drones acting as data mules. The
 server keeps the global model and each data source's location and participation
 state. Each data source trains on its local data between drone visits and stores
 its update until the next visit. With several drones, we split the data sources into
-contiguous sectors around a shared dock (Appendix~\ref{app:implementation}); each
+contiguous sectors around a shared dock; each
 drone plans its sector independently, and the server combines their }\DIFaddend updates.
 
 Each \DIFdelbegin \DIFdel{mule completes a two-pass mission In \textsc{Pass~1}, it visits selected contact
@@ -797,7 +795,7 @@ $T_{\mathrm{lim}}$, which we also call the \emph{budget}; it stands in for the
 drone's battery endurance. It covers
 travel, transfers, the return to the dock, and the upload, all on the flight clock
 that also enforces deadlines and route feasibility. We estimate propulsion energy
-and report it, but do not impose it as a limit (Section~\ref{sec:environment}).
+and report it, but do not impose it as a limit.
 The drone chooses among \emph{bands}, by which we mean channel bandwidths on one
 carrier (20}\DIFaddend , \DIFdelbegin \DIFdel{and upload time. These activities
 share the same mission clock
@@ -871,8 +869,7 @@ a timeout after the device responds, }\DIFdelend \DIFaddbegin \DIFadd{time since
 unreachable, or
 not served.
 We initialize }\DIFdelend $\Phi_j$ \DIFdelbegin \DIFdel{with
-$\Phi_0=60\sigma$ and
-bound the windowby
+$\Phi_0=60\sigma$ and bound the windowby
 $\Phi_{\min}=5\sigma$ and $\Phi_{\max}=300\sigma$, where
 $\sigma=T_{\mathrm{nom}}/10$, and }\DIFdelend \DIFaddbegin \DIFadd{is its service window.
 The window shrinks after a successful visit and grows after a partial, failed, or
@@ -880,11 +877,12 @@ skipped one, within fixed bounds: after each visit,
 $\Phi_j\leftarrow\min\{\Phi_{\max},\max\{\Phi_{\min},\beta\Phi_j\}\}$.
 }
 
-\DIFadd{Appendix~\ref{app:implementation} gives the factors $\beta$ and
-the window's bounds, which scale with }\DIFaddend $T_{\mathrm{nom}}$\DIFdelbegin \DIFdel{is }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend the median nominal
-two-pass \DIFdelbegin \DIFdel{mission using the wide RF class. Service priority
+\DIFadd{The factors $\beta$ and the window's bounds, given in the
+appendix, scale with }\DIFaddend $T_{\mathrm{nom}}$\DIFdelbegin \DIFdel{is }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend the median nominal two-pass \DIFdelbegin \DIFdel{mission using the
+wide RF class. Service priority
 is tracked using
-}\DIFdelend \DIFaddbegin \DIFadd{flight on the wide band. Separately, a priority
+}\DIFdelend \DIFaddbegin \DIFadd{flight on the
+wide band. Separately, a priority
 weight }\DIFaddend $w_j=\max(a_j,1)(1+\mu_j)$ \DIFaddbegin \DIFadd{grows when a data source has waited longer or
 has been missed repeatedly}\DIFaddend , where $a_j$ is the number of \DIFdelbegin \DIFdel{mule missions since device }\DIFdelend \DIFaddbegin \DIFadd{flights since }\DIFaddend $j$ last
 contributed an update and $\mu_j$ is its \DIFdelbegin \DIFdel{consecutive miss count . Priority therefore increases when a device has waited longer or has been
@@ -980,12 +978,13 @@ Q\!\left(
 
 where $Q$ is the Gaussian tail function and
 $\gamma_{\min}=-6.7$~dB is the decoding threshold. The parameters
-$\sigma_s$, $\sigma_I$, and $A$ are defined in
-Section~\ref{sec:environment}, under the default setting,
+$\sigma_s$, $\sigma_I$, and $A$ are \DIFdelbegin \DIFdel{defined in
+Section~\ref{sec:environment}, }\DIFdelend \DIFaddbegin \DIFadd{those of the channel
+model~\eqref{eq:channel-model}; }\DIFaddend under the default setting,
 $\sigma_{\mathrm{eff}}\approx5.5$~dB. In our evaluation they take
 the simulated channel's values; in the two settings where the planner instead
 estimates them from the \DIFdelbegin \DIFdel{UAV}\DIFdelend \DIFaddbegin \DIFadd{drone}\DIFaddend 's own readings, mean times to target change by less
-than 1~s (Appendix~\ref{app:robustness}).
+than 1~s\DIFdelbegin \DIFdel{(Appendix~\ref{app:robustness})}\DIFdelend .
 
 \DIFdelbegin \DIFdel{We set $c_1=1$, $c_2=c_3=N_{\mathrm{demand}}$, where
 $N_{\mathrm{demand}}$ is the number of devices requesting service, and
@@ -1001,8 +1000,7 @@ improves the route with }\DIFaddend 2-OPT \DIFdelbegin \DIFdel{, which improves 
 replacing pairs of edges when the change shortens the tour, followed by
 first-improvement moves. The search limits to 50 passes or 2,000
 candidate evaluations per RF class. The selected plan determines the RF
-class and initial contact order before takeoff.}\DIFdelend \DIFaddbegin \DIFadd{for larger problems
-(Appendix~\ref{app:implementation}). The selected plan fixes the band and the
+class and initial contact order before takeoff.}\DIFdelend \DIFaddbegin \DIFadd{for larger problems. The selected plan fixes the band and the
 initial stop order before takeoff.\changenote{Rewritten. Why: band, data source, drone and flight;
 transfer time, deadline and priority explained in plain words before their
 formulas; energy defined as a cost, not a limit; the 2-OPT description
@@ -1022,10 +1020,11 @@ RF class that can still reach the assigned
 devices. After the contact, the observed communication time advances }\DIFdelend \DIFaddbegin \DIFadd{$s_k$ of
 the collection pass, it rechecks the rest of the flight from the drone's position,
 the elapsed time, and the measured SNR. At the stop, }\DIFaddend the \DIFdelbegin \DIFdel{mission clock, and \sysname{} reapplies the feasibility test from
-Section~\ref{sec:mission-planning} to the remaining route}\DIFdelend \DIFaddbegin \DIFadd{drone uses the fastest
+Section~\ref{sec:mission-planning} to
+the remaining route}\DIFdelend \DIFaddbegin \DIFadd{drone uses the fastest
 band that still reaches the stop's data sources. The measured transfer time then
-advances the flight clock, and \sysname{} reapplies the feasibility check of
-Section~\ref{sec:mission-planning} to the remaining stops}\DIFaddend .
+advances the flight clock, and \sysname{} reapplies the feasibility check to
+the remaining stops}\DIFaddend .
 
 \sysname{} also \DIFdelbegin \DIFdel{checks whether another remaining stop can be visited next. It
 moves the nearest stop forward without making the rest of the mission infeasible. If no such change improves the route, the
@@ -1128,9 +1127,9 @@ Each trial uses 20,000 training flows\DIFaddbegin \DIFadd{, divided across the p
 sources, }\DIFaddend and a separate test set of 6,000 flows\DIFdelbegin \DIFdel{, with
 training data divided across the participating devices. Each device
 performs one
-local epoch after receiving a new global model. Experiments use IID partitions by default, while }\DIFdelend \DIFaddbegin \DIFadd{. Each data source performs one
+local epoch after receiving a new global model. Experiments use IID partitions by default, while Section~\ref{sec:robustness} evaluates }\DIFdelend \DIFaddbegin \DIFadd{. Each data source performs one
 local epoch after receiving a new global model. Partitions are IID by default;
-}\DIFaddend Section~\ref{sec:robustness} evaluates non-IID data.
+we also evaluate }\DIFaddend non-IID data.
 
 The local model is a multilayer perceptron with hidden layers of
 64, 32, 16, 8, and 4 units, trained with binary cross-entropy and \DIFdelbegin \DIFdel{Adam optimizer. The trained model is
@@ -1138,9 +1137,9 @@ approximately }\DIFdelend \DIFaddbegin \DIFadd{the Adam
 optimizer. The trained model is about }\DIFaddend 18.8~KB\DIFdelbegin \DIFdel{. We }\DIFdelend \DIFaddbegin \DIFadd{; the main experiments }\DIFaddend use a 1~MB
 transfer size \DIFdelbegin \DIFdel{in the main experiments }\DIFdelend to represent a larger FL model. At 18.8~KB, transfers within 60~m
 take less than 0.2~s on \DIFdelbegin \DIFdel{all RF classes; }\DIFdelend \DIFaddbegin \DIFadd{every band, while }\DIFaddend at 1~MB they take about 1--8~s, \DIFdelbegin \DIFdel{making both
-communication range and transfer rate relevant}\DIFdelend \DIFaddbegin \DIFadd{so both
-range and transfer rate matter}\DIFaddend . Section~\ref{sec:robustness} also evaluates
-18.8~KB and 2, 5, and 10~MB payloads. \DIFaddbegin \DIFadd{The prototype runs the server, each drone,
+communication range and transfer rate relevant. Section~\ref{sec:robustness} also evaluates }\DIFdelend \DIFaddbegin \DIFadd{so both
+range and transfer rate matter. We also evaluate }\DIFaddend 18.8~KB and 2, 5, and 10~MB
+payloads. \DIFaddbegin \DIFadd{The prototype runs the server, each drone,
 and each data source as separate Python processes that communicate over TCP;
 drone movement, the channel, flight time, and propulsion energy are simulated
 across repeated trials.
@@ -1158,9 +1157,10 @@ $\Phi_j\leftarrow\Phi_j+10\sigma$ after a miss with no upper limit, applies $s(a
 merge cutoff, and scales the field with half-width $100\sqrt{N/6}$~m. The corresponding
 half-widths are 200, 283, and 400~m for $N=24$, 48, and 96, with knee budgets
 of 350, 850, and 1}\DIFdelend \DIFaddbegin \DIFadd{which runs the same planning and flight logic without model training or
-communication processes}\DIFaddend , \DIFdelbegin \DIFdel{660~s. The $N=6$ }\DIFdelend \DIFaddbegin \DIFadd{so it reports the data sources served }\DIFaddend and \DIFdelbegin \DIFdel{$N=12$ settings retain the prototypefield. FerrySim results are identified separately.}\DIFdelend \DIFaddbegin \DIFadd{flight
-outcomes rather than accuracy. Appendix~\ref{app:implementation} lists its other
-differences from the prototype; FerrySim results are identified separately.\changenote{Rewritten.
+communication processes}\DIFaddend , \DIFdelbegin \DIFdel{660~s. The $N=6$ }\DIFdelend \DIFaddbegin \DIFadd{so it reports the data sources served }\DIFaddend and \DIFdelbegin \DIFdel{$N=12$ settings retain the prototype
+field. FerrySim results are identified separately.}\DIFdelend \DIFaddbegin \DIFadd{flight
+outcomes rather than accuracy. Its other differences from the prototype are listed
+in the appendix; FerrySim results are identified separately.\changenote{Rewritten.
 Why: the dataset and task first, then the model and the prototype; the repeated
 FerrySim sentences removed.}
 }\DIFaddend 
@@ -1186,15 +1186,15 @@ that \DIFdelbegin \DIFdel{communication
 range affects route planning within the \(200\times200\)~m field, it is not a testbed
 measurement. Wider classes provide higher transfer rates over shorter
 distances, while narrower classes provide greater range. Because the 232~m narrow-class range can cover the main field from one location,
-we also reduce its rangeto 180 and 120~m, vary how many devices lie beyond
-the 60~m
-wide-band range, and evaluate \(400\times400\) and \(600\times600\)~m fields
+we also reduce its rangeto 180 and 120~m, vary how many devices lie beyond the 60~m
+wide-band range, and
+evaluate \(400\times400\) and \(600\times600\)~m fields
 where the narrow class cannot cover the fieldfrom the dock. These experiments
 use 1~MB and 10~MB payloads where applicable. Their results are reported in
 Section~\ref{sec:robustness}}\DIFdelend \DIFaddbegin \DIFadd{range affects route planning within the field; it is not a testbed
 measurement. Because the narrow band can cover the main field from one place,
-Section~\ref{sec:robustness} also shortens its range, moves data sources beyond
-the wide band's range, and enlarges the field}\DIFaddend .
+we also shorten its range, move data sources beyond the wide band's range, and
+enlarge the field}\DIFaddend .
 
 During each \DIFdelbegin \DIFdel{mission, we vary channel conditions to reflect variations during flight . Thus, the realized SNR for device 
  \(j\)  and RF class 
@@ -1222,14 +1222,16 @@ time varying }\DIFdelend \DIFaddbegin \DIFadd{$\bar{\gamma}_{b}(d_j)$ is the mea
 $X_j(t)$ is correlated shadowing, and the remaining terms model time-varying
 }\DIFaddend interference. In the default setting, we use 4~dB shadowing, \DIFdelbegin \DIFdel{\(A=5\)~dB,
 \(\sigma_I=1.5\)~dB, and \(P_c=60\)~s. The planner uses the mean SNR, while decisions during flight use the observed SNR. We vary interference, path loss, and shadowing in
-the robustness experiments (Section~\ref{sec:robustness}).
+the robustness experiments(Section ~\ref{sec:robustness}).
 A device }\DIFdelend \DIFaddbegin \DIFadd{$A=5$~dB,
 $\sigma_I=1.5$~dB, and $P_c=60$~s. The planner uses the mean SNR, while in-flight
 decisions use the measured SNR. We vary interference, path loss, and shadowing in
-the robustness experiments (Section~\ref{sec:robustness}).
-A data source }\DIFaddend below $\gamma_{\min}$ when the \DIFdelbegin \DIFdel{UAV }\DIFdelend \DIFaddbegin \DIFadd{drone }\DIFaddend arrives is not
+the robustness experiments.
+A data source }\DIFaddend below $\gamma_{\min}$ when the \DIFdelbegin \DIFdel{UAV arrives is not
 contacted; otherwise its transfer completes at the rate set by the SNR at its
-start. Appendix~\ref{app:robustness} relaxes both simplifications.
+start. Appendix~\ref{app:robustness} relaxes bothsimplifications}\DIFdelend \DIFaddbegin \DIFadd{drone arrives is not
+contacted; otherwise its transfer completes at the rate set by the SNR at its
+start. A stricter contact model in the robustness experiments relaxes both}\DIFaddend .
 
 The \DIFdelbegin \DIFdel{UAV flies at a fixed altitude with a cruise speed of }\DIFdelend \DIFaddbegin \DIFadd{drone flies at a fixed altitude at }\DIFaddend 5~m/s. \DIFdelbegin \DIFdel{Mission time
 includes travel, communication time}\DIFdelend \DIFaddbegin \DIFadd{Flight time
@@ -1244,7 +1246,7 @@ impose no battery limit beyond the budget. For each population, the }\DIFaddend 
 \DIFdel{budget is the smallest \textsc{Pass~1} mission
 budget whose mean update
 yield }\DIFdelend \DIFaddbegin \DIFadd{budget}} \DIFadd{is the shortest budget for the collection pass at which the mean update
-yield (Section~\ref{sec:metrics}) }\DIFaddend reaches 95\% of the best pilot yield\DIFdelbegin \DIFdel{. The knee
+yield (updates merged per round) }\DIFaddend reaches 95\% of the best pilot yield\DIFdelbegin \DIFdel{. The knee
 budgets are }\DIFdelend \DIFaddbegin \DIFadd{: }\DIFaddend 150, 180,
 and 262~s for \DIFdelbegin \DIFdel{\(N=6,12,\) and \(24\) respectively, while the
 }\DIFdelend \DIFaddbegin \DIFadd{$N=6$, 12, and 24. The }\DIFaddend \emph{stress \DIFdelbegin %DIFDELCMD < \MBLOCKRIGHTBRACE %%%
@@ -1452,16 +1454,14 @@ route planning. \\
 \end{table}
 \end{DIFnomarkup}
 
-\DIFaddend FedEx follows a visit-all route and does not \DIFdelbegin \DIFdel{remove devices when the route exceeds the mission budget. With multiple mules, FedEx's CARP rule~\cite{bian2025indirect}
-uses annealed Gibbs sampling to minimize
+\DIFaddend FedEx follows a visit-all route and does not \DIFdelbegin \DIFdel{remove devices when the route exceeds the mission budget. With multiple mules, FedEx's CARP rule~\cite{bian2025indirect}uses annealed Gibbs sampling to minimize
 \(\sum_k R_kT_k^2\), where \(R_k\) is the number of devices assigned to mule
 \(k\) and \(T_k\) is its round-trip time, consisting of its 2-OPT tour and
 device transfer times. We compute this assignment once per trial from
 device positions, without FedEx's original energy
 constraint}\DIFdelend \DIFaddbegin \DIFadd{drop data sources
 when the route exceeds the budget; with several drones, it assigns data sources to
-drones with its CARP rule~\cite{bian2025indirect}
-(Appendix~\ref{app:implementation})}\DIFaddend .
+drones with its CARP rule~\cite{bian2025indirect}}\DIFaddend .
 
 \DIFdelbegin \DIFdel{In the comparison, the baseline schedulers use the wide RF class, \sysname{}-Plan and its variants search across the available RF
 classes. To
@@ -1472,15 +1472,15 @@ separate the band from the route, we also fly }\DIFaddend \sysname{}-Plan, FedEx
 Deadline-Heuristic with \DIFdelbegin \DIFdel{fixed narrow and mediumRF
 classes}\DIFdelend \DIFaddbegin \DIFadd{the band fixed to narrow or medium}\DIFaddend , and \sysname{}-Plan
 \DIFdelbegin \DIFdel{with the wideclass. Section~\ref{sec:source-gain}
-reports these comparisons.}\DIFdelend \DIFaddbegin \DIFadd{fixed to wide. These runs give the baselines \sysname{}'s band;
-Section~\ref{sec:source-gain} reports them.\changenote{Rewritten. Why: says why
+reports these comparisons.}\DIFdelend \DIFaddbegin \DIFadd{fixed to wide. These runs give the baselines \sysname{}'s band.\changenote{Rewritten. Why: says why
 the comparison is fair, and why the baselines fly the wide band.}
 }
 
 \DIFadd{\sysname{}-RL and Model-Aided RL are double DQNs trained in FerrySim with
 the same network, simulator, and training limit, but each keeps its own state,
-reward, learning rate, and training seeds (Appendix~\ref{app:learning}).\changenote{Shortened.
-Why: the learned policies' training details move to Appendix~\ref{app:learning} for space.}
+reward, learning rate, and training seeds; the appendix gives the
+details.\changenote{Shortened. Why: the learned policies' training details move
+to the appendix for space.}
 }\DIFaddend 
 
 \subsection{Metrics and Statistical Analysis}
@@ -1555,17 +1555,14 @@ time, bands and data sources; ``(N=6)'' set as math.}}\DIFaddendFL }
 \label{sec:results}
 
 \DIFdelbegin \DIFdel{We compare \sysname{} with existing schedulers, identify the source of its
-gains, study scalability and evaluate the contribution of its individual components. effects. We then evaluate learning, channel variation, data heterogeneity, payload size, field geometry, and
-compute delay. Detailed supporting experiments are reported in Appendix~\ref{app:evaluation}.}%DIFDELCMD < 
+gains, study scalability and evaluate the contribution of its individual components. effects. We then evaluate learning, channel variation, data heterogeneity, payload size, field geometry, and compute delay. Detailed supporting experiments are reported in Appendix~\ref{app:evaluation}.}%DIFDELCMD < 
 
 %DIFDELCMD < %%%
 \DIFdel{detailed supporting experiments are reported in Appendix~\ref{app:evaluation}
-}\DIFdelend \DIFaddbegin \DIFadd{Each subsection answers one question: whether \sysname{} makes
-FL faster and more accurate (\ref{sec:comparison}), where the gain comes from
-(\ref{sec:source-gain}), how it scales (\ref{sec:scalability}), which parts matter
-(\ref{sec:components}), whether learning helps in flight (\ref{sec:learning}), and
-how \sysname{} responds when the channel differs from the plan
-(\ref{sec:robustness}). The appendix gives details.\changenote{Rewritten. Why: says
+}\DIFdelend \DIFaddbegin \DIFadd{Each subsection answers one question, in order: whether
+\sysname{} makes FL faster and more accurate, where the gain comes from, how it
+scales, which parts matter, whether learning helps in flight, and how \sysname{}
+responds when the channel differs from the plan. The appendix gives details.\changenote{Rewritten. Why: says
 what question each experiment answers; a stray word and a repeated sentence
 removed.}
 }\DIFaddend 
@@ -1724,8 +1721,8 @@ drone }\DIFaddend and the knee budget, \sysname{}-Plan reaches the target \DIFde
 }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend 23--32\% \DIFdelbegin \DIFdel{. FedEx-Merge takes 296~s and reaches the target in 92\% of trials}\DIFdelend \DIFaddbegin \DIFadd{sooner}\DIFaddend . \sysname{}-Adapt and \sysname{}-RL reach
 \DIFdelbegin \DIFdel{the target }\DIFdelend \DIFaddbegin \DIFadd{it }\DIFaddend in 168 and 169~s, \DIFdelbegin \DIFdel{respectively, }\DIFdelend but neither is significantly faster than \sysname{}-Plan\DIFdelbegin \DIFdel{. Thus, additional decisions during flight provide little improvement over the initial
 plan in this setting}\DIFdelend \DIFaddbegin \DIFadd{, so
-in-flight decisions add little to the plan in this setting;
-Section~\ref{sec:robustness} shows where they help}\DIFaddend .
+in-flight decisions add little to the plan in this setting; they help more under
+a harsher channel and when each drone covers a smaller region}\DIFaddend .
 
 \DIFdelbegin \DIFdel{While increasing the budget to }\DIFdelend \DIFaddbegin \DIFadd{With a }\DIFaddend 300~s \DIFaddbegin \DIFadd{budget}\DIFaddend , \sysname{}-Plan \DIFdelbegin \DIFdel{remains at }\DIFdelend \DIFaddbegin \DIFadd{still takes }\DIFaddend 179~s \DIFdelbegin \DIFdel{while the
 baselines require
@@ -1735,7 +1732,12 @@ significantly slower\DIFdelbegin \DIFdel{than \sysname{}-Plan, while the others 
 baselines stay within budget by serving fewer devices, whereas FedEx keeps a
 higher yield but overruns }\DIFdelend \DIFaddbegin \DIFadd{; most baselines stay within the budget by serving fewer data
 sources, whereas FedEx overruns it in }\DIFaddend 84\% of \DIFdelbegin \DIFdel{missions. With three mules, most
-approaches reach the target within }\DIFdelend \DIFaddbegin \DIFadd{flights. With three drones, most
+approaches reach the target within }\DIFdelend \DIFaddbegin \DIFadd{flights. \sysname{}-Plan also keeps
+updates fresher than the freshness-aware baselines: its mean update age is 0.78
+flights, against 1.06 for MAX-AoI and 1.07 for Value-Aware FL, while FedEx is as
+fresh (0.72) only by overrunning.\changenote{Restored 29 Nov in a narrower form:
+the difference is significant against MAX-AoI and Value-Aware FL; FedEx's is not
+significant.} With three drones, most
 approaches reach the target in }\DIFaddend 53--64~s \DIFdelbegin \DIFdel{because each
 mule serves a smaller region. }\DIFdelend \DIFaddbegin \DIFadd{(}\DIFaddend FedEx-Merge \DIFdelbegin \DIFdel{remains slower at }\DIFdelend 111~s\DIFdelbegin \DIFdel{. The no-mule
 Live-FL reference does not reach the target and ends at 0.693 accuracy, compared with
@@ -1849,8 +1851,8 @@ figure; ``at $N=12$ the approaches are close'' made precise.}
 \DIFdelbegin \DIFdel{Coverage has the clearest effect on participant service. Detailed component results are
 reported in
 Appendix~\ref{app:components} and Table~\ref{tab:component-analysis}.
-At \(N=12\), removing it reduces }\DIFdelend \DIFaddbegin \DIFadd{Of \sysname{}'s parts, the band choice gives the largest gain
-(Section~\ref{sec:source-gain}), and the coverage term $U$, which favors data
+At \(N=12\), removing it reduces }\DIFdelend \DIFaddbegin \DIFadd{Of \sysname{}'s parts, the band choice gives the largest gain,
+and the coverage term $U$, which favors data
 sources that have waited or been missed, has the clearest effect on which are
 served: at $N=12$, removing it lowers }\DIFaddend the round-close rate from 98\% to 73\%\DIFdelbegin \DIFdel{, while under
 the stress budget mean update age rises from 0.78 to 1.10 missions.
@@ -1860,23 +1862,22 @@ increases time to target from 428 to 461~s. Backhaul selection also improves
 freshness when the backhaul changes over time. The
 age cap and dwell term have
 no measurable effect in these settings. Thus, RF-class selection provides
-the largest mission-level gain, while coverage, deadline handling,
-and
+the largest mission-level gain, while coverage, deadline handling, and
 decisions during flight improve participant service in specific settings.}\DIFdelend \DIFaddbegin \DIFadd{. The
-other components' effects are smaller (Appendix~\ref{app:components},
-Table~\ref{tab:component-analysis}).\changenote{Rewritten. Why: each component named in plain words.}
+other components' effects are smaller
+(Table~\ref{tab:component-analysis}).\changenote{Rewritten. Why: each component named in plain words.}
 }\DIFaddend 
 
 \subsection{Learning and Decisions During Flight}
 \label{sec:learning}
 
 \DIFdelbegin \DIFdel{Detailed learning and energy results are provided in
-Appendix~\ref{app:learning}and Figure~\ref{fig:learning-comparison}.
+Appendix~\ref{app:learning} and Figure~\ref{fig:learning-comparison}.
 }\DIFdelend \DIFaddbegin \DIFadd{Learning does not improve the in-flight decisions
-(Appendix~\ref{app:learning}): }\DIFaddend \sysname{}-RL does not outperform \sysname{}-Adapt,
-\DIFdelbegin \DIFdel{and at \(N=6\),
-\sysname{}-Plan also performs similarly. At the knee budget, \sysname{}-RL reaches the target in }\DIFdelend \DIFaddbegin \DIFadd{also under the stricter contact model of Section~\ref{sec:robustness}, with or
-without retraining. Its }\DIFaddend 169~s \DIFdelbegin \DIFdel{compared with }\DIFdelend \DIFaddbegin \DIFadd{against }\DIFaddend 252~s for Model-Aided RL \DIFdelbegin \DIFdel{, but this difference mainly reflects the RF-aware mission plan}\DIFdelend \DIFaddbegin \DIFadd{at the knee budget
+(Figure~\ref{fig:learning-comparison}): }\DIFaddend \sysname{}-RL does not outperform
+\sysname{}-Adapt, \DIFdelbegin \DIFdel{and at \(N=6\),
+\sysname{}-Plan also performs similarly. At the knee budget, \sysname{}-RL reaches the target in }\DIFdelend \DIFaddbegin \DIFadd{also under the stricter contact model below, with or without
+retraining. Its }\DIFaddend 169~s \DIFdelbegin \DIFdel{compared with }\DIFdelend \DIFaddbegin \DIFadd{against }\DIFaddend 252~s for Model-Aided RL \DIFdelbegin \DIFdel{, but this difference mainly reflects the RF-aware mission plan}\DIFdelend \DIFaddbegin \DIFadd{at the knee budget
 comes from the band, not from learning}\DIFaddend : \sysname{}-RL spends about 17~s in transit
 \DIFdelbegin \DIFdel{, while }\DIFdelend \DIFaddbegin \DIFadd{on \sysname{}'s plan, }\DIFaddend Model-Aided RL \DIFdelbegin \DIFdel{uses the wide
 class and spends }\DIFdelend about 142~s \DIFdelbegin \DIFdel{. At \(N=12\), \sysname{}-Adapt is significantly
@@ -1906,13 +1907,12 @@ transfer }\DIFaddend fails after 10~s below $\gamma_{\min}$, \DIFdelbegin \DIFde
 faster than \sysname{}-Plan in any of nine channel settings. \DIFdelbegin \DIFdel{Pinned }\DIFdelend \DIFaddbegin \DIFadd{Fixed }\DIFaddend to \sysname{}-Plan's narrow band, Deadline-Heuristic and FedEx
 match it, so that lead comes from the band\DIFdelbegin \DIFdel{, while }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend \sysname{}-Adapt\DIFaddbegin \DIFadd{, which chooses the
 band again at each stop, }\DIFaddend stays 19--26~s faster \DIFdelbegin \DIFdel{(Appendix~\ref{app:robustness}}\DIFdelend \DIFaddbegin \DIFadd{than them in these exploratory runs
-(Appendix~\ref{app:robustness}, Table~\ref{tab:robustness}}\DIFaddend ).
+(Tables~\ref{tab:robustness} and~\ref{tab:session}}\DIFaddend ).
 
 \DIFdelbegin \DIFdel{The range and field-size sensitivity experiments reach the same conclusion. Reducing the narrow-class range from 232~m }\DIFdelend \DIFaddbegin \DIFadd{\textbf{Where the advantage shrinks.} The advantage depends on how
 strongly range changes the flight. It shrinks with path-loss exponent $n=2.7$, in
 larger fields, with larger updates (at 10~MB \sysname{} uses the wide band and no
-baseline differs significantly from it), and with more drones
-(Section~\ref{sec:scalability}); a narrow-band range cut }\DIFaddend to 180 or 120~m \DIFdelbegin \DIFdel{preserves a
+baseline differs significantly from it), and with more drones; a narrow-band range cut }\DIFaddend to 180 or 120~m \DIFdelbegin \DIFdel{preserves a
 significant advantageover the tested baselines, while larger fields reduce the advantage over FedEx. Payload size also matters: as the update grows, }\DIFdelend \DIFaddbegin \DIFadd{keeps a
 significant advantage.
 }
@@ -1930,9 +1930,9 @@ but not \sysname{}'s time advantage}\DIFaddend . Under the stress budget, \sysna
 free fix: an exploratory variant that does so }\DIFdelend \DIFaddbegin \DIFadd{, because it plans with
 expected channel conditions; an exploratory variant that prices this uncertainty
 }\DIFaddend removes the overruns at 17~dB but reaches the target later under the stricter
-contact model (Appendix~\ref{app:robustness}). \DIFdelbegin \DIFdel{Modeling update readiness and channel uncertainty remains
+contact model\DIFdelbegin \DIFdel{(Appendix~\ref{app:robustness}). Modeling update readiness and channel uncertainty remains
 future work. Validation with measured UAV channels and battery limits is also
-neededbefore drawing conclusions about physical deployment.}\DIFdelend \DIFaddbegin \DIFadd{Validation with measured drone
+neededbefore drawing conclusions about physical deployment.}\DIFdelend \DIFaddbegin \DIFadd{. Validation with measured drone
 channels and battery limits is still needed.\changenote{Restructured. Why: four
 labeled parts, each answering one question; ``17~dB'' and the stricter contact
 model defined where they appear; drones and flights.}
@@ -1982,8 +1982,8 @@ this uncertainty removed budget overruns but delayed the target under a stricter
 contact model. Future work will add update readiness and channel variation to the
 plan and evaluate \sysname{} with measured drone links and battery limits in a
 physical testbed.\changenote{Rewritten. Why: mirrors the new abstract's claim,
-terms and numbers; the stress-budget result, kept in
-Section~\ref{sec:comparison}, is no longer repeated here.}
+terms and numbers; the stress-budget result, kept in the comparison with the
+baselines, is no longer repeated here.}
 }\DIFaddend 
 
 
@@ -2127,13 +2127,14 @@ $<0.001$ \\
 \vspace{2pt}
 \footnotesize
 Age of updates is measured in \DIFdelbeginFL \DIFdelFL{mule missions}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{flights}\DIFaddendFL . The backhaul comparison uses the
-time-varying backhaul setting; the remaining rows use the corresponding
-settings described in Section~\ref{sec:environment}.
+time-varying backhaul setting; the remaining rows use the \DIFdelbeginFL \DIFdelFL{corresponding
+settingsdescribed in Section~\ref{sec:environment}}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{main evaluation
+settings}\DIFaddendFL .
 \end{table*}
 
 Table~\ref{tab:component-analysis} shows that coverage has the
 clearest effect on \DIFdelbegin \DIFdel{participant service. At \(N=12\), removing it reduces }\DIFdelend \DIFaddbegin \DIFadd{which data sources are served: at $N=12$, removing it lowers }\DIFaddend the
-round-close rate from 98\% to 73\%\DIFdelbegin \DIFdel{. Under the stress budget , }\DIFdelend \DIFaddbegin \DIFadd{, and under the stress budget }\DIFaddend mean update age
+round-close rate from 98\% to 73\%\DIFdelbegin \DIFdel{. Under the stress budget , }\DIFdelend \DIFaddbegin \DIFadd{, and at $N=6$ under the stress budget }\DIFaddend mean update age
 rises from 0.78 to 1.10 \DIFdelbegin \DIFdel{missions. }\DIFdelend \DIFaddbegin \DIFadd{flights (}\DIFaddend MAX-AoI and Value-Aware FL reach 1.06 and 1.07\DIFdelbegin \DIFdel{missions,
 respectively. This shows that repeatedly missed devices need explicit priority
 when serving them also requires UAV travel.
@@ -2187,11 +2188,11 @@ $T_{\mathrm{nom}}$, with a coverage penalty at the end of the flight. We use Ada
 with learning rate $10^{-3}$, train ten seeds for each of six discount factors
 from 0 to 0.99 at $N=6$ and $N=12$, and keep the median-validation seed of the best
 factor, 0.75. Training uses FerrySim's additive deadline update, while prototype
-evaluation uses the deadline rule of Section~\ref{sec:mission-planning}.
+evaluation uses the prototype's multiplicative deadline rule.
 Model-Aided RL ranks the remaining stops using ten features adapted from
 Chen~\cite{chen2023model}. Its reward is the fraction of updates collected at the
 stop, with Adam at $5\times10^{-4}$, discount 0.99, $\epsilon=1$, and five training
-seeds on the wide band.\changenote{Moved from Section~\ref{sec:baselines} for space,
+seeds on the wide band.\changenote{Moved from the main text for space,
 with drone, flight and band wording; ``between and 0 to 0.99'' corrected.}
 }
 
@@ -2333,8 +2334,10 @@ perform similarly. FedEx reaches the target in 237~s compared with 257~s for
 \sysname{}-Plan, although the difference is not statistically supported. The
 benefit therefore depends on how strongly RF range changes the \DIFdelbegin \DIFdel{mission}\DIFdelend \DIFaddbegin \DIFadd{flight}\DIFaddend .
 
-\textbf{A stricter contact model.} The contact model of
-Section~\ref{sec:environment} has two simplifications: a \DIFdelbegin \DIFdel{device }\DIFdelend \DIFaddbegin \DIFadd{data source }\DIFaddend below
+\textbf{A stricter contact model.} The \DIFdelbegin \DIFdel{contact model of
+Section~\ref{sec:environment} has
+two simplifications: a device }\DIFdelend \DIFaddbegin \DIFadd{main contact model has
+two simplifications: a data source }\DIFaddend below
 $\gamma_{\min}$ when the \DIFdelbegin \DIFdel{UAV }\DIFdelend \DIFaddbegin \DIFadd{drone }\DIFaddend arrives is not contacted, and a transfer keeps the
 rate set at its start, so one that starts in an interference trough runs at the
 lowest rate until it ends. We repeated the main-setting channel experiments on
@@ -2506,7 +2509,7 @@ removes the overruns in the 17~dB test above, but at a cost in time to target
 under the stricter contact model, so how best to account for it remains open.
 Validation with measured UAV channels and battery limits remains
 necessary before drawing conclusions about physical deployment.
-}\DIFdelend \DIFaddbegin \DIFadd{\changenote{Removed: the closing limitation paragraph, which repeated Section~\ref{sec:robustness}'s limitations. Why: the 12-page limit.}
+}\DIFdelend \DIFaddbegin \DIFadd{\changenote{Removed: the closing limitation paragraph, which repeated the main text's limitations. Why: the 12-page limit.}
 }
 
 \subsection{\DIFadd{Implementation Details}}
@@ -2551,9 +2554,8 @@ rule~\cite{bian2025indirect} uses annealed Gibbs sampling to minimize
 $\sum_k R_kT_k^2$, where $R_k$ is the number of data sources assigned to drone $k$
 and $T_k$ is its round-trip time (its 2-OPT tour and transfer times). We compute
 this assignment once per trial from the data sources' positions, without FedEx's
-original energy constraint.\changenote{Added. Why: these details moved here from
-Sections~\ref{sec:mission-planning}, \ref{sec:prototype}, \ref{sec:baselines}
-and~\ref{sec:scalability} to fit the main text in 8 pages.}
+original energy constraint.\changenote{Added. Why: these details moved here from the main text to fit it in
+8 pages.}
 }\DIFaddend 
 
 \end{document}
