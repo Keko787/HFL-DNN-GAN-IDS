@@ -46,11 +46,12 @@ Step 3, in order:
 - **Review:** single-blind, so the PDF needs the author block, matching the submission system.
 - **AI use:** disclosed in a section titled "Use of AI Disclosure" before the references. It names the tool, the parts it was used for, and how. It counts toward the page limit.
 
-**Where the paper stands** (commit fa7970f, the 8-page set with the 249-word abstract, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with about 16 lines spare, and page 12 has about 17 lines spare. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is three files, kept in step; the older main\_with\_Risk\_price\_dwell\_step2 set stays as it was:
+**Where the paper stands** (commit eeff2fd, the 8-page set with the full-width Table III, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with 4 lines spare (checked by adding filler lines), and the references and appendix fill page 12 to within about a line. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is three files, kept in step; the older main\_with\_Risk\_price\_dwell\_step2 set stays as it was:
 
 - `main_review_8pages.tex`, the review copy, with changes in blue and reasons in orange. Edit this one.
 - `main_submission_8pages.tex`, the clean copy, built from it by `make_submission.py`.
 - `main_review_diff_8pages.tex`, the comparison with the 20 Nov draft, built from it by `make_diff.py`: new text in blue, deleted text in grey, reasons in red, and removed figures and tables shown whole in grey.
+- `ferry_noms_8pages_overleaf.zip` (sent 29 Nov, not kept in the repo): the three files, biblio.bib, a README, and the Figures/ folder laid out as the files expect, compiled from an empty folder with the same text as the PDFs. The diff copy also needs fig\_exp5\_learning.pdf and fig\_exp5\_scale\_bars.pdf, which it shows in grey; both are in the zip.
 
 **Done in step 3 so far (28–29 Nov):**
 
@@ -70,8 +71,11 @@ Step 3, in order:
 - Kept on purpose: the feasibility-check equations (3)–(5) stay in the main text, as they define the method; Ferry-RL is not added to Figure 4, as it was flown in only 2 of its 9 settings.
 - Narrow-band baselines shown (29 Nov). Figure 3 has rows for FedEx and Deadline-Heuristic flown on the narrow band, beside Ferry-Plan's; all three take 184 s to target, so the main text now shows that baselines given Ferry's band match it. Figure 5 gives the narrow-band baselines rows of their own, as they had been read as other baselines when drawn on the wide-band rows. V.B's Deadline-Heuristic medium-band time is corrected from 192 to 191 s (mean 191.49 s).
 - Final review (29 Nov): every text-level finding of two independent reviews is fixed; the open decisions are in the Final review section below.
+- Final-accuracy columns in Table III (29 Nov): at the knee budget every approach but FedEx-Merge ends at 83.6–83.9%, so Ferry's gain is speed; under the stress budget four baselines average 80.0–81.9% against 83.3%, but only FedEx-Merge's gap is significant. IV.D and V.A say so.
+- Energy and speed (29 Nov): V.B says Ferry's shorter flights use 15–20% less propulsion energy at the knee budget although hovering draws 17% more power; the limitations say a faster drone, like a larger update, should shrink the advantage. `scripts/exp5/accuracy_energy_stats.py` reproduces the accuracy and energy numbers with the paper's paired test.
+- Table III at full width (29 Nov): about 8 pt instead of 5, with energy columns, at the top of page 7. The room came from Figures 3 and 4 drawn 0.29 and 0.20 in shorter, captions a line shorter, the conclusion's short summary, the Ferry-Adapt and Ferry-RL times in V.A that the table gives, and the future work's repeat of the pricing variant.
 
-**Still open:** the advisor's comments on the intro and the title; uploading five figure PDFs to Overleaf (fig\_ferry\_concept and fig\_ferry\_overview to Figures; fig\_exp5\_mechanism, fig\_exp5\_scale\_bands and fig\_exp5\_contact\_model to Figures/exp5); filling in the eight-author block from the template; the four remaining decisions from the final review; telling the advisor the abstract is now the 249-word version; checking the review type and the AI-use rule, which the call's text doesn't state; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
+**Still open:** the advisor's comments on the intro and the title; uploading the files to Overleaf, most simply from the 29 Nov zip (fig\_exp5\_mechanism and fig\_exp5\_scale\_bands changed again that day: Figures 3 and 4 are shorter, and the old ones push the main text onto page 9); filling in the eight-author block from the template; a rebuttal answer on τ and F1, the one item left from the final review; keeping page 12 within the limit, as the references and appendix now fill it; telling the advisor the abstract is now the 249-word version; checking the review type and the AI-use rule, which the call's text doesn't state; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
 
 ## Final review (29 Nov)
 
@@ -438,6 +442,9 @@ The main text now fits in 8 pages and the paper in 12, by the NOMS limits as rep
 | Narrow-band rows in Figures 3 and 5 (fbc9f6b) | page 8, right column, about 5 lines spare; 12 pages in total, a quarter of a column free on page 12 |
 | Final review fixes (320749f) | page 8, right column, about 3 lines spare; 12 pages in total, about 5 lines spare on page 12 |
 | 249-word abstract (fa7970f) | page 8, right column, about 16 lines spare; 12 pages in total, about 17 lines spare on page 12 |
+| Final-accuracy columns (e919803) | page 8, right column, about 10 lines spare; 12 pages in total |
+| Energy in V.B, speed in the limitations (e9b3015) | page 8, right column, about 7 lines spare; 12 pages in total |
+| Full-width Table III with energy (eeff2fd) | page 8, right column, 4 lines spare (checked by adding filler lines); 12 pages in total, page 12 full to within about a line |
 
 The cuts made so far, and those still available:
 
