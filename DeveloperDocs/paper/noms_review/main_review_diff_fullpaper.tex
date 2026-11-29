@@ -3,8 +3,8 @@
 % Edit main_review_fullpaper.tex and rerun; edits here are lost.
 \documentclass[conference]{IEEEtran}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL /tmp/tmpi117ub3p/old.tex   Sun Nov 29 10:03:51 2026
-%DIF ADD /tmp/tmpi117ub3p/new.tex   Sun Nov 29 10:03:51 2026
+%DIF DEL /tmp/tmppxyylyjb/old.tex   Sun Nov 29 10:19:26 2026
+%DIF ADD /tmp/tmppxyylyjb/new.tex   Sun Nov 29 10:19:26 2026
 \IEEEoverridecommandlockouts
 
 \usepackage[utf8]{inputenc}
@@ -2006,9 +2006,9 @@ follows the channel and a transfer }\DIFaddend fails after 10~s below $\gamma_{\
 261~s and stays within the budget, the baselines change little, and no baseline
 is significantly faster than \sysname{}-Plan in any of nine channel settings. Pinned }\DIFdelend \DIFaddbegin \DIFadd{. Fixed }\DIFaddend to
 \sysname{}-Plan's narrow band, Deadline-Heuristic and FedEx match it, so that lead
-comes from the band\DIFdelbegin \DIFdel{, while }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend \sysname{}-Adapt\DIFdelbegin \DIFdel{stays 19--26~sfaster
-(Appendix~\ref{app:robustness}).}\DIFdelend \DIFaddbegin \DIFadd{, which chooses the band again at each stop, stays
-19~s (95\% CI 9--31~s) and 26~s (10--47~s) faster than them, Holm $p<0.01$, in these
+comes from the band\DIFdelbegin \DIFdel{, while }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend \sysname{}-Adapt\DIFdelbegin \DIFdel{stays 19--26~s faster
+}\DIFdelend \DIFaddbegin \DIFadd{, which chooses the band again at each stop, stays
+19~s (95\% CI 9--31~s) and 26~s }\DIFaddend (\DIFdelbegin \DIFdel{Appendix~\ref{app:robustness}).}\DIFdelend \DIFaddbegin \DIFadd{10--47~s) faster than them, Holm $p<0.01$, in these
 exploratory runs (Figure~\ref{fig:contact-model}).\changenote{Final review 29 Nov: the 19--26~s lead carries its CIs and $p$ here, so the main text stands without the appendix.}
 }\DIFaddend 
 
@@ -2108,11 +2108,13 @@ baselines, is no longer repeated here.}
 text in every section of this paper }\DIFaddend and \DIFdelbegin \DIFdel{verified all of it,
 and take responsibility for }\DIFdelend \DIFaddbegin \DIFadd{to write parts of the code for the
 prototype, }\DIFaddend the \DIFdelbegin \DIFdel{content.
-}\DIFdelend \DIFaddbegin \DIFadd{simulator, and the analysis. The authors directed this work,
+}\DIFdelend \DIFaddbegin \DIFadd{simulator, the analysis, and the figures. The authors directed this work,
 checked every claim and number against the experimental results, edited the text,
 and take full responsibility for the content.\changenote{Changed. Why: NOMS 2027
 asks for a dedicated AI-disclosure section before the references, naming the tool,
-the parts it was used for, and how; draft wording for the authors to confirm.}
+the parts it was used for, and how; draft wording for the authors to confirm.
+Figures named 29 Nov: IEEE's rule covers figures, and the code that draws them was
+partly written with the assistant.}
 }\DIFaddend 
 
 \bibliographystyle{ieeetr}
