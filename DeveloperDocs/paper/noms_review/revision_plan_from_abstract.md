@@ -4,7 +4,7 @@
 
 ## Overview
 
-Steps 1 and 2 are done: the introduction, methods, evaluation, results and conclusion now follow the abstract (both on 28 Nov, a day ahead of plan). Most of step 3 is done too (28–29 Nov); what remains is the advisor's comments, the author block, the final checks on Overleaf and submission, before the firm deadline of Nov 30, 2026.
+Steps 1 and 2 are done: the introduction, methods, evaluation, results and conclusion now follow the abstract (both on 28 Nov, a day ahead of plan). Most of step 3 is done too (28–29 Nov), and the paper is now the full-paper set (main\_submission\_fullpaper.tex): 12 pages, the main text and AI disclosure on 8. What remains is the advisor's comments, the author block, the final checks on Overleaf and submission, before the firm deadline of Nov 30, 2026.
 
 - **Target file:** `main_with_Risk_price_dwell_step2.tex`, the Overleaf copy, revised in commits ceab830 (step 1) and fd56fcc (step 2).
 - **Sources:** the abstract rewrite in commit a755132 (kept by e5732d4) and the advisor's comments on the abstract at the 19 Nov meeting, paraphrased here.
@@ -27,7 +27,7 @@ The revision runs in three steps. Steps 1 and 2 were both done on Sat 28 Nov, a 
 | --- | --- | --- | --- | --- |
 | **Step 1** | Sat 28 Nov | [Decisions](#decisions-to-make-before-rewriting) D1–D4; [Front matter](#front-matter-title-keywords-preamble): keywords and the abstract's baseline groups; [I. Introduction](#i-introduction-l188280-priority-1); [Table 1](#table-1-related-work-comparison-l292393) | Done | ceab830 |
 | **Step 2** | Sat 28 Nov (planned for Sun 29 Nov) | [III. Methodology](#iii-methodology-l4741136); [IV. Evaluation Methodology](#iv-evaluation-methodology-l11371376) with Table 2; [V. Results](#v-results-l15311769) with Table 3; [VI. Conclusion](#vi-conclusion-and-future-work-l17701800); the RL training details moved to Appendix B | Done | fd56fcc |
-| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d, 5797a20, 16ab42f, 21e9122, 29e94cd, b6e2811, 92d71dc, 4a24182, 49badc9, 7d46173, 0596f23, 24828fa, fbc9f6b, 320749f, fa7970f (so far) |
+| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d, 5797a20, 16ab42f, 21e9122, 29e94cd, b6e2811, 92d71dc, 4a24182, 49badc9, 7d46173, 0596f23, 24828fa, fbc9f6b, 320749f, fa7970f, e919803, e9b3015, eeff2fd, 682d00d, 0a890bc, 29420ec, 4ca56f2 (so far) |
 
 Step 3, in order:
 
@@ -36,7 +36,7 @@ Step 3, in order:
 - [x] **[Acknowledgment](#acknowledgment-l18031810):** check NOMS's AI-disclosure policy.
 - [ ] **[Found while editing](#found-while-editing):** the five open items, including where Deadline-Heuristic comes from.
 - [x] **[Numbers that must agree everywhere](#numbers-that-must-agree-everywhere):** check Related Works and the appendix against the abstract.
-- [ ] **[Page budget](#page-budget):** compile on Overleaf and make the remaining cuts until the main text fits in 8 pages. The overview figure (D7) and a concept figure went in on 29 Nov, and the paper fits without the author block; eight authors fit in IEEE's compact author form with no further cuts.
+- [ ] **[Page budget](#page-budget):** compile on Overleaf and make the remaining cuts until the main text fits in 8 pages. The overview figure (D7) and a concept figure went in on 29 Nov, and the paper fits without the author block; eight authors fit in IEEE's compact author form with no further cuts. As of 4ca56f2 the main text ends on page 8 with 3 lines spare and page 12 has about 11, so what remains is the compile on Overleaf.
 - [x] **[Appendix](#appendix-l18152263-after-the-main-text-if-time-allows):** the terminology pass, only if time allows.
 - [ ] **[Front matter](#front-matter-title-keywords-preamble):** hide the change notes, drop the blue, and submit.
 
@@ -99,10 +99,10 @@ Two independent reviews of the submission copy, a skeptical NOMS reviewer and a 
 | Issue | Reviewer's concern | Recommendation |
 | --- | --- | --- |
 | Abstract (the advisor's) | The lead is not significant from 2 MB, not only at 10 MB; "seven baselines drawn from" three lines of work includes our own scheduler; "a more detailed radio model" differs from the results' "stricter contact model"; 450 words against IEEE's 150–250. | Done 29 Nov: the 249-word version below is now the paper's abstract, and the introduction and conclusion describe the baselines the same way. Tell the advisor. |
-| Accuracy evidence | τ = 0.71 is 4 points above labelling everything benign (0.667) and is reached in about one flight; the baselines' final accuracy and F1 are not reported. | Done 29 Nov: Table III now has final-accuracy columns for the knee and stress budgets. Only FedEx-Merge differs significantly (78.6%); at the knee all others end at 83.6–83.9%. A rebuttal answer on τ and F1 is drafted in the section below. |
+| Accuracy evidence | τ = 0.71 is 4 points above labelling everything benign (0.667) and is reached in about one flight; the baselines' final accuracy and F1 are not reported. | Done 29 Nov: Table III now has final-accuracy columns for the knee and stress budgets. Only FedEx-Merge differs significantly (78.6%); at the knee all others end at 83.6–83.9%. The 82% result is in Section IV.D, and a rebuttal answer on τ and F1 is drafted in the section below. |
 | Operating point | The 5 m/s speed and 60 m reference range are never varied, and the narrow band covers the whole default field. | Done 29 Nov: the limitation now says a faster drone, like a larger update, should shrink the advantage. A speed sweep needs new runs and new knee budgets, so it waits until after submission. |
 | Energy | Ferry trades travel for hovering, which draws more power; energy appears only in the appendix. | Done 29 Nov: V.B gives energy per flight. Ferry uses 15–20% less at the knee budget (22.7 against 26.8–28.3 kJ, all significant); under stress only FedEx uses significantly more. |
-| Table III legibility | Resizing printed the main results table at about 5 pt once it had the two accuracy columns (about 6 pt before). | Done 29 Nov: Table III is full width at about 8 pt, with energy columns, at the top of page 7. Room came from shorter Figures 3 and 4, shorter captions, the short conclusion summary, and trimmed repeats; 4 lines spare. Upload the new fig_exp5_mechanism.pdf and fig_exp5_scale_bands.pdf to Overleaf. |
+| Table III legibility | Resizing printed the main results table at about 5 pt once it had the two accuracy columns (about 6 pt before). | Done 29 Nov: Table III is full width at about 8 pt, with energy columns, at the top of page 7. Room came from shorter Figures 3 and 4, shorter captions, the short conclusion summary, and trimmed repeats; 3 lines spare since the 82% sentence went in. Upload the new fig_exp5_mechanism.pdf and fig_exp5_scale_bands.pdf to Overleaf. |
 
 **Short abstract for the submission form (249 words):**
 
@@ -470,6 +470,7 @@ The main text now fits in 8 pages and the paper in 12, by the NOMS limits as rep
 | Appendix trimmed (682d00d) | page 8, right column, 4 lines spare; 12 pages in total, about 11 lines spare on page 12 (both checked by adding filler lines) |
 | 82% sentence in IV.D (0a890bc) | page 8, right column, 3 lines spare; 12 pages in total, about 11 lines spare on page 12 (both checked by adding filler lines) |
 | Full-paper set (29420ec) | page 8, right column, 3 lines spare; 12 pages in total, about 11 lines spare on page 12 (both checked by adding filler lines) |
+| AI disclosure names the figures (4ca56f2) | page 8, right column, 3 lines spare; 12 pages in total, about 11 lines spare on page 12 (unchanged) |
 
 The cuts made so far, and those still available:
 
