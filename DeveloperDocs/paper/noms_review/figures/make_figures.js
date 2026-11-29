@@ -155,117 +155,115 @@ function concept() {
 }
 
 // ---------------------------------------------------------------- overview figure
+// Compact layout (29 Nov): the same parts as the author's draft, packed into less
+// height so the full-width figure costs less of the page; labels stay at 7-8.5 pt.
 function overview() {
-  const LIFT = 45;
   const b = [];
   const T = (x, y, s, o = {}) => b.push(txt(x, y, s, o));
   const R = (x, y, runs, o = {}) => b.push(rich(x, y, runs, o));
-  const title = (x, y, s, fill = C.ink) => T(x, y, s, { size: 30, bold: true, fill });
-  const head = (x, y, runs, fill) => R(x, y, runs, { size: 32, bold: true, fill, anchor: 'start' });
+  const title = (x, y, s, fill = C.ink) => T(x, y, s, { size: 28, bold: true, fill });
+  const body = (x, y, runs, o = {}) => R(x, y, runs, { size: 26, ...o });
+  const head = (x, y, runs, fill) => R(x, y, runs, { size: 31, bold: true, fill, anchor: 'start' });
   const rule = (x1, x2, y, stroke, w = 3) => b.push(line([[x1, y], [x2, y]], { stroke, w }));
+  const dotted = { stroke: C.body, w: 2.5, dash: '3,6' };
+  const loop = { stroke: C.body, w: 2.5, dash: '4,6', end: 'ah-body' };
 
   // the two passes' panels first, so arrows into them are drawn on top
-  b.push(`<rect x="635" y="100" width="790" height="408" rx="16" fill="${C.panel}"/>`);
-  b.push(`<rect x="635" y="645" width="790" height="195" rx="16" fill="${C.panel}"/>`);
+  b.push(`<rect x="635" y="88" width="790" height="304" rx="16" fill="${C.panel}"/>`);
+  b.push(`<rect x="790" y="490" width="635" height="112" rx="16" fill="${C.panel}"/>`);
 
-  // column 1: the server
-  head(220, 66, [['Server', 'n']], C.ink); rule(220, 578, 83, C.rule, 2);
-  b.push(`<path d="M220,115 A179,14 0 0 1 578,115 L578,212 A179,14 0 0 1 220,212 Z" fill="#ffffff" stroke="${C.ink}" stroke-width="3"/>`);
-  b.push(`<ellipse cx="399" cy="115" rx="179" ry="14" fill="#ffffff" stroke="${C.ink}" stroke-width="3"/>`);
-  title(399, 166, 'Data-source state');
-  R(399, 204, [['D', 'i'], ['j', 's'], [', ', 'n'], ['w', 'i'], ['j', 's'], [', misses', 'n']]);
-  b.push(line([[399, 227], [399, 278]], { end: 'ah-ink' }));
-  b.push(box(220, 282, 358, 102, { stroke: C.blue, w: 3.5 })); b.push(badge(222, 285, 1, C.ink));
-  title(399, 323, 'Route planner');
-  R(399, 361, [['one band ', 'n'], ['b', 'i'], [', stops ', 'n'], ['π', 'i']]);
-  b.push(line([[290, 387], [290, 433]], { stroke: C.body, w: 2.5, dash: '3,6' }));
-  T(308, 418, 'before takeoff', { size: 26, anchor: 'start' });
-  b.push(box(220, 436, 358, 130, { fill: C.check, stroke: C.blue, rx: 12 }));
-  title(399, 472, 'One feasibility check');
-  T(399, 508, 'deadlines met; return +');
-  R(399, 544, [['upload within ', 'n'], ['T', 'i'], ['lim', 'r']]);
-  b.push(line([[578, 332], [656, 332]], { end: 'ah-ink' }));
-  R(588, 312, [['b', 'i'], [', ', 'n'], ['π', 'i']], { anchor: 'start' });
+  // left column: the server
+  head(220, 60, [['Server', 'n']], C.ink); rule(220, 578, 76, C.rule, 2);
+  b.push(`<path d="M220,98 A179,12 0 0 1 578,98 L578,170 A179,12 0 0 1 220,170 Z" fill="#ffffff" stroke="${C.ink}" stroke-width="3"/>`);
+  b.push(`<ellipse cx="399" cy="98" rx="179" ry="12" fill="#ffffff" stroke="${C.ink}" stroke-width="3"/>`);
+  title(399, 136, 'Data-source state');
+  body(399, 164, [['D', 'i'], ['j', 's'], [', ', 'n'], ['w', 'i'], ['j', 's'], [', misses', 'n']]);
+  b.push(line([[399, 183], [399, 207]], { end: 'ah-ink' }));
+  b.push(box(220, 210, 358, 76, { stroke: C.blue, w: 3.5 })); b.push(badge(222, 213, 1, C.ink));
+  title(399, 241, 'Route planner');
+  body(399, 272, [['one band ', 'n'], ['b', 'i'], [', stops ', 'n'], ['π', 'i']]);
+  b.push(line([[290, 287], [290, 311]], dotted));
+  T(306, 305, 'before takeoff', { size: 24, anchor: 'start' });
+  b.push(box(220, 312, 358, 106, { fill: C.check, stroke: C.blue, rx: 12 }));
+  title(399, 343, 'One feasibility check');
+  body(399, 373, [['deadlines met; return +', 'n']]);
+  body(399, 403, [['upload within ', 'n'], ['T', 'i'], ['lim', 'r']]);
+  b.push(box(220, 444, 358, 76)); b.push(badge(222, 447, 3, C.ink));
+  title(399, 475, 'Server merge');
+  body(399, 506, [['staleness ', 'n'], ['s', 'i'], ['(', 'n'], ['V', 'i'], [' − ', 'n'], ['v', 'i'], ['m', 's'], [')', 'n']]);
+  b.push(line([[140, 490], [216, 490]], { end: 'ah-ink' }));
+  T(100, 530, 'other', { size: 26, anchor: 'start' }); T(100, 558, 'drones', { size: 26, anchor: 'start' });
+  b.push(line([[257, 521], [257, 538]], { end: 'ah-ink' }));
+  b.push(use('server', 214, 541, 64, 58));
+  T(296, 566, 'Global model', { size: 30, bold: true, fill: C.ink, anchor: 'start' });
+  body(296, 595, [['version ', 'n'], ['V', 'i']], { anchor: 'start' });
+  b.push(line([[506, 570], [802, 570]], { end: 'ah-ink' }));
+  b.push(line([[220, 466], [180, 466], [180, 140], [216, 140]], loop));
+  T(152, 303, 'next flight', { size: 26, rotate: -90 });
 
-  // the lower half sits LIFT units higher than the original drawing
-  b.push(`<g transform="translate(0,-${LIFT})">`);
-  b.push(box(220, 655, 358, 102)); b.push(badge(222, 659, 3, C.ink));
-  title(399, 696, 'Server merge');
-  R(399, 734, [['staleness ', 'n'], ['s', 'i'], ['(', 'n'], ['V', 'i'], [' − ', 'n'], ['v', 'i'], ['m', 's'], [')', 'n']]);
-  b.push(line([[140, 737], [216, 737]], { end: 'ah-ink' }));
-  T(100, 784, 'other', { anchor: 'start' }); T(100, 818, 'drones', { anchor: 'start' });
-  b.push(line([[257, 757], [257, 792]], { end: 'ah-ink' }));
-  b.push(use('server', 214, 798, 82, 70));
-  T(318, 826, 'Global model', { size: 32, bold: true, fill: C.ink, anchor: 'start' });
-  R(318, 862, [['version ', 'n'], ['V', 'i']], { anchor: 'start' });
-  b.push(line([[580, 832], [656, 832]], { end: 'ah-ink' }));
-  b.push('</g>');
-  b.push(line([[220, 693 - LIFT], [180, 693 - LIFT], [180, 163], [216, 163]], { stroke: C.body, w: 2.5, dash: '4,6', end: 'ah-body' }));
-  T(152, 430, 'next flight', { rotate: -90 });
+  // middle, top: the collection pass
+  b.push(badge(654, 51, 2, C.blue));
+  head(690, 60, [['Collection pass: gather updates', 'n']], C.blue); rule(635, 1425, 76, C.blue);
+  T(652, 120, 'Plan: 1.4 MHz', { size: 28, bold: true, fill: C.ink, anchor: 'start' });
+  T(652, 150, 'far reach, slow', { size: 26, anchor: 'start' });
+  T(1412, 120, 'Switch: 20 MHz', { size: 28, bold: true, fill: C.ink, anchor: 'end' });
+  T(1412, 150, 'in reach, fast', { size: 26, anchor: 'end' });
+  b.push(`<circle cx="1000" cy="205" r="100" fill="${C.zone}" stroke="${C.blue}" stroke-width="3" stroke-dasharray="10,8"/>`);
+  b.push(use('source', 970, 112, 56, 45), use('source', 902, 160, 56, 45), use('source', 1040, 144, 56, 45));
+  b.push(use('drone', 957, 196, 86, 60));
+  b.push(`<circle cx="1310" cy="262" r="68" fill="${C.zone}" stroke="${C.blue}" stroke-width="3" stroke-dasharray="10,8"/>`);
+  b.push(use('source', 1300, 218, 56, 45));
+  b.push(use('drone', 1240, 256, 76, 53));
+  b.push(box(660, 280, 108, 48, { rx: 8 }));
+  T(714, 313, 'Dock', { size: 28, bold: true, fill: C.ink });
+  b.push(line([[578, 250], [612, 250], [612, 304], [656, 304]], { end: 'ah-ink' }));
+  R(586, 238, [['b', 'i'], [', ', 'n'], ['π', 'i']], { size: 26, anchor: 'start' });
+  b.push(line([[764, 282], [952, 240]], { stroke: C.blue, w: 4, end: 'ah-blue' }));
+  b.push(line([[1050, 196], [1238, 258]], { stroke: C.blue, w: 4, end: 'ah-blue' }));
+  b.push(line([[1268, 318], [771, 318]], { stroke: C.blue, w: 4, end: 'ah-blue' }));
+  R(782, 356, [['drone aggregates ', 'n'], ['Δ', 'n'], ['m', 's']], { size: 26, anchor: 'start', fill: C.blue });
+  T(1335, 356, 'missed: priority', { size: 26, anchor: 'end' });
+  T(1335, 384, 'rises next flight', { size: 26, anchor: 'end' });
+  b.push(`<g opacity="0.45">${use('source', 1348, 336, 56, 45)}</g>`);
+  b.push(line([[714, 328], [714, 482], [582, 482]], { end: 'ah-ink' }));
+  T(726, 420, 'land, upload', { size: 26, anchor: 'start' });
 
-  // column 2, top: the collection pass
-  b.push(badge(654, 55, 2, C.blue));
-  head(690, 66, [['Collection pass: gather updates', 'n']], C.blue); rule(635, 1425, 83, C.blue);
-  T(652, 138, 'Plan: 1.4 MHz', { size: 28, bold: true, fill: C.ink, anchor: 'start' });
-  T(652, 172, 'far reach, slow', { anchor: 'start' });
-  T(1412, 138, 'Switch: 20 MHz', { size: 28, bold: true, fill: C.ink, anchor: 'end' });
-  T(1412, 172, 'in reach, fast', { anchor: 'end' });
-  b.push(`<circle cx="1003" cy="217" r="113" fill="${C.zone}" stroke="${C.blue}" stroke-width="3" stroke-dasharray="10,8"/>`);
-  b.push(use('source', 965, 120, 62, 50), use('source', 893, 178, 62, 50), use('source', 1037, 158, 62, 50));
-  b.push(use('drone', 956, 196, 92, 64));
-  b.push(`<circle cx="1318" cy="300" r="77" fill="${C.zone}" stroke="${C.blue}" stroke-width="3" stroke-dasharray="10,8"/>`);
-  b.push(use('source', 1308, 254, 62, 50));
-  b.push(use('drone', 1244, 296, 80, 56));
-  b.push(box(660, 308, 108, 50, { rx: 8 }));
-  T(714, 343, 'Dock', { size: 28, bold: true, fill: C.ink });
-  b.push(line([[757, 304], [953, 253]], { stroke: C.blue, w: 4, end: 'ah-blue' }));
-  b.push(line([[1060, 230], [1250, 300]], { stroke: C.blue, w: 4, end: 'ah-blue' }));
-  b.push(line([[1252, 349], [771, 349]], { stroke: C.blue, w: 4, end: 'ah-blue' }));
-  R(780, 396, [['drone aggregates ', 'n'], ['Δ', 'n'], ['m', 's']], { anchor: 'start', fill: C.blue });
-  T(1330, 441, 'missed: priority', { anchor: 'end' });
-  T(1330, 475, 'rises next flight', { anchor: 'end' });
-  b.push(`<g opacity="0.45">${use('source', 1345, 424, 62, 50)}</g>`);
-  b.push(line([[714, 358], [714, 578], [500, 578], [500, 651 - LIFT]], { end: 'ah-ink' }));
-  T(726, 556, 'land, upload', { anchor: 'start' });
-
-  // column 3, top: the drone's decision at each stop
-  head(1480, 66, [['Drone, at each stop', 'n']], C.blue); rule(1480, 1838, 83, C.blue);
+  // right column, top: the drone's decision at each stop
+  head(1480, 60, [['Drone, at each stop', 'n']], C.blue); rule(1480, 1838, 76, C.blue);
   const step = (y, t1, runs) => {
-    b.push(box(1480, y, 358, 102, { stroke: C.blue, w: 3.5 }));
-    title(1659, y + 41, t1);
-    R(1659, y + 79, runs);
+    b.push(box(1480, y, 358, 76, { stroke: C.blue, w: 3.5 }));
+    title(1659, y + 31, t1);
+    body(1659, y + 62, runs);
   };
-  step(103, 'Pick band', [['fastest in reach (SNR)', 'n']]);
-  b.push(line([[1659, 205], [1659, 246]], { end: 'ah-ink' }));
-  step(250, 'Exchange models', [['collect update Δ', 'n'], ['θ', 'i'], ['j', 's']]);
-  b.push(line([[1659, 352], [1659, 392]], { end: 'ah-ink' }));
-  step(396, 'Re-plan rest', [['reorder or drop stops', 'n']]);
-  b.push(`<rect x="1500" y="517" width="318" height="40" rx="20" fill="${C.check}" stroke="${C.blue}" stroke-width="2.5"/>`);
-  T(1659, 545, 'same feasibility check', { size: 26, fill: C.blue });
-  b.push(line([[1840, 447], [1872, 447], [1872, 153], [1844, 153]], { stroke: C.body, w: 2.5, dash: '4,6', end: 'ah-body' }));
-  T(1884, 292, 'next', { anchor: 'start' }); T(1884, 326, 'stop', { anchor: 'start' });
-  b.push(line([[1397, 300], [1478, 300]], { stroke: C.body, w: 2.5, dash: '3,6' }));
+  step(90, 'Pick band', [['fastest in reach (SNR)', 'n']]);
+  b.push(line([[1659, 166], [1659, 187]], { end: 'ah-ink' }));
+  step(190, 'Exchange models', [['collect update Δ', 'n'], ['θ', 'i'], ['j', 's']]);
+  b.push(line([[1659, 266], [1659, 287]], { end: 'ah-ink' }));
+  step(290, 'Re-plan rest', [['reorder or drop stops', 'n']]);
+  b.push(`<rect x="1500" y="378" width="318" height="36" rx="18" fill="${C.check}" stroke="${C.blue}" stroke-width="2.5"/>`);
+  T(1659, 404, 'same feasibility check', { size: 24, fill: C.blue });
+  b.push(line([[1840, 328], [1872, 328], [1872, 128], [1844, 128]], loop));
+  T(1884, 222, 'next', { size: 26, anchor: 'start' }); T(1884, 252, 'stop', { size: 26, anchor: 'start' });
+  b.push(line([[1377, 240], [1478, 240]], dotted));
 
   // bottom: the delivery pass and the data sources
-  b.push(`<g transform="translate(0,-${LIFT})">`);
-  b.push(badge(654, 645, 4, C.orange));
-  head(690, 656, [['Delivery pass: model ', 'n'], ['V', 'i'], [' to data sources', 'n']], C.orange); rule(635, 1425, 673, C.orange);
-  R(652, 727, [['nearest first, on band ', 'n'], ['b', 'i']], { anchor: 'start' });
-  b.push(box(660, 807, 108, 50, { rx: 8 }));
-  T(714, 842, 'Dock', { size: 28, bold: true, fill: C.ink });
-  b.push(use('drone', 792, 760, 74, 52));
+  b.push(badge(808, 453, 4, C.orange));
+  head(842, 463, [['Delivery pass: return model ', 'n'], ['V', 'i']], C.orange); rule(790, 1425, 478, C.orange);
+  body(806, 520, [['nearest first, on band ', 'n'], ['b', 'i']], { anchor: 'start' });
+  T(1412, 520, 'incl. missed', { size: 26, anchor: 'end' });
+  b.push(box(806, 548, 100, 44, { rx: 8 }));
+  T(856, 578, 'Dock', { size: 26, bold: true, fill: C.ink });
+  b.push(use('drone', 916, 540, 64, 45));
   const dash = { stroke: C.orangeArrow, w: 3.5, dash: '12,8', end: 'ah-orange' };
-  b.push(line([[776, 832], [888, 832]], dash), line([[1122, 832], [1196, 832]], dash), line([[1283, 832], [1330, 832]], dash));
-  for (const x of [902, 975, 1048, 1208, 1340]) b.push(use('source', x, 803, 62, 50));
-  T(1412, 781, 'incl. missed', { anchor: 'end' });
-  b.push(line([[1408, 832], [1478, 832]], { stroke: C.body, w: 2.5, dash: '3,6' }));
-  head(1480, 656, [['Data sources', 'n']], C.orange); rule(1480, 1838, 673, C.orange);
-  b.push(box(1480, 781, 358, 102));
-  title(1659, 822, 'Train offline');
-  R(1659, 860, [['on ', 'n'], ['V', 'i'], [' until the next visit', 'n']]);
-  b.push('</g>');
+  b.push(line([[986, 572], [1036, 572]], dash), line([[1226, 572], [1342, 572]], dash));
+  for (const x of [1042, 1102, 1162, 1350]) b.push(use('source', x, 548, 56, 45));
+  b.push(line([[1410, 572], [1478, 572]], dotted));
+  head(1480, 463, [['Data sources', 'n']], C.orange); rule(1480, 1838, 478, C.orange);
+  b.push(box(1480, 520, 358, 80));
+  title(1659, 552, 'Train offline');
+  body(1659, 584, [['on ', 'n'], ['V', 'i'], [' until the next visit', 'n']]);
 
-  return svgDoc([86, 30, 1874, 864 - LIFT], 516 / 72, b.join('\n'), 20);
+  return svgDoc([86, 28, 1874, 582], 516 / 72, b.join('\n'), 20);
 }
 
 async function main() {

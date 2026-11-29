@@ -3,8 +3,8 @@
 % Edit main_with_Risk_price_dwell_step2.tex and rerun; edits here are lost.
 \documentclass[conference]{IEEEtran}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL /tmp/tmpwxnejrsk/old.tex   Sun Nov 29 02:52:08 2026
-%DIF ADD /tmp/tmpwxnejrsk/new.tex   Sun Nov 29 02:52:08 2026
+%DIF DEL /tmp/tmpibvdr3c_/old.tex   Sun Nov 29 03:11:13 2026
+%DIF ADD /tmp/tmpibvdr3c_/new.tex   Sun Nov 29 03:11:13 2026
 \IEEEoverridecommandlockouts
 
 \usepackage[utf8]{inputenc}
@@ -236,8 +236,7 @@ three challenges. First, the radio band and the route depend on each other
 more slowly, so the band decides where the drone must stop and how long each
 transfer takes. Second, the drone's battery limits each flight}\DIFaddend , \DIFdelbegin \DIFdel{while a wider band transfers faster but may
 require the UAV to fly closer to each
-device. \sysname{} therefore selects the RF class and route before each flightbased on device deadlines, communication time, and the mission budget.During flight, \sysname{} uses the observed channel to
-change the RF class, reconsider the next stop, and revise }\DIFdelend \DIFaddbegin \DIFadd{so not every data
+device. \sysname{} therefore selects the RF class and route before each flightbased on device deadlines, communication time, and the mission budget.During flight, \sysname{} uses the observed channel to change the RF class, reconsider the next stop, and revise }\DIFdelend \DIFaddbegin \DIFadd{so not every data
 source can be visited on every flight. Third, }\DIFaddend the \DIFdelbegin \DIFdel{remaining route when needed. It also
 prioritizes devices that have waited longer for service}\DIFdelend \DIFaddbegin \DIFadd{channel during a flight can
 differ from the one the plan assumed.\changenote{Rewritten. Why: Ferry is an
@@ -247,8 +246,9 @@ points to Figure~\ref{fig:concept}.}
 }
 
 \DIFadd{\sysname{} therefore plans the band together with the route.
-Before each flight, it uses a model of each band's range and transfer rate to
-choose the band and the stops that collect the most urgent updates within a flight
+Before each flight, it uses a model of each band's range and transfer rate,
+derived from path loss and the expected signal-to-noise ratio, to choose the band
+and the stops that collect the most urgent updates within a flight
 time limit, which stands in for the drone's battery. After each stop, it compares
 the measured signal with the plan and can switch bands or revise the remaining
 stops. These decisions come from the radio model and one feasibility check, not
@@ -612,7 +612,7 @@ communication conditionswithout adapting service to changing RF conditions, per-
 work calls these vehicles UAVs; we call them drones throughout. Drones have served
 as mobile FL servers with joint trajectory and resource
 allocation~\cite{zhang2025latency}, and as mobile orchestrators that jointly plan
-routing and client scheduling across FL communities~\cite{mestoukirdi2022uav}. The closest precedent to }\DIFaddend \sysname{} \DIFdelbegin \DIFdel{extends this setting by treating reachability, service time, participant urgency }\DIFdelend \DIFaddbegin \DIFadd{is FedEx}\DIFaddend , \DIFdelbegin \DIFdel{and communication conditions as part of the mission decision itself. }\DIFdelend \DIFaddbegin \DIFadd{which removes
+routing and client scheduling across FL communities~\cite{mestoukirdi2022uav}. The closest precedent to }\DIFaddend \sysname{} \DIFdelbegin \DIFdel{extends this setting by treating reachability, service time, participant urgency }\DIFdelend \DIFaddbegin \DIFadd{is FedEx}\DIFaddend , \DIFdelbegin \DIFdel{and communication conditions as part of the mission decision itself.}\DIFdelend \DIFaddbegin \DIFadd{which removes
 direct client--server connectivity and uses mobile transporters to carry model
 updates physically~\cite{bian2025indirect}. FedEx relates FL performance to the
 transporters' travel time, but plans its tours in advance under fixed
@@ -647,7 +647,7 @@ energy-aware \DIFdelbegin \DIFdel{multi-UAV trajectory learning is already well 
 therefore does not claim RF-aware trajectory
 planning itself as novel. Its distinction is that the RF choice changes the
 feasibility and duration of physically transporting FL updates, while
-participant urgency also affects which contact should be served. }\DIFdelend \DIFaddbegin \DIFadd{drone trajectory planning is therefore well studied, and \sysname{}
+participant urgency also affects which contact should be served.}\DIFdelend \DIFaddbegin \DIFadd{drone trajectory planning is therefore well studied, and \sysname{}
 does not claim it as new. What is new is applying it to ferrying FL updates:
 \sysname{} chooses the radio band as part of the route, because the band decides
 which data sources a drone can reach from each stop and how long each update takes
@@ -701,11 +701,12 @@ information to decide which data sources to serve and whether a carried update i
 still useful when the drone returns, rather than introducing a new aggregation
 rule}\DIFaddend .
 
-Table~\ref{tab:ferry-comparison} summarizes these differences\DIFdelbegin \DIFdel{. Prior work addresses FL-aware participant selection, freshness, UAV trajectory planning,
-RF adaptation, or physical model transport individually. \sysname{} addresses these
+Table~\ref{tab:ferry-comparison} summarizes these differences\DIFdelbegin \DIFdel{. Prior work addresses FL-aware participant selection, freshness, UAV trajectory
+planning, RF adaptation, or physical model transport individually. \sysname{} addresses these
 concerns for disconnected FL by planning and revising model transport using
 communication conditions, participant urgency, and a finite mission budget.}\DIFdelend \DIFaddbegin \DIFadd{:
-prior work addresses these aspects separately, while \sysname{} plans and revises
+prior work addresses participant selection, freshness, drone trajectory
+planning, RF adaptation, or physical model transport separately, while \sysname{} plans and revises
 the drone's route and radio band together from the channel, the data sources'
 urgency, and the flight time limit.\changenote{Rewritten. Why: drones, data
 sources, flights and the time limit. Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}.}
@@ -751,7 +752,7 @@ sources, flights and the time limit. Shortened 29 Nov to make room for Figures~\
 
 
 \sysname{} plans how \DIFdelbegin \DIFdel{UAV data mules collect and carry FL model updates
-when devices cannot directly reach the edge server . We describe the mission workflow, RF-aware planning, in-mission adaptation, and model aggregation.}\DIFdelend \DIFaddbegin \DIFadd{drones collect and carry FL model updates
+when devices cannot directly reach the edge server . We describe the mission workflow, RF-aware planning, in-mission adaptation, and model aggregation. }\DIFdelend \DIFaddbegin \DIFadd{drones collect and carry FL model updates
 when data sources cannot reach the server directly
 (Figure~\ref{fig:overview}). Its decisions rest on a radio
 model, not on learning: a range model for each band~\eqref{eq:contact-range}, a
@@ -1015,8 +1016,10 @@ energy. The planner enumerates every stop order for up to six data sources and
 improves the route with }\DIFaddend 2-OPT \DIFdelbegin \DIFdel{, which improves a route by
 replacing pairs of edges when the change shortens the tour, followed by
 first-improvement moves. The search limits to 50 passes or 2,000
-candidate evaluations per RF class. The selected plan determines the RF
-class and initial contact order before takeoff.}\DIFdelend \DIFaddbegin \DIFadd{for larger problems.\changenote{Rewritten. Why:
+candidate evaluations per RF class. The selected plan determines the
+RF
+class and initial contact order before takeoff.}\DIFdelend \DIFaddbegin \DIFadd{for larger problems. The selected plan fixes the
+band and the initial stop order before takeoff.\changenote{Rewritten. Why:
 band, data source, drone and flight; transfer time, deadline and priority explained
 in plain words before their formulas; energy defined as a cost, not a limit.
 Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}.}
@@ -1142,9 +1145,10 @@ The local model is a multilayer perceptron with hidden layers of
 64, 32, 16, 8, and 4 units, trained with binary cross-entropy and \DIFdelbegin \DIFdel{Adam optimizer. The trained model is
 approximately }\DIFdelend \DIFaddbegin \DIFadd{the Adam
 optimizer. The trained model is about }\DIFaddend 18.8~KB\DIFdelbegin \DIFdel{. We }\DIFdelend \DIFaddbegin \DIFadd{; the main experiments }\DIFaddend use a 1~MB
-transfer size \DIFdelbegin \DIFdel{in the main experiments to represent a larger FL model. At 18.8~KB, transfers within 60~m take less than
-0.2~s on all RF classes; at 1~MB they take }\DIFdelend \DIFaddbegin \DIFadd{to represent a larger FL model, which takes }\DIFaddend about 1--8~s \DIFdelbegin \DIFdel{, making both communication range and transfer rate relevant. Section~\ref{sec:robustness} also evaluates }\DIFdelend \DIFaddbegin \DIFadd{to
-transfer, so both range and transfer rate matter. We also evaluate }\DIFaddend 18.8~KB and 2,
+transfer size \DIFdelbegin \DIFdel{in the main experiments }\DIFdelend to represent a larger FL model. At 18.8~KB, transfers within 60~m
+take less than 0.2~s on \DIFdelbegin \DIFdel{all RF classes; }\DIFdelend \DIFaddbegin \DIFadd{every band, while }\DIFaddend at 1~MB they take about 1--8~s, \DIFdelbegin \DIFdel{making both
+communication range and transfer rate relevant. Section~\ref{sec:robustness} also evaluates }\DIFdelend \DIFaddbegin \DIFadd{so both
+range and transfer rate matter. We also evaluate }\DIFaddend 18.8~KB and 2,
 5, and 10~MB payloads. \DIFdelbegin %DIFDELCMD < 
 
 %DIFDELCMD < %%%
@@ -1479,8 +1483,11 @@ the comparison is fair, and why the baselines fly the wide band.}
 }
 
 \DIFadd{\sysname{}-RL and Model-Aided RL are double DQNs trained in
-FerrySim under the same limits; the appendix gives the details.\changenote{Shortened.
-Why: the learned policies' training details move to the appendix for space.}
+FerrySim with the same network, simulator, and training limit, but each keeps its
+own state, reward, learning rate, and training seeds; the appendix gives the
+details.\changenote{Shortened. Why: the learned policies' training details move
+to the appendix for space; what the two share stays, as it makes the comparison
+fair.}
 }\DIFaddend 
 
 \subsection{Metrics and Statistical Analysis}
@@ -1733,7 +1740,7 @@ baselines }\DIFaddend 229--248~s. Under the \DIFdelbegin \DIFdel{tighter stress 
 significantly slower\DIFdelbegin \DIFdel{than \sysname{}-Plan, while the others are not. Most
 baselines stay within budget by serving fewer devices, whereas FedEx keeps a
 higher yield but overruns }\DIFdelend \DIFaddbegin \DIFadd{; most baselines stay within the budget by serving fewer data
-sources, whereas FedEx overruns it in }\DIFaddend 84\% of \DIFdelbegin \DIFdel{missions.With three mules, most
+sources, whereas FedEx overruns it in }\DIFaddend 84\% of \DIFdelbegin \DIFdel{missions. With three mules, most
 approaches reach the target within }\DIFdelend \DIFaddbegin \DIFadd{flights. \sysname{}-Plan also keeps
 updates fresher than the freshness-aware baselines: its mean update age is 0.78
 flights, against 1.06 for MAX-AoI and 1.07 for Value-Aware FL, while FedEx is as
@@ -1765,11 +1772,9 @@ are }\DIFaddend 21--25\% shorter.
 \sysname{}}\DIFdelend \DIFaddbegin \DIFadd{Fixing the band separates the band from the route and gives the
 baselines \sysname{}'s band. Fixed to the wide band, \sysname{}}\DIFaddend -Plan \DIFdelbegin \DIFdel{, restricted to the wide class }\DIFdelend reaches the
 target in 232~s, matching FedEx \DIFdelbegin \DIFdel{. On the medium and narrow classes}\DIFdelend \DIFaddbegin \DIFadd{(Figure~\ref{fig:mission-breakdown}(b)). On the
-medium and narrow bands}\DIFaddend , \sysname{}-Plan\DIFdelbegin \DIFdel{requires 190 and
-184~s, FedEx190 and 184~s}\DIFdelend \DIFaddbegin \DIFadd{, FedEx}\DIFaddend , and Deadline-Heuristic \DIFdelbegin \DIFdel{192 and 184~s. On the narrow class, all three are identicalbecause one contact location serves
-every device. \sysname{}'s automatically selected plan }\DIFdelend \DIFaddbegin \DIFadd{take
-184--192~s, and on the narrow band they are identical, because one stop serves
-every data source. \sysname{}'s own choice of band }\DIFaddend reaches the target in 179~s, \DIFdelbegin \DIFdel{but this difference
+medium and narrow bands}\DIFaddend , \sysname{}-Plan \DIFdelbegin \DIFdel{requires }\DIFdelend \DIFaddbegin \DIFadd{takes }\DIFaddend 190 and 184~s, FedEx 190 and 184~s,
+and Deadline-Heuristic 192 and 184~s\DIFdelbegin \DIFdel{. On the narrow class, all three are identicalbecause one contact location serves every device. \sysname{}'s automatically selected plan }\DIFdelend \DIFaddbegin \DIFadd{; on the narrow band all three are identical,
+because one stop serves every data source. \sysname{}'s own choice of band }\DIFaddend reaches the target in 179~s, \DIFdelbegin \DIFdel{but this difference
 from the pinned narrow case is not statistically significant. }%DIFDELCMD < 
 
 %DIFDELCMD < %%%
@@ -1782,7 +1787,7 @@ when the mission budget is tighter. Under the stress
 budgetand the same narrow class}\DIFdelend \DIFaddbegin \DIFadd{not
 significantly different from the fixed narrow band. With the band fixed, the
 baselines' routes are as good as \sysname{}'s: at $N=6$, the gain comes from making
-the band part of the plan.
+the band part of the plan, not from a better route once the band is fixed.
 }
 
 \DIFadd{The route and admission rules matter more under the stress
@@ -1838,10 +1843,10 @@ Adding \DIFdelbegin \DIFdel{mules provides another way to reduce collection time
 \sysname{}-Plan takes 179, 84, and 53~s with one, two, and three \DIFdelbegin \DIFdel{mules}\DIFdelend \DIFaddbegin \DIFadd{drones}\DIFaddend , and its
 lead over the baselines falls from 53--83~s to 16--18~s and 7--10~s, no longer
 statistically significant beyond one \DIFdelbegin \DIFdel{mule. At \(N=12\), \sysname{}-Plan takes 486, 226, and 151~s with one, two, and three mules respectively. At
-\(N=24\), the corresponding times are 749, 327, and 198~s. The improvement
-comes from dividing the field into smaller regions that can be served at the
-same time. The advantage over other schedulers becomes smaller as more mules
-are added. At \(N=12\) with three mules}\DIFdelend \DIFaddbegin \DIFadd{drone. At $N=12$ with three drones}\DIFaddend ,
+\(N=24\), the corresponding times are 749, 327, and 198~s. The improvement comes from dividing
+the field into smaller regions that can be served at the same time. The advantage over other schedulers becomes smaller as more mules
+are added. At \(N=12\) with three mules}\DIFdelend \DIFaddbegin \DIFadd{drone. The improvement comes from dividing
+the field into smaller regions served at the same time. At $N=12$ with three drones}\DIFaddend ,
 \sysname{}-Adapt's 102~s is significantly faster than \sysname{}-Plan's 151~s\DIFdelbegin \DIFdel{. This suggests that decisions made during
 flight become more useful when each mule operates over a
 smaller region.}\DIFdelend \DIFaddbegin \DIFadd{,
@@ -1910,9 +1915,8 @@ nine channel settings under a stricter contact model, in which a transfer's rate
 follows the channel and a transfer }\DIFaddend fails after 10~s below $\gamma_{\min}$\DIFdelbegin \DIFdel{, \sysname{}-Plan reaches the target at 17~dB in 151 instead of
 261~s and stays within the budget, the baselines change little, and no baseline
 is significantly faster than \sysname{}-Plan in any of nine channel settings. Pinned }\DIFdelend \DIFaddbegin \DIFadd{. Fixed }\DIFaddend to
-\sysname{}-Plan's narrow band, Deadline-Heuristic and FedEx match it\DIFdelbegin \DIFdel{,
-so that lead comes from the band , while \sysname{}-Adapt }\DIFdelend \DIFaddbegin \DIFadd{;
-\sysname{}-Adapt, which chooses the band again at each stop, }\DIFaddend stays 19--26~s faster
+\sysname{}-Plan's narrow band, Deadline-Heuristic and FedEx match it, so that lead
+comes from the band\DIFdelbegin \DIFdel{, while }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend \sysname{}-Adapt\DIFaddbegin \DIFadd{, which chooses the band again at each stop, }\DIFaddend stays 19--26~s faster
 \DIFdelbegin \DIFdel{(Appendix~\ref{app:robustness}}\DIFdelend \DIFaddbegin \DIFadd{than them in these exploratory runs (Tables~\ref{tab:robustness}
 and~\ref{tab:session}}\DIFaddend ).
 
@@ -1947,16 +1951,17 @@ model defined where they appear; drones and flights.}
 \label{sec:conclusion}
 
 This paper presented \sysname{}, \DIFdelbegin \DIFdel{a framework for federated learning in
-disconnected environments using UAVs as data mules. \sysname{} selects the communication band and UAV route before each
-mission based on device deadlines,
-communication time, and the mission budget. During flight, it can change the
-band or revise the remaining route when the observed channel
-differs from the planned condition. The UAV collects local model updates, carries them back to
+disconnected environments using UAVs as data
+mules. \sysname{} selects the communication band and UAV routebefore each mission based on device deadlines, communication time , and the mission budget. During flight , it can change the
+band or revise the remaining route when the observed channel differs from the planned condition. The UAV collects local model updates, carries them back to
 the edge server, and later delivers the updated global model to the devices}\DIFdelend \DIFaddbegin \DIFadd{an RF-aware route planning
-framework that lets drones ferry FL model updates between disconnected data sources
-and the server. \sysname{} plans the radio band together with the route before each
-flight, and switches bands or revises the remaining stops when the measured channel
-differs from the plan}\DIFaddend .
+framework that lets drones ferry FL model updates between disconnected data
+sources and the server, so that FL stays fast and accurate when disasters or
+disruptions cut data sources off. \sysname{} plans the radio band together with
+the route: before each flight, a model of each band's range and transfer rate
+chooses the band and the stops that fit the flight time limit, and during the
+flight \sysname{} can switch bands or revise the remaining stops when the measured
+channel differs from the plan}\DIFaddend .
 
 \DIFdelbegin \DIFdel{We evaluated \sysname{} using a multi-process prototype that trains a real
 intrusion detection model on CICIoT2023, while UAV movement, wireless
@@ -2141,15 +2146,13 @@ settings}\DIFaddendFL .
 Table~\ref{tab:component-analysis} shows that coverage has the
 clearest effect on \DIFdelbegin \DIFdel{participant service. At \(N=12\), removing it reduces }\DIFdelend \DIFaddbegin \DIFadd{which data sources are served: at $N=12$, removing it lowers }\DIFaddend the
 round-close rate from 98\% to 73\%\DIFdelbegin \DIFdel{. Under the stress budget , }\DIFdelend \DIFaddbegin \DIFadd{, and at $N=6$ under the stress budget }\DIFaddend mean update age
-rises from 0.78 to 1.10 \DIFdelbegin \DIFdel{missions. }\DIFdelend \DIFaddbegin \DIFadd{flights (}\DIFaddend MAX-AoI and Value-Aware FL reach 1.06 and 1.07\DIFdelbegin \DIFdel{missions,
+rises from 0.78 to 1.10 \DIFdelbegin \DIFdel{missions. MAX-AoI and Value-Aware FL reach 1.06 and 1.07 missions,
 respectively. This shows that repeatedly missed devices need explicit priority
 when serving them also requires UAV travel.
 }%DIFDELCMD < 
 
 %DIFDELCMD < %%%
-\DIFdel{Deadline handling and decisions made during flight provide smaller gains.
-Replacing the \sysname{}}\DIFdelend \DIFaddbegin \DIFadd{).
-Replacing \sysname{}'s }\DIFaddend deadline with FedCS- or Oort-style timing raises deadline
+\DIFdel{Deadline handling and decisions made during flight provide smaller gains. Replacing the \sysname{}}\DIFdelend \DIFaddbegin \DIFadd{flights. Replacing \sysname{}'s }\DIFaddend deadline with FedCS- or Oort-style timing raises deadline
 misses from about 43\% to 49\%, \DIFdelbegin \DIFdel{while }\DIFdelend removing the per-stop rule \DIFdelbegin \DIFdel{increases }\DIFdelend \DIFaddbegin \DIFadd{raises }\DIFaddend time to target
 from 428 to 461~s\DIFdelbegin \DIFdel{. Backhaul selection also improves
 freshness when the backhaul changes over time, reducing }\DIFdelend \DIFaddbegin \DIFadd{, and backhaul selection lowers }\DIFaddend mean update age from 0.88 to 0.69
@@ -2205,24 +2208,23 @@ with drone, flight and band wording; ``between and 0 to 0.99'' corrected.}
 \DIFaddend Figure~\ref{fig:learning-comparison} compares the planned,
 deterministic, and learned \sysname{} variants with Model-Aided RL. \sysname{}-RL
 does not outperform \sysname{}-Adapt\DIFdelbegin \DIFdel{. At \(N=6\), }\DIFdelend \DIFaddbegin \DIFadd{, and at $N=6$ }\DIFaddend \sysname{}-Plan \DIFdelbegin \DIFdel{also performs
-similarly, showing that the learned rule does not explain the main gain. }%DIFDELCMD < 
+similarly, showing that the learned rule does not explain the main gain.
+}%DIFDELCMD < 
 
 %DIFDELCMD < %%%
 \DIFdel{At the \(N=6\) knee budget, }\DIFdelend \DIFaddbegin \DIFadd{performs
-similarly, so learning does not explain the main gain. }\DIFaddend \sysname{}-RL\DIFdelbegin \DIFdel{reaches the target in }\DIFdelend \DIFaddbegin \DIFadd{'s lead over
-Model-Aided RL at the $N=6$ knee budget (}\DIFaddend 169 \DIFdelbegin \DIFdel{~s,
-compared with }\DIFdelend \DIFaddbegin \DIFadd{against }\DIFaddend 252~s\DIFdelbegin \DIFdel{for Model-Aided RL. \sysname{}-RL inherits the RF-aware
-planand spends }\DIFdelend \DIFaddbegin \DIFadd{; not significant under
-stress) comes from the plan's band: }\DIFaddend about 17~s in transit \DIFdelbegin \DIFdel{, whereas Model-Aided RL uses the wide
-class and spends about }\DIFdelend \DIFaddbegin \DIFadd{against }\DIFaddend 142~s \DIFdelbegin \DIFdel{. Under stress, the difference is not significant.
+similarly, so learning does not explain the main gain; }\DIFaddend \sysname{}-RL\DIFdelbegin \DIFdel{reaches the target in 169~s,
+compared with 252~s for }\DIFdelend \DIFaddbegin \DIFadd{'s lead over
+}\DIFaddend Model-Aided RL \DIFdelbegin \DIFdel{. \sysname{}-RL inherits the RF-aware
+planand spends about 17~s in transit, whereas Model-Aided RL uses the wide
+class and spends about 142~s . Under stress, the difference is not significant .
 This comparison therefore reflects the benefit of the RF-aware mission plan
-rather than an advantage of the
-learned rule alone. }%DIFDELCMD < 
+rather than an advantage of the learned rule alone.
+}%DIFDELCMD < 
 
 %DIFDELCMD < %%%
 \DIFdel{At \(N=12\), we also vary the channel period around the pace of the decisions.
-}\DIFdelend \DIFaddbegin \DIFadd{on the
-wide band. At $N=12$, with the channel period varied around the pace of the
+}\DIFdelend \DIFaddbegin \DIFadd{comes from the plan's band (not significant under stress). At $N=12$, with the channel period varied around the pace of the
 decisions, }\DIFaddend \sysname{}-Adapt \DIFdelbegin \DIFdel{remains }\DIFdelend \DIFaddbegin \DIFadd{stays }\DIFaddend significantly faster than Model-Aided RL at the
 knee budget\DIFaddbegin \DIFadd{, }\DIFaddend by 78--89~s, \DIFdelbegin \DIFdel{while the differences under stressare not statistically
 supported. These results do not show an advantage from adding learning to the
@@ -2232,12 +2234,12 @@ deterministic rule is sufficient.\changenote{Shortened for the 12-page limit; th
 conclusions are unchanged.}
 }\DIFaddend 
 
-In \DIFdelbegin \DIFdel{the }\DIFdelend \DIFaddbegin \DIFadd{an }\DIFaddend exploratory energy study, \sysname{}-Adapt uses \DIFdelbegin \DIFdel{11}\DIFdelend \DIFaddbegin \DIFadd{about
-10--11}\DIFaddend \% less energy than \sysname{}-Plan at \DIFdelbegin \DIFdel{the \(N=6\) knee budget and about 10\% less under stress.
-It uses about }\DIFdelend \DIFaddbegin \DIFadd{$N=6$, }\DIFaddend 5\% less at \DIFdelbegin \DIFdel{\(N=12\) }\DIFdelend \DIFaddbegin \DIFadd{$N=12$, }\DIFaddend and 5\% more
-at \DIFdelbegin \DIFdel{\(N=24\). Stress differences at \(N=12\) and \(N=24\) are not significant. These results are approximate because uplink losses do not depend on RF class }\DIFdelend \DIFaddbegin \DIFadd{$N=24$ (the stress differences at $N=12$ and 24 are not significant); these
-figures are approximate because uplink losses do not depend on the band }\DIFaddend in the
-current model.
+In \DIFdelbegin \DIFdel{the }\DIFdelend \DIFaddbegin \DIFadd{an }\DIFaddend exploratory energy study, \sysname{}-Adapt uses \DIFdelbegin \DIFdel{11}\DIFdelend \DIFaddbegin \DIFadd{10--11}\DIFaddend \%
+less energy than \sysname{}-Plan at \DIFdelbegin \DIFdel{the \(N=6\) knee budget and about 10\% less under stress.
+It uses about }\DIFdelend \DIFaddbegin \DIFadd{$N=6$, }\DIFaddend 5\% less at \DIFdelbegin \DIFdel{\(N=12\) }\DIFdelend \DIFaddbegin \DIFadd{$N=12$, }\DIFaddend and 5\% more at
+\DIFdelbegin \DIFdel{\(N=24\). Stress differences
+at \(N=12\) and \(N=24\) are not significant. These results are approximatebecause uplink losses do not depend on RF class }\DIFdelend \DIFaddbegin \DIFadd{$N=24$; the figures are approximate, as uplink losses do not depend on the band }\DIFaddend in
+the current model.
 
 
 \subsection{Robustness and Limitations}
@@ -2312,13 +2314,15 @@ rows no baseline is significantly faster than \sysname{}-Plan. Compute experimen
 40 paired trials over 10 \DIFdelbeginFL \DIFdelFL{missions.}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{flights.\changenote{Changed: the last column, ``Additional Reference'', is now ``Other Baselines''. Why: it lists the other baselines' times to target.}
 }\DIFaddendFL \end{table*}
 
-Table~\ref{tab:robustness} shows that data heterogeneity makes the learning task
-harder for every approach. With strongly non-IID data
-(\(\alpha=0.1\)), only about half of the trials reach the target. Among those
-trials, \sysname{}-Plan reaches it in 378~s and \sysname{}-Adapt in 329~s,
+\DIFdelbegin \DIFdel{Table~\ref{tab:robustness} shows that data heterogeneity makes the learning task
+harder for every approach. }\DIFdelend With strongly non-IID data (\(\alpha=0.1\)), only about half of the trials
+reach the target\DIFdelbegin \DIFdel{. Among those
+trials, }\DIFdelend \DIFaddbegin \DIFadd{, and }\DIFaddend \sysname{}-Plan \DIFdelbegin \DIFdel{reaches it in 378~s }\DIFdelend and \sysname{}-Adapt \DIFdelbegin \DIFdel{in 329~s,
 compared with 507~s for Deadline-Heuristic and 519~s for Value-Aware FL.
-At \(\alpha=1\), the reach rate improves to 65--75\%. With IID data, all
-approaches reach the target.
+At }\DIFdelend \DIFaddbegin \DIFadd{are the fastest among
+them (Table~\ref{tab:robustness}); at }\DIFaddend \(\alpha=1\) \DIFdelbegin \DIFdel{, }\DIFdelend the reach rate improves to
+65--75\%\DIFdelbegin \DIFdel{. With IID data , all approaches reach the target.}\DIFdelend \DIFaddbegin \DIFadd{, and with IID data all approaches reach the target.\changenote{Shortened 29 Nov. Why: room for the main-text passages restored after Figure~\ref{fig:overview} was made smaller; the times are in Table~\ref{tab:robustness}.}
+}\DIFaddend 
 
 Under the stronger-interference condition, we increase the periodic interference
 amplitude \(A\) in Eq.~\eqref{eq:channel-model} from 5 to 17~dB while keeping
@@ -2333,12 +2337,14 @@ differently: \sysname{}-Plan's longer contacts cost time (30\% of its \DIFdelbeg
 }\DIFdelend \DIFaddbegin \DIFadd{flights
 }\DIFaddend exceed the budget, against 4\% by default) but it keeps 3.31 updates per round
 (3.54 by default), while the baselines keep their \DIFdelbegin \DIFdel{mission }\DIFdelend \DIFaddbegin \DIFadd{flight }\DIFaddend length but fall to
-2.65--3.00 updates per round (3.39--3.49). The channel results show that the
-advantage is not universal. \sysname{}-Adapt often improves by reacting to the
-observed channel, but under \(n=2.7\), \sysname{} and Deadline-Heuristic
-perform similarly. FedEx reaches the target in 237~s compared with 257~s for
-\sysname{}-Plan, although the difference is not statistically supported. The
-benefit therefore depends on how strongly RF range changes the \DIFdelbegin \DIFdel{mission}\DIFdelend \DIFaddbegin \DIFadd{flight}\DIFaddend .
+2.65--3.00 updates per round (3.39--3.49).
+\DIFdelbegin \DIFdel{The channel results show that the
+advantage is not universal. }\DIFdelend \sysname{}-Adapt often
+improves by reacting to the observed channel, but under \(n=2.7\), \sysname{} and
+Deadline-Heuristic perform similarly\DIFdelbegin \DIFdel{. FedExreaches the target in }\DIFdelend \DIFaddbegin \DIFadd{, and FedEx's }\DIFaddend 237~s \DIFdelbegin \DIFdel{compared with }\DIFdelend \DIFaddbegin \DIFadd{against }\DIFaddend 257~s for
+\sysname{}-Plan \DIFdelbegin \DIFdel{, although the difference is not statistically supported. The
+benefit therefore depends on how strongly RF range changes the mission.}\DIFdelend \DIFaddbegin \DIFadd{is not a significant difference.\changenote{Shortened 29 Nov. Why: room for the restored main text; the main text already says the advantage depends on how strongly range changes the flight.}
+}\DIFaddend 
 
 \textbf{A stricter contact model.} The \DIFdelbegin \DIFdel{contact model of
 Section~\ref{sec:environment} has
@@ -2362,16 +2368,14 @@ budget (30\% of \DIFdelbegin \DIFdel{missions }\DIFdelend \DIFaddbegin \DIFadd{f
 baseline's time changes by at most 28~s. \DIFdelbegin \DIFdel{Turning on only the new session model
 gives the same gain (109~s); }\DIFdelend \DIFaddbegin \DIFadd{The gain comes from the rate following
 the channel, not from the timeout: }\DIFaddend re-pricing \DIFdelbegin \DIFdel{the recorded trials' contacts with the rate following
-the channeland nothing else }\DIFdelend \DIFaddbegin \DIFadd{the recorded contacts that way alone
-}\DIFaddend cuts \sysname{}-Plan's hover from 133 to 60~s per \DIFdelbegin \DIFdel{mission, as much as the whole model, so the gain comes from the
+the channeland nothing else }\DIFdelend \DIFaddbegin \DIFadd{the recorded contacts that way }\DIFaddend cuts
+\sysname{}-Plan's hover from 133 to 60~s per \DIFdelbegin \DIFdel{mission, as much as the whole model, so the gain comes from the
 rate following the channel rather than from the timeout. Most of it comes from
-transfers
-running faster while the periodic interference is below its mean :
-re-priced with
-interference that never raises the SNR above its mean, \sysname{}-Plan's }\DIFdelend \DIFaddbegin \DIFadd{flight, mostly through transfers
-running faster while the periodic interference is below its mean (with
-interference that never raises the SNR above its mean, the }\DIFaddend hover falls only to
-114~s\DIFaddbegin \DIFadd{)}\DIFaddend . We ran nine settings under the
+transfers running faster while the periodic
+interference is below its mean :
+re-priced with interference that never raises the SNR above its mean,
+\sysname{}-Plan's hover falls only }\DIFdelend \DIFaddbegin \DIFadd{flight, mostly while the periodic
+interference is below its mean (}\DIFaddend to 114~s \DIFaddbegin \DIFadd{if it never is)}\DIFaddend . We ran nine settings under the
 stricter model: the
 default channel, 11 and 17~dB, $n=2.7$, $\sigma=8$~dB, bursty interference that
 lowers the SNR by 17~dB for 10 or 40\% of the time, \DIFdelbegin \DIFdel{per-class }\DIFdelend \DIFaddbegin \DIFadd{per-band }\DIFaddend interference at
@@ -2388,9 +2392,10 @@ stays significantly faster than both on narrow, by 19 and 26~s, through its
 choice of band at each stop. \sysname{}-Adapt reaches the target
 at 17~dB in 125~s and is significantly faster than \sysname{}-Plan in seven of
 the nine settings, all but the 40\% bursts and \DIFdelbegin \DIFdel{per-class }\DIFdelend \DIFaddbegin \DIFadd{per-band }\DIFaddend 17~dB. Estimating the
-channel instead of being given it changes \sysname{}-Plan's and
-\sysname{}-Adapt's mean times by less than 1~s in the two settings tested (the
-default channel and 17~dB; one or two trials of 20 differ). Under the stricter
+channel instead of being given it changes \DIFdelbegin \DIFdel{\sysname{}-Plan's and
+\sysname{}-Adapt's }\DIFdelend mean times by less than 1~s \DIFdelbegin \DIFdel{in the two settings tested (the
+default channel and 17~dB; }\DIFdelend \DIFaddbegin \DIFadd{(}\DIFaddend one or two
+trials of 20 differ). Under the stricter
 model, \sysname{}-RL, trained on the recorded model, behaves like
 \sysname{}-Adapt: at 17~dB it reaches the target 24~s sooner than
 \sysname{}-Plan, and it differs significantly from \sysname{}-Adapt in no
