@@ -27,7 +27,7 @@ The revision runs in three steps. Steps 1 and 2 were both done on Sat 28 Nov, a 
 | --- | --- | --- | --- | --- |
 | **Step 1** | Sat 28 Nov | [Decisions](#decisions-to-make-before-rewriting) D1–D4; [Front matter](#front-matter-title-keywords-preamble): keywords and the abstract's baseline groups; [I. Introduction](#i-introduction-l188280-priority-1); [Table 1](#table-1-related-work-comparison-l292393) | Done | ceab830 |
 | **Step 2** | Sat 28 Nov (planned for Sun 29 Nov) | [III. Methodology](#iii-methodology-l4741136); [IV. Evaluation Methodology](#iv-evaluation-methodology-l11371376) with Table 2; [V. Results](#v-results-l15311769) with Table 3; [VI. Conclusion](#vi-conclusion-and-future-work-l17701800); the RL training details moved to Appendix B | Done | fd56fcc |
-| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7 (so far) |
+| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d (so far) |
 
 Step 3, in order:
 
@@ -46,7 +46,7 @@ Step 3, in order:
 - **Review:** single-blind, so the PDF needs the author block, matching the submission system.
 - **AI use:** disclosed in a section titled "Use of AI Disclosure" before the references. It names the tool, the parts it was used for, and how. It counts toward the page limit.
 
-**Where the paper stands** (commit 1a56bc7, notes hidden): the main text and the AI disclosure end in page 8's right column, and the paper is 12 pages with about 13 lines spare. With a placeholder four-author block it runs to 13 pages, so the real author block may need a few more lines cut. Three versions are kept in step:
+**Where the paper stands** (commit 1be485d, notes hidden): the main text and the AI disclosure end in page 8's right column, and the paper is 12 pages with about 13 lines spare. With a placeholder four-author block it runs to 13 pages, so the real author block may need a few more lines cut. Three versions are kept in step:
 
 - `main_with_Risk_price_dwell_step2.tex`, the review copy, with changes in blue and reasons in orange.
 - `main_submission.tex`, the clean copy, built by `make_submission.py`.
@@ -60,6 +60,8 @@ Step 3, in order:
 - Every numbered cross-reference to a section or appendix removed (29 Nov), with the intro's roadmap paragraph.
 - The freshness result restored in V.A, narrowed to what study s58 shows: under the stress budget at N = 6, Ferry-Plan's update age is 0.78 flights against 1.06 for MAX-AoI and 1.07 for Value-Aware FL; FedEx's 0.72 is not significantly different. The 109 s detail stays out.
 - Appendix A corrected: the stress-budget update ages are at N = 6, not N = 12.
+- Table V's last column renamed from "Additional Reference" to "Other Baselines" (29 Nov), because it lists the other baselines' times to target.
+- Figure 1's caption now gives each panel's setting (29 Nov): (a) and (b) are at N = 6 and the knee budget, while (c) covers 6, 12 and 24 data sources at both budgets and 12 data sources with three drones. V.B cites (a), (b) and (c) where it uses each. The main text moved down about two lines but still ends on page 8.
 
 **Still open:** the advisor's comments on the intro and the title; the author block in Overleaf and a page check; checking the NOMS rules; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
 
@@ -334,6 +336,7 @@ The Introduction comes first, because the advisor reviews it next. Tick each ite
 - [x] This section is the abstract's core claim, so it needs terminology changes only: RF class becomes band, and "contact locations" become stops. Fix "Ferry-Plan, restricted to the wide class reaches" (L1641). \[carry-over\]
 - [x] Spell out the fairness reading: with the band fixed, the baselines' routes are as good as Ferry's, so the gain is the band choice. \[asked A11\]
 - [x] Fig. `fig:mission-breakdown` caption (L1527): "Mean mission time" becomes flight time, "(N=6)" needs math mode, and "RF classes" become bands. \[carry-over, cleanup\]
+- [x] Figure 1's caption put all three panels at N = 6, but only (a) and (b) share that setting; (c) shows the band choice across 6, 12 and 24 data sources, both budgets and three drones. Give each panel's setting in the caption, and cite (a), (b) and (c) where V.B uses them. \[found 29 Nov\]
 
 **V.C Scalability (L1659–1699)**
 
@@ -356,6 +359,7 @@ The Introduction comes first, because the advisor reviews it next. Tick each ite
   3. **Non-IID data.**
   4. **Limitations:** when training finishes, the 29% overrun under the tight limit and what pricing risk did about it, and no physical testbed.
 - [x] Define "17 dB", "γ\_min" and "pinned" where they appear in the main text, or move them to the appendix. \[carry-over A10\]
+- [x] Table V's last column, "Additional Reference", becomes "Other Baselines", since it lists the other baselines' times to target. \[asked 29 Nov\]
 
 ### VI. Conclusion and Future Work (L1770–1800)
 
