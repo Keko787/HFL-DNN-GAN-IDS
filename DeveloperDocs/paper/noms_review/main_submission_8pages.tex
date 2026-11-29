@@ -2371,7 +2371,7 @@ stated otherwise.
 \centering
 % Fig. fig:mission-breakdown: three panels at \textwidth prior to revision on 11/29; its
 % band panel (c) moved to Figure fig:scalability as (d)
-\includegraphics[width=0.95\textwidth]{Figures/exp5/fig_exp5_mechanism.pdf}
+\includegraphics[width=0.99\textwidth]{Figures/exp5/fig_exp5_mechanism.pdf}
 % Fig. 1 (fig:mission-breakdown) caption: prior to revision on 11/28 (step 2)
 % \caption{Source of \sysname{}'s performance gain. (a) Mean mission time divided into transit, communication dwell, and return/upload/dock time at (N=6) and the knee budget. (b) Time to the target accuracy for the same configurations. (c) RF classes selected by \sysname{}-Plan as the device population and mission budget change.}
 % Fig. 1 caption revised 29 Nov 2026: (a) and (b) are one setting, (c) spans several,
@@ -2390,8 +2390,10 @@ stated otherwise.
 % learning figure.}}
 \caption{Source of \sysname{}'s performance gain at $N=6$ and the
 knee budget. (a) Mean flight time split into transit, transfer (dwell), and return,
-upload, and dock time; (b) time to the target accuracy for the same configurations,
-with \sysname{}-RL exploratory.}
+upload, and dock time; (b) time to the target accuracy for the same configurations.
+The ``narrow only'' and ``medium only'' rows fix the band; FedEx and
+Deadline-Heuristic are shown on the narrow band beside \sysname{}-Plan. \sysname{}-RL
+is exploratory.}
 \label{fig:mission-breakdown}
 \end{figure*}
 
@@ -2579,8 +2581,8 @@ Fixing the band separates the band from the route and gives the
 baselines \sysname{}'s band. Fixed to the wide band, \sysname{}-Plan reaches the
 target in 232~s, matching FedEx (Figure~\ref{fig:mission-breakdown}(b)). On the
 medium and narrow bands, \sysname{}-Plan takes 190 and 184~s, FedEx 190 and 184~s,
-and Deadline-Heuristic 192 and 184~s; on the narrow band all three are identical,
-because one stop serves every data source. \sysname{}'s own choice of band reaches the target in 179~s, not
+and Deadline-Heuristic 191 and 184~s; on the narrow band all three are identical
+(Figure~\ref{fig:mission-breakdown}), because one stop serves every data source. \sysname{}'s own choice of band reaches the target in 179~s, not
 significantly different from the fixed narrow band. With the band fixed, the
 baselines' routes are as good as \sysname{}'s: at $N=6$, the gain comes from making
 the band part of the plan, not from a better route once the band is fixed.

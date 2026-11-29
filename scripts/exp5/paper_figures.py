@@ -937,6 +937,12 @@ MECH_ROWS = [  # (label, stage, study, cell, variant, kind); labels are the pape
     # separate learning figure, fig_exp5_learning, in the paper on 29 Nov 2026)
     ("Ferry-RL", "batch2fq", "s53x", "n6k1_knee", "FQ-g75", "FQ"),
     ("Ferry-Plan, narrow only", PINS, "s54", "n6k1_knee_1mb", "FBpnarrow", "pin"),
+    # the baselines flown on narrow (probe P10, scripts/exp5/loss_probes.py: batch 1's s53
+    # cell, 40 trials), read from their own out-root; added 29 Nov 2026
+    ("FedEx, narrow only", None, "s53", "results/exp5_probe_bnarrow/b1/s53/n6k1_knee__D4_scored.csv",
+     "D4", "pinbase"),
+    ("Deadline-Heuristic, narrow only", None, "s53",
+     "results/exp5_probe_bnarrow/b1/s53/n6k1_knee__H1_scored.csv", "H1", "pinbase"),
     ("Ferry-Plan, medium only", PINS, "s54", "n6k1_knee_1mb", "FBpmedium", "pin"),
     ("Ferry-Plan, wide only", PINS, "s54", "n6k1_knee_1mb", "FBpwide", "pin"),
     ("FedEx", S53, "s53x", "n6k1_knee", "D4", "base"),
@@ -947,6 +953,14 @@ MECH_ROWS = [  # (label, stage, study, cell, variant, kind); labels are the pape
     ("MAX-AoI", S53, "s53x", "n6k1_knee", "D1", "base"),
     ("Deadline-Heuristic", S53, "s53x", "n6k1_knee", "H1", "base"),
 ]
+
+
+class _CsvEntry:
+    """A scored file read directly, for runs kept outside the stages' out-root."""
+
+    def __init__(self, path: Path):
+        with path.open(newline="", encoding="utf-8") as fh:
+            self.scored_rows = [r for r in csv.DictReader(fh) if r.get("status", "ok") == "ok"]
 
 
 def _axes_in(fig, w_in: float, h_in: float, left: float, bottom: float,
@@ -961,15 +975,15 @@ def fig_mechanism(out: Path) -> None:
     to each class, against the baselines (all fly the wide band). F's band by cell,
     once panel (c) here, is panel (d) of fig_exp5_scale_bands since 29 Nov 2026. The
     panel letters sit in the axis labels and one legend row tops the figure."""
-    H = 2.49                                   # 13 rows at the 12-row figure's spacing
+    H = 2.62                                   # 15 rows, a little tighter than 12 were
     fig = plt.figure(figsize=(COL2, H))
-    bottom, height = 0.36, 1.86
+    bottom, height = 0.36, 1.99
     ax = _axes_in(fig, COL2, H, 1.22, bottom, 2.80, height)
     bx = _axes_in(fig, COL2, H, 4.22, bottom, 2.62, height)
     n = len(MECH_ROWS)
     for i, (label, stage, study, cell, var, kind) in enumerate(MECH_ROWS):
         y = n - 1 - i
-        e = entry(stage, study, cell, var)
+        e = _CsvEntry(REPO / cell) if stage is None else entry(stage, study, cell, var)
         tr, dw = _mean(e, "sim_transit_s_mean"), _mean(e, "sim_dwell_s_mean")
         total = _mean(e, "sim_mission_duration_s_mean")
         left = 0.0
@@ -989,7 +1003,7 @@ def fig_mechanism(out: Path) -> None:
             bx.scatter([m], [y], s=18, color=color, zorder=4, edgecolor=SURFACE, linewidth=0.9,
                        marker=ARM_MARKER.get(var, "o") if kind != "pin" else "o")
         bx.text(hi + 9, y, f"{m:.0f}", va="center", fontsize=6.2, color=INK2)
-    for k in (2.5, 5.5):                       # separate F/FX/FQ, the pinned F, the baselines
+    for k in (2.5, 7.5):                       # separate F/FX/FQ, the fixed bands, the baselines
         ax.axhline(n - 1 - k, color=GRID, lw=0.8)
         bx.axhline(n - 1 - k, color=GRID, lw=0.8)
     for a in (ax, bx):
