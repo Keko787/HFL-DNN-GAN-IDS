@@ -27,7 +27,7 @@ The revision runs in three steps. Steps 1 and 2 were both done on Sat 28 Nov, a 
 | --- | --- | --- | --- | --- |
 | **Step 1** | Sat 28 Nov | [Decisions](#decisions-to-make-before-rewriting) D1–D4; [Front matter](#front-matter-title-keywords-preamble): keywords and the abstract's baseline groups; [I. Introduction](#i-introduction-l188280-priority-1); [Table 1](#table-1-related-work-comparison-l292393) | Done | ceab830 |
 | **Step 2** | Sat 28 Nov (planned for Sun 29 Nov) | [III. Methodology](#iii-methodology-l4741136); [IV. Evaluation Methodology](#iv-evaluation-methodology-l11371376) with Table 2; [V. Results](#v-results-l15311769) with Table 3; [VI. Conclusion](#vi-conclusion-and-future-work-l17701800); the RL training details moved to Appendix B | Done | fd56fcc |
-| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d, 5797a20, 16ab42f, 21e9122, 29e94cd, b6e2811, 92d71dc, 4a24182, 49badc9, 7d46173, 0596f23 (so far) |
+| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d, 5797a20, 16ab42f, 21e9122, 29e94cd, b6e2811, 92d71dc, 4a24182, 49badc9, 7d46173, 0596f23, 24828fa, fbc9f6b (so far) |
 
 Step 3, in order:
 
@@ -46,7 +46,7 @@ Step 3, in order:
 - **Review:** single-blind, so the PDF needs the author block, matching the submission system.
 - **AI use:** disclosed in a section titled "Use of AI Disclosure" before the references. It names the tool, the parts it was used for, and how. It counts toward the page limit.
 
-**Where the paper stands** (commit 0596f23, the 8-page set, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with about 8 lines spare, and page 12 has about half a column free. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is three files, kept in step; the older main\_with\_Risk\_price\_dwell\_step2 set stays as it was:
+**Where the paper stands** (commit fbc9f6b, the 8-page set, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with about 5 lines spare, and page 12 has about a quarter of a column free. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is three files, kept in step; the older main\_with\_Risk\_price\_dwell\_step2 set stays as it was:
 
 - `main_review_8pages.tex`, the review copy, with changes in blue and reasons in orange. Edit this one.
 - `main_submission_8pages.tex`, the clean copy, built from it by `make_submission.py`.
@@ -68,6 +68,7 @@ Step 3, in order:
 - NOMS length rule confirmed and the 8-page set made (29 Nov): `main_review_8pages.tex`, with `main_submission_8pages.tex` and `main_review_diff_8pages.tex` built from it. A commented template for eight authors in IEEE's compact form fits at no cost.
 - Figures 3–5 revised (29 Nov), all built by `scripts/exp5/paper_figures.py` and now in Arial like Figures 1–2. Figure 3 prints "flight time", has a Ferry-RL row, and keeps only (a) and (b) at N = 6. Its band panel is now Figure 4(d), beside the scalability bars in one full-width figure. The appendix's learning figure is removed, as Table III and Figure 3 hold its numbers. Table VI is now Figure 5, a dumbbell chart from the recorded to the stricter contact model that shows Ferry-Adapt's 19–26 s lead over the narrow-band baselines.
 - Kept on purpose: the feasibility-check equations (3)–(5) stay in the main text, as they define the method; Ferry-RL is not added to Figure 4, as it was flown in only 2 of its 9 settings.
+- Narrow-band baselines shown (29 Nov). Figure 3 has rows for FedEx and Deadline-Heuristic flown on the narrow band, beside Ferry-Plan's; all three take 184 s to target, so the main text now shows that baselines given Ferry's band match it. Figure 5 gives the narrow-band baselines rows of their own, as they had been read as other baselines when drawn on the wide-band rows. V.B's Deadline-Heuristic medium-band time is corrected from 192 to 191 s (mean 191.49 s).
 
 **Still open:** the advisor's comments on the intro and the title; uploading five figure PDFs to Overleaf (fig\_ferry\_concept and fig\_ferry\_overview to Figures; fig\_exp5\_mechanism, fig\_exp5\_scale\_bands and fig\_exp5\_contact\_model to Figures/exp5); filling in the eight-author block from the template; checking the review type and the AI-use rule, which the call's text doesn't state; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
 
@@ -406,6 +407,7 @@ The main text now fits in 8 pages and the paper in 12, by the NOMS limits as rep
 | With the two new figures (16ab42f) | page 8, right column, with the AI disclosure; 12 pages in total, no lines spare |
 | Figure 2 shorter, key text restored (21e9122) | foot of page 8, right column, with the AI disclosure; 12 pages in total, about 2 lines spare |
 | 8-page set, figures revised (0596f23) | page 8, right column, about 8 lines spare; 12 pages in total, half a column free on page 12 |
+| Narrow-band rows in Figures 3 and 5 (fbc9f6b) | page 8, right column, about 5 lines spare; 12 pages in total, a quarter of a column free on page 12 |
 
 The cuts made so far, and those still available:
 
