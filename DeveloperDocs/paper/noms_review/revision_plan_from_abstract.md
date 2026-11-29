@@ -46,7 +46,7 @@ Step 3, in order:
 - **Review:** single-blind, so the PDF needs the author block, matching the submission system.
 - **AI use:** disclosed in a section titled "Use of AI Disclosure" before the references. It names the tool, the parts it was used for, and how. It counts toward the page limit.
 
-**Where the paper stands** (commit 682d00d, the 8-page set with the full-width Table III and the trimmed appendix, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with 4 lines spare (checked by adding filler lines), and page 12 has about 11 lines spare after the 29 Nov appendix trim. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is three files, kept in step; the older main\_with\_Risk\_price\_dwell\_step2 set stays as it was:
+**Where the paper stands** (commit 0a890bc, the 8-page set with the full-width Table III, the trimmed appendix and the 82% sentence, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with 3 lines spare (checked by adding filler lines), and page 12 has about 11 lines spare after the 29 Nov appendix trim. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is three files, kept in step; the older main\_with\_Risk\_price\_dwell\_step2 set stays as it was:
 
 - `main_review_8pages.tex`, the review copy, with changes in blue and reasons in orange. Edit this one.
 - `main_submission_8pages.tex`, the clean copy, built from it by `make_submission.py`.
@@ -75,6 +75,7 @@ Step 3, in order:
 - Energy and speed (29 Nov): V.B says Ferry's shorter flights use 15–20% less propulsion energy at the knee budget although hovering draws 17% more power; the limitations say a faster drone, like a larger update, should shrink the advantage. `scripts/exp5/accuracy_energy_stats.py` reproduces the accuracy and energy numbers with the paper's paired test.
 - Table III at full width (29 Nov): about 8 pt instead of 5, with energy columns, at the top of page 7. The room came from Figures 3 and 4 drawn 0.29 and 0.20 in shorter, captions a line shorter, the conclusion's short summary, the Ferry-Adapt and Ferry-RL times in V.A that the table gives, and the future work's repeat of the pricing variant.
 - Appendix trimmed for margin on page 12 (29 Nov): five passages that repeat the main text or restate their own paragraph are cut, with the old text kept as comments: the opening of App. B's learning paragraph, the closing summaries of the placement, larger-field and payload paragraphs, and the compute-delay caveat, now one sentence. Page 12 went from full to about 11 lines spare.
+- The 82% target in IV.D (29 Nov): after τ is defined, one sentence says that at a stricter 82% target, also fixed in advance, Ferry-Plan is significantly faster than every baseline (by 92–153 s at the knee budget, over trials where both reach it). It answers the concern that τ = 0.71 sits close to the all-benign 66.7%.
 
 **Still open:** the advisor's comments on the intro and the title; uploading the files to Overleaf, most simply from the 29 Nov zip (fig\_exp5\_mechanism and fig\_exp5\_scale\_bands changed again that day: Figures 3 and 4 are shorter, and the old ones push the main text onto page 9); filling in the eight-author block from the template; a rebuttal answer on τ and F1, the one item left from the final review, now drafted in its own section; telling the advisor the abstract is now the 249-word version; checking the review type and the AI-use rule, which the call's text doesn't state; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
 
@@ -107,7 +108,7 @@ Two independent reviews of the submission copy, a skeptical NOMS reviewer and a 
 
 ## Rebuttal answer: τ and F1
 
-The draft below answers a reviewer who finds τ = 0.71 too close to the all-benign 66.7%, or asks for F1. Its numbers are new, not in the paper, and `scripts/exp5/accuracy_energy_stats.py` reproduces them. Use it if the review allows a response; otherwise see the last note below.
+The draft below answers a reviewer who finds τ = 0.71 too close to the all-benign 66.7%, or asks for F1. Apart from the 82% knee-budget result, now in Section IV.D, its numbers are not in the paper; `scripts/exp5/accuracy_energy_stats.py` reproduces them. Use it if the review allows a response; otherwise see the last note below.
 
 > **Target accuracy (τ = 0.71) and F1.** τ was fixed before the main experiments by a stated rule: the largest value, on a 0.01 grid, that at least 80% of the reference scheduler's trials reach at every population's knee budget. One τ serves 6, 12 and 24 data sources; with 24, accuracy levels off near 0.71. The model starts at 35.8%, so reaching τ takes real training, not only beating the all-benign classifier (66.7%). The conclusions do not depend on τ.
 >
@@ -120,7 +121,7 @@ The draft below answers a reviewer who finds τ = 0.71 too close to the all-beni
 Notes before using it:
 
 - **F1 needs new runs.** The evaluation code computes TPR, FPR, precision and F1 only when the test set carries attack-family labels, which the main runs did not use. Keep the bracketed promise only if you can re-run the six-data-source comparison before the final version.
-- **The 82% result could go in the paper.** NOMS may not offer a response phase. One sentence in Section IV.D ("At the original 82% target, Ferry-Plan is also significantly faster, by 92–153 s at the knee budget") costs about 2 of the 4 spare lines on page 8.
+- **The 82% result is now in the paper.** Done 29 Nov: Section IV.D now says that at a stricter 82% target, also fixed in advance, Ferry-Plan is significantly faster than every baseline (by 92–153 s at the knee budget, over trials where both reach it). It cost one of the spare lines on page 8; 3 remain. A response can point to it and add the stress-budget figures.
 - **Numbers checked 29 Nov** against the scored trials (40 per approach), with the paper's paired bootstrap CI (2,000 resamples) and Wilcoxon test, Holm across the eight baselines.
 
 ## What the advisor asked
@@ -465,6 +466,7 @@ The main text now fits in 8 pages and the paper in 12, by the NOMS limits as rep
 | Energy in V.B, speed in the limitations (e9b3015) | page 8, right column, about 7 lines spare; 12 pages in total |
 | Full-width Table III with energy (eeff2fd) | page 8, right column, 4 lines spare (checked by adding filler lines); 12 pages in total, page 12 full to within about a line |
 | Appendix trimmed (682d00d) | page 8, right column, 4 lines spare; 12 pages in total, about 11 lines spare on page 12 (both checked by adding filler lines) |
+| 82% sentence in IV.D (0a890bc) | page 8, right column, 3 lines spare; 12 pages in total, about 11 lines spare on page 12 (both checked by adding filler lines) |
 
 The cuts made so far, and those still available:
 
