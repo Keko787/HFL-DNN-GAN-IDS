@@ -3,8 +3,8 @@
 % Edit main_review_fullpaper.tex and rerun; edits here are lost.
 \documentclass[conference]{IEEEtran}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL /tmp/tmppxyylyjb/old.tex   Sun Nov 29 10:19:26 2026
-%DIF ADD /tmp/tmppxyylyjb/new.tex   Sun Nov 29 10:19:26 2026
+%DIF DEL /tmp/tmpzpwe2su_/old.tex   Sun Nov 29 11:43:45 2026
+%DIF ADD /tmp/tmpzpwe2su_/new.tex   Sun Nov 29 11:43:45 2026
 \IEEEoverridecommandlockouts
 
 \usepackage[utf8]{inputenc}
@@ -155,20 +155,23 @@ update collection\DIFdelbegin \DIFdel{(e.g., FedEx), each adapted to fly the sam
 channel conditions, and time limit}\DIFdelend \DIFaddbegin \DIFadd{, and a deadline-based reference scheduler of our own}\DIFaddend . With six
 data sources, one drone, and a 1~MB \DIFdelbegin \DIFdel{model }\DIFdelend update, FL without a drone ends at 69.3\%
 \DIFdelbegin \DIFdel{intrusion-detection }\DIFdelend accuracy and never reaches the 71\% target, while \sysname{} ends at 83.7\% and
-reaches \DIFdelbegin \DIFdel{the target }\DIFdelend \DIFaddbegin \DIFadd{it }\DIFaddend 23--32\% sooner than the baselines. The gain comes from choosing a
-longer-range band, which cuts \DIFdelbegin \DIFdel{drone }\DIFdelend travel between stops from about 140~s to 18~s\DIFdelbegin \DIFdel{: baselines fixed to that same band match \sysname{}'s pre-flight plan. Choosing the band again at
-each stop during the flight adds a further lead over them of 19~s, and 26~s under
-strong interference, in exploratory runs with a more detailed radio model. The advantage shrinks as updates grow or drones are
+reaches \DIFdelbegin \DIFdel{the target }\DIFdelend \DIFaddbegin \DIFadd{it }\DIFaddend 23--32\% sooner than the baselines.
+\DIFdelbegin \DIFdel{The gain comes from }\DIFdelend \DIFaddbegin \DIFadd{By }\DIFaddend choosing a longer-range band, \DIFdelbegin \DIFdel{which cuts drone travel between stops }\DIFdelend \DIFaddbegin \DIFadd{\sysname{} cuts travel between stops by 87\%, }\DIFaddend from
+about 140~s to 18~s\DIFdelbegin \DIFdel{: baselines fixed to that same band match \sysname{}'s pre-flight plan. Choosing the band
+again at each stop during the flight adds a further lead over them of 19~s, and 26~s under
+strong interference, in exploratory runs with a more detailed radio model. The
+advantage shrinks as updates grow or drones are
 added: at 10~MB \sysname{} selects the wide band and its lead is no longer
-statistically significant , and with two or three
-dronesmost approaches perform similarly.}\DIFdelend \DIFaddbegin \DIFadd{;
-baselines fixed to that band match \sysname{}'s plan, and choosing the band again at
-each stop gains a further 19--26~s in exploratory runs with a stricter contact
-model. The lead is not significant from 2~MB updates or with two or three
-drones.\changenote{Replaced 29 Nov (final review) by the 249-word version: within
+statistically significant, and with two or three dronesmost approaches perform similarly.}\DIFdelend \DIFaddbegin \DIFadd{; baselines given that band match its plan, and choosing the band
+again at each stop gains a further 19--26~s in exploratory runs with a stricter
+contact model. From 2~MB updates or with two or three drones, \sysname{} stays on par
+with the baselines.\changenote{Replaced 29 Nov (final review) by the 249-word version: within
 IEEE's 150--250 words; the lead is not significant from 2~MB, as the appendix shows;
 the seventh baseline named as our own reference scheduler; ``stricter contact model'',
-as in the results.}
+as in the results. Last two sentences reworded the same day to read more positively,
+still 249 words: \sysname{} is the subject of the band result, which gives the 87\% cut
+in travel; ``stays on par'' states the same limit, since no baseline is significantly
+faster from 2~MB or with more drones.}
 }\DIFaddend \end{abstract}
 
 \begin{IEEEkeywords}
@@ -1306,38 +1309,56 @@ Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overvie
 \subsection{Compared Approaches}
 \label{sec:baselines}
 
-\DIFdelbegin \DIFdel{We compare \sysname{} with closely related approaches that share similar design goals, in terms of scheduling, freshness, UAV routing, }\DIFdelend \DIFaddbegin \DIFadd{None of the baselines chooses the radio band, and most were not
-designed for drones that ferry FL updates, so we adapt each to this setting while keeping its own rule for choosing
-and ordering data sources. All fly the same drone at the same speed over the same
-layouts, channel conditions, budgets, }\DIFaddend and \DIFdelbegin \DIFdel{physical
+\DIFdelbegin \DIFdel{We compare \sysname{} with closely related approaches that share similar design goals, in terms of scheduling, freshness, UAV routing, and physical
 model transport. All methods summarized in Table~\ref{tab:arms} use identical device layouts, channel conditions, mission budgets, and paired random seeds. }%DIFDELCMD < 
 
 %DIFDELCMD < %%%
 \DIFdel{We evaluate three \sysname{} variants which separate planning from decisions during flight. \textbf{\sysname{}-Plan} follows the RF class and route selected before takeoff. \textbf{\sysname{}-Adapt} adds the
 deterministic decisions from Section~\ref{sec:inmission}.
 \textbf{\sysname{}-RL} ranks feasible RF-class
-}\DIFdelend \DIFaddbegin \DIFadd{paired random seeds. The seven baselines
-come from four lines of work (Table~\ref{tab:arms}): FL participant selection
-(Oort, FedCS), freshness-aware scheduling (MAX-AoI, Value-Aware FL), drone-based
-update collection (FedEx and the learned Model-Aided RL), }\DIFaddend and \DIFdelbegin \DIFdel{next-stop choices using a learned policy.
-}\DIFdelend \DIFaddbegin \DIFadd{a deadline-based
-reference scheduler of our own (Deadline-Heuristic), which admits a data source
-only if the drone can reach it before its deadline and within the budget. FedEx-Merge is FedEx with its original aggregation
-rule, and Live-FL, with no drone, shows what FL achieves over the degraded network
-alone.
-}\DIFaddend 
+and next-stop choices using a learned policy.
+}%DIFDELCMD < 
 
-\DIFdelbegin \DIFdel{\sysname{}-RL and Model-Aided RL use double DQNs in FerrySim with two hidden
+%DIFDELCMD < %%%
+\DIFdel{\sysname{}-RL and Model-Aided RL use double DQNs in FerrySim with two hidden
 layers of 64 tanh units, and one Q-value for each candidate action. Both use Huber loss, batch size 64, a 50,000-transition replay
-buffer, target updates every 500 steps, and at most 10,000 episodes with early
+buffer, target updates every 500 steps, and at most 10}\DIFdelend \DIFaddbegin \DIFadd{None of the baselines chooses the radio band, and most were not
+designed for drones that ferry FL updates, so we adapt each to this setting while keeping its own rule for choosing
+and ordering data sources. All fly the same drone at the same speed over the same
+layouts, channel conditions, budgets}\DIFaddend , \DIFdelbegin \DIFdel{000 episodes with early
 stopping. \sysname{}-RL ranks each feasible $(b_t,s_{t+1})$ pair using 36 features
 that describe SNR, communication time, travel, deadline slack, update age, remaining time,
 and recent channel state. Its reward is collected merge weight minus 0.1 times
 time spent beyond \(T_{\mathrm{nom}}\), with a coverage penalty at the end of the mission. We use Adam with learning rate
-\(10^{-3}\), train ten seeds for six discount factors between and 0 to 0.99 at \(N=6\) and \(N=12\), and the median-validation seed from the best factor, 0.75. Training
+\(10^{-3}\), train ten seeds for six discount factors between and 0 to 0.99 at \(N=6\) }\DIFdelend and \DIFdelbegin \DIFdel{\(N=12\), and the median-validation seed from the best factor, 0.75. Training
 uses FerrySim's additive deadline update, while prototype evaluation uses the deadline rule from
 Section~\ref{sec:mission-planning}.
-}\DIFdelend \DIFaddbegin \begin{DIFnomarkup}
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Model-Aided RL ranks remaining stops using ten features adapted from
+Chen~\cite{chen2023model}. Its reward is the fraction of updates collected at
+the stop, with Adam at \(5\times10^{-4}\), discount 0.99,
+\(\epsilon=1\), and five training seeds on the wide RF class. Thus, the learned methods
+share the simulator, DQN structure, and training limit but retain their
+respective states, rewards, learning rates, and training seeds.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{paired random seeds. The seven baselines
+come from four lines of work (Table~\ref{tab:arms}): FL participant selection
+(Oort, FedCS), freshness-aware scheduling (}\DIFaddend MAX-AoI, \DIFdelbegin \DIFdel{Oort, }\DIFdelend \DIFaddbegin \DIFadd{Value-Aware FL), drone-based
+update collection (FedEx and the learned Model-Aided RL), }\DIFaddend and \DIFdelbegin \DIFdel{Value-Aware FL rank candidate
+contacts using their respective age or utility measures. FedCS uses a round deadline, while }\DIFdelend \DIFaddbegin \DIFadd{a deadline-based
+reference scheduler of our own (}\DIFaddend Deadline-Heuristic\DIFdelbegin \DIFdel{uses device
+deadlines and distance.
+}\DIFdelend \DIFaddbegin \DIFadd{), which admits a data source
+only if the drone can reach it before its deadline and within the budget. FedEx-Merge is FedEx with its original aggregation
+rule, and Live-FL, with no drone, shows what FL achieves over the degraded network
+alone.
+}
+
+\begin{DIFnomarkup}
 \begin{table}[t]
 \centering
 \color{black!40}
@@ -1394,15 +1415,8 @@ Chen~\cite{chen2023model}, without \sysname{}'s RF and route plan. \\
 \end{tabular}
 \end{table}
 \end{DIFnomarkup}
-\DIFaddend 
 
-\DIFdelbegin \DIFdel{Model-Aided RL ranks remaining stops using ten features adapted from
-Chen~\cite{chen2023model}. Its reward is the fraction of updates collected at
-the stop, with Adam at \(5\times10^{-4}\), discount 0.99,
-\(\epsilon=1\), and five training seeds on the wide RF class. Thus, the learned methods
-share the simulator, DQN structure, and training limit but retain their
-respective states, rewards, learning rates, and training seeds.
-}\DIFdelend \DIFaddbegin \begin{DIFnomarkup}
+\begin{DIFnomarkup}
 \begin{table}[t]
 \centering
 \color{blue}
@@ -1633,12 +1647,8 @@ Model-Aided RL
 \end{tabular}
 \end{table*}
 \end{DIFnomarkup}
-\DIFaddend 
 
-\DIFdelbegin \DIFdel{MAX-AoI, Oort, and Value-Aware FL rank candidate
-contacts using their respective age or utility measures. FedCS uses a round deadline, while Deadline-Heuristic uses device
-deadlines and distance.
-}\DIFdelend FedEx follows a visit-all route and does not \DIFdelbegin \DIFdel{remove devices when the route exceeds the mission budget. With multiple mules, FedEx's CARP rule~\cite{bian2025indirect}uses annealed Gibbs sampling to minimize
+\DIFaddend FedEx follows a visit-all route and does not \DIFdelbegin \DIFdel{remove devices when the route exceeds the mission budget. With multiple mules, FedEx's CARP rule~\cite{bian2025indirect}uses annealed Gibbs sampling to minimize
 \(\sum_k R_kT_k^2\), where \(R_k\) is the number of devices assigned to mule
 \(k\) and \(T_k\) is its round-trip time, consisting of its 2-OPT tour and
 device transfer times. We compute this assignment once per trial from
