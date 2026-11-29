@@ -3287,11 +3287,14 @@ with drone, flight and band wording; ``between and 0 to 0.99'' corrected.}
 % supported. These results do not show an advantage from adding learning to the
 % \sysname{} plan. For the conditions we evaluate, the deterministic rule is
 % sufficient.
-\textcolor{blue}{Figure~\ref{fig:mission-breakdown} and
-Table~\ref{tab:scheduler_comparison} compare the planned, deterministic, and learned
-\sysname{} variants with Model-Aided RL. \sysname{}-RL does not outperform
-\sysname{}-Adapt, and at $N=6$ \sysname{}-Plan performs similarly, so learning does
-not explain the main gain. \sysname{}-Adapt and \sysname{}-RL fly the narrow band in
+% App. B, learning: prior to revision on 11/29 (opening sentences repeat Section V.E)
+% \textcolor{blue}{Figure~\ref{fig:mission-breakdown} and
+% Table~\ref{tab:scheduler_comparison} compare the planned, deterministic, and learned
+% \sysname{} variants with Model-Aided RL. \sysname{}-RL does not outperform
+% \sysname{}-Adapt, and at $N=6$ \sysname{}-Plan performs similarly, so learning does
+% not explain the main gain. \sysname{}-Adapt and \sysname{}-RL fly the narrow band in
+\changenote{Removed 29 Nov for margin on page 12: the opening sentences, which repeat Section~\ref{sec:learning}.}
+\textcolor{blue}{At $N=6$, \sysname{}-Adapt and \sysname{}-RL fly the narrow band in
 54\% and 56\% of flights, and \sysname{}-RL's lead over Model-Aided RL comes from
 that band (not significant under stress). At $N=12$, with the channel period varied around the pace of the
 decisions, \sysname{}-Adapt stays significantly faster than Model-Aided RL at the
@@ -3542,7 +3545,9 @@ Changing where data sources are placed gives a less uniform advantage. With 25\%
 requires 150, 180, and 209~s, respectively. All six baselines are significantly
 slower when 25\% of data sources are outside the wide-band range, none is
 significantly slower at 50\%, and three of six are significantly slower at
-75\%. Thus, the benefit changes with the spatial arrangement of the data sources.
+75\%.
+% Thus, the benefit changes with the spatial arrangement of the data sources.
+\changenote{Removed 29 Nov for margin on page 12: a closing sentence that restates the paragraph's first.}
 
 Larger-field experiments further reduce the advantage. With 12 data sources on
 \(400\times400\) and \(600\times600\)~m fields, where the narrow band cannot
@@ -3552,9 +3557,11 @@ Deadline-Heuristic, MAX-AoI, Oort, and Value-Aware FL, but not FedEx. With
 10~MB updates, \sysname{} uses the wide band and no significant difference
 remains from FedEx or FedCS. With 24 data sources on the
 \(600\times600\)~m field, no baseline differs significantly from
-\sysname{}-Plan. The result is therefore not limited to one contact range, but
-the advantage over FedEx becomes smaller when the field grows and band choice no
-longer reduces travel as strongly.
+\sysname{}-Plan.
+% The result is therefore not limited to one contact range, but
+% the advantage over FedEx becomes smaller when the field grows and band choice no
+% longer reduces travel as strongly.
+\changenote{Removed 29 Nov for margin on page 12: a closing summary that Section~\ref{sec:robustness} gives.}
 
 Payload size shows the same trend. With the measured 18.8~KB model,
 \sysname{}-Plan uses the narrow band and reaches the target in 59~s, compared
@@ -3562,8 +3569,10 @@ with 272~s for Deadline-Heuristic, 239~s for FedEx, and 243~s for FedCS.
 As the payload grows, communication time becomes more important and the planner
 moves toward the medium and wide bands. At 10~MB, it uses only the wide band
 and reaches the target in 344~s. No baseline differs significantly from
-\sysname{}-Plan at 2, 5, or 10~MB. The benefit from selecting the band
-therefore becomes smaller as model updates grow.
+\sysname{}-Plan at 2, 5, or 10~MB.
+% The benefit from selecting the band
+% therefore becomes smaller as model updates grow.
+\changenote{Removed 29 Nov for margin on page 12: a closing summary that Section~\ref{sec:robustness} gives.}
 
 Compute delay reduces how many updates a flight collects, but it does not
 remove \sysname{}'s time advantage. We model local
@@ -3580,10 +3589,14 @@ Across 10 flights and 40 paired trials, every method reaches the target.
 \sysname{}-Plan requires 209~s with distributed training times and 199~s with
 a straggler, versus 276--317~s and 270--334~s for the baselines. Its updates
 per round fall to 0.99 and 0.89 because the drone may arrive before training
-finishes. These results show that \sysname{} tolerates training delay; they do
-not show that its planner handles training readiness better, because training
-completion time is not part of the planning decision. Including expected update
-readiness in the planner remains an extension.
+finishes.
+% These results show that \sysname{} tolerates training delay; they do
+% not show that its planner handles training readiness better, because training
+% completion time is not part of the planning decision. Including expected update
+% readiness in the planner remains an extension.
+\textcolor{blue}{\sysname{} thus tolerates training delay, but its planner does not
+use training readiness.}\changenote{Shortened 29 Nov for margin on page 12; the
+limitations in Section~\ref{sec:robustness} state the same.}
 
 % Closing limitation: removed 28 Nov (step 3), as it repeats Section V-F's limitations.
 % Finally, under the stress budget, \sysname{}-Plan exceeds the budget in
