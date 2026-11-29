@@ -142,6 +142,32 @@ def whole_table(old: str, new: str, label: str):
     return old, new
 
 
+def keep_blue(new: str, label: str) -> str:
+    """Keep the review copy's blue in the tabular of the table labelled label.
+
+    latexdiff passes a table resized with \\resizebox through as its new version,
+    unmarked, so new cells would print black; the review copy's blue spans there are
+    turned into {\\color{blue}...} groups, which clean() leaves in place.
+    """
+    i, j = table_span(new, label)
+    a = new.index("\\begin{tabular", i)
+    b = new.index("\\end{tabular}", a)
+    out, k = [], a
+    while k < b:
+        if new.startswith(BLUE, k):
+            e = group_end(new, k + len(BLUE))
+            out.append("{\\color{blue}" + new[k + len(BLUE):e - 1] + "}")
+            k = e
+            continue
+        if new[k] == "\\":
+            out.append(new[k:k + 2])
+            k += 2
+            continue
+        out.append(new[k])
+        k += 1
+    return new[:a] + "".join(out) + new[b:]
+
+
 # Figures and tables removed since the base: (label, text in the current draft to place
 # it before).
 DELETED_FIGURES = [("fig:learning-comparison", "\\changenote{Removed: the learning figure"),
@@ -198,6 +224,7 @@ def main() -> None:
     old = strip_comments(old)
     new = strip_comments(new)
     old_notes = notes(old)
+    new = keep_blue(new, "tab:scheduler_comparison")
     old = clean(old, lambda t: True)
     new = clean(new, lambda t: norm(t) in old_notes)
     old, new = whole_table(old, new, "tab:arms")

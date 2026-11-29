@@ -11,7 +11,8 @@
 %   python3 make_submission.py main_review_8pages.tex main_submission_8pages.tex
 %   python3 make_diff.py e5732d4 main_review_8pages.tex main_review_diff_8pages.tex
 % Figures: Figures/fig_ferry_concept.pdf and Figures/fig_ferry_overview.pdf (from
-% figures/make_figures.js), and Figures/exp5/*.pdf as before.
+% figures/make_figures.js), and Figures/exp5/*.pdf as before. The accuracy columns of
+% Table III and their significance marks: python3 scripts/exp5/final_accuracy_table.py.
 %
 % main21_with_step2.tex (17 Nov 2026): main (21).tex, the version the reviewers have, with
 % every change since it in blue and an orange note after each saying what changed and
@@ -2226,7 +2227,8 @@ measured as intrusion-detection accuracy on the held-out test set of 6,000 flows
 We set $\tau$ before the main experiments as the largest value on a 0.01 grid that
 at least 80\% of Deadline-Heuristic trials reach at every knee budget; labeling
 every test flow benign scores 0.667. We also report the share of trials that reach
-$\tau$, since some methods do not reach it in every trial.
+$\tau$, since some methods do not reach it in every trial, and the final accuracy
+after the four flights of each trial.
 
 % IV.D, flight metrics: prior to revision on 11/29 (shortened to make room for the two new figures)
 % \textcolor{blue}{To explain time to target, we report flight metrics: \emph{update
@@ -2468,12 +2470,15 @@ Deadline-Heuristic included; \sysname{}-RL is exploratory.}
 with one or three drones. Times are averaged over trials that reach the target;
 parentheses give the share of trials that reach it when below 100\%. Overrun is
 the share of flights whose collection pass exceeds the budget, and yield the mean
-number of updates merged per round. $^{\dagger}$: significantly different from
+number of updates merged per round. Accuracy is the mean final accuracy after
+four flights with one drone, over all trials. $^{\dagger}$: significantly different from
 \sysname{}-Plan; $^{\S}$: exploratory. Ranges in the text leave out FedEx-Merge, a
 variant of FedEx.}
 \label{tab:scheduler_comparison}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{l rrr rr rr}
+% Table 3 column spec: prior to revision on 11/29 (accuracy columns added)
+% \begin{tabular}{l rrr rr rr}
+\begin{tabular}{l rrr rr rr rr}
 \toprule
 % Table 3 header: prior to revision on 11/28 (step 2)
 %  & \multicolumn{3}{c}{$K=1$ mule} &
@@ -2481,56 +2486,58 @@ variant of FedEx.}
 %    \multicolumn{2}{c}{$K=1$, stress} \\
  & \multicolumn{3}{c}{1 drone} &
    \multicolumn{2}{c}{3 drones} &
-   \multicolumn{2}{c}{1 drone, stress} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
-\textbf{Approach} & knee & stress & 300\,s & knee & stress & overrun & yield \\
+   \multicolumn{2}{c}{1 drone, stress} &
+   \multicolumn{2}{c}{accuracy (\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+\textbf{Approach} & knee & stress & 300\,s & knee & stress & overrun & yield
+& knee & stress \\
 \midrule
 \sysname{}-Plan
 & \textbf{179\,s} & \textbf{168\,s} & \textbf{179\,s}
-& \textbf{53\,s} & \textbf{53\,s} & 29\% & 3.1 \\
+& \textbf{53\,s} & \textbf{53\,s} & 29\% & 3.1 & 83.7 & 83.3 \\
 
 \sysname{}-Adapt
 & 168\,s & 165\,s & 168\,s
-& 53\,s & 53\,s & 21\% & 3.1 \\
+& 53\,s & 53\,s & 21\% & 3.1 & 83.7 & 83.2 \\
 
 \sysname{}-RL$^{\S}$
 & 169\,s & 166\,s & 168\,s
-& 62\,s & 61\,s & 20\% & 3.1 \\
+& 62\,s & 61\,s & 20\% & 3.1 & 83.8 & 83.2 \\
 \midrule
 
 Deadline-Heuristic
 & 254\,s$^{\dagger}$ & 209\,s {\scriptsize(92\%)}
-& 247\,s$^{\dagger}$ & 60\,s & 60\,s & 1\% & 2.0 \\
+& 247\,s$^{\dagger}$ & 60\,s & 60\,s & 1\% & 2.0 & 83.7 & 80.0 \\
 
 MAX-AoI
 & 263\,s$^{\dagger}$ & 232\,s
-& 247\,s$^{\dagger}$ & 60\,s & 60\,s & 2\% & 2.3 \\
+& 247\,s$^{\dagger}$ & 60\,s & 60\,s & 2\% & 2.3 & 83.9 & 81.2 \\
 
 Oort
 & 235\,s$^{\dagger}$ & 236\,s {\scriptsize(95\%)}
-& 238\,s$^{\dagger}$ & 64\,s & 64\,s & 4\% & 2.2 \\
+& 238\,s$^{\dagger}$ & 64\,s & 64\,s & 4\% & 2.2 & 83.7 & 80.7 \\
 
 Value-Aware FL
 & 262\,s$^{\dagger}$ & 213\,s
-& 244\,s$^{\dagger}$ & 63\,s & 63\,s & 2\% & 2.3 \\
+& 244\,s$^{\dagger}$ & 63\,s & 63\,s & 2\% & 2.3 & 83.7 & 83.3 \\
 
 FedEx
 & 232\,s$^{\dagger}$ & 232\,s$^{\dagger}$
-& 232\,s$^{\dagger}$ & 60\,s & 60\,s & 84\% & 3.4 \\
+& 232\,s$^{\dagger}$ & 60\,s & 60\,s & 84\% & 3.4 & 83.8 & 83.8 \\
 
 FedEx-Merge
 & 296\,s {\scriptsize(92\%)}$^{\dagger}$
 & 296\,s {\scriptsize(92\%)}$^{\dagger}$
 & 296\,s {\scriptsize(92\%)}$^{\dagger}$
-& 111\,s$^{\dagger}$ & 111\,s$^{\dagger}$ & 84\% & 3.4 \\
+& 111\,s$^{\dagger}$ & 111\,s$^{\dagger}$ & 84\% & 3.4 & 78.6$^{\dagger}$ & 78.6$^{\dagger}$ \\
 
 FedCS
 & 236\,s$^{\dagger}$ & 206\,s {\scriptsize(98\%)}
-& 229\,s$^{\dagger}$ & 60\,s & 60\,s & 2\% & 2.4 \\
+& 229\,s$^{\dagger}$ & 60\,s & 60\,s & 2\% & 2.4 & 83.7 & 81.9 \\
 
 Model-Aided RL
 & 252\,s$^{\dagger}$ & 201\,s {\scriptsize(98\%)}
-& 248\,s$^{\dagger}$ & 63\,s & 63\,s & 6\% & 2.6 \\
+& 248\,s$^{\dagger}$ & 63\,s & 63\,s & 6\% & 2.6 & 83.6 & 82.4 \\
 \bottomrule
 \end{tabular}%
 }
@@ -2561,14 +2568,20 @@ drone, Live-FL never reaches the target and ends at 69.3\% intrusion-detection
 accuracy, against 83.7\% for \sysname{}-Plan with one drone.
 Table~\ref{tab:scheduler_comparison} compares the approaches at $N=6$. With one
 drone and the knee budget, \sysname{}-Plan reaches the target in 179~s, against
-232--263~s for the baselines, 23--32\% sooner. \sysname{}-Adapt and \sysname{}-RL reach
+232--263~s for the baselines, 23--32\% sooner. After four flights, all
+approaches except FedEx-Merge end at 83.6--83.9\%, so at this budget \sysname{}'s
+gain is speed, not a higher final accuracy. \sysname{}-Adapt and \sysname{}-RL reach
 it in 168 and 169~s, but neither is significantly faster than \sysname{}-Plan, so
 in-flight decisions add little to the plan in this setting; they help more under
 a harsher channel and when each drone covers a smaller region.
 
 Under the stress budget, only FedEx and FedEx-Merge remain
 significantly slower; most baselines stay within the budget by serving fewer data
-sources, whereas FedEx overruns it in 84\% of flights and \sysname{}-Plan in 29\%. \sysname{}-Plan also keeps
+sources, whereas FedEx overruns it in 84\% of flights and \sysname{}-Plan in 29\%. The mean final accuracy of Deadline-Heuristic,
+MAX-AoI, Oort, and FedCS falls to 80.0--81.9\%, against 83.3\% for
+\sysname{}-Plan, although after the Holm correction only FedEx-Merge's
+gap is significant.
+\sysname{}-Plan also keeps
 updates fresher than the freshness-aware baselines: its mean update age is 0.78
 flights, against 1.06 for MAX-AoI and 1.07 for Value-Aware FL, while FedEx matches it
 (0.72, not significantly different) only by overrunning. With three drones, most

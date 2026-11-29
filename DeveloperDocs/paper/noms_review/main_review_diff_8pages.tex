@@ -3,8 +3,8 @@
 % Edit main_review_8pages.tex and rerun; edits here are lost.
 \documentclass[conference]{IEEEtran}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL /tmp/tmpymp1i6e9/old.tex   Sun Nov 29 07:29:41 2026
-%DIF ADD /tmp/tmpymp1i6e9/new.tex   Sun Nov 29 07:29:41 2026
+%DIF DEL /tmp/tmpmwqcgzbg/old.tex   Sun Nov 29 07:52:31 2026
+%DIF ADD /tmp/tmpmwqcgzbg/new.tex   Sun Nov 29 07:52:31 2026
 \IEEEoverridecommandlockouts
 
 \usepackage[utf8]{inputenc}
@@ -904,13 +904,12 @@ is the \DIFdelbegin \DIFdel{elapsed time since its last successful contact. Afte
 
 %DIFDELCMD < %%%
 \DIFdel{We use $\beta=0.8$ after a successful contact, $1.25$ after a partialcontact or
-a timeout after the device responds, }\DIFdelend \DIFaddbegin \DIFadd{time since its last successful visit, }\DIFaddend and \DIFdelbegin \DIFdel{$1.5$ when the device is silent,
-unreachable, or
+a timeout after the device responds, and $1.5$ when the device is silent, unreachable, or
 not served.
-We initialize }\DIFdelend $\Phi_j$ \DIFdelbegin \DIFdel{with
+We initialize $\Phi_j$ with
 $\Phi_0=60\sigma$ and bound the windowby
-$\Phi_{\min}=5\sigma$ and $\Phi_{\max}=300\sigma$, where
-$\sigma=T_{\mathrm{nom}}/10$, and }\DIFdelend \DIFaddbegin \DIFadd{is its service window.
+$\Phi_{\min}=5\sigma$ }\DIFdelend \DIFaddbegin \DIFadd{time since its last successful visit, }\DIFaddend and \DIFdelbegin \DIFdel{$\Phi_{\max}=300\sigma$, where
+$\sigma=T_{\mathrm{nom}}/10$, and }\DIFdelend \DIFaddbegin \DIFadd{$\Phi_j$ is its service window.
 The window shrinks after a successful visit and grows after a partial, failed, or
 skipped one, within fixed bounds: after each visit,
 $\Phi_j\leftarrow\min\{\Phi_{\max},\max\{\Phi_{\min},\beta\Phi_j\}\}$.
@@ -1525,7 +1524,8 @@ fair.}
 \subsection{Metrics and Statistical Analysis}
 \label{sec:metrics}
 
-Our primary metric is \DIFdelbegin \DIFdel{simulated time from the first UAV takeoff until the global model first reaches target accuracy \(\tau=0.71\),set before the main
+Our primary metric is \DIFdelbegin \DIFdel{simulated time from the first UAV takeoff until the global model first reaches target accuracy \(\tau=0.71\),
+set before the main
 experiments. This is }\DIFdelend \DIFaddbegin \DIFadd{the simulated time from the first drone
 takeoff until the global model first reaches the target accuracy $\tau=0.71$,
 measured as intrusion-detection accuracy on the held-out test set of 6,000 flows.
@@ -1533,7 +1533,10 @@ We set $\tau$ before the main experiments as }\DIFaddend the largest value on a 
 }\DIFaddend at least 80\% of \DIFdelbegin \DIFdel{the }\DIFdelend Deadline-Heuristic trials \DIFdelbegin \DIFdel{at every knee budget, while predicting every test sample as
 benign gives }\DIFdelend \DIFaddbegin \DIFadd{reach at every knee budget; labeling
 every test flow benign scores }\DIFaddend 0.667\DIFdelbegin \DIFdel{accuracy. We also report final accuracy when some methods do not consistently reach \(\tau\).We use several mission metrics to explain time to target}\DIFdelend . \DIFaddbegin \DIFadd{We also report the share of trials that reach
-$\tau$, since some methods do not reach it in every trial.\changenote{Final review 29 Nov: the paper reports reach rates, not every method's final accuracy, so the promise matches what is reported.}
+$\tau$, since some methods do not reach it in every trial, and the final accuracy
+after the four flights of each trial.\changenote{Final review 29 Nov: the promise
+matches what is reported, the reach rates and each method's final accuracy
+(Table~\ref{tab:scheduler_comparison}).}
 }\DIFaddend 
 
 \DIFdelbegin \DIFdel{We report }\DIFdelend \DIFaddbegin \DIFadd{To explain time to target, we report }\DIFaddend \emph{\DIFdelbegin \DIFdel{Update }\DIFdelend \DIFaddbegin \DIFadd{update }\DIFaddend yield}\DIFdelbegin \DIFdel{(updates included per round), \emph{Round-close rate}
@@ -1616,10 +1619,12 @@ with one or three drones}\DIFaddendFL . Times are averaged over trials that reac
 parentheses \DIFdelbeginFL \DIFdelFL{report target }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{give the share of trials that }\DIFaddendFL reach \DIFaddbeginFL \DIFaddFL{it }\DIFaddendFL when below 100\%. \DIFdelbeginFL \DIFdelFL{\(^{\dagger}\) represent significant difference
 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Overrun is
 the share of flights whose collection pass exceeds the budget, and yield the mean
-number of updates merged per round. $^{\dagger}$: significantly different }\DIFaddendFL from
+number of updates merged per round. Accuracy is the mean final accuracy after
+four flights with one drone, over all trials. $^{\dagger}$: significantly different }\DIFaddendFL from
 \sysname{}-Plan\DIFdelbeginFL \DIFdelFL{and \(^{\S}\) is for }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{; $^{\S}$: }\DIFaddendFL exploratory. \DIFaddbeginFL \DIFaddFL{Ranges in the text leave out FedEx-Merge, a
 variant of FedEx.\changenote{Changed. Why: drones and data
-sources; overrun and yield defined.}}\DIFaddendFL }
+sources; overrun and yield defined. Accuracy columns added 29 Nov: they show whether
+the faster times cost accuracy.}}\DIFaddendFL }
 \label{tab:scheduler_comparison}
 \DIFdelbeginFL %DIFDELCMD < \resizebox{\columnwidth}{!}{%
 %DIFDELCMD < \begin{tabular}{l rrr rr rr}
@@ -1691,60 +1696,62 @@ sources; overrun and yield defined.}}\DIFaddendFL }
 %DIFDELCMD < }
 %DIFDELCMD < %%%
 \DIFdelendFL \DIFaddbeginFL \resizebox{\columnwidth}{!}{%
-\begin{tabular}{l rrr rr rr}
+\begin{tabular}{l rrr rr rr rr}
 \toprule
- & \multicolumn{3}{c}{1 drone} &
-   \multicolumn{2}{c}{3 drones} &
-   \multicolumn{2}{c}{1 drone, stress} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
-\textbf{Approach} & knee & stress & 300\,s & knee & stress & overrun & yield \\
+ & \multicolumn{3}{c}{{\color{blue}1 drone}} &
+   \multicolumn{2}{c}{{\color{blue}3 drones}} &
+   \multicolumn{2}{c}{{\color{blue}1 drone, stress}} &
+   \multicolumn{2}{c}{{\color{blue}accuracy (\%)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+\textbf{Approach} & knee & stress & 300\,s & knee & stress & overrun & yield
+& {\color{blue}knee} & {\color{blue}stress} \\
 \midrule
 \sysname{}-Plan
 & \textbf{179\,s} & \textbf{168\,s} & \textbf{179\,s}
-& \textbf{53\,s} & \textbf{53\,s} & 29\% & 3.1 \\
+& \textbf{53\,s} & \textbf{53\,s} & 29\% & 3.1 & {\color{blue}83.7} & {\color{blue}83.3} \\
 
 \sysname{}-Adapt
 & 168\,s & 165\,s & 168\,s
-& 53\,s & 53\,s & 21\% & 3.1 \\
+& 53\,s & 53\,s & 21\% & 3.1 & {\color{blue}83.7} & {\color{blue}83.2} \\
 
 \sysname{}-RL$^{\S}$
 & 169\,s & 166\,s & 168\,s
-& 62\,s & 61\,s & 20\% & 3.1 \\
+& 62\,s & 61\,s & 20\% & 3.1 & {\color{blue}83.8} & {\color{blue}83.2} \\
 \midrule
 
 Deadline-Heuristic
 & 254\,s$^{\dagger}$ & 209\,s {\scriptsize(92\%)}
-& 247\,s$^{\dagger}$ & 60\,s & 60\,s & 1\% & 2.0 \\
+& 247\,s$^{\dagger}$ & 60\,s & 60\,s & 1\% & 2.0 & {\color{blue}83.7} & {\color{blue}80.0} \\
 
 MAX-AoI
 & 263\,s$^{\dagger}$ & 232\,s
-& 247\,s$^{\dagger}$ & 60\,s & 60\,s & 2\% & 2.3 \\
+& 247\,s$^{\dagger}$ & 60\,s & 60\,s & 2\% & 2.3 & {\color{blue}83.9} & {\color{blue}81.2} \\
 
 Oort
 & 235\,s$^{\dagger}$ & 236\,s {\scriptsize(95\%)}
-& 238\,s$^{\dagger}$ & 64\,s & 64\,s & 4\% & 2.2 \\
+& 238\,s$^{\dagger}$ & 64\,s & 64\,s & 4\% & 2.2 & {\color{blue}83.7} & {\color{blue}80.7} \\
 
 Value-Aware FL
 & 262\,s$^{\dagger}$ & 213\,s
-& 244\,s$^{\dagger}$ & 63\,s & 63\,s & 2\% & 2.3 \\
+& 244\,s$^{\dagger}$ & 63\,s & 63\,s & 2\% & 2.3 & {\color{blue}83.7} & {\color{blue}83.3} \\
 
 FedEx
 & 232\,s$^{\dagger}$ & 232\,s$^{\dagger}$
-& 232\,s$^{\dagger}$ & 60\,s & 60\,s & 84\% & 3.4 \\
+& 232\,s$^{\dagger}$ & 60\,s & 60\,s & 84\% & 3.4 & {\color{blue}83.8} & {\color{blue}83.8} \\
 
 FedEx-Merge
 & 296\,s {\scriptsize(92\%)}$^{\dagger}$
 & 296\,s {\scriptsize(92\%)}$^{\dagger}$
 & 296\,s {\scriptsize(92\%)}$^{\dagger}$
-& 111\,s$^{\dagger}$ & 111\,s$^{\dagger}$ & 84\% & 3.4 \\
+& 111\,s$^{\dagger}$ & 111\,s$^{\dagger}$ & 84\% & 3.4 & {\color{blue}78.6$^{\dagger}$} & {\color{blue}78.6$^{\dagger}$} \\
 
 FedCS
 & 236\,s$^{\dagger}$ & 206\,s {\scriptsize(98\%)}
-& 229\,s$^{\dagger}$ & 60\,s & 60\,s & 2\% & 2.4 \\
+& 229\,s$^{\dagger}$ & 60\,s & 60\,s & 2\% & 2.4 & {\color{blue}83.7} & {\color{blue}81.9} \\
 
 Model-Aided RL
 & 252\,s$^{\dagger}$ & 201\,s {\scriptsize(98\%)}
-& 248\,s$^{\dagger}$ & 63\,s & 63\,s & 6\% & 2.6 \\
+& 248\,s$^{\dagger}$ & 63\,s & 63\,s & 6\% & 2.6 & {\color{blue}83.6} & {\color{blue}82.4} \\
 \bottomrule
 \end{tabular}%
 }
@@ -1757,7 +1764,10 @@ accuracy, against 83.7\% for \sysname{}-Plan with one drone.
 Table~\ref{tab:scheduler_comparison} compares the approaches at $N=6$. With one
 drone }\DIFaddend and the knee budget, \sysname{}-Plan reaches the target \DIFdelbegin \DIFdel{accuracy }\DIFdelend in 179~s, \DIFdelbegin \DIFdel{compared with }\DIFdelend \DIFaddbegin \DIFadd{against
 }\DIFaddend 232--263~s for the baselines\DIFdelbegin \DIFdel{at a reduction of
-}\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend 23--32\% \DIFdelbegin \DIFdel{. FedEx-Merge takes 296~s and reaches the target in 92\% of trials}\DIFdelend \DIFaddbegin \DIFadd{sooner}\DIFaddend . \sysname{}-Adapt and \sysname{}-RL reach
+}\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend 23--32\% \DIFdelbegin \DIFdel{. }\DIFdelend \DIFaddbegin \DIFadd{sooner. After four flights, all
+approaches except }\DIFaddend FedEx-Merge \DIFdelbegin \DIFdel{takes 296~s and reaches the target in 92\%of trials.}\DIFdelend \DIFaddbegin \DIFadd{end at 83.6--83.9\%, so at this budget \sysname{}'s
+gain is speed, not a higher final accuracy.\changenote{Added 29 Nov with the accuracy
+columns. Why: shows that the faster times do not cost accuracy.} }\DIFaddend \sysname{}-Adapt and \sysname{}-RL reach
 \DIFdelbegin \DIFdel{the target }\DIFdelend \DIFaddbegin \DIFadd{it }\DIFaddend in 168 and 169~s, \DIFdelbegin \DIFdel{respectively, }\DIFdelend but neither is significantly faster than \sysname{}-Plan\DIFdelbegin \DIFdel{. Thus, additional decisions during flight provide little improvement over the initial
 plan in this setting}\DIFdelend \DIFaddbegin \DIFadd{, so
 in-flight decisions add little to the plan in this setting; they help more under
@@ -1768,8 +1778,13 @@ a harsher channel and when each drone covers a smaller region}\DIFaddend .
 significantly slower\DIFdelbegin \DIFdel{than \sysname{}-Plan, while the others are not. Most
 baselines stay within budget by serving fewer devices, whereas FedEx keeps a
 higher yield but overruns }\DIFdelend \DIFaddbegin \DIFadd{; most baselines stay within the budget by serving fewer data
-sources, whereas FedEx overruns it in }\DIFaddend 84\% of \DIFdelbegin \DIFdel{missions.With three mules, most
-approaches reach the target within }\DIFdelend \DIFaddbegin \DIFadd{flights and \sysname{}-Plan in 29\%. \sysname{}-Plan also keeps
+sources, whereas FedEx overruns it in }\DIFaddend 84\% of \DIFdelbegin \DIFdel{missions. With three mules, most
+approaches reach the target within }\DIFdelend \DIFaddbegin \DIFadd{flights and \sysname{}-Plan in 29\%. The mean final accuracy of Deadline-Heuristic,
+MAX-AoI, Oort, and FedCS falls to 80.0--81.9\%, against 83.3\% for
+\sysname{}-Plan, although after the Holm correction only FedEx-Merge's
+gap is significant.\changenote{Added 29 Nov with the accuracy columns. Why: the
+cost of staying within the stress budget, stated with its significance.}
+\sysname{}-Plan also keeps
 updates fresher than the freshness-aware baselines: its mean update age is 0.78
 flights, against 1.06 for MAX-AoI and 1.07 for Value-Aware FL, while FedEx matches it
 (0.72, not significantly different) only by overrunning.\changenote{Restored 29 Nov in a narrower form:
@@ -2608,8 +2623,7 @@ Pricing the channel's uncertainty
 removes the overruns in the 17~dB test above, but at a cost in time to target
 under the stricter contact model, so how best to account for it remains open.
 Validation with measured UAV channels and battery limits remains
-necessary before drawing conclusions about physical deployment.
-}\DIFdelend \DIFaddbegin \DIFadd{\changenote{Removed: the closing limitation paragraph, which repeated the main text's limitations. Why: the 12-page limit.}
+necessary before drawing conclusions about physical deployment. }\DIFdelend \DIFaddbegin \DIFadd{\changenote{Removed: the closing limitation paragraph, which repeated the main text's limitations. Why: the 12-page limit.}
 }
 
 \subsection{\DIFadd{Implementation Details}}
