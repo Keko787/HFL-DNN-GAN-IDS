@@ -575,6 +575,51 @@ def fig_scale_bars(out: Path) -> None:
     save(fig, out, "fig_exp5_scale_bars")
 
 
+def fig_scale_bands(out: Path) -> None:
+    """Figure 4 of the paper since 29 Nov 2026: (a)-(c) time to tau against K at each
+    population's knee, as in fig_scale_bars, and (d) F's band by cell, moved here from
+    the mechanism figure, so every panel that varies N, K or the budget sits together."""
+    plt.rcParams["hatch.linewidth"] = 0.5
+    W, H = COL2, 2.16
+    fig = plt.figure(figsize=(W, H))
+    bottom, height = 0.53, 1.40
+    axes = [_axes_in(fig, W, H, 0.48 + i * 1.40, bottom, 1.30, height) for i in range(3)]
+    cx = _axes_in(fig, W, H, 5.62, bottom, 1.46, height)
+    ks = [1, 2, 3]
+    cells = {6: {1: (S53, "s53x", "n6k1_knee"), 2: ("batch2s53k2", "s53x", "n6k2_knee"),
+                 3: (S53, "s53x", "n6k3_knee")},
+             12: {k: (S59X, "s59x", f"n12k{k}_knee") for k in ks},
+             24: {k: (S59X, "s59x", f"n24k{k}_knee") for k in ks}}
+    for ax, (n, by_k), tag in zip(axes, cells.items(), "abc"):
+        def stats_of(i: int, arm: str, by_k=by_k):
+            if ks[i] not in by_k:
+                return None
+            e = entry(*by_k[ks[i]], arm)
+            return mean_ci(values(e, TAU_COL)) + (reach_rate(e),)
+
+        _bar_groups(ax, [str(k) for k in ks], stats_of)
+        ax.set_xlabel("drones")
+        ax.set_title(f"({tag}) {n} data sources", color=INK2, loc="left")
+        if ax is axes[0]:
+            ax.set_ylabel("time to target accuracy (s)")
+        else:
+            ax.tick_params(axis="y", labelleft=False, length=0)
+    _band_panel(cx, xlabel="share of flights")
+    cx.set_title("(d) band chosen by Ferry-Plan", color=INK2, loc="right")
+    handles = [Patch(facecolor=ARM_COLOR[a] if a in ("F", "FX") else _tint(ARM_COLOR[a], 0.30),
+                     edgecolor=ARM_COLOR[a], linewidth=0.5, hatch=BAR_HATCH.get(a),
+                     label=BAR_NAME[a]) for a in BAR_ARMS]
+    handles.append(Line2D([], [], ls="none", marker="$*$", ms=5, mfc=INK, mec=INK, mew=0.2,
+                          label="some trials miss"))
+    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.30 / W, 0.0), ncol=6,
+               handlelength=1.3, handleheight=0.9, handletextpad=0.4, columnspacing=0.8,
+               fontsize=6.6)
+    bands = [Patch(facecolor=BAND_RAMP[b], label=b) for b in ("narrow", "medium", "wide")]
+    fig.legend(handles=bands, loc="lower right", bbox_to_anchor=(7.08 / W, 0.0), ncol=3,
+               handlelength=1.2, handletextpad=0.4, columnspacing=0.8, fontsize=6.6)
+    save(fig, out, "fig_exp5_scale_bands")
+
+
 def fig_systems(out: Path) -> None:
     fig, axes = plt.subplots(1, 3, figsize=(COL2, 2.2))
     # (a) planner wall time per plan, alone on the host (the 7 Oct rerun)
@@ -823,15 +868,14 @@ def _axes_in(fig, w_in: float, h_in: float, left: float, bottom: float,
 def fig_mechanism(out: Path) -> None:
     """Where F's time goes (N = 6, one mule, knee): (a) flight-time anatomy and
     (b) time to tau for F, FX and FQ (Ferry-RL, hollow marker), with F's band pinned
-    to each class, against the baselines
-    (all fly the wide band); (c) F's band class by cell. The panel letters sit in
-    the axis labels and one legend row tops the figure, to keep it short."""
+    to each class, against the baselines (all fly the wide band). F's band by cell,
+    once panel (c) here, is panel (d) of fig_exp5_scale_bands since 29 Nov 2026. The
+    panel letters sit in the axis labels and one legend row tops the figure."""
     H = 2.49                                   # 13 rows at the 12-row figure's spacing
     fig = plt.figure(figsize=(COL2, H))
     bottom, height = 0.36, 1.86
-    ax = _axes_in(fig, COL2, H, 1.22, bottom, 1.93, height)
-    bx = _axes_in(fig, COL2, H, 3.25, bottom, 1.58, height)
-    cx = _axes_in(fig, COL2, H, 5.57, bottom, 1.36, height)
+    ax = _axes_in(fig, COL2, H, 1.22, bottom, 2.80, height)
+    bx = _axes_in(fig, COL2, H, 4.22, bottom, 2.62, height)
     n = len(MECH_ROWS)
     for i, (label, stage, study, cell, var, kind) in enumerate(MECH_ROWS):
         y = n - 1 - i
@@ -877,6 +921,16 @@ def fig_mechanism(out: Path) -> None:
     bx.set_xlim(0, 420)
     bx.set_xticks([0, 200, 400])
     bx.set_xlabel("(b) time to target accuracy (s), 95% CI")
+    handles = [plt.Rectangle((0, 0), 1, 1, color=TRANSIT, label="transit"),
+               plt.Rectangle((0, 0), 1, 1, color=DWELL, label="dwell"),
+               plt.Rectangle((0, 0), 1, 1, color=CONTEXT, label="return, upload, dock")]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=3,
+               fontsize=6.4, handlelength=1.0, columnspacing=1.4)
+    save(fig, out, "fig_exp5_mechanism")
+
+
+def _band_panel(cx, xlabel: Optional[str] = None) -> None:
+    """F's band by cell (N, budget, mules) as 100% stacked bars, narrow to wide."""
     nc = len(BAND_CELLS)
     for i, (label, stage, study, cell) in enumerate(BAND_CELLS):
         y = nc - 1 - i
@@ -897,22 +951,14 @@ def fig_mechanism(out: Path) -> None:
     # "N = 12, knee, 3 drones" -> "N=12 knee" over "3 drones"
     cx.set_yticklabels([c[0].replace("N = ", "N=").replace(", ", " ", 1).replace(", ", "\n")
                         for c in reversed(BAND_CELLS)])
-    cx.tick_params(axis="y", labelcolor=INK2)
+    cx.tick_params(axis="y", labelcolor=INK2, length=0)
     cx.set_xlim(0, 1)
     cx.set_ylim(-0.6, nc - 0.4)
     cx.set_xticks([0, 0.5, 1.0])
     cx.set_xticklabels(["0", "50%", "100%"])
-    cx.set_xlabel("(c) band chosen by Ferry-Plan")
+    if xlabel:
+        cx.set_xlabel(xlabel)
     cx.grid(axis="y", visible=False)
-    handles = [plt.Rectangle((0, 0), 1, 1, color=TRANSIT, label="transit"),
-               plt.Rectangle((0, 0), 1, 1, color=DWELL, label="dwell"),
-               plt.Rectangle((0, 0), 1, 1, color=CONTEXT, label="return, upload, dock"),
-               plt.Rectangle((0, 0), 1, 1, color=BAND_RAMP["narrow"], label="narrow (1.4 MHz)"),
-               plt.Rectangle((0, 0), 1, 1, color=BAND_RAMP["medium"], label="medium (5 MHz)"),
-               plt.Rectangle((0, 0), 1, 1, color=BAND_RAMP["wide"], label="wide (20 MHz)")]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=6,
-               fontsize=6.4, handlelength=1.0, columnspacing=1.4)
-    save(fig, out, "fig_exp5_mechanism")
 
 
 BAND_CELLS = [  # (label, stage, study, cell)
@@ -1234,7 +1280,7 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     style()
     figs = {"convergence": fig_convergence, "tau": fig_tau, "scale": fig_scale,
-            "scale_bars": fig_scale_bars, "systems": fig_systems, "claims": fig_claims, "compute": fig_compute,
+            "scale_bars": fig_scale_bars, "scale_bands": fig_scale_bands, "systems": fig_systems, "claims": fig_claims, "compute": fig_compute,
             "mechanism": fig_mechanism, "bands": fig_bands, "paired": fig_paired,
             "budget": fig_budget, "learning": fig_learning}
     for name, fn in figs.items():

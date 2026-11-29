@@ -2369,17 +2369,29 @@ stated otherwise.
 % study did not keep the learned score.
 \begin{figure*}[h]
 \centering
-\includegraphics[width=\textwidth]{Figures/exp5/fig_exp5_mechanism.pdf}
+% Fig. fig:mission-breakdown: three panels at \textwidth prior to revision on 11/29; its
+% band panel (c) moved to Figure fig:scalability as (d)
+\includegraphics[width=0.95\textwidth]{Figures/exp5/fig_exp5_mechanism.pdf}
 % Fig. 1 (fig:mission-breakdown) caption: prior to revision on 11/28 (step 2)
 % \caption{Source of \sysname{}'s performance gain. (a) Mean mission time divided into transit, communication dwell, and return/upload/dock time at (N=6) and the knee budget. (b) Time to the target accuracy for the same configurations. (c) RF classes selected by \sysname{}-Plan as the device population and mission budget change.}
 % Fig. 1 caption revised 29 Nov 2026: (a) and (b) are one setting, (c) spans several,
 % so the caption says which settings each panel covers.
-\caption{Source of \sysname{}'s performance gain. (a, b) At $N=6$
-and the knee budget: (a) mean flight time split into transit, transfer (dwell),
-and return, upload, and dock time; (b) time to the target accuracy for the same
-configurations, with \sysname{}-RL exploratory. (c) Share of flights on each band chosen by \sysname{}-Plan with
-6, 12, and 24 data sources at the knee and stress budgets, and with 12 data sources
-and three drones.}
+% Fig. fig:mission-breakdown caption: prior to revision on 11/29 (panel (c) moved to Figure fig:scalability)
+% \caption{\textcolor{blue}{Source of \sysname{}'s performance gain. (a, b) At $N=6$
+% and the knee budget: (a) mean flight time split into transit, transfer (dwell),
+% and return, upload, and dock time; (b) time to the target accuracy for the same
+% configurations, with \sysname{}-RL exploratory. (c) Share of flights on each band chosen by \sysname{}-Plan with
+% 6, 12, and 24 data sources at the knee and stress budgets, and with 12 data sources
+% and three drones.}\changenote{Changed. Why: flight time, bands and data sources;
+% (a) and (b) share one setting but (c) covers several, so the caption no longer puts
+% all three at $N=6$. On 29 Nov the figure was regenerated to print ``flight time''
+% and ``3 drones'' (it printed ``mission time'' and ``K=3''), so the caption no
+% longer explains them, and with a \sysname{}-RL row, which replaces the separate
+% learning figure.}}
+\caption{Source of \sysname{}'s performance gain at $N=6$ and the
+knee budget. (a) Mean flight time split into transit, transfer (dwell), and return,
+upload, and dock time; (b) time to the target accuracy for the same configurations,
+with \sysname{}-RL exploratory.}
 \label{fig:mission-breakdown}
 \end{figure*}
 
@@ -2559,7 +2571,7 @@ The gain comes from shorter flights, because \sysname{} chooses
 the band. At the $N=6$ knee budget
 (Figure~\ref{fig:mission-breakdown}(a)), the baselines on the wide band spend
 about 140~s traveling between stops, while \sysname{}-Plan chooses the narrow band
-in 83\% of flights (Figure~\ref{fig:mission-breakdown}(c)) and cuts travel to
+in 83\% of flights (Figure~\ref{fig:scalability}(d)) and cuts travel to
 about 18~s. The extra transfer time is smaller than the travel saved, so flights
 are 21--25\% shorter.
 
@@ -2578,7 +2590,7 @@ budget: on the same narrow band, FedEx overruns the budget in 52\% of flights
 against 28\% for \sysname{}-Plan, and Deadline-Heuristic reaches the target in only
 19 of 40 trials. As the number of data sources grows or the budget tightens,
 \sysname{}-Plan shifts toward wider bands
-(Figure~\ref{fig:mission-breakdown}(c)), so no single band is best
+(Figure~\ref{fig:scalability}(d)), so no single band is best
 everywhere.
 
 \subsection{Scalability}
@@ -2587,12 +2599,24 @@ everywhere.
 \begin{figure*}[t]
 \centering
 % Fig. fig:scalability width: \textwidth prior to revision on 11/29 (a simple bar chart, readable smaller)
-\includegraphics[width=0.72\textwidth]{Figures/exp5/fig_exp5_scale_bars.pdf}
-\caption{Time to the target accuracy with one, two, and three
-drones serving (a) 6, (b) 12, and (c) 24 data sources at each population's knee
-budget. Bars show means with 95\% bootstrap confidence intervals over 20 trials
-(40 for six data sources); a star marks a setting in which some trials do not
-reach the target.
+% \includegraphics[width=0.72\textwidth]{Figures/exp5/fig_exp5_scale_bars.pdf}
+% Since 29 Nov: the same bars as panels (a)-(c), with the band panel from
+% Fig. fig:mission-breakdown beside them as (d), drawn at full width.
+\includegraphics[width=\textwidth]{Figures/exp5/fig_exp5_scale_bands.pdf}
+% Fig. fig:scalability caption: prior to revision on 11/29 (panel (d) added)
+% \caption{\textcolor{blue}{Time to the target accuracy with one, two, and three
+% drones serving (a) 6, (b) 12, and (c) 24 data sources at each population's knee
+% budget. Bars show means with 95\% bootstrap confidence intervals over 20 trials
+% (40 for six data sources); a star marks a setting in which some trials do not
+% reach the target.}
+\caption{Scaling with data sources, drones, and budget. Time to the
+target accuracy with one, two, and three drones serving (a) 6, (b) 12, and (c) 24
+data sources at each population's knee budget: means with 95\% bootstrap
+confidence intervals over 20 trials (40 for six data sources); a star marks a
+setting in which some trials do not reach the target. (d) Share of flights on each
+band (narrow 1.4, medium 5, wide 20~MHz) chosen by \sysname{}-Plan with 6, 12, and 24
+data sources at the knee and stress budgets, and with 12 data sources and three
+drones.
 }
 \label{fig:scalability}
 \end{figure*}
