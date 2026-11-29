@@ -688,7 +688,7 @@ def fig_contact_model(out: Path) -> None:
             yb = y_fx - 0.3                    # under FX's row, clear of the separator
             ax.plot([fx_strict, fx_strict, lead, lead], [yb + 0.1, yb, yb, yb + 0.1],
                     color=ARM_COLOR["FX"], lw=0.8, zorder=3)
-            ax.text(fx_strict - 3, yb + 0.04, f"{lead - fx_strict:.0f} s", ha="right",
+            ax.text(fx_strict - 7, yb + 0.04, f"{lead - fx_strict:.0f} s", ha="right",
                     va="center", fontsize=6.2, color=ARM_COLOR["FX"])
         for k in (1.5, 3.5):                   # Ferry | baselines on narrow | on wide
             ax.axhline(n - 1 - k, color=GRID, lw=0.8)
