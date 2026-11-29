@@ -310,17 +310,32 @@ that radio settings are chosen apart from the drone's route.}\changenote{Rewritt
 Why: drones, not UAVs, as data mules, and why they restore connectivity, before
 Ferry is introduced; the drones' own limits move to the challenges below.}
 
+% Fig. (fig:concept): added 29 Nov 2026. The author's concept figure, redrawn as a
+% vector PDF with the paper's terms by figures/make_figures.js (upload it to
+% Overleaf's Figures folder).
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Figures/fig_ferry_concept.pdf}
+\caption{\textcolor{blue}{The setting: with no network path to the server, a
+drone carries the updates and the model. A narrow band reaches farther than a wide
+band but transfers more slowly.}\changenote{Added. Why: shows the problem and the band trade-off at a
+glance; the author's figure, with drone and data sources in place of UAV and
+field devices.}}
+\label{fig:concept}
+\end{figure}
+
 \textcolor{blue}{We present \sysname{}, an RF-aware route planning framework that
 lets drones ferry model updates between disconnected data sources and the server,
 so that FL stays fast and accurate under uncertain communication. It addresses
-three challenges. First, the radio band and the route depend on each other: a
-narrower band reaches data sources from farther away but transfers each update
+three challenges. First, the radio band and the route depend on each other
+(Figure~\ref{fig:concept}): a narrower band reaches data sources from farther away but transfers each update
 more slowly, so the band decides where the drone must stop and how long each
 transfer takes. Second, the drone's battery limits each flight, so not every data
 source can be visited on every flight. Third, the channel during a flight can
 differ from the one the plan assumed.}\changenote{Rewritten. Why: Ferry is an
 RF-aware route planning framework, with no expansion of its name; the challenges
-follow the claim, as the drones' limits belong to the solution, not the problem.}
+follow the claim, as the drones' limits belong to the solution, not the problem;
+points to Figure~\ref{fig:concept}.}
 
 \textcolor{blue}{\sysname{} therefore plans the band together with the route.
 Before each flight, it uses a model of each band's range and transfer rate,
@@ -1343,13 +1358,32 @@ Why: drones, data sources, flights and the time limit.}
 % basis of the decisions first, data sources, drones, flights, bands, the time limit
 % defined. Equations are unchanged; the earlier text is kept, commented out, above.
 \textcolor{blue}{\sysname{} plans how drones collect and carry FL model updates
-when data sources cannot reach the server directly. Its decisions rest on a radio
+when data sources cannot reach the server directly
+(Figure~\ref{fig:overview}). Its decisions rest on a radio
 model, not on learning: a range model for each band~\eqref{eq:contact-range}, a
 transfer-time model~\eqref{eq:dwell}, and an outage estimate~\eqref{eq:outage}
 feed one feasibility check. Before the flight, a search over bands and stop orders
 uses that check and a plan score~\eqref{eq:mission-score}; after each stop, a
 deterministic rule applies the same check to the measured channel.}\changenote{Rewritten. Why: states the basis of every decision first (a
-radio model and one feasibility check, not learning).}
+radio model and one feasibility check, not learning); points to
+Figure~\ref{fig:overview}.}
+
+% Fig. (fig:overview): added 29 Nov 2026 (decision D7). The author's overview
+% figure, redrawn as a vector PDF with the paper's terms by figures/make_figures.js
+% (upload it to Overleaf's Figures folder).
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figures/fig_ferry_overview.pdf}
+\caption{\textcolor{blue}{Overview of \sysname{}. (1) Before takeoff, the
+planner chooses a band $b$ and stops $\pi$ that pass the feasibility check. (2) In
+the collection pass, the drone uses the fastest band in reach at each stop and
+re-plans the rest with the same check. (3) The server merges the drones' updates by
+staleness. (4) The delivery pass returns the new model $V$.}\changenote{Added (decision D7). Why: the whole flight cycle in one
+picture; the author's figure, with drones, data sources, bands, flights, stops and
+$T_{\mathrm{lim}}$ in place of mules, devices, RF classes, missions, contacts and
+$T_{\mathrm{miss}}$.}}
+\label{fig:overview}
+\end{figure*}
 
 \subsection{\textcolor{blue}{System Model and Flight Workflow}}
 \label{sec:system-model}
@@ -1362,13 +1396,20 @@ its update until the next visit. With several drones, we split the data sources 
 contiguous sectors around a shared dock; each
 drone plans its sector independently, and the server combines their updates.}
 
+% Two-pass paragraph: prior to revision on 11/29 (condensed when Fig. fig:overview was added)
+% \textcolor{blue}{Each flight has two passes. In the \emph{collection pass}, the
+% drone flies to selected stops, sends the current global model to the data sources
+% it can reach, and collects their prepared updates, which it aggregates before
+% uploading them to the server. The server merges the updates from all drones into
+% the next global model. In the \emph{delivery pass}, the drone returns that model
+% to the data sources in its region; each stores the model and its version, which
+% sets the age of its next update.}
 \textcolor{blue}{Each flight has two passes. In the \emph{collection pass}, the
-drone flies to selected stops, sends the current global model to the data sources
-it can reach, and collects their prepared updates, which it aggregates before
-uploading them to the server. The server merges the updates from all drones into
-the next global model. In the \emph{delivery pass}, the drone returns that model
-to the data sources in its region; each stores the model and its version, which
-sets the age of its next update.}
+drone exchanges models with the data sources at its stops and aggregates their
+updates before uploading them; the server merges the updates from all drones. In
+the \emph{delivery pass}, the drone returns the new model, whose version sets the
+age of each data source's next update.}\changenote{Condensed. Why: Figure~\ref{fig:overview}
+now shows the two passes.}
 
 \textcolor{blue}{We bound the collection pass by a flight time limit
 $T_{\mathrm{lim}}$, which we also call the \emph{budget}; it stands in for the

@@ -306,11 +306,23 @@ wang2018deep, cui2019multi, nishio2019client, lai2021oort}, but they generally
 assume that data sources stay reachable, that aggregation points are fixed, or
 that radio settings are chosen apart from the drone's route.
 
+% Fig. (fig:concept): added 29 Nov 2026. The author's concept figure, redrawn as a
+% vector PDF with the paper's terms by figures/make_figures.js (upload it to
+% Overleaf's Figures folder).
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Figures/fig_ferry_concept.pdf}
+\caption{The setting: with no network path to the server, a
+drone carries the updates and the model. A narrow band reaches farther than a wide
+band but transfers more slowly.}
+\label{fig:concept}
+\end{figure}
+
 We present \sysname{}, an RF-aware route planning framework that
 lets drones ferry model updates between disconnected data sources and the server,
 so that FL stays fast and accurate under uncertain communication. It addresses
-three challenges. First, the radio band and the route depend on each other: a
-narrower band reaches data sources from farther away but transfers each update
+three challenges. First, the radio band and the route depend on each other
+(Figure~\ref{fig:concept}): a narrower band reaches data sources from farther away but transfers each update
 more slowly, so the band decides where the drone must stop and how long each
 transfer takes. Second, the drone's battery limits each flight, so not every data
 source can be visited on every flight. Third, the channel during a flight can
@@ -1324,12 +1336,27 @@ channel, the data sources' urgency, and the flight time limit.
 % basis of the decisions first, data sources, drones, flights, bands, the time limit
 % defined. Equations are unchanged; the earlier text is kept, commented out, above.
 \sysname{} plans how drones collect and carry FL model updates
-when data sources cannot reach the server directly. Its decisions rest on a radio
+when data sources cannot reach the server directly
+(Figure~\ref{fig:overview}). Its decisions rest on a radio
 model, not on learning: a range model for each band~\eqref{eq:contact-range}, a
 transfer-time model~\eqref{eq:dwell}, and an outage estimate~\eqref{eq:outage}
 feed one feasibility check. Before the flight, a search over bands and stop orders
 uses that check and a plan score~\eqref{eq:mission-score}; after each stop, a
 deterministic rule applies the same check to the measured channel.
+
+% Fig. (fig:overview): added 29 Nov 2026 (decision D7). The author's overview
+% figure, redrawn as a vector PDF with the paper's terms by figures/make_figures.js
+% (upload it to Overleaf's Figures folder).
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figures/fig_ferry_overview.pdf}
+\caption{Overview of \sysname{}. (1) Before takeoff, the
+planner chooses a band $b$ and stops $\pi$ that pass the feasibility check. (2) In
+the collection pass, the drone uses the fastest band in reach at each stop and
+re-plans the rest with the same check. (3) The server merges the drones' updates by
+staleness. (4) The delivery pass returns the new model $V$.}
+\label{fig:overview}
+\end{figure*}
 
 \subsection{System Model and Flight Workflow}
 \label{sec:system-model}
@@ -1342,13 +1369,19 @@ its update until the next visit. With several drones, we split the data sources 
 contiguous sectors around a shared dock; each
 drone plans its sector independently, and the server combines their updates.
 
+% Two-pass paragraph: prior to revision on 11/29 (condensed when Fig. fig:overview was added)
+% \textcolor{blue}{Each flight has two passes. In the \emph{collection pass}, the
+% drone flies to selected stops, sends the current global model to the data sources
+% it can reach, and collects their prepared updates, which it aggregates before
+% uploading them to the server. The server merges the updates from all drones into
+% the next global model. In the \emph{delivery pass}, the drone returns that model
+% to the data sources in its region; each stores the model and its version, which
+% sets the age of its next update.}
 Each flight has two passes. In the \emph{collection pass}, the
-drone flies to selected stops, sends the current global model to the data sources
-it can reach, and collects their prepared updates, which it aggregates before
-uploading them to the server. The server merges the updates from all drones into
-the next global model. In the \emph{delivery pass}, the drone returns that model
-to the data sources in its region; each stores the model and its version, which
-sets the age of its next update.
+drone exchanges models with the data sources at its stops and aggregates their
+updates before uploading them; the server merges the updates from all drones. In
+the \emph{delivery pass}, the drone returns the new model, whose version sets the
+age of each data source's next update.
 
 We bound the collection pass by a flight time limit
 $T_{\mathrm{lim}}$, which we also call the \emph{budget}; it stands in for the
