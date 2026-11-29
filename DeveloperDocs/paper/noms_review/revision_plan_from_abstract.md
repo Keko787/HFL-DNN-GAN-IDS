@@ -1,10 +1,10 @@
 # Ferry NOMS Paper: Revision Plan from the Abstract Feedback
 
-*28 Nov 2026. A copy of the live plan document, exported during step 3; the author byline is left out.*
+*29 Nov 2026. A copy of the live plan document, exported during step 3; the author byline is left out.*
 
 ## Overview
 
-Steps 1 and 2 are done: the introduction, methods, evaluation, results and conclusion now follow the abstract (both on 28 Nov, a day ahead of plan). Step 3 covers Related Works, the advisor's comments, the final checks and submission before the firm deadline of Nov 30, 2026.
+Steps 1 and 2 are done: the introduction, methods, evaluation, results and conclusion now follow the abstract (both on 28 Nov, a day ahead of plan). Most of step 3 is done too (28–29 Nov); what remains is the advisor's comments, the author block, the final checks on Overleaf and submission, before the firm deadline of Nov 30, 2026.
 
 - **Target file:** `main_with_Risk_price_dwell_step2.tex`, the Overleaf copy, revised in commits ceab830 (step 1) and fd56fcc (step 2).
 - **Sources:** the abstract rewrite in commit a755132 (kept by e5732d4) and the advisor's comments on the abstract at the 19 Nov meeting, paraphrased here.
@@ -27,18 +27,18 @@ The revision runs in three steps. Steps 1 and 2 were both done on Sat 28 Nov, a 
 | --- | --- | --- | --- | --- |
 | **Step 1** | Sat 28 Nov | [Decisions](#decisions-to-make-before-rewriting) D1–D4; [Front matter](#front-matter-title-keywords-preamble): keywords and the abstract's baseline groups; [I. Introduction](#i-introduction-l188280-priority-1); [Table 1](#table-1-related-work-comparison-l292393) | Done | ceab830 |
 | **Step 2** | Sat 28 Nov (planned for Sun 29 Nov) | [III. Methodology](#iii-methodology-l4741136); [IV. Evaluation Methodology](#iv-evaluation-methodology-l11371376) with Table 2; [V. Results](#v-results-l15311769) with Table 3; [VI. Conclusion](#vi-conclusion-and-future-work-l17701800); the RL training details moved to Appendix B | Done | fd56fcc |
-| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4 (so far) |
+| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7 (so far) |
 
 Step 3, in order:
 
-1. **The advisor's comments on the introduction**, folded in when they arrive. Confirm the title (D8) at the same time ([Front matter](#front-matter-title-keywords-preamble)).
-2. **[II. Related Works](#ii-related-works-l410472):** all six to-dos, including the UAV-to-drone note and the novelty sentence.
-3. **[Acknowledgment](#acknowledgment-l18031810):** check NOMS's AI-disclosure policy.
-4. **[Found while editing](#found-while-editing):** the five open items, including where Deadline-Heuristic comes from.
-5. **[Numbers that must agree everywhere](#numbers-that-must-agree-everywhere):** check Related Works and the appendix against the abstract.
-6. **[Page budget](#page-budget):** compile on Overleaf and make the remaining cuts until the main text fits in 8 pages. Add the overview figure (D7) only if there is room.
-7. **[Appendix](#appendix-l18152263-after-the-main-text-if-time-allows):** the terminology pass, only if time allows.
-8. **[Front matter](#front-matter-title-keywords-preamble):** hide the change notes, drop the blue, and submit.
+- [ ] **The advisor's comments on the introduction**, folded in when they arrive. Confirm the title (D8) at the same time ([Front matter](#front-matter-title-keywords-preamble)).
+- [x] **[II. Related Works](#ii-related-works-l410472):** all six to-dos, including the UAV-to-drone note and the novelty sentence.
+- [x] **[Acknowledgment](#acknowledgment-l18031810):** check NOMS's AI-disclosure policy.
+- [ ] **[Found while editing](#found-while-editing):** the five open items, including where Deadline-Heuristic comes from.
+- [x] **[Numbers that must agree everywhere](#numbers-that-must-agree-everywhere):** check Related Works and the appendix against the abstract.
+- [ ] **[Page budget](#page-budget):** compile on Overleaf and make the remaining cuts until the main text fits in 8 pages. Add the overview figure (D7) only if there is room.
+- [x] **[Appendix](#appendix-l18152263-after-the-main-text-if-time-allows):** the terminology pass, only if time allows.
+- [ ] **[Front matter](#front-matter-title-keywords-preamble):** hide the change notes, drop the blue, and submit.
 
 **NOMS 2027 rules, as found on 28 Nov.** These come from web-search summaries of the official pages, which couldn't be opened from this session. Check them at noms2027.ieee-noms.org before submitting.
 
@@ -46,7 +46,22 @@ Step 3, in order:
 - **Review:** single-blind, so the PDF needs the author block, matching the submission system.
 - **AI use:** disclosed in a section titled "Use of AI Disclosure" before the references. It names the tool, the parts it was used for, and how. It counts toward the page limit.
 
-**Where the paper stands** (commit 8a775c4, notes hidden): the main text and the disclosure end halfway down page 8's right column, and the paper is 12 pages with about 13 lines spare. With a placeholder four-author block it runs to 13 pages, so the real author block may need a few more lines cut. `make_submission.py` writes the clean copy, `main_submission.tex`.
+**Where the paper stands** (commit 1a56bc7, notes hidden): the main text and the AI disclosure end in page 8's right column, and the paper is 12 pages with about 13 lines spare. With a placeholder four-author block it runs to 13 pages, so the real author block may need a few more lines cut. Three versions are kept in step:
+
+- `main_with_Risk_price_dwell_step2.tex`, the review copy, with changes in blue and reasons in orange.
+- `main_submission.tex`, the clean copy, built by `make_submission.py`.
+- `main_with_Risk_price_dwell_step2_diff.tex`, the comparison with the 20 Nov draft, built by `make_diff.py`: new text in blue, deleted text in grey, reasons in red.
+
+**Done in step 3 so far (28–29 Nov):**
+
+- Related Works rewritten, and Deadline-Heuristic described as your own reference scheduler.
+- The Acknowledgment replaced by a "Use of AI Disclosure" section, in draft wording.
+- The appendix's terms updated, and cuts made to fit 8 + 12 pages, with reproducibility details moved to a new Appendix D.
+- Every numbered cross-reference to a section or appendix removed (29 Nov), with the intro's roadmap paragraph.
+- The freshness result restored in V.A, narrowed to what study s58 shows: under the stress budget at N = 6, Ferry-Plan's update age is 0.78 flights against 1.06 for MAX-AoI and 1.07 for Value-Aware FL; FedEx's 0.72 is not significantly different. The 109 s detail stays out.
+- Appendix A corrected: the stress-budget update ages are at N = 6, not N = 12.
+
+**Still open:** the advisor's comments on the intro and the title; the author block in Overleaf and a page check; checking the NOMS rules; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
 
 ## What the advisor asked
 
@@ -370,13 +385,14 @@ Steps 1 and 2 turned up five items that are not in the section lists above.
 
 ## Page budget
 
-The main text is shorter than before the revision, but it still runs about half a page past page 8. These are compiles of the draft with the change notes hidden:
+The main text now fits in 8 pages and the paper in 12, by the NOMS limits as reported. These are compiles of the draft with the change notes hidden:
 
 | Version | Where the main text ends |
 | --- | --- |
 | Before the revision (e5732d4) | page 9, right column, 169 pt down |
 | After step 1 (ceab830) | page 9, right column, 326 pt down |
 | After step 2 (fd56fcc) | page 9, left column, 683 pt down (near its foot) |
+| After step 3 (1a56bc7) | page 8, right column, with the AI disclosure; 12 pages in total, about 13 lines spare |
 
 The cuts made so far, and those still available:
 
@@ -387,6 +403,8 @@ The cuts made so far, and those still available:
 - [x] V.D cut further, to two sentences (the appendix has the table)
 - [x] V.F's numbers moved to the appendix, keeping its four questions and their answers
 - [x] The orange change notes, hidden before submitting (they don't count, but they hide the real length while editing)
+
+Step 3 made the rest of the cuts (commit 8a775c4). It moved reproducibility details to a new Appendix D, tightened the Results, Related Works and the Conclusion, set Table 2 in a smaller font, and cut appendix text that repeated the main text. The author block still to come may need a few more lines.
 
 ## Numbers that must agree everywhere
 
@@ -404,4 +422,4 @@ Each figure the abstract states must read the same in the intro, the results and
 | 2–3 drones: approaches similar | V.A (53–64 s with three), V.C (lead 16–18 s and 7–10 s, not significant beyond one drone) |  |
 | Seven baselines | intro (twice), IV.C, Table 2 | Settle with D4. |
 
-**Checked 28 Nov:** the abstract, introduction, Section V and the conclusion agree on every row. The intro now says 18 s, and IV.C and Table 2 count the seven baselines. Related Works and the appendix are not checked yet.
+**Checked 28 Nov:** the abstract, introduction, Section V and the conclusion agree on every row. The intro now says 18 s, and IV.C and Table 2 count the seven baselines. Related Works has no numbers, and the appendix agrees (19 and 26 s, 10 MB). On 29 Nov, Appendix A's stress-budget update ages were corrected to N = 6, and the freshness result in V.A uses the same study.
