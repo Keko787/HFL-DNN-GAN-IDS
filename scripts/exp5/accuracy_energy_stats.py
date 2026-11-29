@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Final accuracy for the accuracy columns of the paper's Table III (29 Nov 2026).
+"""Final accuracy and energy per flight for the paper's Table III approaches (29 Nov 2026).
 
-For each approach in Table III, prints the mean final accuracy after the four flights
-of each trial, with one drone at N = 6, under the knee and the stress budget, over
-all 40 trials. Each baseline is then compared with Ferry-Plan the way the paper
+For each approach in Table III, with one drone at N = 6, under the knee and the stress
+budget, over all 40 trials, prints
+  - the mean final accuracy after the four flights of each trial (Table III's accuracy
+    columns), and
+  - the mean propulsion energy per flight in kJ (Section V.B), from the flight model's
+    two powers: 143.6 W while flying and 168.5 W while hovering.
+Each baseline is then compared with Ferry-Plan the way the paper
 compares times: paired by trial, the mean difference with a 95% bootstrap interval
 (2,000 resamples), and a Wilcoxon signed-rank test with the Holm correction across
 the eight baselines. A difference is marked significant (the table's dagger) when the interval excludes
@@ -15,7 +19,7 @@ times come from; Ferry-RL comes from its exploratory run (batch2fq), which share
 the 40 seeds. Needs numpy and scipy (pip install scipy).
 
 Usage:
-    python3 scripts/exp5/final_accuracy_table.py
+    python3 scripts/exp5/accuracy_energy_stats.py
 """
 import importlib.util
 import random
@@ -38,10 +42,15 @@ BASELINES = [("Deadline-Heuristic", "H1"), ("MAX-AoI", "D1"), ("Oort", "D2"), ("
              ("FedEx", "D4"), ("FedEx-Merge", "D4fedex"), ("FedCS", "D5"), ("Model-Aided RL", "E3")]
 
 
-def by_trial(stage: str, cell: str, arm: str) -> dict:
+# (scored column, heading, scale to the printed unit, unit, decimals)
+METRICS = [("final_accuracy", "mean final accuracy", 100.0, "pp", 1),
+           ("sim_energy_j_mean", "mean propulsion energy per flight", 0.001, "kJ", 2)]
+
+
+def by_trial(stage: str, cell: str, arm: str, col: str) -> dict:
     out = {}
     for r in pf.entry(stage, "s53x", cell, arm).scored_rows:
-        v = pf.SC._num(r.get("final_accuracy"))
+        v = pf.SC._num(r.get(col))
         if v is not None:
             out[(r.get("seed"), r.get("trial_index"))] = v
     return out
@@ -63,25 +72,26 @@ def compare(ref: dict, other: dict):
 
 
 def main() -> None:
-    for cell in CELLS:
-        print(f"== {cell}: mean final accuracy (%), and Ferry-Plan minus each approach (pp)")
-        plan = {stage: by_trial(stage, cell, "F") for stage in (pf.S53, "batch2fq")}
-        for label, stage, arm in FERRY:
-            acc = by_trial(stage, cell, arm)
-            line = f"  {label:20s} {100 * statistics.fmean(acc.values()):5.1f}  (n={len(acc)})"
-            if arm != "F":
-                n, m, lo, hi, p = compare(plan[stage], acc)
-                line += f"  diff {100 * m:+.2f} [{100 * lo:+.2f}, {100 * hi:+.2f}] p={p:.3f}"
-            print(line)
-        rows = []
-        for label, arm in BASELINES:
-            acc = by_trial(pf.S53, cell, arm)
-            rows.append((label, statistics.fmean(acc.values()), len(acc)) + compare(plan[pf.S53], acc))
-        adjusted = holm_bonferroni([r[-1] for r in rows]).adjusted
-        for (label, mean, n_acc, n, m, lo, hi, p), p_holm in zip(rows, adjusted):
-            mark = " significant" if (lo > 0 or hi < 0) and p_holm < 0.05 else ""
-            print(f"  {label:20s} {100 * mean:5.1f}  (n={n_acc})  diff {100 * m:+.2f} "
-                  f"[{100 * lo:+.2f}, {100 * hi:+.2f}] p={p:.4f} Holm p={p_holm:.4f}{mark}")
+    for col, heading, k, unit, dp in METRICS:
+        for cell in CELLS:
+            print(f"== {cell}: {heading}, and Ferry-Plan minus each approach ({unit})")
+            plan = {stage: by_trial(stage, cell, "F", col) for stage in (pf.S53, "batch2fq")}
+            for label, stage, arm in FERRY:
+                v = by_trial(stage, cell, arm, col)
+                line = f"  {label:20s} {k * statistics.fmean(v.values()):6.{dp}f}  (n={len(v)})"
+                if arm != "F":
+                    n, m, lo, hi, p = compare(plan[stage], v)
+                    line += f"  diff {k * m:+.2f} [{k * lo:+.2f}, {k * hi:+.2f}] p={p:.3f}"
+                print(line)
+            rows = []
+            for label, arm in BASELINES:
+                v = by_trial(pf.S53, cell, arm, col)
+                rows.append((label, statistics.fmean(v.values()), len(v)) + compare(plan[pf.S53], v))
+            adjusted = holm_bonferroni([r[-1] for r in rows]).adjusted
+            for (label, mean, n_v, n, m, lo, hi, p), p_holm in zip(rows, adjusted):
+                mark = " significant" if (lo > 0 or hi < 0) and p_holm < 0.05 else ""
+                print(f"  {label:20s} {k * mean:6.{dp}f}  (n={n_v})  diff {k * m:+.2f} "
+                      f"[{k * lo:+.2f}, {k * hi:+.2f}] p={p:.4f} Holm p={p_holm:.4f}{mark}")
 
 
 if __name__ == "__main__":

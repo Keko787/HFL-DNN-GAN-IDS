@@ -12,7 +12,8 @@
 %   python3 make_diff.py e5732d4 main_review_8pages.tex main_review_diff_8pages.tex
 % Figures: Figures/fig_ferry_concept.pdf and Figures/fig_ferry_overview.pdf (from
 % figures/make_figures.js), and Figures/exp5/*.pdf as before. The accuracy columns of
-% Table III and their significance marks: python3 scripts/exp5/final_accuracy_table.py.
+% Table III and the energy in V.B, with their significance: python3
+% scripts/exp5/accuracy_energy_stats.py.
 %
 % main21_with_step2.tex (17 Nov 2026): main (21).tex, the version the reviewers have, with
 % every change since it in blue and an orange note after each saying what changed and
@@ -2620,7 +2621,10 @@ the band. At the $N=6$ knee budget
 about 140~s traveling between stops, while \sysname{}-Plan chooses the narrow band
 in 83\% of flights (Figure~\ref{fig:scalability}(d)) and cuts travel to
 about 18~s. The extra transfer time is smaller than the travel saved, so flights
-are 21--25\% shorter.
+are 21--25\% shorter. Hovering draws 17\% more power than flying, yet these
+flights use 15--20\% less propulsion energy (22.7 against 26.8--28.3~kJ, all
+significant); under the stress budget, only FedEx, which overruns, uses
+significantly more.
 
 Fixing the band separates the band from the route and gives the
 baselines \sysname{}'s band. Fixed to the wide band, \sysname{}-Plan reaches the
@@ -2845,8 +2849,14 @@ exceeds the budget in 29\% of flights, by 33~s on average, because it plans with
 expected channel conditions; an exploratory variant that prices this uncertainty
 removes the overruns at 17~dB interference and the knee budget but reaches the
 target later under the stricter contact model. The gain also depends on our setting:
-drones fly at 5~m/s, and each flight uses one channel bandwidth, whereas fewer
-resource blocks on a wide carrier could recover part of the narrow band's range. Validation with measured drone channels and
+% Limitations, speed: prior to revision on 11/29 (which way speed moves the result)
+% drones fly at 5~m/s, and each flight uses one channel bandwidth, whereas fewer
+% resource blocks on a wide carrier could recover part of the narrow band's range.
+drones fly at 5~m/s, and a faster drone, like a larger update, makes travel
+cheaper relative to transfer, so we expect the advantage to shrink with
+speed. Each flight also
+uses one channel bandwidth, whereas fewer resource blocks on a wide carrier could
+recover part of the narrow band's range. Validation with measured drone channels and
 battery limits is still needed.
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
