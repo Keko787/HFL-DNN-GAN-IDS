@@ -6,7 +6,11 @@ budget, over all 40 trials, prints
   - the mean final accuracy after the four flights of each trial (Table III's accuracy
     columns), and
   - the mean propulsion energy per flight in kJ (Section V.B), from the flight model's
-    two powers: 143.6 W while flying and 168.5 W while hovering.
+    two powers: 143.6 W while flying and 168.5 W while hovering;
+  - for the reviewers' concern about tau = 0.71 (not in the paper): the final AUC, and
+    the time to the second target, 0.82 (the build plan's, kept as the scorer's second
+    tau since 5 Oct 2026), over the trials that reach it, compared on the trials where
+    both approaches reach it, with the share of trials that reach it.
 Each baseline is then compared with Ferry-Plan the way the paper
 compares times: paired by trial, the mean difference with a 95% bootstrap interval
 (2,000 resamples), and a Wilcoxon signed-rank test with the Holm correction across
@@ -44,7 +48,9 @@ BASELINES = [("Deadline-Heuristic", "H1"), ("MAX-AoI", "D1"), ("Oort", "D2"), ("
 
 # (scored column, heading, scale to the printed unit, unit, decimals)
 METRICS = [("final_accuracy", "mean final accuracy", 100.0, "pp", 1),
-           ("sim_energy_j_mean", "mean propulsion energy per flight", 0.001, "kJ", 2)]
+           ("sim_energy_j_mean", "mean propulsion energy per flight", 0.001, "kJ", 2),
+           ("final_auc", "mean final AUC", 1.0, "", 4),
+           ("sim_s_to_tau0.82", "mean time to 0.82 where reached", 1.0, "s", 1)]
 
 
 def by_trial(stage: str, cell: str, arm: str, col: str) -> dict:
@@ -79,9 +85,11 @@ def main() -> None:
             for label, stage, arm in FERRY:
                 v = by_trial(stage, cell, arm, col)
                 line = f"  {label:20s} {k * statistics.fmean(v.values()):6.{dp}f}  (n={len(v)})"
+                if col == "sim_s_to_tau0.82":
+                    line += f"  reach {len(v) / len(by_trial(stage, cell, arm, 'final_accuracy')):.2f}"
                 if arm != "F":
                     n, m, lo, hi, p = compare(plan[stage], v)
-                    line += f"  diff {k * m:+.2f} [{k * lo:+.2f}, {k * hi:+.2f}] p={p:.3f}"
+                    line += f"  diff {k * m:+.{dp + 1}f} [{k * lo:+.{dp + 1}f}, {k * hi:+.{dp + 1}f}] p={p:.3f}"
                 print(line)
             rows = []
             for label, arm in BASELINES:
@@ -90,8 +98,11 @@ def main() -> None:
             adjusted = holm_bonferroni([r[-1] for r in rows]).adjusted
             for (label, mean, n_v, n, m, lo, hi, p), p_holm in zip(rows, adjusted):
                 mark = " significant" if (lo > 0 or hi < 0) and p_holm < 0.05 else ""
-                print(f"  {label:20s} {k * mean:6.{dp}f}  (n={n_v})  diff {k * m:+.2f} "
-                      f"[{k * lo:+.2f}, {k * hi:+.2f}] p={p:.4f} Holm p={p_holm:.4f}{mark}")
+                reach = ""
+                if col == "sim_s_to_tau0.82":
+                    reach = f"  reach {n_v / len(by_trial(pf.S53, cell, dict(BASELINES)[label], 'final_accuracy')):.2f}"
+                print(f"  {label:20s} {k * mean:6.{dp}f}  (n={n_v}){reach}  diff {k * m:+.{dp + 1}f} "
+                      f"[{k * lo:+.{dp + 1}f}, {k * hi:+.{dp + 1}f}] p={p:.4f} Holm p={p_holm:.4f}{mark}")
 
 
 if __name__ == "__main__":
