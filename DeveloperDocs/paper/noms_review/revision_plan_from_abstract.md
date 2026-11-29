@@ -42,16 +42,16 @@ Step 3, in order:
 
 **NOMS 2027 rules (length confirmed 29 Nov).** The length rule is confirmed from the call for papers you shared on 29 Nov. The review and AI-use rules still come from web-search summaries, as the call's text doesn't state them.
 
-- **Length:** 8 pages of main text, then references and an optional appendix (reproducibility details, proofs, pseudo-code), 12 pages in total. The main text must be self-contained: reviewers need not read past it.
+- **Length:** 8 pages of main text, then references and an optional appendix (reproducibility details, proofs, pseudo-code), 12 pages in total. The main text must be self-contained: reviewers need not read past it. The registration form (29 Nov) names the category "Full Paper (8 pages excluding references and appendix)", which matches.
 - **Review:** single-blind, so the PDF needs the author block, matching the submission system.
 - **AI use:** disclosed in a section titled "Use of AI Disclosure" before the references. It names the tool, the parts it was used for, and how. It counts toward the page limit.
 
-**Where the paper stands** (commit 0a890bc, the 8-page set with the full-width Table III, the trimmed appendix and the 82% sentence, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with 3 lines spare (checked by adding filler lines), and page 12 has about 11 lines spare after the 29 Nov appendix trim. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is three files, kept in step; the older main\_with\_Risk\_price\_dwell\_step2 set stays as it was:
+**Where the paper stands** (commit 29420ec, the full-paper set, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with 3 lines spare (checked by adding filler lines), and page 12 has about 11 lines spare after the 29 Nov appendix trim. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is now the full-paper set, three files kept in step; the 8-page set (as of 0a890bc) and the older main\_with\_Risk\_price\_dwell\_step2 set stay as they were:
 
-- `main_review_8pages.tex`, the review copy, with changes in blue and reasons in orange. Edit this one.
-- `main_submission_8pages.tex`, the clean copy, built from it by `make_submission.py`.
-- `main_review_diff_8pages.tex`, the comparison with the 20 Nov draft, built from it by `make_diff.py`: new text in blue, deleted text in grey, reasons in red, and removed figures and tables shown whole in grey.
-- `ferry_noms_8pages_overleaf.zip` (sent 29 Nov, not kept in the repo): the three files, biblio.bib, a README, and the Figures/ folder laid out as the files expect, compiled from an empty folder with the same text as the PDFs. The diff copy also needs fig\_exp5\_learning.pdf and fig\_exp5\_scale\_bars.pdf, which it shows in grey; both are in the zip.
+- `main_review_fullpaper.tex`, the review copy, with changes in blue and reasons in orange. Edit this one.
+- `main_submission_fullpaper.tex`, the clean copy, built from it by `make_submission.py`.
+- `main_review_diff_fullpaper.tex`, the comparison with the 20 Nov draft, built from it by `make_diff.py`: new text in blue, deleted text in grey, reasons in red, and removed figures and tables shown whole in grey.
+- `ferry_noms_fullpaper_overleaf.zip` (sent 29 Nov, not kept in the repo): the three files, biblio.bib, a README, and the Figures/ folder laid out as the files expect, compiled from an empty folder with the same text as the PDFs. The diff copy also needs fig\_exp5\_learning.pdf and fig\_exp5\_scale\_bars.pdf, which it shows in grey; both are in the zip.
 
 **Done in step 3 so far (28–29 Nov):**
 
@@ -76,8 +76,9 @@ Step 3, in order:
 - Table III at full width (29 Nov): about 8 pt instead of 5, with energy columns, at the top of page 7. The room came from Figures 3 and 4 drawn 0.29 and 0.20 in shorter, captions a line shorter, the conclusion's short summary, the Ferry-Adapt and Ferry-RL times in V.A that the table gives, and the future work's repeat of the pricing variant.
 - Appendix trimmed for margin on page 12 (29 Nov): five passages that repeat the main text or restate their own paragraph are cut, with the old text kept as comments: the opening of App. B's learning paragraph, the closing summaries of the placement, larger-field and payload paragraphs, and the compute-delay caveat, now one sentence. Page 12 went from full to about 11 lines spare.
 - The 82% target in IV.D (29 Nov): after τ is defined, one sentence says that at a stricter 82% target, also fixed in advance, Ferry-Plan is significantly faster than every baseline (by 92–153 s at the knee budget, over trials where both reach it). It answers the concern that τ = 0.71 sits close to the all-benign 66.7%.
+- Full-paper set (29 Nov), for the registration's "Full Paper (8 pages excluding references and appendix)": the 8-page set copied as `main_review_fullpaper.tex` with its submission and diff copies. The appendix was checked for anything the main text needs: nothing. The main text states every abstract claim with its numbers, and its five pointers to the appendix are for parameter values, training settings and the simulator's differences. The one change: III.A's energy pointer names Section IV.B instead of the appendix.
 
-**Still open:** the advisor's comments on the intro and the title; uploading the files to Overleaf, most simply from the 29 Nov zip (fig\_exp5\_mechanism and fig\_exp5\_scale\_bands changed again that day: Figures 3 and 4 are shorter, and the old ones push the main text onto page 9); filling in the eight-author block from the template; a rebuttal answer on τ and F1, the one item left from the final review, now drafted in its own section; telling the advisor the abstract is now the 249-word version; checking the review type and the AI-use rule, which the call's text doesn't state; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
+**Still open:** the advisor's comments on the intro and the title; uploading the files to Overleaf, most simply from the full-paper zip (fig\_exp5\_mechanism and fig\_exp5\_scale\_bands changed again that day: Figures 3 and 4 are shorter, and the old ones push the main text onto page 9); filling in the eight-author block from the template; a rebuttal answer on τ and F1, the one item left from the final review, now drafted in its own section; telling the advisor the abstract is now the 249-word version; checking the review type and the AI-use rule, which the call's text doesn't state; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
 
 ## Final review (29 Nov)
 
@@ -467,6 +468,7 @@ The main text now fits in 8 pages and the paper in 12, by the NOMS limits as rep
 | Full-width Table III with energy (eeff2fd) | page 8, right column, 4 lines spare (checked by adding filler lines); 12 pages in total, page 12 full to within about a line |
 | Appendix trimmed (682d00d) | page 8, right column, 4 lines spare; 12 pages in total, about 11 lines spare on page 12 (both checked by adding filler lines) |
 | 82% sentence in IV.D (0a890bc) | page 8, right column, 3 lines spare; 12 pages in total, about 11 lines spare on page 12 (both checked by adding filler lines) |
+| Full-paper set (29420ec) | page 8, right column, 3 lines spare; 12 pages in total, about 11 lines spare on page 12 (both checked by adding filler lines) |
 
 The cuts made so far, and those still available:
 
