@@ -46,7 +46,7 @@ Step 3, in order:
 - **Review:** single-blind, so the PDF needs the author block, matching the submission system.
 - **AI use:** disclosed in a section titled "Use of AI Disclosure" before the references. It names the tool, the parts it was used for, and how. It counts toward the page limit.
 
-**Where the paper stands** (commit eeff2fd, the 8-page set with the full-width Table III, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with 4 lines spare (checked by adding filler lines), and the references and appendix fill page 12 to within about a line. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is three files, kept in step; the older main\_with\_Risk\_price\_dwell\_step2 set stays as it was:
+**Where the paper stands** (commit 682d00d, the 8-page set with the full-width Table III and the trimmed appendix, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with 4 lines spare (checked by adding filler lines), and page 12 has about 11 lines spare after the 29 Nov appendix trim. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is three files, kept in step; the older main\_with\_Risk\_price\_dwell\_step2 set stays as it was:
 
 - `main_review_8pages.tex`, the review copy, with changes in blue and reasons in orange. Edit this one.
 - `main_submission_8pages.tex`, the clean copy, built from it by `make_submission.py`.
@@ -74,8 +74,9 @@ Step 3, in order:
 - Final-accuracy columns in Table III (29 Nov): at the knee budget every approach but FedEx-Merge ends at 83.6–83.9%, so Ferry's gain is speed; under the stress budget four baselines average 80.0–81.9% against 83.3%, but only FedEx-Merge's gap is significant. IV.D and V.A say so.
 - Energy and speed (29 Nov): V.B says Ferry's shorter flights use 15–20% less propulsion energy at the knee budget although hovering draws 17% more power; the limitations say a faster drone, like a larger update, should shrink the advantage. `scripts/exp5/accuracy_energy_stats.py` reproduces the accuracy and energy numbers with the paper's paired test.
 - Table III at full width (29 Nov): about 8 pt instead of 5, with energy columns, at the top of page 7. The room came from Figures 3 and 4 drawn 0.29 and 0.20 in shorter, captions a line shorter, the conclusion's short summary, the Ferry-Adapt and Ferry-RL times in V.A that the table gives, and the future work's repeat of the pricing variant.
+- Appendix trimmed for margin on page 12 (29 Nov): five passages that repeat the main text or restate their own paragraph are cut, with the old text kept as comments: the opening of App. B's learning paragraph, the closing summaries of the placement, larger-field and payload paragraphs, and the compute-delay caveat, now one sentence. Page 12 went from full to about 11 lines spare.
 
-**Still open:** the advisor's comments on the intro and the title; uploading the files to Overleaf, most simply from the 29 Nov zip (fig\_exp5\_mechanism and fig\_exp5\_scale\_bands changed again that day: Figures 3 and 4 are shorter, and the old ones push the main text onto page 9); filling in the eight-author block from the template; a rebuttal answer on τ and F1, the one item left from the final review; keeping page 12 within the limit, as the references and appendix now fill it; telling the advisor the abstract is now the 249-word version; checking the review type and the AI-use rule, which the call's text doesn't state; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
+**Still open:** the advisor's comments on the intro and the title; uploading the files to Overleaf, most simply from the 29 Nov zip (fig\_exp5\_mechanism and fig\_exp5\_scale\_bands changed again that day: Figures 3 and 4 are shorter, and the old ones push the main text onto page 9); filling in the eight-author block from the template; a rebuttal answer on τ and F1, the one item left from the final review, now drafted in its own section; telling the advisor the abstract is now the 249-word version; checking the review type and the AI-use rule, which the call's text doesn't state; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
 
 ## Final review (29 Nov)
 
@@ -463,6 +464,7 @@ The main text now fits in 8 pages and the paper in 12, by the NOMS limits as rep
 | Final-accuracy columns (e919803) | page 8, right column, about 10 lines spare; 12 pages in total |
 | Energy in V.B, speed in the limitations (e9b3015) | page 8, right column, about 7 lines spare; 12 pages in total |
 | Full-width Table III with energy (eeff2fd) | page 8, right column, 4 lines spare (checked by adding filler lines); 12 pages in total, page 12 full to within about a line |
+| Appendix trimmed (682d00d) | page 8, right column, 4 lines spare; 12 pages in total, about 11 lines spare on page 12 (both checked by adding filler lines) |
 
 The cuts made so far, and those still available:
 
