@@ -27,7 +27,7 @@ The revision runs in three steps. Steps 1 and 2 were both done on Sat 28 Nov, a 
 | --- | --- | --- | --- | --- |
 | **Step 1** | Sat 28 Nov | [Decisions](#decisions-to-make-before-rewriting) D1–D4; [Front matter](#front-matter-title-keywords-preamble): keywords and the abstract's baseline groups; [I. Introduction](#i-introduction-l188280-priority-1); [Table 1](#table-1-related-work-comparison-l292393) | Done | ceab830 |
 | **Step 2** | Sat 28 Nov (planned for Sun 29 Nov) | [III. Methodology](#iii-methodology-l4741136); [IV. Evaluation Methodology](#iv-evaluation-methodology-l11371376) with Table 2; [V. Results](#v-results-l15311769) with Table 3; [VI. Conclusion](#vi-conclusion-and-future-work-l17701800); the RL training details moved to Appendix B | Done | fd56fcc |
-| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d, 5797a20, 16ab42f (so far) |
+| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d, 5797a20, 16ab42f, 21e9122 (so far) |
 
 Step 3, in order:
 
@@ -36,7 +36,7 @@ Step 3, in order:
 - [x] **[Acknowledgment](#acknowledgment-l18031810):** check NOMS's AI-disclosure policy.
 - [ ] **[Found while editing](#found-while-editing):** the five open items, including where Deadline-Heuristic comes from.
 - [x] **[Numbers that must agree everywhere](#numbers-that-must-agree-everywhere):** check Related Works and the appendix against the abstract.
-- [ ] **[Page budget](#page-budget):** compile on Overleaf and make the remaining cuts until the main text fits in 8 pages. The overview figure (D7) and a concept figure went in on 29 Nov, and the paper fits without the author block; the author block still needs a few more cuts.
+- [ ] **[Page budget](#page-budget):** compile on Overleaf and make the remaining cuts until the main text fits in 8 pages. The overview figure (D7) and a concept figure went in on 29 Nov, and the paper fits without the author block; the author block still needs about 15 lines of main-text cuts with four authors in two rows.
 - [x] **[Appendix](#appendix-l18152263-after-the-main-text-if-time-allows):** the terminology pass, only if time allows.
 - [ ] **[Front matter](#front-matter-title-keywords-preamble):** hide the change notes, drop the blue, and submit.
 
@@ -46,7 +46,7 @@ Step 3, in order:
 - **Review:** single-blind, so the PDF needs the author block, matching the submission system.
 - **AI use:** disclosed in a section titled "Use of AI Disclosure" before the references. It names the tool, the parts it was used for, and how. It counts toward the page limit.
 
-**Where the paper stands** (commit 16ab42f, notes hidden): with the two new figures in, the main text and the AI disclosure end in page 8's right column and the paper is 12 pages, with no lines spare. A placeholder four-author block, set in two rows, pushes the AI disclosure about 9 lines onto page 9 and the paper to 13 pages, so the real author block will need more cuts, mostly from the appendix. Three versions are kept in step:
+**Where the paper stands** (commit 21e9122, notes hidden): the main text and the AI disclosure end at the foot of page 8, with no lines spare, and the paper is 12 pages with about 2 lines spare. A placeholder four-author block, set in two rows, pushes the main text about 15 lines onto page 9 and the paper about 11 lines onto page 13, so the real author block needs about that much cut. Three versions are kept in step:
 
 - `main_with_Risk_price_dwell_step2.tex`, the review copy, with changes in blue and reasons in orange.
 - `main_submission.tex`, the clean copy, built by `make_submission.py`.
@@ -63,9 +63,10 @@ Step 3, in order:
 - Table V's last column renamed from "Additional Reference" to "Other Baselines" (29 Nov), because it lists the other baselines' times to target.
 - The mechanism figure's caption (now Figure 3) gives each panel's setting (29 Nov): (a) and (b) are at N = 6 and the knee budget, while (c) covers 6, 12 and 24 data sources at both budgets and 12 data sources with three drones. V.B cites (a), (b) and (c) where it uses each. The main text moved down about two lines but still ends on page 8.
 - Two new figures (29 Nov): your drafts, redrawn as vector PDFs with the paper's terms by `figures/make_figures.js`. Figure 1, the setting, is in the Introduction at column width, 68 pt tall with labels about 6.8 pt. Figure 2, the overview (D7), is at full width at the start of Section III. The old Figures 1–3 are now Figures 3–5.
-- Text cut to make room (29 Nov): 20 main-text paragraphs shortened, with the old text kept as comments, and the Section IV opening paragraph removed. The cuts come from what the figures now show, the intro's related-work citations (kept in Related Works), setup details the appendix has, the per-population times Figure 4 shows, and the conclusion's restatement of the intro. Headline numbers are unchanged; V.B now gives the band-fixed times as 184–192 s.
+- Text cut to make room (29 Nov): 20 main-text paragraphs shortened, with the old text kept as comments, and the Section IV opening paragraph removed. The cuts come from what the figures now show, the intro's related-work citations (kept in Related Works), setup details the appendix has, the per-population times Figure 4 shows, and the conclusion's restatement of the intro. Headline numbers are unchanged.
+- Figure 2 made shorter and the key cut text restored (29 Nov): the overview is re-laid out at the same text size, 160 pt tall instead of 226. The space went back to the main text: the fairness details (the band-fixed baselines match Ferry-Plan, so its lead comes from the band; what the two learned policies share in training; each method's band-fixed time), what the band model is based on, why more drones help, the conclusion's full first paragraph, what the plan fixes before takeoff, why the main runs use 1 MB, and the aspects prior work treats separately. Six appendix passages that repeated the main text or a table were shortened to stay within 12 pages. The intro's list of 10 related-work citations is still cut.
 
-**Still open:** the advisor's comments on the intro and the title; uploading the two figure PDFs to Overleaf's Figures folder; the author block in Overleaf and the cuts it needs; checking the NOMS rules; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
+**Still open:** the advisor's comments on the intro and the title; uploading the two figure PDFs to Overleaf's Figures folder (Figure 2 changed again on 29 Nov, so re-upload it); the author block in Overleaf and the cuts it needs (about 15 lines of main text with four authors in two rows); checking the NOMS rules; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
 
 ## What the advisor asked
 
@@ -125,7 +126,7 @@ Seven of the eight are settled. You chose D1–D4 on 28 Nov and D7 on 29 Nov, an
 | D4 | **"Seven baselines"** and their groups | Three groups in the abstract and intro (participant selection, freshness-aware scheduling, drone-based collection). Table 2 groups all seven by origin, plus FedEx-Merge and Live-FL. | MAX-AoI, Value-Aware FL, Model-Aided RL and Deadline-Heuristic fit neither of the abstract's first two groups. |
 | D5 | Keep **DDIL** in the intro? | Dropped | A5 and A13 |
 | D6 | Weight of **in-flight adaptation** and **Ferry-RL** | Secondary: part of the planner contribution. Ferry-RL is one paragraph in V.E, and its training is in Appendix B. | Not significant in the main comparison (168 against 179 s); +19 to 26 s only under the stricter contact model. |
-| D7 | An **overview figure** (Fig. 2) | Adopted 29 Nov: your overview figure, redrawn with the paper's terms, is Figure 2 at the start of Section III, and your concept figure is Figure 1 in the Introduction. | Room was made by shortening 20 main-text paragraphs; the paper fits 8 + 12 pages without the author block. |
+| D7 | An **overview figure** (Fig. 2) | Adopted 29 Nov: your overview figure, redrawn with the paper's terms, is Figure 2 at the start of Section III, and your concept figure is Figure 1 in the Introduction. | Room was made by shortening main-text paragraphs; Figure 2 was then made shorter (160 pt) and the key text restored. The paper fits 8 + 12 pages without the author block. |
 | D8 | **Title** | Open: "Ferry: RF-Aware Route Planning for Federated Learning with Drones as Data Mules" kept, to confirm with the advisor. | The advisor asked for a better title and suggested *route planning*. |
 
 ## Terminology sheet
@@ -400,6 +401,7 @@ The main text now fits in 8 pages and the paper in 12, by the NOMS limits as rep
 | After step 2 (fd56fcc) | page 9, left column, 683 pt down (near its foot) |
 | After step 3 (1a56bc7) | page 8, right column, with the AI disclosure; 12 pages in total, about 13 lines spare |
 | With the two new figures (16ab42f) | page 8, right column, with the AI disclosure; 12 pages in total, no lines spare |
+| Figure 2 shorter, key text restored (21e9122) | foot of page 8, right column, with the AI disclosure; 12 pages in total, about 2 lines spare |
 
 The cuts made so far, and those still available:
 
@@ -413,7 +415,7 @@ The cuts made so far, and those still available:
 
 Step 3 made the rest of the cuts (commit 8a775c4). It moved reproducibility details to a new Appendix D, tightened the Results, Related Works and the Conclusion, set Table 2 in a smaller font, and cut appendix text that repeated the main text. The author block still to come may need a few more lines.
 
-On 29 Nov the two new figures pushed the main text about a column past page 8; a flatter Figure 1 and shorter text in 20 paragraphs brought it back within 8 + 12 pages. The author block is the remaining risk: with four authors in two rows, the AI disclosure runs about 9 lines onto page 9 and the paper to 13 pages.
+On 29 Nov the two new figures pushed the main text about a column past page 8; a flatter Figure 1 and shorter text in 20 paragraphs brought it back within 8 + 12 pages. Figure 2 was then made shorter and the most important cut text restored, so the main text again fills page 8 exactly. The author block is the remaining risk: with four authors in two rows, the main text runs about 15 lines onto page 9 and the paper about 11 lines onto page 13.
 
 ## Numbers that must agree everywhere
 
