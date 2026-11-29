@@ -91,10 +91,10 @@ Two independent reviews of the submission copy, a skeptical NOMS reviewer and a 
 | Issue | Reviewer's concern | Recommendation |
 | --- | --- | --- |
 | Abstract (the advisor's) | The lead is not significant from 2 MB, not only at 10 MB; "seven baselines drawn from" three lines of work includes our own scheduler; "a more detailed radio model" differs from the results' "stricter contact model"; 450 words against IEEE's 150–250. | Done 29 Nov: the 249-word version below is now the paper's abstract, and the introduction and conclusion describe the baselines the same way. Tell the advisor. |
-| Accuracy evidence | τ = 0.71 is 4 points above labelling everything benign (0.667) and is reached in about one flight; the baselines' final accuracy and F1 are not reported. | Prepare a rebuttal answer. Optionally add a final-accuracy column to Table III: the data exists, but it costs space. |
+| Accuracy evidence | τ = 0.71 is 4 points above labelling everything benign (0.667) and is reached in about one flight; the baselines' final accuracy and F1 are not reported. | Done 29 Nov: Table III now has final-accuracy columns for the knee and stress budgets. Only FedEx-Merge differs significantly (78.6%); at the knee all others end at 83.6–83.9%. Still prepare a rebuttal answer on τ and F1. |
 | Operating point | The 5 m/s speed and 60 m reference range are never varied, and the narrow band covers the whole default field. | Now stated as limitations. Varying them needs new runs, after submission. |
 | Energy | Ferry trades travel for hovering, which draws more power; energy appears only in the appendix. | Optionally add energy per flight to Table III; otherwise keep it for the rebuttal. |
-| Table III legibility | Resizing prints the main results table at about 6 pt. | A full-width table costs about 10 lines of main text we don't have; the shorter abstract freed about 13 lines, so this is now possible. |
+| Table III legibility | Resizing prints the main results table at about 5 pt now that it has the two accuracy columns (about 6 pt before). | On hold until the other changes are made (29 Nov). Before the accuracy columns, a full-width table cost about 10 lines; about 10 lines are spare now, so it needs measuring again. |
 
 **Short abstract for the submission form (249 words):**
 
