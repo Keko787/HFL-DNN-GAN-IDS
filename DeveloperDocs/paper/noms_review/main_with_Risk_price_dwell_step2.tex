@@ -296,19 +296,29 @@ produce a usable model~\cite{li2020federated}.}\changenote{Rewritten. Why: data
 sources, not devices; disaster or disrupted environments from natural events or
 cyber attacks, not tactical, remote or DDIL; the need for connectivity comes first.}
 
+% Intro, drones as data mules: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{Drones can restore this connectivity by acting as data
+% mules~\cite{gupta2015survey, zhang2025latency, arsalaan2024uavs}. A data source
+% that is too far from the server for a usable signal can still reach a drone that
+% flies close to it: the drone collects the update, carries it back to the server,
+% and later returns the new global model. Hierarchical and connectivity-aware FL,
+% drone-assisted FL, physical model transport, RF-aware networking, and client
+% selection each address part of this problem~\cite{liu2020client, lin2023delay,
+% parasnis2023connectivity, yemini2023robust, mestoukirdi2022uav, bian2025indirect,
+% wang2018deep, cui2019multi, nishio2019client, lai2021oort}, but they generally
+% assume that data sources stay reachable, that aggregation points are fixed, or
+% that radio settings are chosen apart from the drone's route.}\changenote{Rewritten.
+% Why: drones, not UAVs, as data mules, and why they restore connectivity, before
+% Ferry is introduced; the drones' own limits move to the challenges below.}
 \textcolor{blue}{Drones can restore this connectivity by acting as data
 mules~\cite{gupta2015survey, zhang2025latency, arsalaan2024uavs}. A data source
 that is too far from the server for a usable signal can still reach a drone that
 flies close to it: the drone collects the update, carries it back to the server,
-and later returns the new global model. Hierarchical and connectivity-aware FL,
-drone-assisted FL, physical model transport, RF-aware networking, and client
-selection each address part of this problem~\cite{liu2020client, lin2023delay,
-parasnis2023connectivity, yemini2023robust, mestoukirdi2022uav, bian2025indirect,
-wang2018deep, cui2019multi, nishio2019client, lai2021oort}, but they generally
-assume that data sources stay reachable, that aggregation points are fixed, or
+and later returns the new global model. Prior work, reviewed next, generally
+assumes that data sources stay reachable, that aggregation points are fixed, or
 that radio settings are chosen apart from the drone's route.}\changenote{Rewritten.
 Why: drones, not UAVs, as data mules, and why they restore connectivity, before
-Ferry is introduced; the drones' own limits move to the challenges below.}
+Ferry is introduced. Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}. The citations are in Related Works.}
 
 % Fig. (fig:concept): added 29 Nov 2026. The author's concept figure, redrawn as a
 % vector PDF with the paper's terms by figures/make_figures.js (upload it to
@@ -316,9 +326,8 @@ Ferry is introduced; the drones' own limits move to the challenges below.}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{Figures/fig_ferry_concept.pdf}
-\caption{\textcolor{blue}{The setting: with no network path to the server, a
-drone carries the updates and the model. A narrow band reaches farther than a wide
-band but transfers more slowly.}\changenote{Added. Why: shows the problem and the band trade-off at a
+\caption{\textcolor{blue}{The setting: a drone carries updates where no network
+path exists; a narrow band reaches farther but transfers more slowly.}\changenote{Added. Why: shows the problem and the band trade-off at a
 glance; the author's figure, with drone and data sources in place of UAV and
 field devices.}}
 \label{fig:concept}
@@ -337,38 +346,67 @@ RF-aware route planning framework, with no expansion of its name; the challenges
 follow the claim, as the drones' limits belong to the solution, not the problem;
 points to Figure~\ref{fig:concept}.}
 
+% Intro, how Ferry decides: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{\sysname{} therefore plans the band together with the route.
+% Before each flight, it uses a model of each band's range and transfer rate,
+% derived from path loss and the expected signal-to-noise ratio, to choose the band
+% and the stops that collect the most urgent updates within a flight time limit,
+% which stands in for the drone's battery. After each stop, it compares the measured
+% signal with the plan and can switch bands or revise the remaining stops. These
+% decisions come from the radio model and one feasibility check, not from learning.
+% We evaluate three variants: \sysname{}-Plan follows the plan made before takeoff,
+% \sysname{}-Adapt adds the in-flight decisions, and \sysname{}-RL makes them with a
+% learned rule.}\changenote{Rewritten. Why: how Ferry decides and on what basis, in
+% plain words; a flight time limit, standing in for the battery, replaces device
+% deadlines, communication time and the mission budget.}
 \textcolor{blue}{\sysname{} therefore plans the band together with the route.
-Before each flight, it uses a model of each band's range and transfer rate,
-derived from path loss and the expected signal-to-noise ratio, to choose the band
-and the stops that collect the most urgent updates within a flight time limit,
-which stands in for the drone's battery. After each stop, it compares the measured
-signal with the plan and can switch bands or revise the remaining stops. These
-decisions come from the radio model and one feasibility check, not from learning.
-We evaluate three variants: \sysname{}-Plan follows the plan made before takeoff,
-\sysname{}-Adapt adds the in-flight decisions, and \sysname{}-RL makes them with a
-learned rule.}\changenote{Rewritten. Why: how Ferry decides and on what basis, in
-plain words; a flight time limit, standing in for the battery, replaces device
-deadlines, communication time and the mission budget.}
+Before each flight, it uses a model of each band's range and transfer rate to
+choose the band and the stops that collect the most urgent updates within a flight
+time limit, which stands in for the drone's battery. After each stop, it compares
+the measured signal with the plan and can switch bands or revise the remaining
+stops. These decisions come from the radio model and one feasibility check, not
+from learning. We evaluate three variants: \sysname{}-Plan follows the plan made
+before takeoff, \sysname{}-Adapt adds the in-flight decisions, and \sysname{}-RL
+makes them with a learned rule.}\changenote{Rewritten. Why: how Ferry decides and
+on what basis, in plain words; a flight time limit, standing in for the battery,
+replaces device deadlines, communication time and the mission budget.}
 
+% Intro, results: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{We validate \sysname{} with intrusion detection as the FL
+% application, training a detection model on CICIoT2023~\cite{CiCIoT2023} in a
+% prototype where the server, drones, and data sources run as separate processes,
+% and drone movement and channel conditions are simulated. We compare it with seven
+% baselines drawn from FL participant selection, freshness-aware scheduling, and
+% drone-based update collection, each adapted to fly the same drone over the same
+% layouts, channel conditions, and time limit. With six data sources, one drone, and
+% a 1~MB update, FL without a drone ends at 69.3\% intrusion-detection accuracy and
+% never reaches the 71\% target, while \sysname{}-Plan ends at 83.7\% and reaches
+% the target 23--32\% sooner than the baselines. The gain comes from choosing a
+% longer-range band, which cuts drone travel between stops from about 140~s to
+% 18~s: baselines fixed to that band match \sysname{}-Plan. Choosing the band again
+% at each stop adds a further 19--26~s lead over them in exploratory runs with a
+% more detailed radio model. The advantage shrinks as updates grow or drones are
+% added: at 10~MB \sysname{} selects the wide band and its lead is no longer
+% statistically significant, and with two or three drones most approaches perform
+% similarly.}\changenote{Rewritten. Why: intrusion detection named as the FL
+% application before the dataset, the baselines' fairness stated, and the results
+% given in the abstract's order and numbers.}
 \textcolor{blue}{We validate \sysname{} with intrusion detection as the FL
 application, training a detection model on CICIoT2023~\cite{CiCIoT2023} in a
-prototype where the server, drones, and data sources run as separate processes,
-and drone movement and channel conditions are simulated. We compare it with seven
-baselines drawn from FL participant selection, freshness-aware scheduling, and
-drone-based update collection, each adapted to fly the same drone over the same
-layouts, channel conditions, and time limit. With six data sources, one drone, and
-a 1~MB update, FL without a drone ends at 69.3\% intrusion-detection accuracy and
-never reaches the 71\% target, while \sysname{}-Plan ends at 83.7\% and reaches
-the target 23--32\% sooner than the baselines. The gain comes from choosing a
-longer-range band, which cuts drone travel between stops from about 140~s to
-18~s: baselines fixed to that band match \sysname{}-Plan. Choosing the band again
-at each stop adds a further 19--26~s lead over them in exploratory runs with a
-more detailed radio model. The advantage shrinks as updates grow or drones are
-added: at 10~MB \sysname{} selects the wide band and its lead is no longer
-statistically significant, and with two or three drones most approaches perform
-similarly.}\changenote{Rewritten. Why: intrusion detection named as the FL
-application before the dataset, the baselines' fairness stated, and the results
-given in the abstract's order and numbers.}
+prototype with simulated drone movement and channels. We compare it with seven
+baselines from FL participant selection, freshness-aware scheduling, and
+drone-based update collection, each adapted to fly the same drone under the same
+conditions. With six data sources, one drone, and a 1~MB update, FL without a drone
+ends at 69.3\% intrusion-detection accuracy and never reaches the 71\% target,
+while \sysname{}-Plan ends at 83.7\% and reaches the target 23--32\% sooner than
+the baselines. The gain comes from choosing a longer-range band, which cuts travel
+between stops from about 140~s to 18~s: baselines fixed to that band match
+\sysname{}-Plan. Choosing the band again at each stop adds 19--26~s in exploratory
+runs with a more detailed radio model. The advantage shrinks as updates grow or
+drones are added: at 10~MB its lead is no longer significant, and with two or three
+drones most approaches perform similarly.}\changenote{Rewritten. Why: intrusion
+detection named as the FL application before the dataset, the baselines' fairness
+stated, and the results given in the abstract's order and numbers. Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}.}
 
 \textcolor{blue}{The contributions of this paper are:}\changenote{Rewritten. Why:
 each contribution answers one of the three challenges; in-flight revision is part
@@ -607,21 +645,35 @@ Async-HFL
 % sources and drones (prior work's UAVs and clients noted once), each paragraph names
 % the baselines it supplies, the novelty stated as in the abstract. Citations are
 % unchanged; the earlier text is kept, commented out, above.
+% Related Works, FL under poor connectivity: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{Federated learning reduces data movement by letting data sources
+% (clients, in FL terms) train locally and exchange model updates rather than raw
+% data. FedAvg established this model-averaging approach, and FedProx improved its
+% robustness to statistical and system
+% heterogeneity~\cite{mcmahan2017communication,li2020federated}. Hierarchical FL adds
+% intermediate aggregation to reduce communication cost in heterogeneous edge
+% networks, and delay-aware hierarchical FL accounts for the delay between edge and
+% cloud tiers~\cite{liu2020client,lin2023delay}. Connectivity-aware semi-decentralized
+% FL and collaborative relaying forward updates from intermittently connected
+% clients over time-varying links between
+% them~\cite{parasnis2023connectivity,yemini2023robust}. These approaches improve FL
+% under unreliable communication, but still assume that each update eventually finds
+% a network path to the server. \sysname{} targets the harsher case in which no such
+% path exists, so the update must be carried physically.}\changenote{Rewritten. Why:
+% data sources, with ``clients'' noted once as the FL term; grammar fixed.}
 \textcolor{blue}{Federated learning reduces data movement by letting data sources
 (clients, in FL terms) train locally and exchange model updates rather than raw
 data. FedAvg established this model-averaging approach, and FedProx improved its
 robustness to statistical and system
-heterogeneity~\cite{mcmahan2017communication,li2020federated}. Hierarchical FL adds
-intermediate aggregation to reduce communication cost in heterogeneous edge
-networks, and delay-aware hierarchical FL accounts for the delay between edge and
-cloud tiers~\cite{liu2020client,lin2023delay}. Connectivity-aware semi-decentralized
+heterogeneity~\cite{mcmahan2017communication,li2020federated}. Hierarchical and
+delay-aware hierarchical FL add intermediate aggregation
+tiers~\cite{liu2020client,lin2023delay}, and connectivity-aware semi-decentralized
 FL and collaborative relaying forward updates from intermittently connected
-clients over time-varying links between
-them~\cite{parasnis2023connectivity,yemini2023robust}. These approaches improve FL
-under unreliable communication, but still assume that each update eventually finds
-a network path to the server. \sysname{} targets the harsher case in which no such
-path exists, so the update must be carried physically.}\changenote{Rewritten. Why:
-data sources, with ``clients'' noted once as the FL term; grammar fixed.}
+clients~\cite{parasnis2023connectivity,yemini2023robust}. These approaches improve
+FL under unreliable communication, but still assume that each update eventually
+finds a network path to the server. \sysname{} targets the harsher case in which no
+such path exists, so the update must be carried physically.}\changenote{Rewritten.
+Why: data sources, with ``clients'' noted once as the FL term; grammar fixed. Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}.}
 
 \textcolor{blue}{Drone-assisted FL brings mobility into the learning system. Prior
 work calls these vehicles UAVs; we call them drones throughout. Drones have served
@@ -682,12 +734,18 @@ information to decide which data sources to serve and whether a carried update i
 still useful when the drone returns, rather than introducing a new aggregation
 rule.}
 
-\textcolor{blue}{Table~\ref{tab:ferry-comparison} summarizes these differences.
-Prior work addresses participant selection, freshness, drone trajectory planning,
-RF adaptation, or physical model transport separately. \sysname{} combines them for
-disconnected FL: it plans and revises the drone's route and radio band from the
-channel, the data sources' urgency, and the flight time limit.}\changenote{Rewritten.
-Why: drones, data sources, flights and the time limit.}
+% Related Works, summary: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{Table~\ref{tab:ferry-comparison} summarizes these differences.
+% Prior work addresses participant selection, freshness, drone trajectory planning,
+% RF adaptation, or physical model transport separately. \sysname{} combines them for
+% disconnected FL: it plans and revises the drone's route and radio band from the
+% channel, the data sources' urgency, and the flight time limit.}\changenote{Rewritten.
+% Why: drones, data sources, flights and the time limit.}
+\textcolor{blue}{Table~\ref{tab:ferry-comparison} summarizes these differences:
+prior work addresses these aspects separately, while \sysname{} plans and revises
+the drone's route and radio band together from the channel, the data sources'
+urgency, and the flight time limit.}\changenote{Rewritten. Why: drones, data
+sources, flights and the time limit. Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}.}
 
 % \section{\sysname{} Methodology}
 \section{\textcolor{blue}{The \sysname{} Framework}}
@@ -1411,20 +1469,31 @@ the \emph{delivery pass}, the drone returns the new model, whose version sets th
 age of each data source's next update.}\changenote{Condensed. Why: Figure~\ref{fig:overview}
 now shows the two passes.}
 
+% III.A, the time limit and bands: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{We bound the collection pass by a flight time limit
+% $T_{\mathrm{lim}}$, which we also call the \emph{budget}; it stands in for the
+% drone's battery endurance. It covers
+% travel, transfers, the return to the dock, and the upload, all on the flight clock
+% that also enforces deadlines and route feasibility. We estimate propulsion energy
+% and report it, but do not impose it as a limit.
+% The drone chooses among \emph{bands}, by which we mean channel bandwidths on one
+% carrier (20, 5, and 1.4~MHz in our evaluation). A narrower band reaches data
+% sources from farther away but transfers each update more slowly, so one stop can
+% serve several data sources; a wider band transfers faster but requires the drone
+% to fly closer. \sysname{} therefore selects the band as part of route
+% planning.}\changenote{Rewritten. Why: data sources, drones and flights; the
+% collection and delivery passes; the time limit defined, with what it stands for;
+% ``band'' defined before it is used; two typos fixed.}
 \textcolor{blue}{We bound the collection pass by a flight time limit
 $T_{\mathrm{lim}}$, which we also call the \emph{budget}; it stands in for the
-drone's battery endurance. It covers
-travel, transfers, the return to the dock, and the upload, all on the flight clock
-that also enforces deadlines and route feasibility. We estimate propulsion energy
-and report it, but do not impose it as a limit.
-The drone chooses among \emph{bands}, by which we mean channel bandwidths on one
-carrier (20, 5, and 1.4~MHz in our evaluation). A narrower band reaches data
-sources from farther away but transfers each update more slowly, so one stop can
-serve several data sources; a wider band transfers faster but requires the drone
-to fly closer. \sysname{} therefore selects the band as part of route
-planning.}\changenote{Rewritten. Why: data sources, drones and flights; the
-collection and delivery passes; the time limit defined, with what it stands for;
-``band'' defined before it is used; two typos fixed.}
+drone's battery endurance and covers travel, transfers, the return, and the upload.
+We report propulsion energy but do not impose it as a limit. The drone chooses
+among \emph{bands}, by which we mean channel bandwidths on one carrier (20, 5, and
+1.4~MHz in our evaluation). A narrower band reaches farther, so one stop can serve
+several data sources, but transfers each update more slowly; \sysname{} therefore
+selects the band as part of route planning.}\changenote{Rewritten. Why: data
+sources, drones and flights; the time limit defined, with what it stands for;
+``band'' defined before it is used. Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}.}
 
 \subsection{\textcolor{blue}{RF-Aware Route Planning}}
 \label{sec:mission-planning}
@@ -1570,14 +1639,22 @@ the simulated channel's values; in the two settings where the planner instead
 estimates them from the drone's own readings, mean times to target change by less
 than 1~s.}\changenote{Added. Why: the planner's outage estimate was given the simulator's true channel parameters, which a deployed planner would not have; the new stricter-model runs let it estimate them, and it makes no measurable difference.}
 
+% III.B, weights and search: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{The weights $c_1$--$c_4$ are fixed, not fitted to the evaluation
+% data, and favor unserved demand and communication loss over flight time and
+% energy. The planner enumerates every stop order for up to six data sources and
+% improves the route with 2-OPT for larger problems. The selected plan fixes the band and the
+% initial stop order before takeoff.}\changenote{Rewritten. Why: band, data source, drone and flight;
+% transfer time, deadline and priority explained in plain words before their
+% formulas; energy defined as a cost, not a limit; the 2-OPT description
+% shortened.}
 \textcolor{blue}{The weights $c_1$--$c_4$ are fixed, not fitted to the evaluation
 data, and favor unserved demand and communication loss over flight time and
 energy. The planner enumerates every stop order for up to six data sources and
-improves the route with 2-OPT for larger problems. The selected plan fixes the band and the
-initial stop order before takeoff.}\changenote{Rewritten. Why: band, data source, drone and flight;
-transfer time, deadline and priority explained in plain words before their
-formulas; energy defined as a cost, not a limit; the 2-OPT description
-shortened.}
+improves the route with 2-OPT for larger problems.}\changenote{Rewritten. Why:
+band, data source, drone and flight; transfer time, deadline and priority explained
+in plain words before their formulas; energy defined as a cost, not a limit.
+Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}.}
 
 \subsection{\textcolor{blue}{In-Flight Adaptation}}
 \label{sec:inmission}
@@ -1630,13 +1707,20 @@ service window that schedules a data source also limits how long its update stay
 usable. When all collected updates are current, this reduces to standard
 example-weighted averaging.}
 
+% III.D, server merge: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{When several drones return at different times, the server applies
+% the same staleness function: if the server is at model version $V$ and a drone
+% carried version $v_m$, it weights that drone's update by $s(V-v_m)$, with no age
+% cutoff. It merges valid updates as they arrive rather than waiting for every
+% drone. The new global model is then sent out in the delivery pass, and each data
+% source stores it and its version before training again.}\changenote{Changed. Why:
+% drones, data sources and the two passes; two grammar fixes.}
 \textcolor{blue}{When several drones return at different times, the server applies
 the same staleness function: if the server is at model version $V$ and a drone
 carried version $v_m$, it weights that drone's update by $s(V-v_m)$, with no age
 cutoff. It merges valid updates as they arrive rather than waiting for every
-drone. The new global model is then sent out in the delivery pass, and each data
-source stores it and its version before training again.}\changenote{Changed. Why:
-drones, data sources and the two passes; two grammar fixes.}
+drone.}\changenote{Changed. Why: drones, data sources and the two passes. Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}. The
+delivery pass is in Figure~\ref{fig:overview}.}
 
 \section{Evaluation Methodology}
 \label{sec:evaluation}
@@ -1883,11 +1967,13 @@ drones, data sources and the two passes; two grammar fixes.}
 % application first, data sources, drones, bands, the knee and stress budgets defined,
 % the fairness of the comparison, Table 2 grouped by origin, the learned policies'
 % training moved to the appendix. The earlier text is kept, commented out, above.
-\textcolor{blue}{We validate \sysname{} with intrusion detection as the FL
-application. A prototype trains the detection model while the drones fly, and a
-simulator, FerrySim, runs the same planner, feasibility check, radio model, and
-flight logic for learned decisions and larger deployments.}\changenote{Rewritten.
-Why: the FL application is named first; one spelling of FerrySim.}
+% IV opening: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{We validate \sysname{} with intrusion detection as the FL
+% application. A prototype trains the detection model while the drones fly, and a
+% simulator, FerrySim, runs the same planner, feasibility check, radio model, and
+% flight logic for learned decisions and larger deployments.}\changenote{Rewritten.
+% Why: the FL application is named first; one spelling of FerrySim.}
+
 
 \subsection{Prototype and FL Workload}
 \label{sec:prototype}
@@ -1899,24 +1985,39 @@ sources, and a separate test set of 6,000 flows. Each data source performs one
 local epoch after receiving a new global model. Partitions are IID by default;
 we also evaluate non-IID data.}
 
+% IV.A, model, prototype and FerrySim: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{The local model is a multilayer perceptron with hidden layers of
+% 64, 32, 16, 8, and 4 units, trained with binary cross-entropy and the Adam
+% optimizer. The trained model is about 18.8~KB; the main experiments use a 1~MB
+% transfer size to represent a larger FL model. At 18.8~KB, transfers within 60~m
+% take less than 0.2~s on every band, while at 1~MB they take about 1--8~s, so both
+% range and transfer rate matter. We also evaluate 18.8~KB and 2, 5, and 10~MB
+% payloads. The prototype runs the server, each drone,
+% and each data source as separate Python processes that communicate over TCP;
+% drone movement, the channel, flight time, and propulsion energy are simulated
+% across repeated trials.}
+%
+% \textcolor{blue}{For learned decisions and larger populations, we use FerrySim,
+% which runs the same planning and flight logic without model training or
+% communication processes, so it reports the data sources served and flight
+% outcomes rather than accuracy. Its other differences from the prototype are listed
+% in the appendix; FerrySim results are identified separately.}\changenote{Rewritten.
+% Why: the dataset and task first, then the model and the prototype; the repeated
+% FerrySim sentences removed.}
 \textcolor{blue}{The local model is a multilayer perceptron with hidden layers of
 64, 32, 16, 8, and 4 units, trained with binary cross-entropy and the Adam
 optimizer. The trained model is about 18.8~KB; the main experiments use a 1~MB
-transfer size to represent a larger FL model. At 18.8~KB, transfers within 60~m
-take less than 0.2~s on every band, while at 1~MB they take about 1--8~s, so both
-range and transfer rate matter. We also evaluate 18.8~KB and 2, 5, and 10~MB
-payloads. The prototype runs the server, each drone,
-and each data source as separate Python processes that communicate over TCP;
-drone movement, the channel, flight time, and propulsion energy are simulated
-across repeated trials.}
+transfer size to represent a larger FL model, which takes about 1--8~s to
+transfer, so both range and transfer rate matter. We also evaluate 18.8~KB and 2,
+5, and 10~MB payloads. The prototype runs the server, each drone, and each data
+source as separate Python processes that communicate over TCP; drone movement, the
+channel, and flight time are simulated.}
 
-\textcolor{blue}{For learned decisions and larger populations, we use FerrySim,
-which runs the same planning and flight logic without model training or
-communication processes, so it reports the data sources served and flight
-outcomes rather than accuracy. Its other differences from the prototype are listed
-in the appendix; FerrySim results are identified separately.}\changenote{Rewritten.
-Why: the dataset and task first, then the model and the prototype; the repeated
-FerrySim sentences removed.}
+\textcolor{blue}{FerrySim, used for learned decisions and larger populations, runs
+the same planning and flight logic without model training, so it reports flight
+outcomes rather than accuracy; the appendix lists its other
+differences.}\changenote{Rewritten. Why: the dataset and task first, then the model
+and the prototype. Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}.}
 
 \subsection{\textcolor{blue}{Network and Flight Environment}}
 \label{sec:environment}
@@ -1951,32 +2052,52 @@ A\sin\!\left(2\pi\left(\frac{t}{P_c}+\phi_b\right)\right)
 \label{eq:channel-model}
 \end{equation}
 
+% IV.B, channel parameters: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{where $\bar{\gamma}_{b}(d_j)$ is the mean SNR at distance $d_j$,
+% $X_j(t)$ is correlated shadowing, and the remaining terms model time-varying
+% interference. In the default setting, we use 4~dB shadowing, $A=5$~dB,
+% $\sigma_I=1.5$~dB, and $P_c=60$~s. The planner uses the mean SNR, while in-flight
+% decisions use the measured SNR. We vary interference, path loss, and shadowing in
+% the robustness experiments.}
 \textcolor{blue}{where $\bar{\gamma}_{b}(d_j)$ is the mean SNR at distance $d_j$,
 $X_j(t)$ is correlated shadowing, and the remaining terms model time-varying
 interference. In the default setting, we use 4~dB shadowing, $A=5$~dB,
 $\sigma_I=1.5$~dB, and $P_c=60$~s. The planner uses the mean SNR, while in-flight
-decisions use the measured SNR. We vary interference, path loss, and shadowing in
-the robustness experiments.}
+decisions use the measured SNR.}
 \textcolor{blue}{A data source below $\gamma_{\min}$ when the drone arrives is not
 contacted; otherwise its transfer completes at the rate set by the SNR at its
 start. A stricter contact model in the robustness experiments relaxes both.}\changenote{Added. Why: states the contact model's two simplifications, which the new appendix runs remove.}
 
+% IV.B, flight and budgets: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{The drone flies at a fixed altitude at 5~m/s. Flight time
+% includes travel, transfers, a 1~s listening period when an expected response is
+% missing, the return, the model upload, and a 30~s dock turnaround. We estimate
+% propulsion energy with $P_{\mathrm{move}}=143.6$~W while flying and
+% $P_{\mathrm{hover}}=168.5$~W while transferring or listening, and report it, but
+% impose no battery limit beyond the budget. For each population, the \emph{knee
+% budget} is the shortest budget for the collection pass at which the mean update
+% yield (updates merged per round) reaches 95\% of the best pilot yield: 150, 180,
+% and 262~s for $N=6$, 12, and 24. The \emph{stress budget} is half the knee. For
+% $N=6$, we also evaluate 300~s and exploratory 60 and 45~s budgets. After returning
+% to the dock, the drone uploads its aggregated update over a separate backhaul; in
+% the main setting it picks the best of three backhaul carriers, and an upload is
+% lost with 2\% probability. A time-varying backhaul is used in the corresponding
+% component and channel experiments.}\changenote{Rewritten. Why: data sources,
+% drones and bands; the knee and stress budgets defined in plain words; energy
+% reported, not imposed as a limit.}
 \textcolor{blue}{The drone flies at a fixed altitude at 5~m/s. Flight time
 includes travel, transfers, a 1~s listening period when an expected response is
-missing, the return, the model upload, and a 30~s dock turnaround. We estimate
-propulsion energy with $P_{\mathrm{move}}=143.6$~W while flying and
-$P_{\mathrm{hover}}=168.5$~W while transferring or listening, and report it, but
-impose no battery limit beyond the budget. For each population, the \emph{knee
-budget} is the shortest budget for the collection pass at which the mean update
-yield (updates merged per round) reaches 95\% of the best pilot yield: 150, 180,
-and 262~s for $N=6$, 12, and 24. The \emph{stress budget} is half the knee. For
-$N=6$, we also evaluate 300~s and exploratory 60 and 45~s budgets. After returning
-to the dock, the drone uploads its aggregated update over a separate backhaul; in
-the main setting it picks the best of three backhaul carriers, and an upload is
-lost with 2\% probability. A time-varying backhaul is used in the corresponding
-component and channel experiments.}\changenote{Rewritten. Why: data sources,
-drones and bands; the knee and stress budgets defined in plain words; energy
-reported, not imposed as a limit.}
+missing, the return, the model upload, and a 30~s dock turnaround. Propulsion
+energy uses $P_{\mathrm{move}}=143.6$~W while flying and
+$P_{\mathrm{hover}}=168.5$~W while transferring or listening. For each population,
+the \emph{knee budget} is the shortest budget for the collection pass at which the
+mean update yield (updates merged per round) reaches 95\% of the best pilot yield:
+150, 180, and 262~s for $N=6$, 12, and 24. The \emph{stress budget} is half the
+knee; for $N=6$, we also evaluate 300~s. The drone uploads over a separate
+backhaul, choosing the best of three carriers, and an upload is lost with 2\%
+probability.}\changenote{Rewritten. Why: data sources, drones and bands; the knee
+and stress budgets defined in plain words; energy reported, not imposed as a limit.
+Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}.}
 
 \subsection{Compared Approaches}
 \label{sec:baselines}
@@ -1995,9 +2116,8 @@ alone.}
 
 \begin{table}[t]
 \centering
-\caption{\textcolor{blue}{Approaches compared in the evaluation, grouped by origin.
-Each baseline keeps its own rule for choosing and ordering data sources and flies
-the same drone on the wide band under the same budget.}\changenote{Changed. Why:
+\caption{\textcolor{blue}{Approaches compared in the evaluation, grouped by origin;
+all fly the same drone under the same budget.}\changenote{Changed. Why:
 grouped by origin, so the seven baselines and their fairness are clear; data
 sources, drones and bands.}}
 \label{tab:arms}
@@ -2083,11 +2203,15 @@ Deadline-Heuristic with the band fixed to narrow or medium, and \sysname{}-Plan
 fixed to wide. These runs give the baselines \sysname{}'s band.}\changenote{Rewritten. Why: says why
 the comparison is fair, and why the baselines fly the wide band.}
 
-\textcolor{blue}{\sysname{}-RL and Model-Aided RL are double DQNs trained in FerrySim with
-the same network, simulator, and training limit, but each keeps its own state,
-reward, learning rate, and training seeds; the appendix gives the
-details.}\changenote{Shortened. Why: the learned policies' training details move
-to the appendix for space.}
+% IV.C, learned policies: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{\sysname{}-RL and Model-Aided RL are double DQNs trained in FerrySim with
+% the same network, simulator, and training limit, but each keeps its own state,
+% reward, learning rate, and training seeds; the appendix gives the
+% details.}\changenote{Shortened. Why: the learned policies' training details move
+% to the appendix for space.}
+\textcolor{blue}{\sysname{}-RL and Model-Aided RL are double DQNs trained in
+FerrySim under the same limits; the appendix gives the details.}\changenote{Shortened.
+Why: the learned policies' training details move to the appendix for space.}
 
 \subsection{Metrics and Statistical Analysis}
 \label{sec:metrics}
@@ -2100,13 +2224,21 @@ at least 80\% of Deadline-Heuristic trials reach at every knee budget; labelling
 every test flow benign scores 0.667. We also report final accuracy, since some
 methods do not reach $\tau$ consistently.}
 
-\textcolor{blue}{To explain time to target, we report flight metrics: \emph{update
-yield}, the number of updates merged per round; the \emph{round-close rate}, the
-share of flights that produce a new global model; update \emph{age}, the number of
-flights since each data source last contributed; missed deadlines; budget
-overruns, the share of flights whose collection pass exceeds the budget; and
-propulsion energy.}\changenote{Rewritten. Why: accuracy is intrusion-detection
-accuracy on the test set; each flight metric defined in plain words.} \textcolor{blue}{All methods use
+% IV.D, flight metrics: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{To explain time to target, we report flight metrics: \emph{update
+% yield}, the number of updates merged per round; the \emph{round-close rate}, the
+% share of flights that produce a new global model; update \emph{age}, the number of
+% flights since each data source last contributed; missed deadlines; budget
+% overruns, the share of flights whose collection pass exceeds the budget; and
+% propulsion energy.}\changenote{Rewritten. Why: accuracy is intrusion-detection
+% accuracy on the test set; each flight metric defined in plain words.}
+\textcolor{blue}{To explain time to target, we report \emph{update yield}, the
+updates merged per round; the \emph{round-close rate}, the share of flights that
+produce a new global model; update \emph{age}, the flights since each data source
+last contributed; and budget \emph{overruns}, the share of flights whose collection
+pass exceeds the budget.}\changenote{Rewritten. Why: accuracy is
+intrusion-detection accuracy on the test set; each flight metric defined in plain
+words. Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}.} \textcolor{blue}{All methods use
 paired random seeds. Each comparison reports the paired mean difference with a
 95\% bootstrap confidence interval (2,000 resamples) and a Wilcoxon signed-rank
 test with Holm correction within its group; a difference is supported when the
@@ -2292,12 +2424,17 @@ at $N=6$.}}
 % compute delay. Detailed supporting experiments are reported in Appendix~\ref{app:evaluation}.
 %
 % detailed supporting experiments are reported in Appendix~\ref{app:evaluation}
-\textcolor{blue}{Each subsection answers one question, in order: whether
-\sysname{} makes FL faster and more accurate, where the gain comes from, how it
-scales, which parts matter, whether learning helps in flight, and how \sysname{}
-responds when the channel differs from the plan. The appendix gives details.}\changenote{Rewritten. Why: says
-what question each experiment answers; a stray word and a repeated sentence
-removed.}
+% V opening: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{Each subsection answers one question, in order: whether
+% \sysname{} makes FL faster and more accurate, where the gain comes from, how it
+% scales, which parts matter, whether learning helps in flight, and how \sysname{}
+% responds when the channel differs from the plan. The appendix gives details.}\changenote{Rewritten. Why: says
+% what question each experiment answers; a stray word and a repeated sentence
+% removed.}
+\textcolor{blue}{Each subsection answers one question, from whether \sysname{}
+makes FL faster and more accurate to how it responds when the channel differs from
+the plan; the appendix gives details.}\changenote{Rewritten. Why: says what
+question each experiment answers. Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}.}
 
 % V.A title: prior to revision on 11/28 (step 2)
 % \subsection{Comparison with Existing Schedulers}
@@ -2463,16 +2600,26 @@ in 83\% of flights (Figure~\ref{fig:mission-breakdown}(c)) and cuts travel to
 about 18~s. The extra transfer time is smaller than the travel saved, so flights
 are 21--25\% shorter.}
 
+% V.B, the band fixed: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{Fixing the band separates the band from the route and gives the
+% baselines \sysname{}'s band. Fixed to the wide band, \sysname{}-Plan reaches the
+% target in 232~s, matching FedEx (Figure~\ref{fig:mission-breakdown}(b)). On the medium and narrow bands, \sysname{}-Plan
+% takes 190 and 184~s, FedEx 190 and 184~s, and Deadline-Heuristic 192 and 184~s;
+% on the narrow band all three are identical, because one stop serves every data
+% source. \sysname{}'s own choice of band reaches the target in 179~s, not
+% significantly different from the fixed narrow band. With the band fixed, the
+% baselines' routes are as good as \sysname{}'s: at $N=6$, the gain comes from
+% making the band part of the plan, not from a better route once the band is
+% fixed.}
 \textcolor{blue}{Fixing the band separates the band from the route and gives the
 baselines \sysname{}'s band. Fixed to the wide band, \sysname{}-Plan reaches the
-target in 232~s, matching FedEx (Figure~\ref{fig:mission-breakdown}(b)). On the medium and narrow bands, \sysname{}-Plan
-takes 190 and 184~s, FedEx 190 and 184~s, and Deadline-Heuristic 192 and 184~s;
-on the narrow band all three are identical, because one stop serves every data
-source. \sysname{}'s own choice of band reaches the target in 179~s, not
+target in 232~s, matching FedEx (Figure~\ref{fig:mission-breakdown}(b)). On the
+medium and narrow bands, \sysname{}-Plan, FedEx, and Deadline-Heuristic take
+184--192~s, and on the narrow band they are identical, because one stop serves
+every data source. \sysname{}'s own choice of band reaches the target in 179~s, not
 significantly different from the fixed narrow band. With the band fixed, the
-baselines' routes are as good as \sysname{}'s: at $N=6$, the gain comes from
-making the band part of the plan, not from a better route once the band is
-fixed.}
+baselines' routes are as good as \sysname{}'s: at $N=6$, the gain comes from making
+the band part of the plan.}
 
 \textcolor{blue}{The route and admission rules matter more under the stress
 budget: on the same narrow band, FedEx overruns the budget in 52\% of flights
@@ -2537,17 +2684,27 @@ from \sysname{}-Plan.}
 \textcolor{blue}{Planning stays cheap: its mean time rises from 0.04~s at $N=6$
 to 1.53~s at $N=96$ (95th percentile 2.0~s).}
 
+% V.C, more drones: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{Adding drones is another way to cut collection time. At $N=6$,
+% \sysname{}-Plan takes 179, 84, and 53~s with one, two, and three drones, and its
+% lead over the baselines falls from 53--83~s to 16--18~s and 7--10~s, no longer
+% statistically significant beyond one drone. At $N=12$ it takes 486, 226, and
+% 151~s, and at $N=24$ 749, 327, and 198~s. The improvement comes from dividing the
+% field into smaller regions served at the same time, and the advantage over the
+% baselines shrinks as drones are added. At $N=12$ with three drones,
+% \sysname{}-Adapt's 102~s is significantly faster than \sysname{}-Plan's 151~s,
+% which suggests that in-flight decisions matter more when each drone covers a
+% smaller region.}\changenote{Rewritten. Why: drones and data sources, as in the
+% figure; ``at $N=12$ the approaches are close'' made precise.}
 \textcolor{blue}{Adding drones is another way to cut collection time. At $N=6$,
 \sysname{}-Plan takes 179, 84, and 53~s with one, two, and three drones, and its
 lead over the baselines falls from 53--83~s to 16--18~s and 7--10~s, no longer
-statistically significant beyond one drone. At $N=12$ it takes 486, 226, and
-151~s, and at $N=24$ 749, 327, and 198~s. The improvement comes from dividing the
-field into smaller regions served at the same time, and the advantage over the
-baselines shrinks as drones are added. At $N=12$ with three drones,
+statistically significant beyond one drone. At $N=12$ with three drones,
 \sysname{}-Adapt's 102~s is significantly faster than \sysname{}-Plan's 151~s,
 which suggests that in-flight decisions matter more when each drone covers a
 smaller region.}\changenote{Rewritten. Why: drones and data sources, as in the
-figure; ``at $N=12$ the approaches are close'' made precise.}
+figure. Shortened 29 Nov to make room for Figures~\ref{fig:concept} and~\ref{fig:overview}. The other populations' times are in
+Figure~\ref{fig:scalability}.}
 
 \subsection{Component Analysis}
 \label{sec:components}
@@ -2634,15 +2791,25 @@ is attributed to the band; ``faster than Model-Aided RL'' made explicit.}
 % (Appendix~\ref{app:robustness}).}\changenote{Added. Why: the overruns are attributed to planning with expected channel conditions; this reports what happened when that uncertainty was priced in.} Modeling update readiness and channel uncertainty remains
 % future work. Validation with measured UAV channels and battery limits is also
 % needed before drawing conclusions about physical deployment.
+% V.F, channel differs: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{\textbf{When the channel differs from the plan.} Strong periodic
+% interference ($A=17$~dB, against 5~dB by default) narrows \sysname{}'s advantage,
+% but no baseline becomes significantly faster than \sysname{}-Plan. Under a stricter,
+% more detailed contact model, in which a transfer's rate follows the channel and a
+% transfer fails after 10~s below $\gamma_{\min}$, no baseline is significantly
+% faster than \sysname{}-Plan in any of nine channel settings. Fixed to \sysname{}-Plan's narrow band, Deadline-Heuristic and FedEx
+% match it, so that lead comes from the band; \sysname{}-Adapt, which chooses the
+% band again at each stop, stays 19--26~s faster than them in these exploratory runs
+% (Tables~\ref{tab:robustness} and~\ref{tab:session}).}
 \textcolor{blue}{\textbf{When the channel differs from the plan.} Strong periodic
 interference ($A=17$~dB, against 5~dB by default) narrows \sysname{}'s advantage,
-but no baseline becomes significantly faster than \sysname{}-Plan. Under a stricter,
-more detailed contact model, in which a transfer's rate follows the channel and a
-transfer fails after 10~s below $\gamma_{\min}$, no baseline is significantly
-faster than \sysname{}-Plan in any of nine channel settings. Fixed to \sysname{}-Plan's narrow band, Deadline-Heuristic and FedEx
-match it, so that lead comes from the band; \sysname{}-Adapt, which chooses the
-band again at each stop, stays 19--26~s faster than them in these exploratory runs
-(Tables~\ref{tab:robustness} and~\ref{tab:session}).}
+but no baseline becomes significantly faster than \sysname{}-Plan, nor in any of
+nine channel settings under a stricter contact model, in which a transfer's rate
+follows the channel and a transfer fails after 10~s below $\gamma_{\min}$. Fixed to
+\sysname{}-Plan's narrow band, Deadline-Heuristic and FedEx match it;
+\sysname{}-Adapt, which chooses the band again at each stop, stays 19--26~s faster
+than them in these exploratory runs (Tables~\ref{tab:robustness}
+and~\ref{tab:session}).}
 
 \textcolor{blue}{\textbf{Where the advantage shrinks.} The advantage depends on how
 strongly range changes the flight. It shrinks with path-loss exponent $n=2.7$, in
@@ -2697,14 +2864,20 @@ model defined where they appear; drones and flights.}
 % contact model}\changenote{Added. Why: the future work on channel uncertainty now cites the first attempt, reported in the appendix.}. Future work will incorporate update readiness and channel
 % variation into mission planning and evaluate \sysname{} with measured UAV
 % wireless links and battery limits in a physical testbed.
+% VI, summary: prior to revision on 11/29 (shortened to make room for the two new figures)
+% \textcolor{blue}{This paper presented \sysname{}, an RF-aware route planning
+% framework that lets drones ferry FL model updates between disconnected data
+% sources and the server, so that FL stays fast and accurate when disasters or
+% disruptions cut data sources off. \sysname{} plans the radio band together with
+% the route: before each flight, a model of each band's range and transfer rate
+% chooses the band and the stops that fit the flight time limit, and during the
+% flight \sysname{} can switch bands or revise the remaining stops when the measured
+% channel differs from the plan.}
 \textcolor{blue}{This paper presented \sysname{}, an RF-aware route planning
-framework that lets drones ferry FL model updates between disconnected data
-sources and the server, so that FL stays fast and accurate when disasters or
-disruptions cut data sources off. \sysname{} plans the radio band together with
-the route: before each flight, a model of each band's range and transfer rate
-chooses the band and the stops that fit the flight time limit, and during the
-flight \sysname{} can switch bands or revise the remaining stops when the measured
-channel differs from the plan.}
+framework that lets drones ferry FL model updates between disconnected data sources
+and the server. \sysname{} plans the radio band together with the route before each
+flight, and switches bands or revises the remaining stops when the measured channel
+differs from the plan.}
 
 \textcolor{blue}{Validated with intrusion detection as the FL application,
 \sysname{} reached 83.7\% accuracy where FL without a drone stopped at 69.3\%, and

@@ -127,29 +127,31 @@ function svgDoc(vb, widthIn, body, ahSize) {
 }
 
 // ---------------------------------------------------------------- concept figure
+// Kept flat and small: one row, every label at 20 units (6.8 pt at column width).
 function concept() {
   const b = [];
+  const F = 20;
   // the field: narrow-band reach (dashed) and wide-band reach (solid) around the data sources
-  b.push(`<circle cx="585" cy="150" r="145" fill="${C.zone}" stroke="${C.blue}" stroke-width="2.6" stroke-dasharray="9,7"/>`);
-  b.push(`<circle cx="585" cy="163" r="66" fill="${C.zoneInner}" stroke="${C.blue}" stroke-width="2.6"/>`);
-  b.push(use('source', 528, 120, 56, 45), use('source', 588, 120, 56, 45), use('source', 558, 168, 56, 45));
-  b.push(rich(585, 42, [['Wide band', 'n']], { size: 23, bold: true, fill: C.ink }));
-  b.push(txt(585, 68, 'get close, fast', { size: 22 }));
-  b.push(txt(585, 262, 'Data sources', { size: 22 }));
-  b.push(use('drone', 618, 98, 76, 53));
+  b.push(`<circle cx="470" cy="100" r="98" fill="${C.zone}" stroke="${C.blue}" stroke-width="2.4" stroke-dasharray="8,6"/>`);
+  b.push(`<circle cx="468" cy="104" r="46" fill="${C.zoneInner}" stroke="${C.blue}" stroke-width="2.4"/>`);
+  b.push(use('source', 431, 76, 36, 29), use('source', 467, 76, 36, 29), use('source', 449, 110, 36, 29));
+  b.push(txt(470, 171, 'Data sources', { size: F }));
+  b.push(use('drone', 500, 64, 56, 39));
+  b.push(txt(582, 74, 'Wide band', { size: F, bold: true, fill: C.ink, anchor: 'start' }));
+  b.push(txt(582, 96, 'get close, fast', { size: F, anchor: 'start' }));
   // server, the drone link, and the missing network path
-  b.push(use('server', 26, 52, 76, 70));
-  b.push(txt(64, 150, 'Server', { size: 22 }));
-  b.push(line([[110, 92], [404, 92]], { stroke: C.blue, w: 3.4, start: 'ah-blue', end: 'ah-blue' }));
-  b.push(txt(257, 40, 'Drone carries', { size: 23, bold: true, fill: C.blue }));
-  b.push(txt(257, 66, 'updates and model', { size: 23, bold: true, fill: C.blue }));
-  b.push(use('drone', 406, 64, 84, 59));
-  b.push(txt(396, 134, 'Narrow band', { size: 23, bold: true, fill: C.ink, anchor: 'end' }));
-  b.push(txt(396, 160, 'reach far, slow', { size: 22, anchor: 'end' }));
-  b.push(line([[64, 166], [64, 230], [462, 230]], { stroke: C.path, w: 2.4, dash: '8,7' }));
-  b.push(line([[238, 218], [262, 242]], { stroke: C.body, w: 3, cap: 'round' }), line([[262, 218], [238, 242]], { stroke: C.body, w: 3, cap: 'round' }));
-  b.push(txt(250, 270, 'no network path', { size: 22 }));
-  return svgDoc([0, 0, 736, 296], 3.5, b.join('\n'), 16);
+  b.push(use('server', 6, 50, 50, 46));
+  b.push(txt(31, 118, 'Server', { size: F }));
+  b.push(line([[64, 62], [343, 62]], { stroke: C.blue, w: 3, start: 'ah-blue', end: 'ah-blue' }));
+  b.push(txt(200, 24, 'Drone carries', { size: F, bold: true, fill: C.blue }));
+  b.push(txt(200, 46, 'updates and model', { size: F, bold: true, fill: C.blue }));
+  b.push(use('drone', 347, 40, 66, 46));
+  b.push(txt(338, 92, 'Narrow band', { size: F, bold: true, fill: C.ink, anchor: 'end' }));
+  b.push(txt(338, 114, 'reach far, slow', { size: F, anchor: 'end' }));
+  b.push(line([[31, 128], [31, 164], [395, 164]], { stroke: C.path, w: 2.2, dash: '7,6' }));
+  b.push(line([[191, 155], [209, 173]], { stroke: C.body, w: 2.6, cap: 'round' }), line([[209, 155], [191, 173]], { stroke: C.body, w: 2.6, cap: 'round' }));
+  b.push(txt(200, 194, 'no network path', { size: F }));
+  return svgDoc([0, 2, 736, 198], 3.5, b.join('\n'), 14);
 }
 
 // ---------------------------------------------------------------- overview figure
