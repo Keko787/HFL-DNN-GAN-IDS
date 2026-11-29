@@ -27,7 +27,7 @@ The revision runs in three steps. Steps 1 and 2 were both done on Sat 28 Nov, a 
 | --- | --- | --- | --- | --- |
 | **Step 1** | Sat 28 Nov | [Decisions](#decisions-to-make-before-rewriting) D1–D4; [Front matter](#front-matter-title-keywords-preamble): keywords and the abstract's baseline groups; [I. Introduction](#i-introduction-l188280-priority-1); [Table 1](#table-1-related-work-comparison-l292393) | Done | ceab830 |
 | **Step 2** | Sat 28 Nov (planned for Sun 29 Nov) | [III. Methodology](#iii-methodology-l4741136); [IV. Evaluation Methodology](#iv-evaluation-methodology-l11371376) with Table 2; [V. Results](#v-results-l15311769) with Table 3; [VI. Conclusion](#vi-conclusion-and-future-work-l17701800); the RL training details moved to Appendix B | Done | fd56fcc |
-| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d, 5797a20, 16ab42f, 21e9122 (so far) |
+| **Step 3** | Sun 29 – Mon 30 Nov | The eight items below | In progress | 8a775c4, 1b80d60, 1a56bc7, 47a7436, 1be485d, 5797a20, 16ab42f, 21e9122, 29e94cd, b6e2811, 92d71dc, 4a24182, 49badc9, 7d46173, 0596f23 (so far) |
 
 Step 3, in order:
 
@@ -36,21 +36,21 @@ Step 3, in order:
 - [x] **[Acknowledgment](#acknowledgment-l18031810):** check NOMS's AI-disclosure policy.
 - [ ] **[Found while editing](#found-while-editing):** the five open items, including where Deadline-Heuristic comes from.
 - [x] **[Numbers that must agree everywhere](#numbers-that-must-agree-everywhere):** check Related Works and the appendix against the abstract.
-- [ ] **[Page budget](#page-budget):** compile on Overleaf and make the remaining cuts until the main text fits in 8 pages. The overview figure (D7) and a concept figure went in on 29 Nov, and the paper fits without the author block; the author block still needs about 15 lines of main-text cuts with four authors in two rows.
+- [ ] **[Page budget](#page-budget):** compile on Overleaf and make the remaining cuts until the main text fits in 8 pages. The overview figure (D7) and a concept figure went in on 29 Nov, and the paper fits without the author block; eight authors fit in IEEE's compact author form with no further cuts.
 - [x] **[Appendix](#appendix-l18152263-after-the-main-text-if-time-allows):** the terminology pass, only if time allows.
 - [ ] **[Front matter](#front-matter-title-keywords-preamble):** hide the change notes, drop the blue, and submit.
 
-**NOMS 2027 rules, as found on 28 Nov.** These come from web-search summaries of the official pages, which couldn't be opened from this session. Check them at noms2027.ieee-noms.org before submitting.
+**NOMS 2027 rules (length confirmed 29 Nov).** The length rule is confirmed from the call for papers you shared on 29 Nov. The review and AI-use rules still come from web-search summaries, as the call's text doesn't state them.
 
-- **Length:** 8 pages of main text. References and an optional appendix may follow, up to 12 pages in total. Longer papers are rejected without review.
+- **Length:** 8 pages of main text, then references and an optional appendix (reproducibility details, proofs, pseudo-code), 12 pages in total. The main text must be self-contained: reviewers need not read past it.
 - **Review:** single-blind, so the PDF needs the author block, matching the submission system.
 - **AI use:** disclosed in a section titled "Use of AI Disclosure" before the references. It names the tool, the parts it was used for, and how. It counts toward the page limit.
 
-**Where the paper stands** (commit 21e9122, notes hidden): the main text and the AI disclosure end at the foot of page 8, with no lines spare, and the paper is 12 pages with about 2 lines spare. A placeholder four-author block, set in two rows, pushes the main text about 15 lines onto page 9 and the paper about 11 lines onto page 13, so the real author block needs about that much cut. Three versions are kept in step:
+**Where the paper stands** (commit 0596f23, the 8-page set, notes hidden): the submission copy is 12 pages; the main text and the AI disclosure end on page 8 with about 8 lines spare, and page 12 has about half a column free. Eight authors fit in IEEE's compact author form (names with affiliation marks, then the affiliations and one email line) at no cost, as IEEEtran already reserves that space; a commented template sits above \\maketitle. One box per author would push the main text about 27 lines onto page 9. The working set is three files, kept in step; the older main\_with\_Risk\_price\_dwell\_step2 set stays as it was:
 
-- `main_with_Risk_price_dwell_step2.tex`, the review copy, with changes in blue and reasons in orange.
-- `main_submission.tex`, the clean copy, built by `make_submission.py`.
-- `main_with_Risk_price_dwell_step2_diff.tex`, the comparison with the 20 Nov draft, built by `make_diff.py`: new text in blue, deleted text in grey, reasons in red.
+- `main_review_8pages.tex`, the review copy, with changes in blue and reasons in orange. Edit this one.
+- `main_submission_8pages.tex`, the clean copy, built from it by `make_submission.py`.
+- `main_review_diff_8pages.tex`, the comparison with the 20 Nov draft, built from it by `make_diff.py`: new text in blue, deleted text in grey, reasons in red, and removed figures and tables shown whole in grey.
 
 **Done in step 3 so far (28–29 Nov):**
 
@@ -65,8 +65,11 @@ Step 3, in order:
 - Two new figures (29 Nov): your drafts, redrawn as vector PDFs with the paper's terms by `figures/make_figures.js`. Figure 1, the setting, is in the Introduction at column width, 68 pt tall with labels about 6.8 pt. Figure 2, the overview (D7), is at full width at the start of Section III. The old Figures 1–3 are now Figures 3–5.
 - Text cut to make room (29 Nov): 20 main-text paragraphs shortened, with the old text kept as comments, and the Section IV opening paragraph removed. The cuts come from what the figures now show, the intro's related-work citations (kept in Related Works), setup details the appendix has, the per-population times Figure 4 shows, and the conclusion's restatement of the intro. Headline numbers are unchanged.
 - Figure 2 made shorter and the key cut text restored (29 Nov): the overview is re-laid out at the same text size, 160 pt tall instead of 226. The space went back to the main text: the fairness details (the band-fixed baselines match Ferry-Plan, so its lead comes from the band; what the two learned policies share in training; each method's band-fixed time), what the band model is based on, why more drones help, the conclusion's full first paragraph, what the plan fixes before takeoff, why the main runs use 1 MB, and the aspects prior work treats separately. Six appendix passages that repeated the main text or a table were shortened to stay within 12 pages. The intro's list of 10 related-work citations is still cut.
+- NOMS length rule confirmed and the 8-page set made (29 Nov): `main_review_8pages.tex`, with `main_submission_8pages.tex` and `main_review_diff_8pages.tex` built from it. A commented template for eight authors in IEEE's compact form fits at no cost.
+- Figures 3–5 revised (29 Nov), all built by `scripts/exp5/paper_figures.py` and now in Arial like Figures 1–2. Figure 3 prints "flight time", has a Ferry-RL row, and keeps only (a) and (b) at N = 6. Its band panel is now Figure 4(d), beside the scalability bars in one full-width figure. The appendix's learning figure is removed, as Table III and Figure 3 hold its numbers. Table VI is now Figure 5, a dumbbell chart from the recorded to the stricter contact model that shows Ferry-Adapt's 19–26 s lead over the narrow-band baselines.
+- Kept on purpose: the feasibility-check equations (3)–(5) stay in the main text, as they define the method; Ferry-RL is not added to Figure 4, as it was flown in only 2 of its 9 settings.
 
-**Still open:** the advisor's comments on the intro and the title; uploading the two figure PDFs to Overleaf's Figures folder (Figure 2 changed again on 29 Nov, so re-upload it); the author block in Overleaf and the cuts it needs (about 15 lines of main text with four authors in two rows); checking the NOMS rules; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
+**Still open:** the advisor's comments on the intro and the title; uploading five figure PDFs to Overleaf (fig\_ferry\_concept and fig\_ferry\_overview to Figures; fig\_exp5\_mechanism, fig\_exp5\_scale\_bands and fig\_exp5\_contact\_model to Figures/exp5); filling in the eight-author block from the template; checking the review type and the AI-use rule, which the call's text doesn't state; compiling with your Overleaf bibliography; telling the advisor about the abstract change; confirming the AI-disclosure wording.
 
 ## What the advisor asked
 
@@ -385,7 +388,7 @@ The Introduction comes first, because the advisor reviews it next. Tick each ite
 Steps 1 and 2 turned up five items that are not in the section lists above.
 
 - [x] **Deadline-Heuristic's origin:** the repo doesn't say where this baseline comes from. Table 2 now calls it a "deadline-ordered reference"; add a clause or a citation.
-- [ ] **Figure labels:** Figures 3 and 5 (the mechanism and learning figures) print "knee budget", "stress budget" and "mission time". The text keeps knee and stress as defined names, and the Figure 3 caption explains "mission time". To say "flight time" everywhere, regenerate the figures with `scripts/exp5/paper_figures.py`.
+- [x] **Figure labels:** Figures 3 and 5 (the mechanism and learning figures) print "knee budget", "stress budget" and "mission time". The text keeps knee and stress as defined names, and the Figure 3 caption explains "mission time". Done 29 Nov: the figures now print "flight time" and "3 drones", regenerated with `scripts/exp5/paper_figures.py`.
 - [ ] **Abstract change to report:** on 28 Nov the abstract's baseline groups gained "freshness-aware scheduling (e.g., MAX-AoI)". Tell the advisor, who hasn't seen it.
 - [ ] **Bibliography:** the test compiles used the repo's `biblio.bib`. Compile on Overleaf before submitting, in case its bibliography differs.
 - [ ] **Old text kept as comments:** each rewritten section keeps its earlier text, commented out. Delete those blocks once the advisor approves, so the source stays readable.
@@ -402,6 +405,7 @@ The main text now fits in 8 pages and the paper in 12, by the NOMS limits as rep
 | After step 3 (1a56bc7) | page 8, right column, with the AI disclosure; 12 pages in total, about 13 lines spare |
 | With the two new figures (16ab42f) | page 8, right column, with the AI disclosure; 12 pages in total, no lines spare |
 | Figure 2 shorter, key text restored (21e9122) | foot of page 8, right column, with the AI disclosure; 12 pages in total, about 2 lines spare |
+| 8-page set, figures revised (0596f23) | page 8, right column, about 8 lines spare; 12 pages in total, half a column free on page 12 |
 
 The cuts made so far, and those still available:
 
@@ -415,7 +419,7 @@ The cuts made so far, and those still available:
 
 Step 3 made the rest of the cuts (commit 8a775c4). It moved reproducibility details to a new Appendix D, tightened the Results, Related Works and the Conclusion, set Table 2 in a smaller font, and cut appendix text that repeated the main text. The author block still to come may need a few more lines.
 
-On 29 Nov the two new figures pushed the main text about a column past page 8; a flatter Figure 1 and shorter text in 20 paragraphs brought it back within 8 + 12 pages. Figure 2 was then made shorter and the most important cut text restored, so the main text again fills page 8 exactly. The author block is the remaining risk: with four authors in two rows, the main text runs about 15 lines onto page 9 and the paper about 11 lines onto page 13.
+On 29 Nov the two new figures pushed the main text about a column past page 8; a flatter Figure 1 and shorter text in 20 paragraphs brought it back within 8 + 12 pages. Figure 2 was then made shorter and the most important cut text restored, so the main text again fills page 8 exactly. Later that day Figure 4 was rebuilt with the band panel and the learning figure was removed, which freed room again. The author block is no longer a risk: eight authors fit in IEEE's compact form at no cost.
 
 ## Numbers that must agree everywhere
 
