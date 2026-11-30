@@ -580,10 +580,11 @@ def fig_scale_bands(out: Path) -> None:
     population's knee, as in fig_scale_bars, and (d) F's band by cell, moved here from
     the mechanism figure, so every panel that varies N, K or the budget sits together."""
     plt.rcParams["hatch.linewidth"] = 0.5
-    # 0.20 in shorter since 29 Nov 2026, to make room for the full-width Table III
-    W, H = COL2, 1.96
+    # 0.20 in shorter since 29 Nov 2026, to make room for the full-width Table III, and
+    # 0.16 in more since 30 Nov, to make room for the author block
+    W, H = COL2, 1.80
     fig = plt.figure(figsize=(W, H))
-    bottom, height = 0.53, 1.20
+    bottom, height = 0.53, 1.04
     axes = [_axes_in(fig, W, H, 0.48 + i * 1.40, bottom, 1.30, height) for i in range(3)]
     cx = _axes_in(fig, W, H, 5.62, bottom, 1.46, height)
     ks = [1, 2, 3]

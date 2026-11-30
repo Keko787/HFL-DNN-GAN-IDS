@@ -125,6 +125,12 @@
 % affiliations, emails) is kept in the Overleaf copy, not in this public repo;
 % restore it there for the camera-ready.
 %
+% Author block (30 Nov 2026): the names and emails stay out of this public repo. The
+% copies with the nine-author block were built from this file outside the repo, with
+% the block below in IEEE's compact form (two lines of names, the two affiliations on
+% one line, the emails on two). The block costs about 12 lines of main text; the cuts
+% marked "30 Nov, to make room for the author block" pay for it, and with the block the
+% main text ends on page 8 with 3 lines spare (checked with filler lines).
 % Author block (29 Nov 2026): the names stay out of this public repo; fill them in on
 % Overleaf. For eight authors use IEEE's compact form below, with one line of names
 % per four or five authors and one mark per affiliation. It fits the space IEEEtran
@@ -2712,8 +2718,8 @@ everywhere.
 \caption{Scaling with data sources, drones, and budget. (a)--(c)
 Time to target with one to three drones serving 6, 12, and 24 data sources at each
 knee budget: means with 95\% bootstrap CIs over 20 trials (40 for $N=6$); a star:
-some trials miss the target. (d) Share of \sysname{}-Plan's flights on each band, by
-setting.
+some trials miss the target. (d) Share of \sysname{}-Plan's flights on each
+band.
 }
 \label{fig:scalability}
 \end{figure*}
@@ -2818,13 +2824,19 @@ other components' effects are smaller
 % conditions, the deterministic rule is sufficient\textcolor{blue}{, also under the
 % stricter contact model of Section~\ref{sec:robustness}, with or without
 % retraining the policy for it}.\changenote{Added. Why: \sysname{}-RL was also flown, and retrained, under the stricter contact model; the conclusion is unchanged.}
-Our learned policy does not improve on the deterministic in-flight rule
-(Figure~\ref{fig:mission-breakdown} and Table~\ref{tab:scheduler_comparison}):
-\sysname{}-RL does not outperform
-\sysname{}-Adapt, also under the stricter contact model below, with or without
-retraining. Its 169~s against 252~s for Model-Aided RL at the knee budget
-comes from the band, not from learning: \sysname{}-RL spends about 17~s in transit
-on \sysname{}'s plan, Model-Aided RL about 142~s on the wide band.
+% V.E: prior to revision on 11/30 (shortened 30 Nov, to make room for the author block)
+% \textcolor{blue}{Our learned policy does not improve on the deterministic in-flight rule
+% (Figure~\ref{fig:mission-breakdown} and Table~\ref{tab:scheduler_comparison}):
+% \sysname{}-RL does not outperform
+% \sysname{}-Adapt, also under the stricter contact model below, with or without
+% retraining. Its 169~s against 252~s for Model-Aided RL at the knee budget
+% comes from the band, not from learning: \sysname{}-RL spends about 17~s in transit
+% on \sysname{}'s plan, Model-Aided RL about 142~s on the wide band.}
+Our learned policy does not improve on the deterministic in-flight rule:
+\sysname{}-RL does not outperform \sysname{}-Adapt, also under the stricter contact
+model below and after retraining. Its lead over Model-Aided RL (169 against 252~s,
+Table~\ref{tab:scheduler_comparison}) comes from the band, not from learning: about
+17 against 142~s in transit.
 
 \subsection{Robustness and Limitations}
 \label{sec:robustness}
@@ -2877,14 +2889,22 @@ on \sysname{}'s plan, Model-Aided RL about 142~s on the wide band.
 interference ($A=17$~dB, against 5~dB by default) narrows \sysname{}'s advantage
 (Table~\ref{tab:robustness}), but no baseline becomes significantly faster than \sysname{}-Plan, nor in any of
 nine channel settings under a stricter contact model, in which a transfer's rate
-follows the channel and a transfer fails after 10~s below $\gamma_{\min}$. Fixed to
-\sysname{}-Plan's narrow band, Deadline-Heuristic and FedEx match it, so that lead
-comes from the band; \sysname{}-Adapt, which chooses the band again at each stop, stays
-19~s (95\% CI 9--31~s) and 26~s (10--47~s) faster than them, Holm $p<0.01$, in these
-exploratory runs (Figure~\ref{fig:contact-model}).
+follows the channel and a transfer fails after 10~s below $\gamma_{\min}$. Given
+\sysname{}-Plan's narrow band, Deadline-Heuristic and FedEx match it, but
+\sysname{}-Adapt, choosing the band at each stop, stays 19~s (95\% CI 9--31~s) and
+26~s (10--47~s) faster (Holm $p<0.01$; exploratory, Figure~\ref{fig:contact-model}).
+% V.F, band-fixed sentence: prior to revision on 11/30 (shortened 30 Nov, to make room for the author block)
+% Fixed to \sysname{}-Plan's narrow band, Deadline-Heuristic and FedEx match it, so that lead
+% comes from the band; \sysname{}-Adapt, which chooses the band again at each stop, stays
+% 19~s (95\% CI 9--31~s) and 26~s (10--47~s) faster than them, Holm $p<0.01$, in these
+% exploratory runs (Figure~\ref{fig:contact-model}).}
 
-\textbf{Where the advantage shrinks.} The advantage depends on how
-strongly range changes the flight. It shrinks with path-loss exponent $n=2.7$, in
+
+% V.F, shrink: prior to revision on 11/30 (opening sentence folded in, to make room for the author block)
+% \textcolor{blue}{\textbf{Where the advantage shrinks.} The advantage depends on how
+% strongly range changes the flight. It shrinks with path-loss exponent $n=2.7$, in
+\textbf{Where the advantage shrinks.} The advantage shrinks where range
+matters less: with path-loss exponent $n=2.7$, in
 larger fields, with larger updates (from 2~MB no baseline differs significantly from
 it, and at 10~MB it uses the wide band), and with more drones; a narrow-band range cut to 180 or 120~m keeps a
 significant advantage.
@@ -2895,11 +2915,11 @@ remain faster among the successful trials.
 
 \textbf{Limitations.} The planner does not account for when
 local training will finish; compute delay reduces the updates collected per flight
-but not \sysname{}'s time advantage. Under the stress budget, \sysname{}-Plan
-exceeds the budget in 29\% of flights, by 33~s on average, because it plans with
-expected channel conditions; an exploratory variant that prices this uncertainty
-removes the overruns at 17~dB interference and the knee budget but reaches the
-target later under the stricter contact model. The gain also depends on our setting:
+but not \sysname{}'s time advantage. Planning with expected channel
+conditions, \sysname{}-Plan exceeds the stress budget in 29\% of flights, by 33~s on
+average; an exploratory variant that prices this uncertainty removes the overruns at
+17~dB and the knee budget but reaches the target later under the stricter contact
+model. The gain also depends on our setting:
 % Limitations, speed: prior to revision on 11/29 (which way speed moves the result)
 % drones fly at 5~m/s, and each flight uses one channel bandwidth, whereas fewer
 % resource blocks on a wide carrier could recover part of the narrow band's range.
@@ -2907,8 +2927,10 @@ drones fly at 5~m/s, and a faster drone, like a larger update, makes travel
 cheaper relative to transfer, so we expect the advantage to shrink with
 speed. Each flight also
 uses one channel bandwidth, whereas fewer resource blocks on a wide carrier could
-recover part of the narrow band's range. Validation with measured drone channels and
-battery limits is still needed.
+recover part of the narrow band's range.
+% Validation with measured drone channels and
+% battery limits is still needed.
+
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
 
@@ -2956,15 +2978,20 @@ framework that lets drones ferry FL model updates between disconnected data sour
 and the server. \sysname{} plans the radio band together with the route before each
 flight, and switches bands or revises the remaining stops when the measured channel
 differs from the plan.
-
+% VI: the three paragraphs run as one since 30 Nov, to make room for the author block.
+% VI, results: prior to revision on 11/30 (shortened 30 Nov, to make room for the author block)
+% \textcolor{blue}{Validated with intrusion detection as the FL application,
+% \sysname{} reached 83.7\% accuracy where FL without a drone stopped at 69.3\%, and
+% reached the 71\% target 23--32\% sooner than seven baselines. The gain came
+% from choosing a longer-range band, which cut travel between stops from about 140~s
+% to 18~s; baselines fixed to that band matched \sysname{}-Plan, and choosing the
+% band again at each stop gained a further 19--26~s in exploratory runs with a
+% stricter contact model. The advantage shrank with larger updates and more drones.}
 Validated with intrusion detection as the FL application,
 \sysname{} reached 83.7\% accuracy where FL without a drone stopped at 69.3\%, and
-reached the 71\% target 23--32\% sooner than seven baselines. The gain came
-from choosing a longer-range band, which cut travel between stops from about 140~s
-to 18~s; baselines fixed to that band matched \sysname{}-Plan, and choosing the
-band again at each stop gained a further 19--26~s in exploratory runs with a
-stricter contact model. The advantage shrank with larger updates and more drones.
-
+reached the 71\% target 23--32\% sooner than seven baselines, mainly by choosing a
+longer-range band that cut travel between stops from about 140 to 18~s; the
+advantage shrank with larger updates and more drones.
 % VI, future work: prior to revision on 11/29 (the limitations already give the pricing variant)
 % \textcolor{blue}{The current planner does not account for when local training will
 % finish, or for channel uncertainty before takeoff; a first variant that prices
@@ -2997,11 +3024,16 @@ physical testbed.
 % \textcolor{blue}{We used an AI assistant (Claude, Anthropic) to draft and revise
 % text in every section of this paper and to write parts of the code for the
 % prototype, the simulator, and the analysis. The authors directed this work,
+% AI disclosure: prior to revision on 11/30 (tightened to make room for the author block)
+% \textcolor{blue}{We used an AI assistant (Claude, Anthropic) to draft and revise
+% text in every section of this paper and to write parts of the code for the
+% prototype, the simulator, the analysis, and the figures. The authors directed this work,
+% checked every claim and number against the experimental results, edited the text,
+% and take full responsibility for the content.}
 We used an AI assistant (Claude, Anthropic) to draft and revise
-text in every section of this paper and to write parts of the code for the
-prototype, the simulator, the analysis, and the figures. The authors directed this work,
-checked every claim and number against the experimental results, edited the text,
-and take full responsibility for the content.
+text in every section and to write parts of the code for the prototype, simulator,
+analysis, and figures. The authors directed the work, checked every claim and number,
+edited the text, and take full responsibility for the content.
 
 \bibliographystyle{ieeetr}
 \bibliography{biblio}
