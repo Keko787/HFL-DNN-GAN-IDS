@@ -120,7 +120,7 @@ COL1, COL2 = 3.5, 7.16                      # IEEE column and page widths (in)
 def style() -> None:
     plt.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": ["Segoe UI", "Arial", "DejaVu Sans"],
+        "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],  # as the paper's Figures 1-2
         "font.size": 7.5, "axes.titlesize": 7.5, "axes.labelsize": 7.5,
         "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 6.8,
         "axes.edgecolor": AXIS, "axes.linewidth": 0.6, "axes.labelcolor": INK2,
@@ -575,6 +575,155 @@ def fig_scale_bars(out: Path) -> None:
     save(fig, out, "fig_exp5_scale_bars")
 
 
+def fig_scale_bands(out: Path) -> None:
+    """Figure 4 of the paper since 29 Nov 2026: (a)-(c) time to tau against K at each
+    population's knee, as in fig_scale_bars, and (d) F's band by cell, moved here from
+    the mechanism figure, so every panel that varies N, K or the budget sits together."""
+    plt.rcParams["hatch.linewidth"] = 0.5
+    # 0.20 in shorter since 29 Nov 2026, to make room for the full-width Table III, and
+    # 0.16 in more since 30 Nov, to make room for the author block
+    W, H = COL2, 1.80
+    fig = plt.figure(figsize=(W, H))
+    bottom, height = 0.53, 1.04
+    axes = [_axes_in(fig, W, H, 0.48 + i * 1.40, bottom, 1.30, height) for i in range(3)]
+    cx = _axes_in(fig, W, H, 5.62, bottom, 1.46, height)
+    ks = [1, 2, 3]
+    cells = {6: {1: (S53, "s53x", "n6k1_knee"), 2: ("batch2s53k2", "s53x", "n6k2_knee"),
+                 3: (S53, "s53x", "n6k3_knee")},
+             12: {k: (S59X, "s59x", f"n12k{k}_knee") for k in ks},
+             24: {k: (S59X, "s59x", f"n24k{k}_knee") for k in ks}}
+    for ax, (n, by_k), tag in zip(axes, cells.items(), "abc"):
+        def stats_of(i: int, arm: str, by_k=by_k):
+            if ks[i] not in by_k:
+                return None
+            e = entry(*by_k[ks[i]], arm)
+            return mean_ci(values(e, TAU_COL)) + (reach_rate(e),)
+
+        _bar_groups(ax, [str(k) for k in ks], stats_of)
+        ax.set_xlabel("drones")
+        ax.set_title(f"({tag}) {n} data sources", color=INK2, loc="left")
+        if ax is axes[0]:
+            ax.set_ylabel("time to target accuracy (s)")
+        else:
+            ax.tick_params(axis="y", labelleft=False, length=0)
+    _band_panel(cx, xlabel="share of flights")
+    cx.set_title("(d) band chosen by Ferry-Plan", color=INK2, loc="right")
+    handles = [Patch(facecolor=ARM_COLOR[a] if a in ("F", "FX") else _tint(ARM_COLOR[a], 0.30),
+                     edgecolor=ARM_COLOR[a], linewidth=0.5, hatch=BAR_HATCH.get(a),
+                     label=BAR_NAME[a]) for a in BAR_ARMS]
+    handles.append(Line2D([], [], ls="none", marker="$*$", ms=5, mfc=INK, mec=INK, mew=0.2,
+                          label="some trials miss"))
+    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.30 / W, 0.0), ncol=6,
+               handlelength=1.3, handleheight=0.9, handletextpad=0.4, columnspacing=0.8,
+               fontsize=6.6)
+    bands = [Patch(facecolor=BAND_RAMP[b], label=b) for b in ("narrow", "medium", "wide")]
+    fig.legend(handles=bands, loc="lower right", bbox_to_anchor=(7.08 / W, 0.0), ncol=3,
+               handlelength=1.2, handletextpad=0.4, columnspacing=0.8, fontsize=6.6)
+    save(fig, out, "fig_exp5_scale_bands")
+
+
+# The contact-model comparison (the paper's appendix figure since 29 Nov 2026, in place
+# of its table): the recorded model (P1, mission backhaul), the stricter one (the DDIL1
+# probe, "step 1", same seeds) and the baselines pinned to narrow under it (DDIL1N).
+CM_RECORDED = REPO / "results/exp5_p1mbh/b3/s515"
+CM_STRICT = REPO / "results/exp5_ddil1/b3/s515"
+CM_NARROW = REPO / "results/exp5_ddil1_bnarrow/b3/s515"
+CM_CELLS = [  # (panel title, recorded cell, stricter cell, narrow-pinned baselines flown)
+    ("(a) default channel", "n6k1_knee_base", "n6k1_knee_d1base", True),
+    ("(b) 17 dB interference", "n6k1_knee_ampharsh", "n6k1_knee_d1ampharsh", True),
+    ("(c) path-loss exponent 2.7", "n6k1_knee_npl", "n6k1_knee_d1npl", False)]
+CM_ARMS = [  # (label, arm, kind): "narrow" rows are the baselines pinned to narrow (DDIL1N)
+    ("Ferry-Plan", "F", "ferry"), ("Ferry-Adapt", "FX", "ferry"),
+    ("Deadline-Heuristic, narrow only", "H1", "narrow"), ("FedEx, narrow only", "D4", "narrow"),
+    ("Deadline-Heuristic", "H1", "wide"), ("FedEx", "D4", "wide"), ("MAX-AoI", "D1", "wide"),
+    ("Oort", "D2", "wide"), ("Value-Aware FL", "D3", "wide"), ("FedCS", "D5", "wide")]
+
+
+def _ddil_time(root: Path, cell: str, arm: str) -> Tuple[float, float]:
+    """(mean time to tau over the trials that reach it, reach rate) from a DDIL-scored file."""
+    with (root / f"{cell}__{arm}_scored_ddil.csv").open(newline="", encoding="utf-8") as fh:
+        rows = [r for r in csv.DictReader(fh) if r.get("status", "ok") == "ok"]
+    ts = [float(r[TAU_COL]) for r in rows if (r.get(TAU_COL) or "").strip()]
+    return statistics.fmean(ts), len(ts) / len(rows)
+
+
+def fig_contact_model(out: Path) -> None:
+    """Time to tau under the recorded and the stricter contact model (N = 6, one mule,
+    knee, 20 paired trials; exploratory), each approach as a dumbbell from recorded
+    (hollow) to stricter (filled). H1 and D4 pinned to narrow have rows of their own
+    (flown under the stricter model only), and FX's lead over them is bracketed."""
+    W, H = COL2, 2.38
+    fig = plt.figure(figsize=(W, H))
+    bottom, height = 0.50, 1.63
+    axes = [_axes_in(fig, W, H, 1.42 + i * 1.90, bottom, 1.76, height) for i in range(3)]
+    n = len(CM_ARMS)
+    for ax, (title, rec, strict, pinned) in zip(axes, CM_CELLS):
+        fx_strict = y_fx = None
+        pin_times = []
+        for i, (label, arm, kind) in enumerate(CM_ARMS):
+            y = n - 1 - i
+            if kind == "narrow":
+                if not pinned:
+                    ax.text(210, y, "not flown", ha="center", va="center", fontsize=6.0,
+                            color=MUTED, style="italic")
+                    continue
+                p_t, reach = _ddil_time(CM_NARROW, strict, arm)
+                pin_times.append(p_t)
+                ax.scatter([p_t], [y], s=28, marker="D", color=BAND_RAMP["narrow"],
+                           edgecolor=BAND_RAMP["wide"], linewidth=0.7, zorder=5)
+                if reach < 0.995:
+                    ax.text(p_t, y + 0.18, "*", ha="center", va="bottom", fontsize=7, color=INK)
+                continue
+            r, _ = _ddil_time(CM_RECORDED, rec, arm)
+            t, reach = _ddil_time(CM_STRICT, strict, arm)
+            color = ARM_COLOR[arm] if kind == "ferry" else INK2
+            ax.plot([r, t], [y, y], color=color, lw=1.2, alpha=0.55, zorder=2,
+                    solid_capstyle="butt")
+            ax.scatter([r], [y], s=20, color=SURFACE, edgecolor=color, linewidth=1.1, zorder=3)
+            ax.scatter([t], [y], s=24, color=color, edgecolor=color, linewidth=0.6, zorder=4)
+            if reach < 0.995:
+                ax.text(t, y + 0.18, "*", ha="center", va="bottom", fontsize=7, color=INK)
+            if arm == "FX":
+                fx_strict, y_fx = t, y
+        if pin_times:                          # FX's lead over the baselines on narrow
+            lead = min(pin_times)
+            yb = y_fx - 0.3                    # under FX's row, clear of the separator
+            ax.plot([fx_strict, fx_strict, lead, lead], [yb + 0.1, yb, yb, yb + 0.1],
+                    color=ARM_COLOR["FX"], lw=0.8, zorder=3)
+            ax.text(fx_strict - 7, yb + 0.04, f"{lead - fx_strict:.0f} s", ha="right",
+                    va="center", fontsize=6.2, color=ARM_COLOR["FX"])
+        for k in (1.5, 3.5):                   # Ferry | baselines on narrow | on wide
+            ax.axhline(n - 1 - k, color=GRID, lw=0.8)
+        ax.set_ylim(-0.6, n - 0.4)
+        ax.set_yticks(range(n))
+        if ax is axes[0]:
+            ax.set_yticklabels([a[0] for a in reversed(CM_ARMS)])
+            ax.tick_params(axis="y", labelcolor=INK2, length=0)
+            for lbl in ax.get_yticklabels():
+                if lbl.get_text() in ("Ferry-Plan", "Ferry-Adapt"):
+                    lbl.set_color(INK)
+                    lbl.set_fontweight("bold")
+        else:
+            ax.set_yticklabels([])
+            ax.tick_params(axis="y", length=0)
+        ax.set_xlim(100, 320)
+        ax.set_xticks([100, 200, 300])
+        ax.grid(axis="y", visible=False)
+        ax.set_title(title, color=INK2, loc="left")
+    axes[1].set_xlabel("time to target accuracy (s)")
+    handles = [Line2D([], [], ls="none", marker="o", ms=4.5, mfc=SURFACE, mec=INK2, mew=1.1,
+                      label="recorded contact model"),
+               Line2D([], [], ls="none", marker="o", ms=4.5, mfc=INK2, mec=INK2,
+                      label="stricter contact model"),
+               Line2D([], [], ls="none", marker="D", ms=4.5, mfc=BAND_RAMP["narrow"],
+                      mec=BAND_RAMP["wide"], mew=0.7, label="narrow only, stricter model"),
+               Line2D([], [], ls="none", marker="$*$", ms=5, mfc=INK, mec=INK, mew=0.2,
+                      label="some trials miss")]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=4,
+               handletextpad=0.4, columnspacing=1.4, fontsize=6.6)
+    save(fig, out, "fig_exp5_contact_model")
+
+
 def fig_systems(out: Path) -> None:
     fig, axes = plt.subplots(1, 3, figsize=(COL2, 2.2))
     # (a) planner wall time per plan, alone on the host (the 7 Oct rerun)
@@ -798,7 +947,16 @@ def _band_shares(e) -> Dict[str, float]:
 MECH_ROWS = [  # (label, stage, study, cell, variant, kind); labels are the paper's names
     ("Ferry-Plan", S53, "s53x", "n6k1_knee", "F", "F"),
     ("Ferry-Adapt", S53, "s53x", "n6k1_knee", "FX", "FX"),
+    # Ferry-RL, from the exploratory FQ run on the same 40 seeds (it replaced the
+    # separate learning figure, fig_exp5_learning, in the paper on 29 Nov 2026)
+    ("Ferry-RL", "batch2fq", "s53x", "n6k1_knee", "FQ-g75", "FQ"),
     ("Ferry-Plan, narrow only", PINS, "s54", "n6k1_knee_1mb", "FBpnarrow", "pin"),
+    # the baselines flown on narrow (probe P10, scripts/exp5/loss_probes.py: batch 1's s53
+    # cell, 40 trials), read from their own out-root; added 29 Nov 2026
+    ("FedEx, narrow only", None, "s53", "results/exp5_probe_bnarrow/b1/s53/n6k1_knee__D4_scored.csv",
+     "D4", "pinbase"),
+    ("Deadline-Heuristic, narrow only", None, "s53",
+     "results/exp5_probe_bnarrow/b1/s53/n6k1_knee__H1_scored.csv", "H1", "pinbase"),
     ("Ferry-Plan, medium only", PINS, "s54", "n6k1_knee_1mb", "FBpmedium", "pin"),
     ("Ferry-Plan, wide only", PINS, "s54", "n6k1_knee_1mb", "FBpwide", "pin"),
     ("FedEx", S53, "s53x", "n6k1_knee", "D4", "base"),
@@ -811,6 +969,14 @@ MECH_ROWS = [  # (label, stage, study, cell, variant, kind); labels are the pape
 ]
 
 
+class _CsvEntry:
+    """A scored file read directly, for runs kept outside the stages' out-root."""
+
+    def __init__(self, path: Path):
+        with path.open(newline="", encoding="utf-8") as fh:
+            self.scored_rows = [r for r in csv.DictReader(fh) if r.get("status", "ok") == "ok"]
+
+
 def _axes_in(fig, w_in: float, h_in: float, left: float, bottom: float,
              width: float, height: float):
     """An axes placed in inches on a figure of w_in x h_in."""
@@ -818,20 +984,21 @@ def _axes_in(fig, w_in: float, h_in: float, left: float, bottom: float,
 
 
 def fig_mechanism(out: Path) -> None:
-    """Where F's time goes (N = 6, one mule, knee): (a) mission-time anatomy and
-    (b) time to tau, with F's band pinned to each class, against the baselines
-    (all fly the wide band); (c) F's band class by cell. The panel letters sit in
-    the axis labels and one legend row tops the figure, to keep it short."""
-    H = 2.35
+    """Where F's time goes (N = 6, one mule, knee): (a) flight-time anatomy and
+    (b) time to tau for F, FX and FQ (Ferry-RL, hollow marker), with F's band pinned
+    to each class, against the baselines (all fly the wide band). F's band by cell,
+    once panel (c) here, is panel (d) of fig_exp5_scale_bands since 29 Nov 2026. The
+    panel letters sit in the axis labels and one legend row tops the figure."""
+    # 15 rows; 0.29 in shorter since 29 Nov 2026, to make room for the full-width Table III
+    H = 2.33
     fig = plt.figure(figsize=(COL2, H))
-    bottom, height = 0.36, 1.72
-    ax = _axes_in(fig, COL2, H, 1.22, bottom, 1.93, height)
-    bx = _axes_in(fig, COL2, H, 3.25, bottom, 1.58, height)
-    cx = _axes_in(fig, COL2, H, 5.57, bottom, 1.36, height)
+    bottom, height = 0.36, 1.70
+    ax = _axes_in(fig, COL2, H, 1.22, bottom, 2.80, height)
+    bx = _axes_in(fig, COL2, H, 4.22, bottom, 2.62, height)
     n = len(MECH_ROWS)
     for i, (label, stage, study, cell, var, kind) in enumerate(MECH_ROWS):
         y = n - 1 - i
-        e = entry(stage, study, cell, var)
+        e = _CsvEntry(REPO / cell) if stage is None else entry(stage, study, cell, var)
         tr, dw = _mean(e, "sim_transit_s_mean"), _mean(e, "sim_dwell_s_mean")
         total = _mean(e, "sim_mission_duration_s_mean")
         left = 0.0
@@ -841,12 +1008,17 @@ def fig_mechanism(out: Path) -> None:
             left += width
         ax.text(total + 4, y, f"{total:.0f}", va="center", fontsize=6.2, color=INK2)
         m, lo, hi = mean_ci(values(e, TAU_COL))
-        color = ARM_COLOR.get(kind, INK2) if kind in ("F", "FX") else INK2
+        color = (ARM_COLOR["F"] if kind == "FQ" else ARM_COLOR.get(kind, INK2)
+                 if kind in ("F", "FX", "FQ") else INK2)
         bx.plot([lo, hi], [y, y], color=color, lw=1.3, zorder=3)
-        bx.scatter([m], [y], s=18, color=color, zorder=4, edgecolor=SURFACE, linewidth=0.9,
-                   marker=ARM_MARKER.get(var, "o") if kind != "pin" else "o")
+        if kind == "FQ":                       # Ferry-RL: F's colour, hollow
+            bx.scatter([m], [y], s=18, color=SURFACE, zorder=4, edgecolor=color, linewidth=1.1,
+                       marker="o")
+        else:
+            bx.scatter([m], [y], s=18, color=color, zorder=4, edgecolor=SURFACE, linewidth=0.9,
+                       marker=ARM_MARKER.get(var, "o") if kind != "pin" else "o")
         bx.text(hi + 9, y, f"{m:.0f}", va="center", fontsize=6.2, color=INK2)
-    for k in (1.5, 4.5):                       # separate F/FX, the pinned F, the baselines
+    for k in (2.5, 7.5):                       # separate F/FX/FQ, the fixed bands, the baselines
         ax.axhline(n - 1 - k, color=GRID, lw=0.8)
         bx.axhline(n - 1 - k, color=GRID, lw=0.8)
     for a in (ax, bx):
@@ -856,7 +1028,7 @@ def fig_mechanism(out: Path) -> None:
     ax.set_yticklabels([r[0] for r in reversed(MECH_ROWS)])
     ax.tick_params(axis="y", labelcolor=INK2)
     for lbl in ax.get_yticklabels():
-        if lbl.get_text() in ("Ferry-Plan", "Ferry-Adapt"):
+        if lbl.get_text() in ("Ferry-Plan", "Ferry-Adapt", "Ferry-RL"):
             lbl.set_color(INK)
             lbl.set_fontweight("bold")
     bx.set_yticks(range(n))
@@ -864,10 +1036,20 @@ def fig_mechanism(out: Path) -> None:
     bx.tick_params(axis="y", length=0)
     ax.set_xlim(0, 250)
     ax.set_xticks([0, 100, 200])
-    ax.set_xlabel("(a) mission time (s), mean")
+    ax.set_xlabel("(a) flight time (s), mean")
     bx.set_xlim(0, 420)
     bx.set_xticks([0, 200, 400])
     bx.set_xlabel("(b) time to target accuracy (s), 95% CI")
+    handles = [plt.Rectangle((0, 0), 1, 1, color=TRANSIT, label="transit"),
+               plt.Rectangle((0, 0), 1, 1, color=DWELL, label="dwell"),
+               plt.Rectangle((0, 0), 1, 1, color=CONTEXT, label="return, upload, dock")]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=3,
+               fontsize=6.4, handlelength=1.0, columnspacing=1.4)
+    save(fig, out, "fig_exp5_mechanism")
+
+
+def _band_panel(cx, xlabel: Optional[str] = None) -> None:
+    """F's band by cell (N, budget, mules) as 100% stacked bars, narrow to wide."""
     nc = len(BAND_CELLS)
     for i, (label, stage, study, cell) in enumerate(BAND_CELLS):
         y = nc - 1 - i
@@ -885,24 +1067,17 @@ def fig_mechanism(out: Path) -> None:
                         color=ink, zorder=4)
             left += w
     cx.set_yticks(range(nc))
-    cx.set_yticklabels([c[0].replace("N = ", "N=").replace("K = ", "K=").replace(",", "")
+    # "N = 12, knee, 3 drones" -> "N=12 knee" over "3 drones"
+    cx.set_yticklabels([c[0].replace("N = ", "N=").replace(", ", " ", 1).replace(", ", "\n")
                         for c in reversed(BAND_CELLS)])
-    cx.tick_params(axis="y", labelcolor=INK2)
+    cx.tick_params(axis="y", labelcolor=INK2, length=0)
     cx.set_xlim(0, 1)
     cx.set_ylim(-0.6, nc - 0.4)
     cx.set_xticks([0, 0.5, 1.0])
     cx.set_xticklabels(["0", "50%", "100%"])
-    cx.set_xlabel("(c) band chosen by Ferry-Plan")
+    if xlabel:
+        cx.set_xlabel(xlabel)
     cx.grid(axis="y", visible=False)
-    handles = [plt.Rectangle((0, 0), 1, 1, color=TRANSIT, label="transit"),
-               plt.Rectangle((0, 0), 1, 1, color=DWELL, label="dwell"),
-               plt.Rectangle((0, 0), 1, 1, color=CONTEXT, label="return, upload, dock"),
-               plt.Rectangle((0, 0), 1, 1, color=BAND_RAMP["narrow"], label="narrow (1.4 MHz)"),
-               plt.Rectangle((0, 0), 1, 1, color=BAND_RAMP["medium"], label="medium (5 MHz)"),
-               plt.Rectangle((0, 0), 1, 1, color=BAND_RAMP["wide"], label="wide (20 MHz)")]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=6,
-               fontsize=6.4, handlelength=1.0, columnspacing=1.4)
-    save(fig, out, "fig_exp5_mechanism")
 
 
 BAND_CELLS = [  # (label, stage, study, cell)
@@ -912,7 +1087,7 @@ BAND_CELLS = [  # (label, stage, study, cell)
     ("N = 12, stress", "batch2", "s59x", "n12k1_stress"),
     ("N = 24, knee", "batch1", "s59", "n24k1_knee"),
     ("N = 24, stress", "batch2", "s59x", "n24k1_stress"),
-    ("N = 12, K = 3, knee", "batch1", "s511b", "n12k3_knee"),
+    ("N = 12, knee, 3 drones", "batch1", "s511b", "n12k3_knee"),
 ]
 
 
@@ -1086,8 +1261,8 @@ def fig_learning(out: Path) -> None:
     ax.set_title("(a) time to target accuracy, mean and 95% CI", color=INK2, loc="left")
     ax.grid(axis="y", visible=False)
     bx.set_xlim(0, 330)
-    bx.set_xlabel("simulated mission time at the knee (s), mean")
-    bx.set_title("(b) where a mission's time goes", color=INK2, loc="left")
+    bx.set_xlabel("simulated flight time at the knee (s), mean")
+    bx.set_title("(b) where a flight's time goes", color=INK2, loc="left")
     bx.grid(axis="y", visible=False)
     handles = [Line2D([], [], color=INK2, marker="o", lw=1.3, ms=4.5, label="knee budget"),
                Line2D([], [], color=INK2, marker="o", mfc=SURFACE, lw=1.3, ms=4.5,
@@ -1224,7 +1399,7 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     style()
     figs = {"convergence": fig_convergence, "tau": fig_tau, "scale": fig_scale,
-            "scale_bars": fig_scale_bars, "systems": fig_systems, "claims": fig_claims, "compute": fig_compute,
+            "scale_bars": fig_scale_bars, "scale_bands": fig_scale_bands, "contact_model": fig_contact_model, "systems": fig_systems, "claims": fig_claims, "compute": fig_compute,
             "mechanism": fig_mechanism, "bands": fig_bands, "paired": fig_paired,
             "budget": fig_budget, "learning": fig_learning}
     for name, fn in figs.items():

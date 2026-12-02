@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="86 28 1874 582" width="7.166666666666667in" height="2.2257in"><defs><marker id="ah-ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 Z" fill="#1f2a37"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 Z" fill="#2660a3"/></marker><marker id="ah-orange" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 Z" fill="#c2662d"/></marker><marker id="ah-body" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 Z" fill="#4a5361"/></marker>
+<symbol id="drone" viewBox="0 0 100 70">
+  <ellipse cx="31" cy="7" rx="12" ry="1.8" fill="#c9ced3"/><ellipse cx="69" cy="7" rx="12" ry="1.8" fill="#c9ced3"/>
+  <rect x="29" y="7" width="4" height="7" rx="1" fill="#6b7580"/><rect x="67" y="7" width="4" height="7" rx="1" fill="#6b7580"/>
+  <line x1="6" y1="17" x2="94" y2="17" stroke="#a7afb7" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="14" cy="11" rx="15" ry="2.2" fill="#c9ced3"/><ellipse cx="86" cy="11" rx="15" ry="2.2" fill="#c9ced3"/>
+  <rect x="11.5" y="11" width="5" height="8" rx="1.2" fill="#5d6873"/><rect x="83.5" y="11" width="5" height="8" rx="1.2" fill="#5d6873"/>
+  <path d="M30,30 Q34,15 50,15 Q66,15 70,30 Z" fill="#ffffff" stroke="#c3c9cf" stroke-width="1.6"/>
+  <rect x="27" y="25" width="46" height="9" rx="4.5" fill="#ffffff" stroke="#c3c9cf" stroke-width="1.6"/>
+  <circle cx="30" cy="29.5" r="2.3" fill="#e8574b"/><circle cx="70" cy="29.5" r="2.3" fill="#e8574b"/>
+  <path d="M38,34 Q33,46 31,62 M62,34 Q67,46 69,62" fill="none" stroke="#c3c9cf" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M26,62 L36,62 M64,62 L74,62" stroke="#c3c9cf" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="46" y="34" width="8" height="7" fill="#4b5560"/>
+  <rect x="40" y="41" width="20" height="13" rx="2.5" fill="#8c96a0"/>
+  <circle cx="51" cy="47.5" r="4.6" fill="#36404a"/><circle cx="51" cy="47.5" r="1.9" fill="#a3abb3"/>
+</symbol>
+<symbol id="source" viewBox="0 0 70 56">
+  <g fill="none" stroke="#b9c0c6" stroke-width="1.6" stroke-linecap="round">
+    <path d="M29,4 A9,9 0 0 0 29,18"/><path d="M41,4 A9,9 0 0 1 41,18"/>
+    <path d="M25,1 A13,13 0 0 0 25,21"/><path d="M45,1 A13,13 0 0 1 45,21"/>
+  </g>
+  <line x1="35" y1="5" x2="35" y2="27" stroke="#7d8790" stroke-width="2.8" stroke-linecap="round"/>
+  <rect x="31" y="25" width="8" height="5" rx="1" fill="#36404a"/>
+  <rect x="4" y="30" width="62" height="20" rx="3.5" fill="#e3e9e7" stroke="#b5bfbb" stroke-width="1.2"/>
+  <rect x="9" y="34.5" width="52" height="11" rx="2" fill="#2f3a45"/>
+  <circle cx="14.5" cy="40" r="1.8" fill="#f2c94c"/><circle cx="20" cy="40" r="1.8" fill="#eb5757"/><circle cx="25.5" cy="40" r="1.8" fill="#27ae60"/>
+  <rect x="48" y="38.5" width="3.4" height="3.4" fill="#6b7682"/><rect x="54" y="38.5" width="3.4" height="3.4" fill="#6b7682"/>
+  <rect x="10" y="50" width="7" height="3" rx="1" fill="#36404a"/><rect x="53" y="50" width="7" height="3" rx="1" fill="#36404a"/>
+</symbol>
+<symbol id="server" viewBox="0 0 80 74">
+  <rect x="2" y="2" width="76" height="30" rx="7" fill="#2f3a45"/><rect x="2" y="37" width="76" height="30" rx="7" fill="#2f3a45"/>
+  <g fill="#5d6975">
+    <rect x="11" y="11" width="15" height="3.4" rx="1.2"/><rect x="11" y="19" width="15" height="3.4" rx="1.2"/>
+    <rect x="31" y="11" width="9" height="3.4" rx="1.2"/><rect x="31" y="19" width="9" height="3.4" rx="1.2"/>
+    <rect x="11" y="46" width="15" height="3.4" rx="1.2"/><rect x="11" y="54" width="15" height="3.4" rx="1.2"/>
+    <rect x="31" y="46" width="9" height="3.4" rx="1.2"/><rect x="31" y="54" width="9" height="3.4" rx="1.2"/>
+  </g>
+  <g fill="#7b8691"><circle cx="49" cy="14" r="1.3"/><circle cx="54" cy="14" r="1.3"/><circle cx="49" cy="20" r="1.3"/><circle cx="54" cy="20" r="1.3"/>
+    <circle cx="49" cy="49" r="1.3"/><circle cx="54" cy="49" r="1.3"/><circle cx="49" cy="55" r="1.3"/><circle cx="54" cy="55" r="1.3"/></g>
+  <circle cx="68" cy="17" r="3.4" fill="#3ddc84"/><circle cx="68" cy="52" r="3.4" fill="#3ddc84"/>
+  <rect x="9" y="67" width="9" height="5" rx="1" fill="#2f3a45"/><rect x="62" y="67" width="9" height="5" rx="1" fill="#2f3a45"/>
+</symbol></defs><rect x="635" y="88" width="790" height="304" rx="16" fill="#f3f5f7"/>
+<rect x="790" y="490" width="635" height="112" rx="16" fill="#f3f5f7"/>
+<text x="220" y="60" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="31" fill="#1f2a37" text-anchor="start" font-weight="bold"><tspan >Server</tspan></text>
+<polyline points="220,76 578,76" fill="none" stroke="#c5ccd3" stroke-width="2"/>
+<path d="M220,98 A179,12 0 0 1 578,98 L578,170 A179,12 0 0 1 220,170 Z" fill="#ffffff" stroke="#1f2a37" stroke-width="3"/>
+<ellipse cx="399" cy="98" rx="179" ry="12" fill="#ffffff" stroke="#1f2a37" stroke-width="3"/>
+<text x="399" y="136" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="28" fill="#1f2a37" text-anchor="middle" font-weight="bold"><tspan >Data-source state</tspan></text>
+<text x="399" y="164" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="middle"><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">D</tspan><tspan dy="7.8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="18.7">j</tspan><tspan dy="-7.8">, </tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">w</tspan><tspan dy="7.8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="18.7">j</tspan><tspan dy="-7.8">, misses</tspan></text>
+<polyline points="399,183 399,207" fill="none" stroke="#1f2a37" stroke-width="3" marker-end="url(#ah-ink)"/>
+<rect x="220" y="210" width="358" height="76" rx="10" fill="#ffffff" stroke="#2660a3" stroke-width="3.5"/>
+<circle cx="222" cy="213" r="18" fill="#1f2a37"/><text x="222" y="221.5" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold"><tspan >1</tspan></text>
+<text x="399" y="241" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="28" fill="#1f2a37" text-anchor="middle" font-weight="bold"><tspan >Route planner</tspan></text>
+<text x="399" y="272" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="middle"><tspan >one band </tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">b</tspan><tspan >, stops </tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">π</tspan></text>
+<polyline points="290,287 290,311" fill="none" stroke="#4a5361" stroke-width="2.5" stroke-dasharray="3,6"/>
+<text x="306" y="305" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="24" fill="#4a5361" text-anchor="start"><tspan >before takeoff</tspan></text>
+<rect x="220" y="312" width="358" height="106" rx="12" fill="#e4ebf6" stroke="#2660a3" stroke-width="3"/>
+<text x="399" y="343" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="28" fill="#1f2a37" text-anchor="middle" font-weight="bold"><tspan >One feasibility check</tspan></text>
+<text x="399" y="373" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="middle"><tspan >deadlines met; return +</tspan></text>
+<text x="399" y="403" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="middle"><tspan >upload within </tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">T</tspan><tspan dy="7.8" font-size="18.7">lim</tspan></text>
+<rect x="220" y="444" width="358" height="76" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="3"/>
+<circle cx="222" cy="447" r="18" fill="#1f2a37"/><text x="222" y="455.5" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold"><tspan >3</tspan></text>
+<text x="399" y="475" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="28" fill="#1f2a37" text-anchor="middle" font-weight="bold"><tspan >Server merge</tspan></text>
+<text x="399" y="506" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="middle"><tspan >staleness </tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">s</tspan><tspan >(</tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">V</tspan><tspan > − </tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">v</tspan><tspan dy="7.8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="18.7">m</tspan><tspan dy="-7.8">)</tspan></text>
+<polyline points="140,490 216,490" fill="none" stroke="#1f2a37" stroke-width="3" marker-end="url(#ah-ink)"/>
+<text x="100" y="530" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="start"><tspan >other</tspan></text>
+<text x="100" y="558" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="start"><tspan >drones</tspan></text>
+<polyline points="257,521 257,538" fill="none" stroke="#1f2a37" stroke-width="3" marker-end="url(#ah-ink)"/>
+<use href="#server" x="214" y="541" width="64" height="58"/>
+<text x="296" y="566" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="30" fill="#1f2a37" text-anchor="start" font-weight="bold"><tspan >Global model</tspan></text>
+<text x="296" y="595" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="start"><tspan >version </tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">V</tspan></text>
+<polyline points="506,570 802,570" fill="none" stroke="#1f2a37" stroke-width="3" marker-end="url(#ah-ink)"/>
+<polyline points="220,466 180,466 180,140 216,140" fill="none" stroke="#4a5361" stroke-width="2.5" stroke-dasharray="4,6" marker-end="url(#ah-body)"/>
+<text x="152" y="303" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="middle" transform="rotate(-90 152 303)"><tspan >next flight</tspan></text>
+<circle cx="654" cy="51" r="18" fill="#2660a3"/><text x="654" y="59.5" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold"><tspan >2</tspan></text>
+<text x="690" y="60" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="31" fill="#2660a3" text-anchor="start" font-weight="bold"><tspan >Collection pass: gather updates</tspan></text>
+<polyline points="635,76 1425,76" fill="none" stroke="#2660a3" stroke-width="3"/>
+<text x="652" y="120" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="28" fill="#1f2a37" text-anchor="start" font-weight="bold"><tspan >Plan: 1.4 MHz</tspan></text>
+<text x="652" y="150" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="start"><tspan >far reach, slow</tspan></text>
+<text x="1412" y="120" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="28" fill="#1f2a37" text-anchor="end" font-weight="bold"><tspan >Switch: 20 MHz</tspan></text>
+<text x="1412" y="150" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="end"><tspan >in reach, fast</tspan></text>
+<circle cx="1000" cy="205" r="100" fill="#e7eff8" stroke="#2660a3" stroke-width="3" stroke-dasharray="10,8"/>
+<use href="#source" x="970" y="112" width="56" height="45"/>
+<use href="#source" x="902" y="160" width="56" height="45"/>
+<use href="#source" x="1040" y="144" width="56" height="45"/>
+<use href="#drone" x="957" y="196" width="86" height="60"/>
+<circle cx="1310" cy="262" r="68" fill="#e7eff8" stroke="#2660a3" stroke-width="3" stroke-dasharray="10,8"/>
+<use href="#source" x="1300" y="218" width="56" height="45"/>
+<use href="#drone" x="1240" y="256" width="76" height="53"/>
+<rect x="660" y="280" width="108" height="48" rx="8" fill="#ffffff" stroke="#1f2a37" stroke-width="3"/>
+<text x="714" y="313" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="28" fill="#1f2a37" text-anchor="middle" font-weight="bold"><tspan >Dock</tspan></text>
+<polyline points="578,250 612,250 612,304 656,304" fill="none" stroke="#1f2a37" stroke-width="3" marker-end="url(#ah-ink)"/>
+<text x="586" y="238" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="start"><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">b</tspan><tspan >, </tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">π</tspan></text>
+<polyline points="764,282 952,240" fill="none" stroke="#2660a3" stroke-width="4" marker-end="url(#ah-blue)"/>
+<polyline points="1050,196 1238,258" fill="none" stroke="#2660a3" stroke-width="4" marker-end="url(#ah-blue)"/>
+<polyline points="1268,318 771,318" fill="none" stroke="#2660a3" stroke-width="4" marker-end="url(#ah-blue)"/>
+<text x="782" y="356" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#2660a3" text-anchor="start"><tspan >drone aggregates </tspan><tspan >Δ</tspan><tspan dy="7.8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="18.7">m</tspan></text>
+<text x="1335" y="356" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="end"><tspan >missed: priority</tspan></text>
+<text x="1335" y="384" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="end"><tspan >rises next flight</tspan></text>
+<g opacity="0.45"><use href="#source" x="1348" y="336" width="56" height="45"/></g>
+<polyline points="714,328 714,482 582,482" fill="none" stroke="#1f2a37" stroke-width="3" marker-end="url(#ah-ink)"/>
+<text x="726" y="420" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="start"><tspan >land, upload</tspan></text>
+<text x="1480" y="60" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="31" fill="#2660a3" text-anchor="start" font-weight="bold"><tspan >Drone, at each stop</tspan></text>
+<polyline points="1480,76 1838,76" fill="none" stroke="#2660a3" stroke-width="3"/>
+<rect x="1480" y="90" width="358" height="76" rx="10" fill="#ffffff" stroke="#2660a3" stroke-width="3.5"/>
+<text x="1659" y="121" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="28" fill="#1f2a37" text-anchor="middle" font-weight="bold"><tspan >Pick band</tspan></text>
+<text x="1659" y="152" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="middle"><tspan >fastest in reach (SNR)</tspan></text>
+<polyline points="1659,166 1659,187" fill="none" stroke="#1f2a37" stroke-width="3" marker-end="url(#ah-ink)"/>
+<rect x="1480" y="190" width="358" height="76" rx="10" fill="#ffffff" stroke="#2660a3" stroke-width="3.5"/>
+<text x="1659" y="221" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="28" fill="#1f2a37" text-anchor="middle" font-weight="bold"><tspan >Exchange models</tspan></text>
+<text x="1659" y="252" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="middle"><tspan >collect update Δ</tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">θ</tspan><tspan dy="7.8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="18.7">j</tspan></text>
+<polyline points="1659,266 1659,287" fill="none" stroke="#1f2a37" stroke-width="3" marker-end="url(#ah-ink)"/>
+<rect x="1480" y="290" width="358" height="76" rx="10" fill="#ffffff" stroke="#2660a3" stroke-width="3.5"/>
+<text x="1659" y="321" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="28" fill="#1f2a37" text-anchor="middle" font-weight="bold"><tspan >Re-plan rest</tspan></text>
+<text x="1659" y="352" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="middle"><tspan >reorder or drop stops</tspan></text>
+<rect x="1500" y="378" width="318" height="36" rx="18" fill="#e4ebf6" stroke="#2660a3" stroke-width="2.5"/>
+<text x="1659" y="404" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="24" fill="#2660a3" text-anchor="middle"><tspan >same feasibility check</tspan></text>
+<polyline points="1840,328 1872,328 1872,128 1844,128" fill="none" stroke="#4a5361" stroke-width="2.5" stroke-dasharray="4,6" marker-end="url(#ah-body)"/>
+<text x="1884" y="222" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="start"><tspan >next</tspan></text>
+<text x="1884" y="252" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="start"><tspan >stop</tspan></text>
+<polyline points="1377,240 1478,240" fill="none" stroke="#4a5361" stroke-width="2.5" stroke-dasharray="3,6"/>
+<circle cx="808" cy="453" r="18" fill="#a9541f"/><text x="808" y="461.5" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold"><tspan >4</tspan></text>
+<text x="842" y="463" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="31" fill="#a9541f" text-anchor="start" font-weight="bold"><tspan >Delivery pass: return model </tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="33.5">V</tspan></text>
+<polyline points="790,478 1425,478" fill="none" stroke="#a9541f" stroke-width="3"/>
+<text x="806" y="520" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="start"><tspan >nearest first, on band </tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">b</tspan></text>
+<text x="1412" y="520" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="end"><tspan >incl. missed</tspan></text>
+<rect x="806" y="548" width="100" height="44" rx="8" fill="#ffffff" stroke="#1f2a37" stroke-width="3"/>
+<text x="856" y="578" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#1f2a37" text-anchor="middle" font-weight="bold"><tspan >Dock</tspan></text>
+<use href="#drone" x="916" y="540" width="64" height="45"/>
+<polyline points="986,572 1036,572" fill="none" stroke="#c2662d" stroke-width="3.5" stroke-dasharray="12,8" marker-end="url(#ah-orange)"/>
+<polyline points="1226,572 1342,572" fill="none" stroke="#c2662d" stroke-width="3.5" stroke-dasharray="12,8" marker-end="url(#ah-orange)"/>
+<use href="#source" x="1042" y="548" width="56" height="45"/>
+<use href="#source" x="1102" y="548" width="56" height="45"/>
+<use href="#source" x="1162" y="548" width="56" height="45"/>
+<use href="#source" x="1350" y="548" width="56" height="45"/>
+<polyline points="1410,572 1478,572" fill="none" stroke="#4a5361" stroke-width="2.5" stroke-dasharray="3,6"/>
+<text x="1480" y="463" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="31" fill="#a9541f" text-anchor="start" font-weight="bold"><tspan >Data sources</tspan></text>
+<polyline points="1480,478 1838,478" fill="none" stroke="#a9541f" stroke-width="3"/>
+<rect x="1480" y="520" width="358" height="80" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="3"/>
+<text x="1659" y="552" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="28" fill="#1f2a37" text-anchor="middle" font-weight="bold"><tspan >Train offline</tspan></text>
+<text x="1659" y="584" font-family="'Liberation Sans', Arial, Helvetica, sans-serif" font-size="26" fill="#4a5361" text-anchor="middle"><tspan >on </tspan><tspan font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-style="italic" font-size="28.1">V</tspan><tspan > until the next visit</tspan></text></svg>
