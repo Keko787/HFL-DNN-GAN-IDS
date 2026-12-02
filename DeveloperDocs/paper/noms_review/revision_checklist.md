@@ -4,12 +4,13 @@ This checklist covers the next revision of the Ferry paper, for a 10-page, doubl
 
 ## 1. Decide the story before rewriting
 
-- [ ] **Agree five one-sentence answers with the advisors before editing:**
+- [ ] **Write five one-sentence answers before editing,** as a planning aid:
   1. What is the problem?
   2. Why is it hard?
   3. What is the key idea?
   4. What is the main finding?
   5. Who is the paper for?
+- [ ] **Have the advisors approve the abstract before rewriting the introduction.**
 - [ ] **Decide whether the band finding is the central claim.** At six data sources, the gain comes from making the radio band part of the plan: baselines given Ferry's band match it (V.B, lines 2678–2686). This is the paper's most defensible finding.
 - [ ] **Consider adding a formal problem statement in Section III.**
   - Section III gives no objective or constraints, so the method reads as a procedure.
@@ -88,9 +89,10 @@ This checklist covers the next revision of the Ferry paper, for a 10-page, doubl
 
 ## Order of work
 
-1. The five answers and the contribution list, agreed with the advisors.
-2. The abstract, introduction, contributions and related work, plus the Section III problem statement.
-3. The results restructured (V.D and V.E, promotions), and the paper cut to 10 pages.
-4. A co-author checks the numbers, and the whole paper is read by the co-authors.
-5. The advisors' pass.
-6. Anonymity, AI disclosure and page checks before submitting.
+1. The five answers and the contribution list.
+2. The abstract, approved by the advisors.
+3. The introduction, contributions and related work, plus the Section III problem statement.
+4. The results restructured (V.D and V.E, promotions), and the paper cut to 10 pages.
+5. A co-author checks the numbers, and the whole paper is read by the co-authors.
+6. The advisors' pass.
+7. Anonymity, AI disclosure and page checks before submitting.
