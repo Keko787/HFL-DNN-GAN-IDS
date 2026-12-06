@@ -41,7 +41,7 @@ Each coding phase starts a week after the proofs it tests, and week 6 is writing
 | 1. Write the problem down precisely | 1 | Proofs | The plan checker is right on five hand-built plans, and the stop and travel-time choices are written down | Done |
 | 2. Hardness proofs (T1) | 1 to 2 | Proofs | Both conversions are written in both directions | Done |
 | 3. Exact solver and test layouts (T2) | 2 to 3 | Code and runs | The solver equals enumeration, the planner's `exact` search equals the solver with the extra rules off, and the largest solvable size is known | Done |
-| 4. Shortcut limits and tipping point (T3, T4) | 3 to 4 | Proofs | The placement limit is proved or countered, one route-search bad case is measured, and the formula has a test | Not started |
+| 4. Shortcut limits and tipping point (T3, T4) | 3 to 4 | Proofs | The placement limit is proved or countered, one route-search bad case is measured, and the formula has a test | Done |
 | 5. Experiments and parallel test | 4 to 5 | Code and runs | One command reruns the grid, and every chart is rebuilt from the saved tables | Not started |
 | 6. Report and presentation | 6 | Writing | A fresh clone reproduces the tables, and Q1 to Q3 each have a stated answer | Not started |
 
@@ -110,21 +110,23 @@ Done 16 Nov: `DeveloperDocs/cs8050/phase3_results.md`, data in `results/cs8050/p
 
 Goal: a proved limit, or a concrete bad case, for each of the planner's two shortcuts, and a formula for when the long-reach setting wins. This feeds Q2 and answers Q3.
 
-- [ ] **4.1 Placement rule.** Write down exactly what `cluster_by_rf_range` does: anchor on the most urgent device, take every device within reach of the anchor, and stop at the group's center if that still reaches everyone, else at the anchor.
-- [ ] **4.2 Placement limit.** Prove that it uses at most a fixed multiple of the fewest stops possible. Target: 5 times, by a packing argument (anchors are more than one reach apart, and a circle of one reach holds at most 5 such points). Compare with Hochbaum and Maass [6].
-- [ ] **4.3 Placement bad case.** Build a layout family that gets as close to that multiple as possible, and add it to the tricky layouts.
-- [ ] **4.4 From stop count to importance served.** Fewer stops is not the goal itself. Show by example whether extra stops can cost served importance under a tight time limit, and say what the stop-count limit does and does not imply for the gap.
-- [ ] **4.5 Route-search moves.** List the local search's moves from `plan_search.py`: drop a stop, insert a stop, reverse a segment, drop one device from a stop. No move swaps one stop for another.
-- [ ] **4.6 Route-search bad cases.** Build layouts where the search stops short of the best plan: one where only a swap helps, and one where the default ranking takes the first insert that adds any importance. Start from the 3 of 600 random cases where one version of the search did worse than another.
-- [ ] **4.7 Route-search limit.** Try to prove a limit on the gap. If no proof holds by the end of week 4, record the worst gap found and the layouts that cause it instead.
-- [ ] **4.8 Tipping-point formula.** Estimate the wide setting's flying time from the random-tour formula of Beardwood, Halton and Hammersley [10], applied to its stop count. Set it against the narrow setting's extra sending time: total data times the difference in one over rate. Solve for the tipping point in device count, field size and data size.
-- [ ] **4.9 Fit the constant.** The tour formula is for many points, and the planner has few stops. Fit its constant on generated layouts and state the range it holds for.
-- [ ] **4.10 Skip rule.** Write `tipping.py`: the predicted best setting, and a rule for when a setting cannot win and could be skipped. The rule is tested offline in Phase 5; the planner is not changed.
-- [ ] **4.11 Write T3 and T4.** Each as a numbered result with its proof or its bad case, in the report's LaTeX.
+- [x] **4.1 Placement rule.** Write down exactly what `cluster_by_rf_range` does: anchor on the most urgent device, take every device within reach of the anchor, and stop at the group's center if that still reaches everyone, else at the anchor.
+- [x] **4.2 Placement limit.** Prove that it uses at most a fixed multiple of the fewest stops possible. Target: 5 times, by a packing argument (anchors are more than one reach apart, and a circle of one reach holds at most 5 such points). Compare with Hochbaum and Maass [6].
+- [x] **4.3 Placement bad case.** Build a layout family that gets as close to that multiple as possible, and add it to the tricky layouts.
+- [x] **4.4 From stop count to importance served.** Fewer stops is not the goal itself. Show by example whether extra stops can cost served importance under a tight time limit, and say what the stop-count limit does and does not imply for the gap.
+- [x] **4.5 Route-search moves.** List the local search's moves from `plan_search.py`: drop a stop, insert a stop, reverse a segment, drop one device from a stop. No move swaps one stop for another.
+- [x] **4.6 Route-search bad cases.** Build layouts where the search stops short of the best plan: one where only a swap helps, and one where the default ranking takes the first insert that adds any importance. Start from the 3 of 600 random cases where one version of the search did worse than another.
+- [x] **4.7 Route-search limit.** Try to prove a limit on the gap. If no proof holds by the end of week 4, record the worst gap found and the layouts that cause it instead.
+- [x] **4.8 Tipping-point formula.** Estimate the wide setting's flying time from the random-tour formula of Beardwood, Halton and Hammersley [10], applied to its stop count. Set it against the narrow setting's extra sending time: total data times the difference in one over rate. Solve for the tipping point in device count, field size and data size.
+- [x] **4.9 Fit the constant.** The tour formula is for many points, and the planner has few stops. Fit its constant on generated layouts and state the range it holds for.
+- [x] **4.10 Skip rule.** Write `tipping.py`: the predicted best setting, and a rule for when a setting cannot win and could be skipped. The rule is tested offline in Phase 5; the planner is not changed.
+- [x] **4.11 Write T3 and T4.** Each as a numbered result with its proof or its bad case, in the report's LaTeX.
 
 Produces: the T3 and T4 sections, the tricky layout family and `tipping.py`.
 
 Exit check: the placement limit is proved or a counterexample is on file; at least one family of route-search bad cases has a measured gap; the formula has a unit test.
+
+Done 5 Dec: `DeveloperDocs/cs8050/phase4_results.md`, proofs in `DeveloperDocs/cs8050/report/t3_t4.tex`, data in `results/cs8050/phase4/`. The placement uses at most 5 times the fewest stops (T3 Theorem 2, by packing), and pentagons reach exactly 5; on 720 random cases the ratio averaged 1.54 and never passed 4. The stop limit bounds extra time when every device fits, but not served importance: around the dock a pentagon's own wide stops serve 0 of 5 at 20 s. The local search has no proved limit; on the exchange trap it serves 2 devices where m fit, for m = 4 to 22 (gap up to 91 %), and on 600 random layouts the worst loss on one setting is 71 %, though over all settings the planner lost on only 17. The missing move is an exchange of stops; no loss needed a single swap. The tour constant fitted on the planner's stops is 1.02, not 0.71, and holds within 15 % from about 16 stops; the formula picks the fastest setting in 85 % of 2,520 comparisons and one within 10 % in 96 %. The skip rule is sound on 205 random cases (31 skips, none wrong). Not done: the lexicographic first-insert family of step 4.6 (the planner already runs the weighted scan first). 129 CS8050 tests pass.
 
 ### Phase 5 · Experiments and parallel test (weeks 4 to 5)
 

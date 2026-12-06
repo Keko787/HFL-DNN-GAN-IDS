@@ -1,0 +1,484 @@
+% T3: limits on the planner's two shortcuts (plan steps 4.1 to 4.7).
+% T4: when the long-reach setting wins (plan steps 4.8 to 4.10).
+% Code: experiments/cs8050/{placement,tricky,tipping,phase4}.py; tests in
+% tests/unit/test_cs8050_{placement,tricky,tipping}.py; data in
+% results/cs8050/phase4/ (DeveloperDocs/cs8050/phase4_results.md).
+
+\section{How good are the planner's shortcuts? (T3)}
+\label{sec:t3}
+
+This section feeds Q2. The planner takes two shortcuts. It places a
+setting's stops with a greedy rule, and when a setting has more than six
+stops it searches routes locally instead of exactly. Theorem~\ref{thm:t3}
+shows that the placement uses at most five times the fewest stops possible,
+and that five is reached. Fewer stops is not the goal itself, though:
+Proposition~\ref{prop:additive} turns the stop limit into a bound on extra
+time, and Proposition~\ref{prop:no-importance} shows that no bound on served
+importance follows from it. For the local search no limit holds: on one
+family of layouts it serves $2$ devices where $m$ fit, for every $m$ from
+$4$ to $21$ (Proposition~\ref{prop:exchange}).
+
+All numbers below use the harness's defaults (Phase~3): the wide, medium
+and narrow settings reach $r=60$, $119.5$ and $232.2$\,m; the drone flies at
+$v=5$\,m/s; a device with $1$\,MB of data sends a $2$\,MB session in
+$0.798$\,s within $10$\,m of a wide stop and $3.13$\,s at $60$\,m; the upload
+takes $u=0.18$\,s.
+
+\subsection{Stop placement (steps 4.1 to 4.3)}
+\label{sec:t3-placement}
+
+\paragraph{The rule.} For a setting of reach $r$, the planner's
+\texttt{cluster\_by\_rf\_range} places stops as follows.
+\begin{enumerate}
+  \item Take the device not yet grouped that comes first in the priority
+    order (delivery priority, then bucket, then the earliest deadline;
+    ties keep the given order). Call it the \emph{anchor}.
+  \item Its group is every device not yet grouped within distance $r$ of
+    the anchor, the anchor included.
+  \item The stop is the group's centroid if every member is within $r$ of
+    it, else the anchor's own position.
+  \item Repeat until every device is in a group.
+\end{enumerate}
+Write $G_r$ for the stops it makes and $\mathrm{OPT}_r$ for the fewest discs
+of radius $r$, centred anywhere in the plane, that together contain every
+device.
+
+\begin{lemma}[Five points]
+\label{lem:five}
+A closed disc of radius $r$ contains at most $5$ points that are pairwise
+more than $r$ apart.
+\end{lemma}
+
+\begin{proof}
+Let $c$ be the centre. If one of the points is $c$, every other point is
+within $r$ of it, so there is only one point. Otherwise order the points by
+their angle around $c$. If there were $6$ or more, two neighbours $p,q$ would
+make an angle $\theta\le 60^\circ$ at $c$. With $d_p=\lVert p-c\rVert$ and
+$d_q=\lVert q-c\rVert$, both at most $r$, the law of cosines gives
+\[
+  \lVert p-q\rVert^2 = d_p^2+d_q^2-2d_pd_q\cos\theta
+  \le d_p^2+d_q^2-d_pd_q \le \max(d_p,d_q)^2\le r^2,
+\]
+where the middle step holds because
+$d_p^2+d_q^2-d_pd_q-\max^2=\min\cdot(\min-\max)\le 0$. So $p$ and $q$ are at
+most $r$ apart, a contradiction.
+\end{proof}
+
+\begin{theorem}[T3, stop placement]
+\label{thm:t3}
+For every layout and reach $r$, in any priority order,
+$|G_r|\le 5\,\mathrm{OPT}_r$. The factor $5$ is reached: for every $k\ge1$
+there is a layout with $\mathrm{OPT}_r=k$ and $|G_r|=5k$ in every priority
+order.
+\end{theorem}
+
+\begin{proof}
+The rule makes one stop per anchor. A later anchor is more than $r$ from
+every earlier one: had it been within $r$ of an earlier anchor, it would have
+joined that anchor's group in step 2. So the anchors are pairwise more than
+$r$ apart. Each anchor is a device, so it lies in some disc of a smallest
+cover, and by Lemma~\ref{lem:five} each of the $\mathrm{OPT}_r$ discs holds
+at most $5$ anchors.
+
+For the second part, put $5$ devices at the corners of a regular pentagon
+of circumradius $r(1-\delta)$ with $0<\delta<1-1/(2\sin 36^\circ)\approx
+0.149$. One disc at the centre contains all five. The sides are
+$2r(1-\delta)\sin 36^\circ>r$, and the diagonals are longer, so no device is
+within $r$ of another: each one is its own anchor, whatever the order, and
+the rule makes $5$ stops. Place $k$ such pentagons with centres $4r$ apart.
+Devices of different pentagons are more than $2r$ apart, so no disc of
+radius $r$ contains devices of two of them, and $\mathrm{OPT}_r=k$, while
+the rule makes $5k$ stops.
+\end{proof}
+
+\paragraph{Measured ratios.} The fewest stops can be computed exactly. A
+disc that contains two or more devices can be moved, keeping them inside,
+until two lie on its edge, and a disc with one device can be centred on it.
+So some smallest cover has every centre at a device or at a crossing of two
+reach circles, Phase~3's full site list, and a set cover over those
+candidates (an integer program) gives $\mathrm{OPT}_r$. On $240$ random
+layouts ($6$ to $48$ devices, both random families, fields of $100$ to
+$500$\,m), $720$ cases with the three reaches, the ratio $|G_r|/\mathrm{OPT}_r$ never exceeded
+$5$. Its mean was $1.54$ and its largest $4.0$, on the medium setting; the
+largest on the wide setting was $2.67$. The pentagon layouts
+(\texttt{pentagon-k1} to \texttt{pentagon-k4}, with $\delta=0.05$) give
+exactly $5k$ against $k$.
+
+\paragraph{Comparison with Hochbaum and Maass.} Covering points with the
+fewest discs of a given radius is NP-hard~\cite{FowlerPatersonTanimoto1981}.
+The shifting strategy of Hochbaum and Maass~\cite{HochbaumMaass1985} gives a
+cover within a factor $(1+1/\ell)^2$ of the fewest for every integer
+$\ell\ge1$, in time polynomial in $n$ for fixed $\ell$ but with an exponent
+that grows like $\ell^2$. Even $\ell=1$, factor $4$, costs far more than the
+planner's rule, which takes $O(n^2)$ distance checks per setting and
+guarantees factor $5$. The planner trades a factor near $1$ for speed; the
+random layouts suggest the typical cost is about $1.5$.
+
+\subsection{From stop count to served importance (step 4.4)}
+\label{sec:t3-importance}
+
+The planner's goal is served importance within the time limit, not few
+stops. The stop limit gives a bound on extra time when the limit is loose,
+and nothing when it is tight.
+
+\begin{proposition}[Extra time]
+\label{prop:additive}
+Fix a setting $b$ of reach $r$ and assume no deadlines. Suppose a plan on
+$b$ with $m$ stops, anywhere in the plane, serves every device and is home
+with the upload done at time $t^*$. Then a plan on the planner's own stops
+$G_r$ serves every device and is home by
+\[
+  t^* + \frac{4r\,|G_r|}{v} + \sum_j s_j\Bigl(\frac{1}{\rho_b(r)}-\frac{1}{\rho_b(0)}\Bigr),
+  \qquad |G_r|\le 5m.
+\]
+\end{proposition}
+
+\begin{proof}
+Each group $g$ has an anchor $a_g$, which the given plan serves at some stop
+$c(g)$ within $r$ of it. Every member of $g$ is within $r$ of $a_g$, and so
+is the centroid, since a disc is convex. So $g$'s site $q_g$ is within $r$
+of $a_g$ and within $2r$ of $c(g)$. Fly the given route, and at each of its
+stops $c$ fly out to $q_g$ for each group with $c(g)=c$, serve the whole
+group, and fly back to $c$. Each detour adds at most $4r/v$ of flying, and
+by the triangle inequality skipping the old stops adds nothing. Each device
+is served once, within $r$ of its stop, so it sends for at most
+$s_j/\rho_b(r)$, where the given plan spent at least $s_j/\rho_b(0)$ on it.
+With no deadlines only the time home matters. Finally $m\ge
+\mathrm{OPT}_r$, so $|G_r|\le 5m$ by Theorem~\ref{thm:t3}.
+\end{proof}
+
+At the defaults the detour term is $48$\,s per stop of the planner, so this
+says something only when the limit leaves that much room. Under a tight
+limit the stop count tells us nothing.
+
+\begin{proposition}[No bound on importance]
+\label{prop:no-importance}
+For a fixed time limit, the best plan on the planner's own stops of one
+setting can serve nothing while the best plan on that setting serves every
+device.
+\end{proposition}
+
+\begin{proof}
+Take the pentagon of Theorem~\ref{thm:t3} on the wide setting, centred on
+the dock (\texttt{pentagon-dock}), with a limit of $T=20$\,s. The planner's
+five stops are the devices themselves, $57$\,m out, and flying to any of
+them and back takes $22.8$\,s, so no plan on those stops serves anyone. The
+two reach circles of two neighbouring corners cross at a point $3.7$\,m
+from the dock that is within $60$\,m of all five devices; a plan with one
+stop there takes $1.5$\,s of flying, five sends of $3.13$\,s and the
+upload, $17.3$\,s in all. The exact solver confirms both values,
+Table~\ref{tab:stopcount}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Layout and limit & \multicolumn{2}{c}{Wide setting} & \multicolumn{3}{c}{All settings} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+ & own stops & best & planner & setting & best \\
+\midrule
+\texttt{pentagon-dock}, $16$\,s  & 0 & 4 & 3 & medium & 4 \\
+\texttt{pentagon-dock}, $20$\,s  & 0 & 5 & 4 & medium & 5 \\
+\texttt{pentagon-dock}, $22$\,s  & 0 & 5 & 5 & medium & 5 \\
+\texttt{pentagon-near}, $70$\,s  & 2 & 4 & 2 & medium & 4 \\
+\texttt{pentagon-near}, $75$\,s  & 2 & 5 & 3 & medium & 5 \\
+\texttt{pentagon-near}, $90$\,s  & 3 & 5 & 5 & medium & 5 \\
+\texttt{pentagon-near}, $120$\,s & 5 & 5 & 5 & medium & 5 \\
+\bottomrule
+\end{tabular}
+\caption{Devices served on the two pentagon layouts (step 4.4). ``Own
+stops'' is the best plan on the planner's stops, ``best'' the best plan on
+the full site list, both from the exact solver. \texttt{pentagon-near} is
+the same pentagon $150$\,m east of the dock.}
+\label{tab:stopcount}
+\end{table}
+
+\paragraph{What the stop limit does and does not imply.} Extra stops cost
+flying time, and Proposition~\ref{prop:additive} bounds that cost when every
+device can be served. Under a tight limit the planner's stops can sit just
+out of range of what the limit allows while a stop it never offers reaches
+everyone, so the gap on one setting can be total
+(Proposition~\ref{prop:no-importance}). The other settings soften this in
+practice: on both pentagons the planner mostly chose the medium setting,
+whose single stop is the pentagon's centre, and its gap over all settings
+was at most $50\%$ (Table~\ref{tab:stopcount}).
+
+\subsection{Route search (steps 4.5 to 4.7)}
+\label{sec:t3-search}
+
+\paragraph{The moves.} The planner searches each setting in one of three
+ways (\texttt{plan\_search.py}). With at most $6$ devices it searches every
+plan on its stops (\texttt{exact}). With at most $6$ stops it tries every
+ordered subset of stops, each stop whole if it fits, else cut down greedily
+(\texttt{stop\_subsets}). Otherwise (\texttt{local}) it starts from a 2-opt
+tour of all the stops from the dock, trims the tour to the limit by walking
+it and keeping what fits, and then scans for the first improving move, in
+this order:
+\begin{enumerate}
+  \item drop a stop;
+  \item insert a stop not on the route, with all its members, at any place;
+  \item reverse a segment of two or more stops;
+  \item drop one device from a stop that serves several.
+\end{enumerate}
+Under the default lexicographic ranking up to three scans run, the first
+on the weighted score $V$; the scans on the lexicographic key never take a
+drop, since it serves less. No move exchanges a stop on the route for one
+off it, and no move inserts a stop and reorders the route at once.
+
+\paragraph{Random layouts.} We ran the planner on $600$ random layouts ($7$
+to $13$ devices, fields of $150$ to $300$\,m, limits of $0.2$ to $0.6$ of a
+full tour) and compared, for each setting, what its search served with the
+best plan on its own stops (the exact solver). On $93$ layouts some setting
+lost, $110$ losses in all, $104$ of them in \texttt{local} mode; the mean
+loss was $30\%$ and the worst $71\%$. The planner's own exact search, with
+its device cap raised to $30$, found the solver's value on the $10$ worst.
+To see which move was missing we asked, in order, whether the best plan on
+the same stops, on those stops plus one more, or on those stops with one
+replaced by another, beats the search:
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+What fixes the loss & Losses \\
+\midrule
+Same stops, other order or members & 3 \\
+One more stop, with a new order & 60 \\
+One stop replaced by another & 0 \\
+Two or more stops exchanged & 47 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The six losses in \texttt{stop\_subsets} mode come from the greedy cut of a
+stop's members, since that mode tries every set of stops. In the worst cases
+we inspected, the trim kept the stops on the side of the tour it reaches
+first, and getting to the best plan needed a stop given up for another. Over
+all settings the planner was below the best in only $17$ of the $600$
+layouts (mean $0.6\%$, worst $43\%$): another setting usually made up the
+loss.
+
+\paragraph{The exchange trap.} Layout \texttt{exchange-m}$m$ has two near
+devices $N=(0,65)$ and $S=(0,-65)$, a cluster of $m$ devices on a circle of
+radius $4$\,m around $C=(150,0)$, and five far devices beyond the cluster, $190$ to $260$\,m east, that only
+push the wide setting past six stops. The limit is
+$T=2\cdot150/v+m\sigma+u+0.5$\,s, with $\sigma=0.798$\,s: just enough to
+serve the whole cluster.
+
+\begin{proposition}[Exchange trap]
+\label{prop:exchange}
+For $4\le m\le 21$, on \texttt{exchange-m}$m$ the best plan on the wide
+setting's own stops serves $m$ devices, and the planner's search on the wide
+setting serves $2$. Its gap on that setting is $1-2/m$, up to $90\%$ at
+$m=21$.
+\end{proposition}
+
+\begin{proof}
+The wide setting's stops are $N$, $S$, $C$ (one group: the cluster is $8$\,m
+across) and the five far devices, $8$ stops, so the search is local. All
+times are in seconds. The plan with $C$ alone takes $60+m\sigma+u=T-0.5$.
+Any route through a near stop and $C$ flies at least
+$(65+163.5+150)/5=75.7$; with one near device and $k$ cluster devices it
+fits only if $75.7+(k+1)\sigma+u\le 60+m\sigma+0.68$, that is $k\le m-21$.
+So for $m\le21$ no plan serves a near device and a cluster device together.
+The nearest far device is $204$\,m out, $81.7$ of flying there and back, so
+no plan serves it while $m\le 27$. Hence a plan serves either at most the
+two near devices or at most the cluster, and the best is $m$.
+
+The route $N,S$ takes $52+2\sigma+u=53.8\le T$. The 2-opt tour starts at a
+near stop (it does not depend on $m$, since the cluster's centroid is $C$
+for every $m$), and the trim keeps that stop, cannot add $C$ or a far stop
+after it, and keeps the other near stop. From $\{N,S\}$: inserting $C$
+anywhere leaves it no device by the bound above, so the move is not a
+candidate; a far stop admits no one; reversing keeps the same devices;
+each stop has one device, so there is no member to drop. Dropping a stop
+serves less, and from a single near stop inserting $C$ still fails, so only
+the empty route can take $C$, two drops away. The lexicographic scans never
+drop. That the weighted scan does not take both drops, and that the 2-opt
+tour starts at a near stop, we checked by running the planner for every $m$
+from $4$ to $30$.
+\end{proof}
+
+The run also gives $m=22$ ($2$ of $22$). From $m=23$ the planner fits a near
+stop and part of the cluster and serves $m-20$, so at these positions the
+largest gap is $1-2/22\approx 91\%$. With all three settings searched, the
+planner moved to the narrow or medium setting on these layouts and served
+$2$ to $4$ devices against $m$ for $m=4$ to $14$. The planner's own exact
+search, with its cap raised, finds $m$ for $m=4,6,\dots,14$.
+
+\paragraph{The limit (step 4.7).} No constant limit on the local search's
+gap holds on a single setting: the exchange trap reaches $91\%$, and the
+random layouts reach $71\%$. We did not separate out a family for the
+second case named in the plan, a lexicographic scan that takes the first
+insert adding any importance. Since the review of 30 September the planner
+runs the weighted scan first, so a setting's result is never below the
+weighted scan's. The losses we found come instead from the start route and
+the missing exchange move.
+
+\paragraph{What T3 says about the planner.} The placement is within a factor
+$5$ of the fewest stops, and about $1.5$ on random layouts, but under tight
+limits a stop it does not offer can be worth everything on that setting. The
+local search has no constant guarantee, and its bad cases need an exchange
+of stops, a move it does not have. Choosing among three settings hides most
+of both losses: over all settings the planner lost on $17$ of $600$ random
+layouts.
+
+\section{When does the long-reach setting win? (T4)}
+\label{sec:t4}
+
+This section answers Q3. A long-reach setting serves more devices per stop,
+so it flies less, but each device sends more slowly. The trade gives a tie
+point in data size, device count and field size.
+
+\subsection{The model (step 4.8)}
+
+Spread $n$ devices over a square field of area $A$ and serve them all on
+setting $c$ from $k_c$ stops. We estimate the time as
+\[
+  T_c = t(k_c) + nSg_c + u,\qquad
+  t(k) = \begin{cases}\beta\sqrt{kA}/v & k\ge2,\\ 0 & k\le1,\end{cases}
+\]
+where $S$ is a device's session in bytes and $g_c$ is the mean of $1/\rho_c$
+over a member's distance from its stop, with the member taken as uniform on
+a disc of radius $\rho=\min\bigl(r_c,\sqrt{A/(\pi k_c)}\bigr)$: the area each
+stop serves, but not past the reach. The tour term $t$ is the
+Beardwood--Halton--Hammersley estimate~\cite{BHH1959}, with $\beta$ fitted
+to the planner's own stops (step 4.9); one stop near the dock counts as no
+flying. The time is linear in $S$.
+
+\begin{proposition}[Tie points]
+\label{prop:tipping}
+Compare settings $a$ and $b$ with $g_a<g_b$ ($a$ sends faster) and
+$k_a>k_b$, $k_a\ge2$ ($a$ needs more stops).
+\begin{enumerate}
+  \item In data size: $a$ is faster exactly when $S>S^*$, where
+    \[
+      S^* = \frac{t(k_a)-t(k_b)}{n\,(g_b-g_a)}.
+    \]
+  \item In device count, for a sparse field where $a$ needs a stop per
+    device ($k_a=n$) and $b$ serves the field from one stop near the dock
+    ($k_b=1$), and the mean rates do not change with $n$: $a$ is faster
+    exactly when $n>n^*$, where
+    \[
+      n^* = \frac{\beta^2 A}{\bigl(vS(g_b-g_a)\bigr)^2}.
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$T_a-T_b=t(k_a)-t(k_b)-nS(g_b-g_a)$, which is positive at $S=0$ (as
+$k_a\ge2$ and $k_a>k_b$) and falls linearly in $S$, giving part 1. With
+$k_a=n$ and $k_b=1$ it is $\beta\sqrt{nA}/v-nS(g_b-g_a)$, negative exactly when
+$\sqrt{n}>\beta\sqrt{A}/(vS(g_b-g_a))$, giving part 2.
+\end{proof}
+
+Flying grows like $\sqrt{n}$ and the long-reach setting's extra sending like
+$n$, so more devices and more data favour the shorter reach. The field size
+has no closed form: it moves $k_c$ and, through $\rho$, $g_c$, and the
+narrow setting's rate falls steeply with distance (its $g$ is
+$2.2\times10^{-6}$\,s per byte next to the stop and $1.6\times10^{-5}$ over a
+disc of its full reach, against $4.0\times10^{-7}$ and $1.1\times10^{-6}$ for
+the wide one).
+\texttt{tipping.py} bisects for $n$ and for the field in the full model.
+
+\subsection{The tour constant (step 4.9)}
+
+We took the planner's stops on $360$ spread layouts ($6$ to $96$ devices,
+half-widths $100$ to $500$\,m, $10$ each), toured them from the dock with
+the planner's own 2-opt routine, and fitted $\beta$ by least squares over
+every setting with two or more stops. The fit is $\beta=1.02$, not the
+$0.7124$ of uniform random points. The planner's stops are not uniform: they
+are more than one reach apart (Theorem~\ref{thm:t3}), closer to a packing,
+and a tour of a hexagonal packing has $L/\sqrt{kA}\approx(\sqrt3/2)^{-1/2}
+\approx1.07$. The constant holds well from $16$ stops up and loosely below:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Stops & Tours & Median $L/\sqrt{kA}$ & Within $15\%$ of $1.02$ \\
+\midrule
+2--3   & 181 & 0.99 & 67\% \\
+4--7   & 319 & 1.12 & 61\% \\
+8--15  & 296 & 1.09 & 78\% \\
+16--31 & 137 & 1.02 & 96\% \\
+32--96 &  57 & 1.00 & 98\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+With the fitted $\beta$ and the measured stop counts, the model picked the
+setting with the least measured time (the real tour and the real send
+times, serving everyone) in $85\%$ of $2{,}520$ comparisons ($360$ layouts,
+$7$ data sizes from $0.1$ to $10$\,MB), and a setting within $10\%$ of the
+least in $96\%$.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+ & & \multicolumn{4}{c}{Field half-width (m)} \\
+\cmidrule(lr){3-6}
+Devices & Against & 100 & 200 & 300 & 500 \\
+\midrule
+6  & narrow & 1.42 & 0.72 & 0.68 & 0.50 \\
+   & medium & 1.68 & 0.61 & 0.74 & 1.24 \\
+24 & narrow & 0.44 & 0.60 & 0.69 & 0.72 \\
+   & medium & 0.75 & 1.38 & 1.05 & 0.83 \\
+96 & narrow & 0.12 & 0.22 & 0.39 & 0.63 \\
+   & medium & 0.24 & 0.61 & 1.04 & 1.33 \\
+\bottomrule
+\end{tabular}
+\caption{The tie $S^*$ of Proposition~\ref{prop:tipping} in MB of data per
+device (half the session), between the wide setting and each long-reach
+setting, at the mean stop counts of the step 4.9 layouts. Above it the wide
+setting is faster.}
+\label{tab:tipping}
+\end{table}
+
+Table~\ref{tab:tipping} gives the tie at a few sizes. At FeRRy's $1$\,MB per
+device the wide setting beats the narrow one in every cell but the smallest.
+The tie with the medium setting lies between $0.24$ and $1.68$\,MB, on both
+sides of $1$\,MB, so either can win. The field moves the tie both ways: at
+$6$ devices a larger field favours the wide setting, at $96$ the long-reach
+ones.
+
+\subsection{The skip rule (step 4.10)}
+
+A setting can be skipped when even an optimistic count of what it can serve
+is below a plan another setting already has. For setting $b$ and device $j$,
+let $a_j$ be the least flying time from the dock to a site that reaches $j$,
+and $c_j$ the least send time of $j$ at such a site. Leave out devices with
+$a_j+c_j>D_j$ or $2a_j+c_j+u>T$. For $R\ge0$ let $K(R)$ be the fractional
+knapsack value of the devices with $a_j\le R$, with importance $w_j$, size
+$c_j$ and capacity $T-u-2R$, and let $U_b=\max_R K(R)$.
+
+\begin{proposition}[Skip rule]
+\label{prop:skip}
+Every valid plan on setting $b$ has value at most $U_b$. So if
+$U_b<L$ for the value $L$ of some valid plan, on any setting, then $b$ does
+not hold the best plan and can be skipped.
+\end{proposition}
+
+\begin{proof}
+Take a valid plan on $b$ that serves the set $J$, and let $R^*$ be the
+flying time to its farthest stop. A served device $j$ is served at a site
+that reaches it, so $a_j\le R^*$, its stop finishes no earlier than
+$a_j+c_j$, and the drone is home no earlier than $2a_j+c_j+u$; so $j$
+passed both filters. The plan flies at least $2R^*$, by the triangle
+inequality, and sends at least $\sum_{j\in J}c_j$, so
+$\sum_{j\in J}c_j\le T-u-2R^*$. Let $R=\max_{j\in J}a_j\le R^*$. Then $J$ is
+a choice of items with $a_j\le R$ that fits in capacity $T-u-2R$, so its
+value is at most $K(R)\le U_b$. The second sentence follows since $L$ is at
+most the best value over all settings.
+\end{proof}
+
+\texttt{tipping.py} computes $U_b$ over the distinct values of $a_j$, and by
+default takes $L$ as the best one-stop plan of each setting
+(Proposition~\ref{prop:one-stop}). On $205$ random cases with two or three
+settings ($511$ settings), it skipped $31$ settings and none held the best
+plan, and $U_b$ was never below a setting's best. The planner is not
+changed; Phase~5 tests the rule on the experiment grid.
+
+\paragraph{What T4 says about the planner.} Long reach wins for few
+devices and little data, as Proposition~\ref{prop:tipping} says, and the
+field moves the tie either way. At FeRRy's data size the medium setting sits
+near its tie with the wide one. When every device is served, the model picks
+the fastest setting $85\%$ of the time and a near-fastest one $96\%$, at no
+search cost. Phase~5 checks it against the setting the planner picks under
+a time limit.
