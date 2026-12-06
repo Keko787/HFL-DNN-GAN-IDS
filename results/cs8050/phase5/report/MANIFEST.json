@@ -1,0 +1,187 @@
+{
+ "report_commit": "212b79d6d05719bf0271d95fda474e3de520bda3",
+ "grid_hash": "0467328033ca150f",
+ "grid_commit": "a7ba08e71a49ebde823ed40eca142ef782de98b1+dirty",
+ "grid_code": "4456bb5279c83e0e",
+ "run_commits": {
+  "gap_summary.json": {
+   "commit": "a7ba08e71a49ebde823ed40eca142ef782de98b1+dirty",
+   "code": "4456bb5279c83e0e"
+  },
+  "parallel_summary.json": {
+   "commit": "a7ba08e71a49ebde823ed40eca142ef782de98b1+dirty",
+   "code": "4456bb5279c83e0e"
+  },
+  "switched_summary.json": {
+   "commit": "a7ba08e71a49ebde823ed40eca142ef782de98b1+dirty",
+   "code": "4456bb5279c83e0e"
+  },
+  "timing_summary.json": {
+   "commit": "a7ba08e71a49ebde823ed40eca142ef782de98b1+dirty",
+   "code": "4456bb5279c83e0e"
+  },
+  "tipping_summary.json": {
+   "commit": "a7ba08e71a49ebde823ed40eca142ef782de98b1+dirty",
+   "code": "4456bb5279c83e0e"
+  }
+ },
+ "seed_rule": "layouts.layout_seed(n, family, field, index); index 0..per_cell-1",
+ "files": {
+  "gap.jsonl": {
+   "sha256": "b197f62e810decdf3d452ef0c57de2324b544eca7d68ee97051fe49fbf58db13",
+   "bytes": 21346328
+  },
+  "gap_summary.json": {
+   "sha256": "3bc2a9a80a5e5fbadf498113816fe30b74c5071f79fca47695dcad708d132ae3",
+   "bytes": 159
+  },
+  "grid.json": {
+   "sha256": "46cda9006e0773e12fe2767f8b923ebb788efaf9adcfc896adf01c5c5ce649b6",
+   "bytes": 1959
+  },
+  "parallel.jsonl": {
+   "sha256": "904475b5c440ac5ef49ab16a7a4c89e219070d496e38ec7f9256c58549089b1d",
+   "bytes": 51448
+  },
+  "parallel_summary.json": {
+   "sha256": "56b5272eb3d8493e61030a29e1a291c36dc7cfc799ee975f91f617e340f79d87",
+   "bytes": 178
+  },
+  "report/empty_plans.csv": {
+   "sha256": "2836608885ef2b7a375a4650c6b931f117112578e2f6bc892a7b2b608c46a01a",
+   "bytes": 219
+  },
+  "report/fig_gap_by_n.pdf": {
+   "sha256": "74d04f3c5af718e23e895c70f79969fc4a7c9f6376ad1a6416840b0e76664942",
+   "bytes": 22381
+  },
+  "report/fig_gap_by_n.png": {
+   "sha256": "f77cbc9ba891c8339fa903df329d393011a987ba66a52837349ded1172a933d0",
+   "bytes": 75419
+  },
+  "report/fig_setting_map.pdf": {
+   "sha256": "7a54bf0195f7ddf49c847c98043cd5c6c55b64c3979276e51b2beb141ba63729",
+   "bytes": 24405
+  },
+  "report/fig_setting_map.png": {
+   "sha256": "47b6e5c516e5dc000aad7bf02bcb91db4bb4c45dd032db4535ac10ea174ac863",
+   "bytes": 106954
+  },
+  "report/fig_time_by_n.pdf": {
+   "sha256": "679f6471ad27e2cdf62963aef3feed2d238b8c5e6d685aea66bbd69872469090",
+   "bytes": 15246
+  },
+  "report/fig_time_by_n.png": {
+   "sha256": "be50d649328c1e2d27af5e62b8298c68d3219ad29d3b80bed0ad788c42bf8e26",
+   "bytes": 65455
+  },
+  "report/fig_worst_cases.pdf": {
+   "sha256": "51860aa88f01794f2c487e4cf0842011903f768b0051a2b3b77f50aa17c3f456",
+   "bytes": 14927
+  },
+  "report/fig_worst_cases.png": {
+   "sha256": "f7ff3d2791c15b2f66834592922c8de323b4e1ed4a737dbf47b18d1ae800bf72",
+   "bytes": 94946
+  },
+  "report/gap_by_n.csv": {
+   "sha256": "ea32f416cec56b7bf0a64b1f94e39c66fbdb9cf2ade42572a8a1118e2563aa65",
+   "bytes": 19721
+  },
+  "report/gap_cells.csv": {
+   "sha256": "a2304944f4b46392ca27fcfce6ecdd108858217b83cb62f6f14dbee22d18578c",
+   "bytes": 60527
+  },
+  "report/parallel.csv": {
+   "sha256": "d8dcf27b58b7b12b017feadb995a9d555a0431f4dce120dd0e110cba666f79dc",
+   "bytes": 1085
+  },
+  "report/report.md": {
+   "sha256": "b6f019a941b0df9d2780bab2204aade937150f2a38a1effec9ff12fb37ffc301",
+   "bytes": 21609
+  },
+  "report/search_modes.csv": {
+   "sha256": "439c0976990b2fdf8af4838518ff6d7c3c938853827a8e168f23ce928794472a",
+   "bytes": 1554
+  },
+  "report/skip_rule.csv": {
+   "sha256": "19b8a5217aeb52128fb6b48ed8a06bc597aff815aab22919b2aaa573918c5f65",
+   "bytes": 1117
+  },
+  "report/summary.json": {
+   "sha256": "9b9e46929220d5fce515ac7bb8722257b8f09ca6c2d1db363fb8b4796e9a99bf",
+   "bytes": 1154
+  },
+  "report/switched.csv": {
+   "sha256": "e41fcbc96dea0a7331c160148b4f1635f9808a3b2a286c423c6aa487d757289f",
+   "bytes": 854
+  },
+  "report/switched_by_n.csv": {
+   "sha256": "5e88462a4cd07637a451af5a14f308352259911d72d949a4a357461cc4dd16ec",
+   "bytes": 5531
+  },
+  "report/timing.csv": {
+   "sha256": "828c622b87ea1a051381a5b7d6ac244ee054ebf25ab8d70daf82fc9e94bad6dd",
+   "bytes": 2344
+  },
+  "report/tipping_by_all.csv": {
+   "sha256": "f144eb91856aa787c02eaefd94d917e6f6e150c21068165e2fa81606c414f291",
+   "bytes": 351
+  },
+  "report/tipping_by_budget.csv": {
+   "sha256": "87e98ac29efb885b0961069de71ba8f1580acaa6bf7a8cb8770da621ce5785c6",
+   "bytes": 631
+  },
+  "report/tipping_by_family.csv": {
+   "sha256": "25ff715f07df2f57f34d825baf8139a209e67c021aa3a41e4af9ffad456e44ee",
+   "bytes": 613
+  },
+  "report/tipping_by_field_m.csv": {
+   "sha256": "b6d8cbc77f0ce0e7616d0294649811182159ae3dec2396b002c9ef0817990212",
+   "bytes": 847
+  },
+  "report/tipping_by_n.csv": {
+   "sha256": "280dce32d919deb6fa50206b0d4e08cb8206a979ba5741d1c0e09c35812e0bc9",
+   "bytes": 1322
+  },
+  "report/tipping_by_payload_mb.csv": {
+   "sha256": "d566379246eb36082d459ea7d807ad8dd385f05ffc7bf3aece2cf3f3dfaa0931",
+   "bytes": 1075
+  },
+  "report/tricky.csv": {
+   "sha256": "a127eee29cb14dc243ad9cb5b81fd389d4afb06cb2f9010a023dbfcb47c03238",
+   "bytes": 988
+  },
+  "report/worst10.csv": {
+   "sha256": "d5147643c36c3fbbcf77288629df146eb1c66394116b4963b4ca439c5b663348",
+   "bytes": 1313
+  },
+  "report/worst10_flown.csv": {
+   "sha256": "0188a56c4bd3fb6d4af9a6539c1448e6f8481ce77bc40dc647d8bcbf5e9f26be",
+   "bytes": 1341
+  },
+  "switched.jsonl": {
+   "sha256": "16136f5fc0b2020e474ea2f155916b19ce4ba2a17df932346fe1039d348348f7",
+   "bytes": 13527248
+  },
+  "switched_summary.json": {
+   "sha256": "58347f20f9fd370e5aed3cb8d6f27bac32b1a6f42ea86bf0fc771bacbc407319",
+   "bytes": 142
+  },
+  "timing.jsonl": {
+   "sha256": "a7378525272aa5c5adbe0b18b4b1f89d2b262cecc789a9760d33061179a82ea4",
+   "bytes": 72003
+  },
+  "timing_summary.json": {
+   "sha256": "b9507c4e7df00f8dbdc70d3a2d09516f196ab96d20fe58dbf09bb8446e18e279",
+   "bytes": 254
+  },
+  "tipping.jsonl": {
+   "sha256": "4cf724cf1bb0a0a97a3741304b82e303d25acade70a935d4b8b71407e7e7989a",
+   "bytes": 3445392
+  },
+  "tipping_summary.json": {
+   "sha256": "58347f20f9fd370e5aed3cb8d6f27bac32b1a6f42ea86bf0fc771bacbc407319",
+   "bytes": 142
+  }
+ }
+}

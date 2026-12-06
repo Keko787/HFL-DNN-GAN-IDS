@@ -1,0 +1,4 @@
+field_m,cases,agree,agree_share,planner_picks,formula_picks,disagreements
+200.0,1000,766,0.766,"{""medium"": 305, ""narrow"": 181, ""wide"": 514}","{""medium"": 252, ""narrow"": 108, ""wide"": 640}","{""medium->narrow"": 1, ""medium->wide"": 135, ""narrow->medium"": 59, ""narrow->wide"": 15, ""wide->medium"": 24}"
+300.0,1000,757,0.757,"{""medium"": 301, ""narrow"": 173, ""wide"": 526}","{""medium"": 242, ""narrow"": 134, ""wide"": 624}","{""medium->narrow"": 30, ""medium->wide"": 100, ""narrow->medium"": 35, ""narrow->wide"": 38, ""wide->medium"": 36, ""wide->narrow"": 4}"
+500.0,1000,812,0.812,"{""medium"": 345, ""narrow"": 145, ""wide"": 510}","{""medium"": 282, ""narrow"": 138, ""wide"": 580}","{""medium->narrow"": 33, ""medium->wide"": 81, ""narrow->medium"": 19, ""narrow->wide"": 22, ""wide->medium"": 32, ""wide->narrow"": 1}"

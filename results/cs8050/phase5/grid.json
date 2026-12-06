@@ -1,0 +1,112 @@
+{
+ "grid": {
+  "version": 1,
+  "settled": "2026-12-06",
+  "exact_sizes": [
+   6,
+   7,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "bounded_sizes": [
+   24,
+   48,
+   96
+  ],
+  "fields_m": [
+   200.0,
+   300.0,
+   500.0
+  ],
+  "field_meaning": "half-width: devices uniform on [-F, F]^2 around the dock",
+  "families": [
+   "spread",
+   "clustered"
+  ],
+  "limits": {
+   "loose": 0.8,
+   "tight": 0.4
+  },
+  "limit_meaning": "the mission budget as a share of harness.full_tour_s (a tour of every device on the wide setting, its sends and the upload)",
+  "per_cell": 30,
+  "payload_bytes": 1000000.0,
+  "seed_rule": "layouts.layout_seed(n, family, field, index); index 0..per_cell-1",
+  "full_list_max_devices": 16,
+  "lp_full_max_devices": 96,
+  "tricky": "every case in experiments/cs8050/tricky.py at its own budget",
+  "switched": {
+   "6": [
+    "exact_off"
+   ],
+   "7-20": [
+    "local_only",
+    "whole",
+    "weighted",
+    "fixed:wide",
+    "fixed:medium",
+    "fixed:narrow"
+   ]
+  },
+  "timing": {
+   "per_size": 20,
+   "planner_repeats": 3
+  },
+  "tipping": {
+   "sizes": [
+    6,
+    12,
+    24,
+    48,
+    96
+   ],
+   "fields_m": [
+    200.0,
+    300.0,
+    500.0
+   ],
+   "payload_mb": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+   ],
+   "per_cell": 10,
+   "limits": [
+    "none",
+    "loose"
+   ],
+   "beta": 1.022257230140748,
+   "beta_source": "results/cs8050/phase4/tour_summary.json"
+  },
+  "parallel": {
+   "sizes": [
+    6,
+    12,
+    24,
+    48,
+    96
+   ],
+   "per_size": 10,
+   "repeats": 5,
+   "startup_repeats": 3
+  }
+ },
+ "hash": "0467328033ca150f",
+ "commit": "a7ba08e71a49ebde823ed40eca142ef782de98b1+dirty",
+ "code": "4456bb5279c83e0e",
+ "frozen_at": "2026-12-06 01:43:50",
+ "counts": {
+  "exact": 3240,
+  "bounded": 1080,
+  "tricky": 12,
+  "switched": 17640,
+  "tipping": 3000,
+  "timing": 240
+ }
+}

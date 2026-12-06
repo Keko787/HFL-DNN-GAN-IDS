@@ -1,0 +1,9 @@
+{
+ "commit": "a7ba08e71a49ebde823ed40eca142ef782de98b1+dirty",
+ "code": "4456bb5279c83e0e",
+ "grid": "0467328033ca150f",
+ "cases": 240,
+ "seconds": 364.2281292999978,
+ "cpu_count": 20,
+ "note": "one process, nothing else of the study running"
+}

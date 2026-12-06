@@ -1,0 +1,3 @@
+family,cases,agree,agree_share,planner_picks,formula_picks,disagreements
+clustered,1500,1178,0.7853333333333333,"{""medium"": 492, ""narrow"": 122, ""wide"": 886}","{""medium"": 358, ""narrow"": 56, ""wide"": 1086}","{""medium->wide"": 214, ""narrow->medium"": 44, ""narrow->wide"": 25, ""wide->medium"": 36, ""wide->narrow"": 3}"
+spread,1500,1157,0.7713333333333333,"{""medium"": 459, ""narrow"": 377, ""wide"": 664}","{""medium"": 418, ""narrow"": 324, ""wide"": 758}","{""medium->narrow"": 64, ""medium->wide"": 102, ""narrow->medium"": 69, ""narrow->wide"": 50, ""wide->medium"": 56, ""wide->narrow"": 2}"

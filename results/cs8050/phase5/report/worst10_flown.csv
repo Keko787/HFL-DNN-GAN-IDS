@@ -1,0 +1,11 @@
+key,n,family,field_m,limit,gap,reference,planner,grouped,free,full,band,mode,split_search,split_setting,split_family,split_placement
+clustered-n14-f200-14-tight,14,clustered,200.0,tight,0.8333333333333334,full list,1.0,1.0,1.0,6.0,medium,stop_subsets,0.0,0.0,0.0,0.8333333333333334
+clustered-n16-f500-9-tight,16,clustered,500.0,tight,0.8,full list,1.0,1.0,3.0,5.0,wide,stop_subsets,0.0,0.0,0.4,0.4
+clustered-n12-f500-23-tight,12,clustered,500.0,tight,0.75,full list,1.0,1.0,1.0,4.0,wide,stop_subsets,0.0,0.0,0.0,0.75
+clustered-n12-f500-3-tight,12,clustered,500.0,tight,0.75,full list,1.0,1.0,1.0,4.0,medium,stop_subsets,0.0,0.0,0.0,0.75
+clustered-n6-f200-10-tight,6,clustered,200.0,tight,0.75,full list,1.0,1.0,1.0,4.0,wide,exact,0.0,0.0,0.0,0.75
+clustered-n8-f200-10-tight,8,clustered,200.0,tight,0.75,full list,1.0,1.0,3.0,4.0,wide,stop_subsets,0.0,0.0,0.5,0.25
+tricky-exchange-m12,19,tricky,300.0,,0.75,planner's stops,3.0,12.0,12.0,,narrow,stop_subsets,,,,
+tricky-exchange-m14,21,tricky,300.0,,0.7142857142857143,planner's stops,4.0,14.0,14.0,,medium,stop_subsets,,,,
+tricky-exchange-m10,17,tricky,300.0,,0.7,planner's stops,3.0,10.0,10.0,,narrow,stop_subsets,,,,
+clustered-n10-f200-12-tight,10,clustered,200.0,tight,0.6666666666666667,full list,2.0,2.0,4.0,6.0,wide,stop_subsets,0.0,0.0,0.3333333333333333,0.3333333333333333

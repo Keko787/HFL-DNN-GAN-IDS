@@ -1,0 +1,6 @@
+family,limit,n,cases,candidates,setting,best_served_max
+clustered,tight,6,5,3,wide,4.0
+clustered,tight,7,6,3,wide,3.0
+clustered,tight,8,3,3,wide,3.0
+clustered,tight,10,4,3,wide,5.0
+clustered,tight,12,7,3,wide,6.0

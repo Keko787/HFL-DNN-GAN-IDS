@@ -1,0 +1,2 @@
+all,cases,agree,agree_share,planner_picks,formula_picks,disagreements
+all,3000,2335,0.7783333333333333,"{""medium"": 951, ""narrow"": 499, ""wide"": 1550}","{""medium"": 776, ""narrow"": 380, ""wide"": 1844}","{""medium->narrow"": 64, ""medium->wide"": 316, ""narrow->medium"": 113, ""narrow->wide"": 75, ""wide->medium"": 92, ""wide->narrow"": 5}"

@@ -1,0 +1,57 @@
+{
+ "counts": {
+  "gap": 4332,
+  "gap_failed": 0,
+  "switched": 17640,
+  "switched_failed": 0,
+  "tipping": 3000,
+  "tipping_failed": 0,
+  "timing": 240,
+  "parallel": 50,
+  "planner_invalid": 0,
+  "planner_above_own_family": 0,
+  "planner_empty_known_better": 25,
+  "solver_errors": {},
+  "skip_wrong": 0,
+  "skip_bound_below_own_plan": 0
+ },
+ "expected": {
+  "exact": 3240,
+  "bounded": 1080,
+  "tricky": 12,
+  "switched": 17640,
+  "tipping": 3000,
+  "timing": 240,
+  "gap": 4332
+ },
+ "charts": [
+  "fig_gap_by_n.png",
+  "fig_gap_by_n.pdf",
+  "fig_time_by_n.png",
+  "fig_time_by_n.pdf",
+  "fig_setting_map.png",
+  "fig_setting_map.pdf",
+  "fig_worst_cases.png",
+  "fig_worst_cases.pdf"
+ ],
+ "tables": [
+  "empty_plans.csv",
+  "gap_by_n.csv",
+  "gap_cells.csv",
+  "parallel.csv",
+  "search_modes.csv",
+  "skip_rule.csv",
+  "switched.csv",
+  "switched_by_n.csv",
+  "timing.csv",
+  "tipping_by_all.csv",
+  "tipping_by_budget.csv",
+  "tipping_by_family.csv",
+  "tipping_by_field_m.csv",
+  "tipping_by_n.csv",
+  "tipping_by_payload_mb.csv",
+  "tricky.csv",
+  "worst10.csv",
+  "worst10_flown.csv"
+ ]
+}

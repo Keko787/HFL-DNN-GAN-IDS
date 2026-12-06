@@ -42,7 +42,7 @@ Each coding phase starts a week after the proofs it tests, and week 6 is writing
 | 2. Hardness proofs (T1) | 1 to 2 | Proofs | Both conversions are written in both directions | Done |
 | 3. Exact solver and test layouts (T2) | 2 to 3 | Code and runs | The solver equals enumeration, the planner's `exact` search equals the solver with the extra rules off, and the largest solvable size is known | Done |
 | 4. Shortcut limits and tipping point (T3, T4) | 3 to 4 | Proofs | The placement limit is proved or countered, one route-search bad case is measured, and the formula has a test | Done |
-| 5. Experiments and parallel test | 4 to 5 | Code and runs | One command reruns the grid, and every chart is rebuilt from the saved tables | Not started |
+| 5. Experiments and parallel test | 4 to 5 | Code and runs | One command reruns the grid, and every chart is rebuilt from the saved tables | Done |
 | 6. Report and presentation | 6 | Writing | A fresh clone reproduces the tables, and Q1 to Q3 each have a stated answer | Not started |
 
 ## Steps by phase
@@ -132,21 +132,23 @@ Done 5 Dec: `DeveloperDocs/cs8050/phase4_results.md`, proofs in `DeveloperDocs/c
 
 Goal: measure how close the unchanged planner gets to the best plan, how planning time grows, whether the formula predicts the setting chosen, and what planning the settings in parallel saves.
 
-- [ ] **5.1 Freeze the grid.** Proposed: 6, 7, 8, 10, 12, 14, 16, 18 and 20 devices against the exact best; 24, 48 and 96 against the upper bound; fields of 200, 300 and 500 m; three layout families; loose and tight time limits; 1 MB of data per device; 30 layouts per cell. That is 4,860 exact cases and 1,620 bounded ones. Write the grid to a file before any run.
-- [ ] **5.2 Define tight and loose.** Fix both time limits as a share of the time a full tour of every device takes, so they scale with the field.
-- [ ] **5.3 Gap study.** For each case run the unchanged planner, and the solver on both stop lists. Gap = 1 minus the planner's served importance over the best. Record which search the planner used.
-- [ ] **5.4 Bigger cases.** The same against the upper bound, for 24, 48 and 96 devices. Report these as "at most this far from the best".
-- [ ] **5.5 Parts switched off.** Rerun with one change each, through the planner's own settings only. At 6 devices, `exact_max_devices = 0`: the shortcuts where the planner's own exact answer is known. At 7 to 20 devices, `exhaustive_max_stops = 0` (local search alone), `member_admission = whole`, `coverage_rank = weighted`, and each setting pinned with `fixed:<setting>`.
-- [ ] **5.6 Planning time.** Median and 95th-percentile planning time by device count, for the planner and for the solver, on one idle machine.
-- [ ] **5.7 Tipping point.** Over device count, field size and data size, record the setting the planner picks and the setting the formula predicts. Report how often they agree and where they differ.
-- [ ] **5.8 Parallel test.** In the harness, run `search_class` for the three settings in separate processes and compare with the planner's one-after-another loop. The search is pure Python, so threads will not help. The ceiling is 3 times, set by the slowest setting. Report the speedup by device count, including where start-up cost cancels it.
-- [ ] **5.9 Statistics.** Mean gap with a 95% confidence interval per cell (`bootstrap_ci` in `experiments/analysis/stats.py`), and a table of the ten worst cases.
-- [ ] **5.10 Charts.** Gap by device count, planning time by device count, the map of which setting wins, and the worst cases, in the paper's figure style (`experiments/analysis/figstyle.py`).
-- [ ] **5.11 Freeze the dataset.** Save layouts, best plans, the planner's plans and timings under `results/cs8050/`, with seeds and the commit hash.
+- [x] **5.1 Freeze the grid.** Proposed: 6, 7, 8, 10, 12, 14, 16, 18 and 20 devices against the exact best; 24, 48 and 96 against the upper bound; fields of 200, 300 and 500 m; three layout families; loose and tight time limits; 1 MB of data per device; 30 layouts per cell. That is 4,860 exact cases and 1,620 bounded ones. Write the grid to a file before any run.
+- [x] **5.2 Define tight and loose.** Fix both time limits as a share of the time a full tour of every device takes, so they scale with the field.
+- [x] **5.3 Gap study.** For each case run the unchanged planner, and the solver on both stop lists. Gap = 1 minus the planner's served importance over the best. Record which search the planner used.
+- [x] **5.4 Bigger cases.** The same against the upper bound, for 24, 48 and 96 devices. Report these as "at most this far from the best".
+- [x] **5.5 Parts switched off.** Rerun with one change each, through the planner's own settings only. At 6 devices, `exact_max_devices = 0`: the shortcuts where the planner's own exact answer is known. At 7 to 20 devices, `exhaustive_max_stops = 0` (local search alone), `member_admission = whole`, `coverage_rank = weighted`, and each setting pinned with `fixed:<setting>`.
+- [x] **5.6 Planning time.** Median and 95th-percentile planning time by device count, for the planner and for the solver, on one idle machine.
+- [x] **5.7 Tipping point.** Over device count, field size and data size, record the setting the planner picks and the setting the formula predicts. Report how often they agree and where they differ.
+- [x] **5.8 Parallel test.** In the harness, run `search_class` for the three settings in separate processes and compare with the planner's one-after-another loop. The search is pure Python, so threads will not help. The ceiling is 3 times, set by the slowest setting. Report the speedup by device count, including where start-up cost cancels it.
+- [x] **5.9 Statistics.** Mean gap with a 95% confidence interval per cell (`bootstrap_ci` in `experiments/analysis/stats.py`), and a table of the ten worst cases.
+- [x] **5.10 Charts.** Gap by device count, planning time by device count, the map of which setting wins, and the worst cases, in the paper's figure style (`experiments/analysis/figstyle.py`).
+- [x] **5.11 Freeze the dataset.** Save layouts, best plans, the planner's plans and timings under `results/cs8050/`, with seeds and the commit hash.
 
 Produces: the result tables, four charts and the dataset.
 
 Exit check: one command reruns the whole grid, and every chart is rebuilt from the saved tables alone.
+
+Done 6 Dec: `DeveloperDocs/cs8050/phase5_results.md`, data and charts in `results/cs8050/phase5/` (tables and charts in `report/`). All 4,332 gap cases, 17,640 switched-off runs, 3,000 tipping cases and 240 timings ran with no failures. Up to 16 devices the planner is 12 to 15 % below the best plan on the full site list under the loose limit and 21 to 26 % under the tight one, mostly from where its stops are; on its own stops it is within 4.2 % (loose) and 9.2 % (tight) up to 20 devices. The local search falls below its own family's best on 46 % of its cases at 20 devices. Above 16 devices the loose limit's bound gives at most 12 % at 24 devices and 4.2 % at 96; under the tight limit the bound sits 42 to 46 % above the best where that is known, so the gap there is not known. In 25 clustered cases under the tight limit the planner flies nothing. Searching the three settings is worth 6 to 21 %; the weighted ranking flies nothing on most 300 and 500 m fields at T_nom = 200 s. The planner plans 96 devices in 0.57 s (median); the solver on the full list reaches 35 s (95th percentile) at 16. The formula agrees with the planner's setting in 78 % of 3,000 cases. The skip rule skipped 251 of 12,996 settings, none wrongly in the 20 it could be checked on. The settings in parallel reach their ceiling of 1.5 to 2.2 times, but process start-up cancels the gain below about 50 devices. 144 CS8050 tests pass.
 
 ### Phase 6 · Report and presentation (week 6)
 
@@ -174,7 +176,7 @@ The proposal promises six things; each has a home in the repo and a test for bei
 | Layout generator | Phase 3, tricky layouts in Phase 4 | `experiments/cs8050/layouts.py` | The same seed gives the same layout, for all three families |
 | Exact solver | Phase 3 | `exact.py` and `bounds.py` | It equals enumeration up to 7 devices and the planner's `exact` search with the extra rules off |
 | Test harness | Phase 3, used in Phase 5 | `harness.py` | It calls `plan_search` unchanged and one command reruns the grid |
-| Charts | Phase 5 | `results/cs8050/figures/` | All four are rebuilt from the saved tables alone |
+| Charts | Phase 5 | `results/cs8050/phase5/report/` | All four are rebuilt from the saved tables alone |
 | Dataset and report | Phases 5 and 6 | `results/cs8050/` and the report PDF | A fresh clone reproduces the tables |
 
 The course's due dates for the report and the presentation are not in the proposal; they are the first open decision below.
@@ -195,6 +197,6 @@ Open decisions, to settle before the step that needs them:
 - [ ] **Proofs or experiments.** The proposal asks which should carry more weight. If time runs short, which gives way first: the route-search limit (step 4.7) or the bigger cases (step 5.4)?
 - [x] **Where stops may be (step 1.5).** Settled 16 Nov: a finite site list in the input, and experiments on two lists (the planner's stops, and the full list). The planner's `exact` search is exact only over the stops it is offered, so this choice sets what "the best plan" means.
 - [x] **How travel times are given (step 1.6).** Settled 16 Nov: rounded in the proofs, exact in the experiments. This decides whether "in NP" is claimed or only "NP-hard".
-- [ ] **The run grid (step 5.1).** The device counts, 30 layouts per cell and the 60 s solver limit are proposals, not from the deck.
+- [x] **The run grid (step 5.1).** Settled 6 Dec: the proposed device counts and fields, the two random families, 30 layouts per cell, and tight and loose at 0.4 and 0.8 of a full tour. No solver time limit: the solver's table cap was never reached.
 - [ ] **Overlap with the paper.** The NOMS submission is due 30 November 2026. Decide which project weeks give time to it.
 - [ ] **Folder names.** `experiments/cs8050/` and `DeveloperDocs/cs8050/` are proposals.

@@ -1,0 +1,11 @@
+key,n,family,field_m,limit,gap,reference,planner,grouped,free,full,band,mode,split_search,split_setting,split_family,split_placement
+clustered-n10-f200-27-tight,10,clustered,200.0,tight,1.0,full list,0.0,0.0,0.0,5.0,wide,stop_subsets,0.0,0.0,0.0,1.0
+clustered-n10-f300-12-tight,10,clustered,300.0,tight,1.0,full list,0.0,0.0,0.0,1.0,wide,stop_subsets,0.0,0.0,0.0,1.0
+clustered-n10-f500-20-tight,10,clustered,500.0,tight,1.0,full list,0.0,0.0,0.0,2.0,wide,stop_subsets,0.0,0.0,0.0,1.0
+clustered-n10-f500-23-tight,10,clustered,500.0,tight,1.0,full list,0.0,0.0,0.0,4.0,wide,stop_subsets,0.0,0.0,0.0,1.0
+clustered-n12-f200-10-tight,12,clustered,200.0,tight,1.0,full list,0.0,0.0,0.0,3.0,wide,stop_subsets,0.0,0.0,0.0,1.0
+clustered-n12-f300-16-tight,12,clustered,300.0,tight,1.0,full list,0.0,0.0,0.0,4.0,wide,stop_subsets,0.0,0.0,0.0,1.0
+clustered-n12-f300-6-tight,12,clustered,300.0,tight,1.0,full list,0.0,0.0,0.0,6.0,wide,stop_subsets,0.0,0.0,0.0,1.0
+clustered-n12-f500-14-tight,12,clustered,500.0,tight,1.0,full list,0.0,0.0,0.0,2.0,wide,stop_subsets,0.0,0.0,0.0,1.0
+clustered-n12-f500-18-tight,12,clustered,500.0,tight,1.0,full list,0.0,0.0,0.0,1.0,wide,stop_subsets,0.0,0.0,0.0,1.0
+clustered-n12-f500-29-tight,12,clustered,500.0,tight,1.0,full list,0.0,0.0,0.0,4.0,wide,stop_subsets,0.0,0.0,0.0,1.0
