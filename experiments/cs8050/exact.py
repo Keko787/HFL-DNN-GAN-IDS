@@ -232,34 +232,40 @@ def solve_grouped(instance: Instance, groups: Mapping[str, Sequence[Stop]]) -> S
             members.append(row)
         group_bits = [sum(1 << j for j, _, _ in row) for row in members]
         home = [instance.travel_s(g.site, instance.dock) + instance.upload_s for g in offered]
-        # state (mask, current group or -1 at the dock) -> (earliest time, parent, served subset)
+        # state (mask, current group or -1 at the dock) -> (earliest time, parent, served subset).
+        # Every move serves someone, so a state's parents all serve fewer
+        # devices: the states are expanded by layers of the served count.
         frontier: Dict[Tuple[int, int], float] = {(0, -1): 0.0}
         parent: Dict[Tuple[int, int], Tuple[Tuple[int, int], Tuple[int, ...]]] = {}
         best_here, best_state = 0.0, (0, -1)
-        pending = [(0, -1)]
-        seen = set(pending)
-        while pending:
-            pending.sort(key=lambda s: bin(s[0]).count("1"))
-            state = pending.pop(0)
-            mask, g = state
-            clock = frontier[state]
-            here = instance.dock if g < 0 else offered[g].site
-            for h, row in enumerate(members):
-                if not row or mask & group_bits[h]:
-                    continue
-                arrive = clock + instance.travel_s(here, offered[h].site)
-                for size in range(1, len(row) + 1):
-                    for sub in combinations(row, size):
-                        fin = arrive + math.fsum(s for _, s, _ in sub)
-                        if fin > min(dl for _, _, dl in sub) + TOL or fin + home[h] > limit:
-                            continue
-                        nxt = (mask | sum(1 << j for j, _, _ in sub), h)
-                        if fin < frontier.get(nxt, math.inf):
-                            frontier[nxt] = fin
-                            parent[nxt] = (state, tuple(j for j, _, _ in sub))
-                            if nxt not in seen:
-                                seen.add(nxt)
-                                pending.append(nxt)
+        layers: Dict[int, List[Tuple[int, int]]] = {0: [(0, -1)]}
+        for count in range(len(instance.devices) + 1):
+            for state in layers.pop(count, ()):
+                mask, g = state
+                clock = frontier[state]
+                here = instance.dock if g < 0 else offered[g].site
+                for h, row in enumerate(members):
+                    if not row or mask & group_bits[h]:
+                        continue
+                    arrive = clock + instance.travel_s(here, offered[h].site)
+                    # A subset that is late or over the limit refuses its supersets
+                    # (the send times add up and the deadline is their minimum).
+                    refused: List[int] = []
+                    for size in range(1, len(row) + 1):
+                        for sub in combinations(row, size):
+                            bits = sum(1 << j for j, _, _ in sub)
+                            if any(bits & r == r for r in refused):
+                                continue
+                            fin = arrive + math.fsum(s for _, s, _ in sub)
+                            if fin > min(dl for _, _, dl in sub) + TOL or fin + home[h] > limit:
+                                refused.append(bits)
+                                continue
+                            nxt = (mask | bits, h)
+                            if nxt not in frontier:
+                                layers.setdefault(count + size, []).append(nxt)
+                            if fin < frontier.get(nxt, math.inf):
+                                frontier[nxt] = fin
+                                parent[nxt] = (state, tuple(j for j, _, _ in sub))
         states += len(frontier)
         for (mask, g), _ in frontier.items():
             w = math.fsum(instance.devices[j].weight for j in range(len(instance.devices))

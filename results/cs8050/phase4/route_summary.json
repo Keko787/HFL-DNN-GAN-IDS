@@ -1,0 +1,744 @@
+{
+ "commit": "d98ad8474567c32460266ed3a08222b14f9f3529",
+ "step": "4.6-4.7",
+ "cases": 600,
+ "seconds": 21.0803811000078,
+ "layouts_with_a_class_loss": 93,
+ "class_losses": 110,
+ "by_mode": {
+  "local": 104,
+  "stop_subsets": 6
+ },
+ "by_kind": {
+  "one more stop, with a new order": 60,
+  "exchange of two or more": 47,
+  "same stops, other order or members": 3
+ },
+ "mean_class_gap": 0.30402597402597403,
+ "worst_class_gap": 0.7142857142857143,
+ "planner_below_best_overall": 17,
+ "mean_overall_gap": 0.00624656662908029,
+ "worst_overall_gap": 0.4285714285714286,
+ "confirmed_by_planner_exact_search": [
+  {
+   "layout": "spread-n13-f200-247125",
+   "band": "wide",
+   "local": 2.0,
+   "grouped": 7.0,
+   "planner_exact_search": 7.0
+  },
+  {
+   "layout": "spread-n11-f200-398921",
+   "band": "wide",
+   "local": 2.0,
+   "grouped": 6.0,
+   "planner_exact_search": 6.0
+  },
+  {
+   "layout": "spread-n13-f150-853650",
+   "band": "wide",
+   "local": 2.0,
+   "grouped": 6.0,
+   "planner_exact_search": 6.0
+  },
+  {
+   "layout": "spread-n7-f300-90887",
+   "band": "wide",
+   "local": 1.0,
+   "grouped": 3.0,
+   "planner_exact_search": 3.0
+  },
+  {
+   "layout": "spread-n13-f150-924313",
+   "band": "wide",
+   "local": 3.0,
+   "grouped": 8.0,
+   "planner_exact_search": 8.0
+  },
+  {
+   "layout": "spread-n10-f300-55360",
+   "band": "wide",
+   "local": 2.0,
+   "grouped": 5.0,
+   "planner_exact_search": 5.0
+  },
+  {
+   "layout": "spread-n7-f200-513635",
+   "band": "wide",
+   "local": 2.0,
+   "grouped": 4.0,
+   "planner_exact_search": 4.0
+  },
+  {
+   "layout": "spread-n10-f200-553000",
+   "band": "wide",
+   "local": 2.0,
+   "grouped": 4.0,
+   "planner_exact_search": 4.0
+  },
+  {
+   "layout": "spread-n11-f150-31854",
+   "band": "wide",
+   "local": 2.0,
+   "grouped": 4.0,
+   "planner_exact_search": 4.0
+  },
+  {
+   "layout": "spread-n7-f200-775670",
+   "band": "wide",
+   "local": 2.0,
+   "grouped": 4.0,
+   "planner_exact_search": 4.0
+  }
+ ],
+ "exchange_traps": [
+  {
+   "case": "exchange-m4",
+   "n": 11,
+   "budget_s": 63.872,
+   "wide_mode": "local",
+   "wide_value": 2.0,
+   "wide_best": 4.0,
+   "wide_exact_search": 4.0,
+   "planner_band": "narrow",
+   "planner": 2.0,
+   "best": 4.0,
+   "own_by_band": {
+    "wide": 4.0,
+    "medium": 2.0,
+    "narrow": 2.0
+   }
+  },
+  {
+   "case": "exchange-m6",
+   "n": 13,
+   "budget_s": 65.468,
+   "wide_mode": "local",
+   "wide_value": 2.0,
+   "wide_best": 6.0,
+   "wide_exact_search": 6.0,
+   "planner_band": "narrow",
+   "planner": 2.0,
+   "best": 6.0,
+   "own_by_band": {
+    "wide": 6.0,
+    "medium": 2.0,
+    "narrow": 2.0
+   }
+  },
+  {
+   "case": "exchange-m8",
+   "n": 15,
+   "budget_s": 67.06400000000001,
+   "wide_mode": "local",
+   "wide_value": 2.0,
+   "wide_best": 8.0,
+   "wide_exact_search": 8.0,
+   "planner_band": "narrow",
+   "planner": 3.0,
+   "best": 8.0,
+   "own_by_band": {
+    "wide": 8.0,
+    "medium": 2.0,
+    "narrow": 3.0
+   }
+  },
+  {
+   "case": "exchange-m10",
+   "n": 17,
+   "budget_s": 68.66000000000001,
+   "wide_mode": "local",
+   "wide_value": 2.0,
+   "wide_best": 10.0,
+   "wide_exact_search": 10.0,
+   "planner_band": "narrow",
+   "planner": 3.0,
+   "best": 10.0,
+   "own_by_band": {
+    "wide": 10.0,
+    "medium": 2.0,
+    "narrow": 3.0
+   }
+  },
+  {
+   "case": "exchange-m12",
+   "n": 19,
+   "budget_s": 70.256,
+   "wide_mode": "local",
+   "wide_value": 2.0,
+   "wide_best": 12.0,
+   "wide_exact_search": 12.0,
+   "planner_band": "narrow",
+   "planner": 3.0,
+   "best": 12.0,
+   "own_by_band": {
+    "wide": 12.0,
+    "medium": 2.0,
+    "narrow": 3.0
+   }
+  },
+  {
+   "case": "exchange-m14",
+   "n": 21,
+   "budget_s": 71.852,
+   "wide_mode": "local",
+   "wide_value": 2.0,
+   "wide_best": 14.0,
+   "wide_exact_search": 14.0,
+   "planner_band": "medium",
+   "planner": 4.0,
+   "best": 14.0,
+   "own_by_band": {
+    "wide": 14.0,
+    "medium": 4.0,
+    "narrow": 3.0
+   }
+  }
+ ],
+ "exchange_scan": [
+  {
+   "m": 4,
+   "budget_s": 63.872,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 4.627554911741809,
+   "best": 4.0,
+   "gap": 0.5
+  },
+  {
+   "m": 5,
+   "budget_s": 64.67,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 5.627070619926956,
+   "best": 5.0,
+   "gap": 0.6
+  },
+  {
+   "m": 6,
+   "budget_s": 65.468,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 6.626586327966297,
+   "best": 6.0,
+   "gap": 0.6666666666666667
+  },
+  {
+   "m": 7,
+   "budget_s": 66.266,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 7.626102036005638,
+   "best": 7.0,
+   "gap": 0.7142857142857143
+  },
+  {
+   "m": 8,
+   "budget_s": 67.06400000000001,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 8.625617744190793,
+   "best": 8.0,
+   "gap": 0.75
+  },
+  {
+   "m": 9,
+   "budget_s": 67.86200000000001,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 9.625133452230134,
+   "best": 9.0,
+   "gap": 0.7777777777777778
+  },
+  {
+   "m": 10,
+   "budget_s": 68.66000000000001,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 10.62464916041529,
+   "best": 10.0,
+   "gap": 0.8
+  },
+  {
+   "m": 11,
+   "budget_s": 69.45800000000001,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 11.624164868454631,
+   "best": 11.0,
+   "gap": 0.8181818181818181
+  },
+  {
+   "m": 12,
+   "budget_s": 70.256,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 12.623680576639785,
+   "best": 12.0,
+   "gap": 0.8333333333333334
+  },
+  {
+   "m": 13,
+   "budget_s": 71.054,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 13.623196284679127,
+   "best": 13.0,
+   "gap": 0.8461538461538461
+  },
+  {
+   "m": 14,
+   "budget_s": 71.852,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 14.622711992718468,
+   "best": 14.0,
+   "gap": 0.8571428571428572
+  },
+  {
+   "m": 15,
+   "budget_s": 72.65,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 15.622227700903624,
+   "best": 15.0,
+   "gap": 0.8666666666666667
+  },
+  {
+   "m": 16,
+   "budget_s": 73.44800000000001,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 16.621743408942965,
+   "best": 16.0,
+   "gap": 0.875
+  },
+  {
+   "m": 17,
+   "budget_s": 74.24600000000001,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 17.62125911712812,
+   "best": 17.0,
+   "gap": 0.8823529411764706
+  },
+  {
+   "m": 18,
+   "budget_s": 75.04400000000001,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 18.620774825167462,
+   "best": 18.0,
+   "gap": 0.8888888888888888
+  },
+  {
+   "m": 19,
+   "budget_s": 75.84200000000001,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 19.620290533206802,
+   "best": 19.0,
+   "gap": 0.8947368421052632
+  },
+  {
+   "m": 20,
+   "budget_s": 76.64000000000001,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 20.619806241391956,
+   "best": 20.0,
+   "gap": 0.9
+  },
+  {
+   "m": 21,
+   "budget_s": 77.43800000000002,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 21.61932194943128,
+   "best": 21.0,
+   "gap": 0.9047619047619048
+  },
+  {
+   "m": 22,
+   "budget_s": 78.236,
+   "mode": "local",
+   "planner": 2.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     150.0,
+     2.523234146875356e-16
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 22.618837657616456,
+   "best": 22.0,
+   "gap": 0.9090909090909091
+  },
+  {
+   "m": 23,
+   "budget_s": 79.034,
+   "mode": "local",
+   "planner": 3.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     150.00000000000003,
+     -1.2550347234893073e-16
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 23.618353365655782,
+   "best": 23.0,
+   "gap": 0.8695652173913043
+  },
+  {
+   "m": 24,
+   "budget_s": 79.83200000000001,
+   "mode": "local",
+   "planner": 4.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     150.0,
+     -2.1279274638648835e-16
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 24.617869073840957,
+   "best": 24.0,
+   "gap": 0.8333333333333334
+  },
+  {
+   "m": 25,
+   "budget_s": 80.63000000000001,
+   "mode": "local",
+   "planner": 5.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     150.00000000000003,
+     -7.993605777301127e-17
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 25.617384781880283,
+   "best": 25.0,
+   "gap": 0.8
+  },
+  {
+   "m": 26,
+   "budget_s": 81.42800000000001,
+   "mode": "local",
+   "planner": 6.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     150.00000000000003,
+     -5.978123978750843e-17
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 26.61690048991963,
+   "best": 26.0,
+   "gap": 0.7692307692307692
+  },
+  {
+   "m": 27,
+   "budget_s": 82.226,
+   "mode": "local",
+   "planner": 7.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     150.0,
+     3.412907816440296e-16
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 27.6164161981048,
+   "best": 27.0,
+   "gap": 0.7407407407407407
+  },
+  {
+   "m": 28,
+   "budget_s": 83.024,
+   "mode": "local",
+   "planner": 8.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     150.0,
+     -2.0221919377101065e-16
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 28.615931906144148,
+   "best": 28.0,
+   "gap": 0.7142857142857143
+  },
+  {
+   "m": 29,
+   "budget_s": 83.822,
+   "mode": "local",
+   "planner": 9.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     150.0,
+     -1.339924340064844e-16
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 29.6154476143293,
+   "best": 29.0,
+   "gap": 0.6896551724137931
+  },
+  {
+   "m": 30,
+   "budget_s": 84.62,
+   "mode": "local",
+   "planner": 10.0,
+   "route": [
+    [
+     0.0,
+     -65.0
+    ],
+    [
+     150.0,
+     -6.29126380620922e-17
+    ]
+   ],
+   "cluster_plan_ok": true,
+   "upper_bound": 30.61496332236865,
+   "best": 30.0,
+   "gap": 0.6666666666666667
+  }
+ ],
+ "exchange_trap_holds_for_m": [
+  4,
+  22
+ ]
+}

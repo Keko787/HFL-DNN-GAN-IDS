@@ -1,0 +1,16 @@
+{
+ "commit": "d98ad8474567c32460266ed3a08222b14f9f3529",
+ "step": "4.4",
+ "by_layout": {
+  "pentagon-near": {
+   "rows": 7,
+   "worst_gap": 0.5,
+   "worst_wide_gap": 0.6
+  },
+  "pentagon-dock": {
+   "rows": 7,
+   "worst_gap": 0.25,
+   "worst_wide_gap": 1.0
+  }
+ }
+}

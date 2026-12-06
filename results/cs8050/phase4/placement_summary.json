@@ -1,0 +1,41 @@
+{
+ "commit": "d98ad8474567c32460266ed3a08222b14f9f3529",
+ "step": "4.2-4.3",
+ "cases": 724,
+ "seconds": 16.69225700001698,
+ "max_ratio_random": 4.0,
+ "mean_ratio_random": 1.5418836631935322,
+ "ratio_by_band": {
+  "wide": {
+   "mean": 1.5784174592220659,
+   "max": 2.6666666666666665
+  },
+  "medium": {
+   "mean": 1.605150197025197,
+   "max": 4.0
+  },
+  "narrow": {
+   "mean": 1.4420833333333334,
+   "max": 3.0
+  }
+ },
+ "pentagons": {
+  "tricky-pentagon-k1": [
+   5,
+   1
+  ],
+  "tricky-pentagon-k2": [
+   10,
+   2
+  ],
+  "tricky-pentagon-k3": [
+   15,
+   3
+  ],
+  "tricky-pentagon-k4": [
+   20,
+   4
+  ]
+ },
+ "over_five": 0
+}
