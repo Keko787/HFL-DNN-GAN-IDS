@@ -265,10 +265,17 @@ def _setting(rt, cls, size_bytes: float, distances: Sequence[float]) -> Setting:
         if dwell is None:
             raise ValueError(f"{cls.name}: no rate at {d} m inside the reach of {reach} m")
         rate = min(last_rate, size_bytes / dwell)
-        steps.append((max(d, 1e-6), rate))
+        d = max(d, 1e-6)
+        # The rate moves in the radio's few steps: a run of equal rates is one
+        # step out to its last distance, which keeps every send time and keeps
+        # the step list short (rate_at reads it in order).
+        # (Two distances at most 1e-6 share one clamped step: the later rate,
+        # as before.)
+        if steps and (steps[-1][1] == rate or steps[-1][0] == d):
+            steps[-1] = (d, rate)
+        else:
+            steps.append((d, rate))
         last_rate = rate
-    if len(steps) > 1 and steps[0][0] == steps[1][0]:
-        steps.pop(0)
     return Setting(cls.name, reach, tuple(steps))
 
 
