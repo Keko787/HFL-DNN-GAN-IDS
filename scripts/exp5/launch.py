@@ -3043,7 +3043,7 @@ def cmd_check(s: Settings, a: argparse.Namespace) -> int:
     line(sys.version_info >= (3, 11), "Python", f"{sys.version.split()[0]} ({sys.executable})")
     problem = interpreter_problem()
     line(problem is None, "interpreter", problem or "the interpreter itself, not a venv stub")
-    req = REPO / "AppSetup" / "requirements_exp4.txt"
+    req = REPO / "setup" / "requirements_exp4.txt"
     for raw in req.read_text(encoding="utf-8").splitlines():
         spec = raw.split("#", 1)[0].strip()
         if "==" not in spec:
