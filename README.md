@@ -558,7 +558,7 @@ A supporting study of Ferry's route planner, separate from the paper's experimen
 | Frozen results and their provenance | [`results/planner_optimality/`](results/planner_optimality/) ([`PROVENANCE.md`](results/planner_optimality/PROVENANCE.md)) |
 
 ```bash
-python -m pytest tests/unit -k planner_optimality                       # 145 tests
+python -m pytest tests/unit/test_planner_optimality_*.py               # 145 tests
 python -m experiments.planner_optimality.runs match --out OUT/phase3    # planner vs exact solver, 528 small layouts
 python -m experiments.planner_optimality.phase4 placement --out OUT/phase4   # also stopcount, route, tour
 python -m experiments.planner_optimality.phase5 all --workers 10 --out OUT/phase5   # the gap study, about 2.5 hours on 10 workers

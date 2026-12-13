@@ -34,7 +34,11 @@ name). The rename (commit `562774fa`, 13 December 2026) changed no number.
 - **Every recorded file, byte for byte.** `phase5/grid.json` still names
   `experiments/cs8050/tricky.py` and `results/cs8050/phase4/tour_summary.json`, and
   `phase5/report/report.md` is headed "CS8050 Phase 5 report": they are records of what
-  ran. Their checksums are in `phase5/report/MANIFEST.json`.
+  ran. Their checksums are in `phase5/report/MANIFEST.json`, taken from the files as the
+  runs wrote them on Windows, with Windows (CRLF) line endings. Git stores the text files
+  with LF line endings: a Windows clone (git's default `core.autocrlf=true`) restores CRLF
+  and all 39 checksums match; on Linux or macOS the 8 charts match as they are and the 31
+  text files match once their line endings are converted to CRLF.
 
 ## Checked after the rename (13 December 2026)
 

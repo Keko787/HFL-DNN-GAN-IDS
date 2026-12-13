@@ -1,12 +1,12 @@
 # Phase 5: experiments and parallel test
 
-Planner optimality analysis, steps 5.1 to 5.11, 6 December 2026. The code and tests are commit `212b79d6` (made under the old name `cs8050`); the results and this note follow it. The runs record commit `a7ba08e7+dirty`, its parent: the Phase 5 files were not yet committed then. Every run file also records the hash of the run code (`4456bb5279c83e0e`: sha256 of `experiments/planner_optimality/*.py` except `phase5_report.py`, line ends normalized), and the committed files give the same hash. The planner (`hermes/scheduler/plan/`) is unchanged; the new code only imports from it.
+Planner optimality analysis, steps 5.1 to 5.11, 6 December 2026. The code and tests are commit `212b79d6` (made under the old name `cs8050`); the results and this note follow it. The runs record commit `a7ba08e7+dirty`, its parent: the Phase 5 files were not yet committed then. Every run file also records the hash of the run code (`4456bb5279c83e0e`: sha256 of `experiments/cs8050/*.py` except `phase5_report.py`, line ends normalized), and the files committed in `212b79d6` give the same hash. The rename changed this hash and the grid's; `results/planner_optimality/PROVENANCE.md` gives both. The planner (`hermes/scheduler/plan/`) is unchanged; the new code only imports from it.
 
 ## What was built
 
 | Step | File | Output |
 | --- | --- | --- |
-| 5.1 Freeze the grid | `experiments/planner_optimality/phase5.py` (`GRID`, `phase5 grid`) | `results/planner_optimality/phase5/grid.json` (hash `0467328033ca150f`) |
+| 5.1 Freeze the grid | `experiments/planner_optimality/phase5.py` (`GRID`, `phase5 grid`) | `results/planner_optimality/phase5/grid.json` (hash `0467328033ca150f`, frozen under the old name) |
 | 5.2 Tight and loose | the same: 0.4 and 0.8 of `harness.full_tour_s` | `grid.json` |
 | 5.3 Gap study | `phase5 gap` | `gap.jsonl` |
 | 5.4 Bigger cases | the same, bounds only at 24, 48 and 96 devices | `gap.jsonl` |
