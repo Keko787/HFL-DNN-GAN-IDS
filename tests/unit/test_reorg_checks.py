@@ -15,7 +15,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "docs" / "overview" / "review_tooling"))
 
-from reorg_checks import astcheck, junit, mapping, paths_audit, smoke  # noqa: E402
+from reorg_checks import astcheck, history, junit, leftovers, links, mapping, paths_audit, smoke  # noqa: E402
 from reorg_checks.__main__ import main as cli_main  # noqa: E402
 
 CLIENT = "App/TrainingApp/Client"
@@ -470,3 +470,170 @@ def test_paths_cli_writes_then_compares(tmp_path):
     out2 = tmp_path / "p2.json"
     assert cli_main(["paths", "--tree", str(new), "--out", str(out2)]) == 0
     assert cli_main(["paths", "--before", str(out), "--after", str(out2)]) == 1
+
+
+# ------------------------------------------------------------------- links
+
+RUNBOOK = "HERMES_Operations_Runbook.md"
+
+
+def link_trees(tmp_path, new_link):
+    old = make_tree(tmp_path / "old", {f"DeveloperDocs/{RUNBOOK}": "See [x](../App/x.py).\n",
+                                       "App/x.py": "x = 1\n"})
+    new = make_tree(tmp_path / "new", {f"docs/hermes/{RUNBOOK}": f"See [x]({new_link}).\n",
+                                       "hfl_nids/App/x.py": "x = 1\n"})
+    return old, new
+
+
+def test_links_flag_a_link_broken_by_the_move(tmp_path):
+    old, new = link_trees(tmp_path, "../App/x.py")
+    before = links.collect(old)
+    assert [(r.file, r.target, r.ok) for r in before] == \
+        [(f"docs/hermes/{RUNBOOK}", "hfl_nids/App/x.py", True)]
+    assert len(links.compare(before, links.collect(new))) == 1
+    old2, fixed = link_trees(tmp_path / "b", "../../hfl_nids/App/x.py")
+    assert links.compare(links.collect(old2), links.collect(fixed)) == []
+
+
+def test_links_collect_skips_schemes_anchors_and_recorded_folders_and_reads_html(tmp_path):
+    tree = make_tree(tmp_path / "t", {
+        "docs/a.md": "[w](https://x.org) [m](mailto:a@b) [h](#top) [r](/abs) ![i](img%20one.png#p)\n"
+                     "[s](sub/b.md?v=1) [gone](nope.md)\n",
+        "docs/img one.png": "x", "docs/sub/b.md": "b\n",
+        "docs/p.html": '<a href="sub/b.md">b</a> <img src=\'img one.png\'>',
+        "results/r.md": "[z](missing.md)\n",
+        "FlightFramework/f.md": "[z](missing.md)\n"})
+    got = sorted((r.file, r.target, r.ok) for r in links.collect(tree))
+    assert got == [("docs/a.md", "docs/img one.png", True), ("docs/a.md", "docs/nope.md", False),
+                   ("docs/a.md", "docs/sub/b.md", True), ("docs/p.html", "docs/img one.png", True),
+                   ("docs/p.html", "docs/sub/b.md", True)]
+
+
+def test_links_compare_flags_new_breakage_but_not_old(tmp_path):
+    rec = lambda ok, t="t.md": links.LinkRecord("a.md", "t.md", t, ok)  # noqa: E731
+    assert links.compare([rec(False)], [rec(False)]) == []
+    assert len(links.compare([], [rec(False)])) == 1
+    assert len(links.compare([rec(True)], [])) == 1
+
+
+def test_links_cli_round_trip(tmp_path):
+    tree = make_tree(tmp_path / "t", {"a.md": "[b](b.md)\n", "b.md": "b\n"})
+    out = tmp_path / "l.json"
+    assert cli_main(["links", "--tree", str(tree), "--out", str(out)]) == 0
+    assert cli_main(["links", "--before", str(out), "--after", str(out)]) == 0
+
+
+MENTION = "see `DeveloperDocs/x.md` and App/y.py\n"
+
+
+def test_old_mentions_respect_allowed(tmp_path):
+    tree = make_tree(tmp_path / "t", {"results/r.md": MENTION, "docs/x.md": MENTION})
+    hits = links.old_mentions(tree, ("results/**",))
+    assert [h.split(":")[0] for h in hits] == ["docs/x.md"]
+    assert hits[0].startswith("docs/x.md:1: ")
+    assert len(links.old_mentions(tree, ())) == 2
+
+
+def test_old_mentions_skip_the_package_its_test_and_hfl_nids_matches(tmp_path):
+    tree = make_tree(tmp_path / "t", {
+        "docs/overview/review_tooling/reorg_checks/mapping.py": MENTION,
+        "tests/unit/test_reorg_checks.py": MENTION,
+        "docs/ok.md": "hfl_nids/App/x.py and hfl_nids/ModelArchive/ and MyApp/ and AppSetup\n",
+        "docs/bad.md": "(Config/a.py) \"Analysis/b\" '../App/c' ModelArchive/m.h5\n"})
+    assert sorted(h.split(":")[0] for h in links.old_mentions(tree, ())) == ["docs/bad.md"]
+
+
+# ----------------------------------------------------------------- leftovers
+
+def init_repo(path):
+    path.mkdir(parents=True)
+    git(path, "init", "-q")
+    git(path, "config", "user.email", "t@example.com")
+    git(path, "config", "user.name", "t")
+    return path
+
+
+def test_leftovers_lists_untracked_and_ignored(tmp_path):
+    repo = init_repo(tmp_path / "r")
+    (repo / ".gitignore").write_text("__pycache__/\n", encoding="utf-8")
+    git(repo, "add", ".gitignore")
+    git(repo, "commit", "-qm", "base")
+    (repo / "ModelArchive").mkdir()
+    (repo / "ModelArchive" / "m.h5").write_text("x", encoding="utf-8")
+    (repo / "App" / "a" / "__pycache__").mkdir(parents=True)
+    for n in ("x.pyc", "y.pyc"):
+        (repo / "App" / "a" / "__pycache__" / n).write_text("x", encoding="utf-8")
+    (repo / "notes.txt").write_text("x", encoding="utf-8")
+    rows = leftovers.report(repo)
+    assert ("ModelArchive/m.h5", "hfl_nids/ModelArchive/m.h5") in rows
+    assert [r for r in rows if r[1] == "<delete>"] == [("App/a/__pycache__/", "<delete>")]
+    assert len(rows) == 2
+
+
+# ------------------------------------------------------------------- history
+
+BODY = "".join(f"V{i} = {i}\n" for i in range(12))
+
+
+def history_repo(tmp_path, move):
+    repo = init_repo(tmp_path / "r")
+    (repo / "App").mkdir()
+    (repo / "App" / "a.py").write_text(BODY, encoding="utf-8")
+    git(repo, "add", ".")
+    git(repo, "commit", "-qm", "base")
+    move(repo)
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "move")
+    return repo
+
+
+def test_history_flags_a_move_to_the_wrong_place(tmp_path):
+    def wrong(repo):
+        (repo / "hfl_nids").mkdir()
+        git(repo, "mv", "App/a.py", "hfl_nids/a.py")
+    problems = history.check_commit(history_repo(tmp_path / "w", wrong), "HEAD", set(), set())
+    assert len(problems) == 1 and "hfl_nids/App/a.py" in problems[0]
+
+    def right(repo):
+        (repo / "hfl_nids").mkdir()
+        git(repo, "mv", "App", "hfl_nids/App")
+    assert history.check_commit(history_repo(tmp_path / "r", right), "HEAD", set(), set()) == []
+
+
+def test_history_flags_deletes_additions_and_unlisted_edits(tmp_path):
+    def edits(repo):
+        (repo / "hfl_nids").mkdir()
+        git(repo, "mv", "App", "hfl_nids/App")
+        (repo / "hfl_nids" / "App" / "a.py").write_text(BODY + "B = 2\n", encoding="utf-8")
+        (repo / "new.txt").write_text("n", encoding="utf-8")
+    repo = history_repo(tmp_path, edits)
+    got = history.check_commit(repo, "HEAD", set(), set())
+    assert len(got) == 2 and any("new.txt" in g for g in got) and any("a.py" in g for g in got)
+    assert history.check_commit(repo, "HEAD", {"hfl_nids/App/a.py"}, {"new.txt"}) == []
+
+
+def test_history_allows_identical_files_that_git_paired_across_each_other(tmp_path):
+    repo = init_repo(tmp_path / "r")
+    for d in ("App", "Config"):
+        (repo / d).mkdir()
+        (repo / d / "__init__.py").write_text("", encoding="utf-8")
+    git(repo, "add", ".")
+    git(repo, "commit", "-qm", "base")
+    (repo / "hfl_nids").mkdir()
+    git(repo, "mv", "App", "hfl_nids/App")
+    git(repo, "mv", "Config", "hfl_nids/Config")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "move")
+    assert history.check_commit(repo, "HEAD", set(), set()) == []
+
+
+def test_history_cli_reads_added_and_code_edits(tmp_path, capsys):
+    def add(repo):
+        (repo / "z.txt").write_text("z", encoding="utf-8")
+    repo = history_repo(tmp_path, add)
+    empty = tmp_path / "none.txt"
+    empty.write_text("", encoding="utf-8")
+    assert cli_main(["history", "--repo", str(repo), "--commit", "HEAD", "--code-edits", str(empty)]) == 1
+    assert "A z.txt" in capsys.readouterr().out
+    assert cli_main(["history", "--repo", str(repo), "--commit", "HEAD", "--code-edits", str(empty),
+                     "--added", "z.txt"]) == 0

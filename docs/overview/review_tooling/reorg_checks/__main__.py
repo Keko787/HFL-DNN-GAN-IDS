@@ -1,4 +1,4 @@
-"""Command line: py -3.11 -m reorg_checks {paths,ast,junit,smoke,coverage} ...
+"""Command line: py -3.11 -m reorg_checks {paths,ast,junit,smoke,coverage,links,mentions,history,leftovers} ...
 
 Each subcommand writes JSON to ``--out`` or compares ``--before`` with
 ``--after``, and exits 1 on any difference.
@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import astcheck, junit, mapping, paths_audit, smoke
+from . import astcheck, history, junit, leftovers, links, mapping, paths_audit, smoke
 
 
 def _repo_default() -> Path:
@@ -107,6 +107,47 @@ def cmd_coverage(a) -> int:
     return _report(listed)
 
 
+def cmd_links(a) -> int:
+    if a.tree:
+        records = links.collect(Path(a.tree))
+        if a.out:
+            links.dump(records, Path(a.out))
+        print(f"{len(records)} records: {sum(r.ok for r in records)} ok")
+        return 0
+    if a.before and a.after:
+        return _report(links.compare(links.load(Path(a.before)), links.load(Path(a.after))))
+    raise SystemExit("links needs --tree (with --out) or --before and --after")
+
+
+def cmd_mentions(a) -> int:
+    hits = links.old_mentions(Path(a.tree), a.allowed)
+    for line in hits:
+        print(line)
+    print(f"{len(hits)} hits in {len({h.split(':', 1)[0] for h in hits})} files", file=sys.stderr)
+    return 1 if hits else 0
+
+
+def _lines(path: str | None) -> set[str]:
+    if not path:
+        return set()
+    return {ln.strip() for ln in Path(path).read_text(encoding="utf-8").splitlines()
+            if ln.strip() and not ln.startswith("#")}
+
+
+def cmd_history(a) -> int:
+    repo = Path(a.repo) if a.repo else _repo_default()
+    return _report(history.check_commit(repo, a.commit, _lines(a.code_edits), set(a.added)))
+
+
+def cmd_leftovers(a) -> int:
+    repo = Path(a.repo) if a.repo else _repo_default()
+    rows = leftovers.report(repo)
+    for old, new in rows:
+        print(f"{old} -> {new}")
+    print(f"{len(rows)} rows", file=sys.stderr)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="reorg_checks")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -140,10 +181,34 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--tree", required=True)
     s.add_argument("--after", action="store_true", help="list files still under an old folder")
     s.set_defaults(fn=cmd_coverage)
+
+    s = sub.add_parser("links", help="collect doc links, or compare two collections")
+    s.add_argument("--tree"); s.add_argument("--out")
+    s.add_argument("--before"); s.add_argument("--after")
+    s.set_defaults(fn=cmd_links)
+
+    s = sub.add_parser("mentions", help="list old-path mentions in tracked text files")
+    s.add_argument("--tree", required=True)
+    s.add_argument("--allowed", nargs="*", default=[], metavar="GLOB")
+    s.set_defaults(fn=cmd_mentions)
+
+    s = sub.add_parser("history", help="check that one commit only moves files to their mapped homes")
+    s.add_argument("--commit", required=True)
+    s.add_argument("--repo", help="default: git top level of the current folder")
+    s.add_argument("--code-edits", help="file with one new-layout path per line")
+    s.add_argument("--added", nargs="*", default=[], metavar="PATH")
+    s.set_defaults(fn=cmd_history)
+
+    s = sub.add_parser("leftovers", help="list untracked or ignored files under the old folders")
+    s.add_argument("--repo", help="default: git top level of the current folder")
+    s.set_defaults(fn=cmd_leftovers)
     return p
 
 
 def main(argv=None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # doc text holds non-cp1252 characters
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     args = build_parser().parse_args(argv)
     return args.fn(args)
 
