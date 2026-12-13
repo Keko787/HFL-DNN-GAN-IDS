@@ -1,4 +1,4 @@
-"""DDIL build B10 (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md, The FQ track).
+"""DDIL build B10 (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md, The FQ track).
 
 * ``FerryCell``'s DDIL fields: build D1's channel and step 1's switches, left out
   of a cell's JSON at None, so every recorded family hashes as it did;

@@ -141,7 +141,7 @@ chunk swaps the reward calibration, lift them into a `RewardConfig` dataclass.
 ## 12. AERPAW calibration constants (Experiment-time)
 
 These ship with the experiments plan, not the system plan — they belong
-in [HERMES_Experiments_Implementation_Plan.md](HERMES_Experiments_Implementation_Plan.md)
+in [../experiments/HERMES_Experiments_Implementation_Plan.md](../experiments/HERMES_Experiments_Implementation_Plan.md)
 chunks EX-1.3 and EX-3.4. Listed here for completeness so a paper
 reviewer can find every numeric input in one document.
 
@@ -177,16 +177,16 @@ plan lands the audit trail) so the paper reproduces.
 
 The IDS model used **across the board for this project** when the
 target dataset is CICIOT-2023 is `create_CICIOT_Model` from
-[Config/modelStructures/NIDS/NIDS_Struct.py:214](Config/modelStructures/NIDS/NIDS_Struct.py:214).
+[../../hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py](../../hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py#L214).
 Anywhere the experiments or the integrated system instantiate the IDS
 model, this is the function.
 
 | Property | Value |
 |---|---|
 | Architecture | 5 Dense layers (`64 → 32 → 16 → 8 → 4 → 1`), each with `BatchNormalization` + `Dropout(0.4)`; ReLU activations + L2-regularized kernels; sigmoid output for binary classification |
-| Source | [Config/modelStructures/NIDS/NIDS_Struct.py:214 `create_CICIOT_Model`](Config/modelStructures/NIDS/NIDS_Struct.py:214) |
-| Instantiation site | [Config/SessionConfig/modelCreateLoad.py:60-63](Config/SessionConfig/modelCreateLoad.py:60) — `if dataset_used == "CICIOT": nids = create_CICIOT_Model(input_dim, regularizationEnabled, DP_enabled, l2_alpha)` |
-| Hyperparameters | Per [Config/SessionConfig/hyperparameterLoading.py:34-50](Config/SessionConfig/hyperparameterLoading.py:34) — `input_dim = X_train.shape[1]` (typically 21 for CICIOT post-preprocessing), `BATCH_SIZE = 64`, `learning_rate = 0.0001`, `l2_alpha = 0.0001` |
+| Source | [hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py:214 `create_CICIOT_Model`](../../hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py#L214) |
+| Instantiation site | [hfl_nids/Config/SessionConfig/modelCreateLoad.py:60-63](../../hfl_nids/Config/SessionConfig/modelCreateLoad.py#L60) — `if dataset_used == "CICIOT": nids = create_CICIOT_Model(input_dim, regularizationEnabled, DP_enabled, l2_alpha)` |
+| Hyperparameters | Per [hfl_nids/Config/SessionConfig/hyperparameterLoading.py:34-50](../../hfl_nids/Config/SessionConfig/hyperparameterLoading.py#L34) — `input_dim = X_train.shape[1]` (typically 21 for CICIOT post-preprocessing), `BATCH_SIZE = 64`, `learning_rate = 0.0001`, `l2_alpha = 0.0001` |
 | Approximate parameter count | ~4,700 trainable params; ~18.8 KB at float32 |
 | On-the-wire size for FL | `|θ| ≈ 18.8 KB` per round per direction (paper-faithful value for `--theta-bytes` in Experiment 1's FL arm; the 200,000-byte default in `experiments/exp1/server.py` is a round-number placeholder for smoke runs) |
 
@@ -228,7 +228,7 @@ The same module ships several other architectures (`create_high_performance_nids
 * **Experiment 1 (FL vs Centralized)** — does *not* call the model at training time (paper §IV-B excludes SGD compute from `Tproc`). The IDS model only matters for `--theta-bytes`: pass `--theta-bytes 18800` for a paper-faithful FL byte count, or compute it precisely from `model.count_params() * 4` once the data is loaded so `input_dim` is known.
 * **Experiment 3 (scheduling ablation)** — A1 (centralized FL) needs the model for the actual Flower training round. A2/A3/A4 are scheduling sims — they don't touch the model.
 * **Experiment 4 (integrated end-to-end)** — calls the model at every device's local-train step. This is the primary consumer.
-* **HERMES `--mode hermes` path** — when wired, `ClientMission`'s `local_train` callback should call into this model's `.fit` step. Sprint-1B left a stub at [App/TrainingApp/Client/TrainingClient.py:192-197](App/TrainingApp/Client/TrainingClient.py:192) (`_stub_train`) that explicitly raises pending Sprint-1.5 / Sprint-2 wiring; replace with a wrapper around `create_CICIOT_Model` + `model.fit()` when integrating.
+* **HERMES `--mode hermes` path** — when wired, `ClientMission`'s `local_train` callback should call into this model's `.fit` step. Sprint-1B left a stub at [hfl_nids/App/TrainingApp/Client/TrainingClient.py:192-197](../../hfl_nids/App/TrainingApp/Client/TrainingClient.py#L192) (`_stub_train`) that explicitly raises pending Sprint-1.5 / Sprint-2 wiring; replace with a wrapper around `create_CICIOT_Model` + `model.fit()` when integrating.
 
 ---
 
@@ -236,7 +236,7 @@ The same module ships several other architectures (`create_high_performance_nids
 
 The merge rule is chosen once per run and must be the same on the cluster and
 the mule; the Exp 4 driver sets both from `--aggregation`. Every default below
-reproduces the recorded runs. Code: [hermes/mission/aggregation_rules.py](../hermes/mission/aggregation_rules.py).
+reproduces the recorded runs. Code: [hermes/mission/aggregation_rules.py](../../hermes/mission/aggregation_rules.py).
 
 | Symbol | Where | Default | Surface | Rationale |
 |---|---|---|---|---|
@@ -245,7 +245,7 @@ reproduces the recorded runs. Code: [hermes/mission/aggregation_rules.py](../her
 | `hinge_a`, `hinge_b` | `aggregation_params` | 1.0, 0 | config field; `--agg-hinge-a/-b` | FedAsync's hinge s(a) = 1 for a ≤ b, else 1/(a·(a − b) + 1) (`agg:cutoff`). To be replaced by the constants the theory track derives. |
 | `a_max` | `aggregation_params` | None | config field; `--agg-a-max` | Fixed cutoff in cluster rounds; weight is exactly 0 past it. At the cluster it also cuts whole partials older than `a_max`; a fold whose every partial is cut takes no step, leaves the round open and sends every waiting mule its DOWN (event `cluster_merge_expired`). An update whose age is unknown (no basis version) counts as age 0 and is never cut. |
 | `period_s` (T) | `aggregation_params` | None | config field; `--agg-period-s` | Mission period for the per-device cutoff of decision D5 (below). |
-| `asynchfl_form` | `aggregation_params` | `polynomial` | config field; `--agg-asynchfl-form` | `agg:asynchfl`'s staleness function, on each device's age at the mule and on each partial's age at the cluster. `polynomial` is Async-HFL's s(a) = (a + 1)^−q, which it adopts from FedAsync (decided 7 Oct 2026; [related work §6a](HERMES_Related_Work_Notes.md), item 10). `exponential` is s(a) = exp(−λ·a), this rule's form before then, which is not Async-HFL's. Written to `aggregation_params` under `agg:asynchfl` only, so every other rule's rows and traces read as before. |
+| `asynchfl_form` | `aggregation_params` | `polynomial` | config field; `--agg-asynchfl-form` | `agg:asynchfl`'s staleness function, on each device's age at the mule and on each partial's age at the cluster. `polynomial` is Async-HFL's s(a) = (a + 1)^−q, which it adopts from FedAsync (decided 7 Oct 2026; [related work §6a](../papers/ferry/HERMES_Related_Work_Notes.md), item 10). `exponential` is s(a) = exp(−λ·a), this rule's form before then, which is not Async-HFL's. Written to `aggregation_params` under `agg:asynchfl` only, so every other rule's rows and traces read as before. |
 | `poly_q` (q) | `aggregation_params` | 0.5 | config field; `--agg-poly-q` | `agg:asynchfl`, polynomial form: q in (a + 1)^−q. Async-HFL does not report its q; 0.5 is FedAsync's polynomial, and FedBuff's (1 + τ)^−0.5. |
 | `decay` (λ) | `aggregation_params` | 0.5 | config field; `--agg-decay` | `agg:asynchfl`, exponential form: λ in exp(−λ·a). Given without a form, it selects the exponential: a recorded `agg:asynchfl` dict names `decay` and no form, and reads as the exponential it flew. |
 | `value` | `aggregation_params` | `uniform` | config field; `--agg-value` | v_i in w_i = n_i·v_i·s(a_i): 1, or the update's raw training loss (`loss`), taken over the updates admitted past the cutoff; an update with no loss gets the mean of the known ones. Raw rather than divided by a mean, so partials from several mules combine exactly as one merge over all their devices. |
@@ -297,7 +297,7 @@ mission clock, and `--agg-period-t-nom` sets T to the cell's T_nom (§17.5).
 
 Set on the mule (`MuleConfig`); the Exp 4 driver sets them from `--deadline-law`
 and `--miss-priority`. The defaults are the recorded behaviour. Code:
-`DeadlineLaw` in [hermes/scheduler/stages/s3_deadline.py](../hermes/scheduler/stages/s3_deadline.py).
+`DeadlineLaw` in [hermes/scheduler/stages/s3_deadline.py](../../hermes/scheduler/stages/s3_deadline.py).
 
 | Symbol | Where | Default | Surface | Rationale |
 |---|---|---|---|---|
@@ -337,9 +337,9 @@ the Φ_max case does not arise.
 Every default reproduces the one-mule topology every recorded run used, byte for
 byte (Freeze §5i). The Exp 4 driver sets these from its flags; `N` stays the
 TOTAL device count, split across the mules. Code:
-[experiments/exp4/topology_builder.py](../experiments/exp4/topology_builder.py),
-[hermes/processes/cluster.py](../hermes/processes/cluster.py),
-[hermes/mule/client_cluster.py](../hermes/mule/client_cluster.py).
+[experiments/exp4/topology_builder.py](../../experiments/exp4/topology_builder.py),
+[hermes/processes/cluster.py](../../hermes/processes/cluster.py),
+[hermes/mule/client_cluster.py](../../hermes/mule/client_cluster.py).
 
 | Symbol | Where | Default | Surface | Rationale |
 |---|---|---|---|---|
@@ -379,12 +379,12 @@ missions (it counts mission periods, so it compares across fleet sizes).
 (Freeze §5g, Rule 1; §5j). `"sim"` flies the mule arms on a simulated mission clock, with a contact
 link that has a band, a range and a rate, and a backhaul priced in seconds. The physics are the
 build plan's decisions D1–D3 as the user accepted them on 2026-09-29 (Phase 3 design, §1). Code:
-[hermes/l1/mission_clock.py](../hermes/l1/mission_clock.py),
-[hermes/l1/contact_link.py](../hermes/l1/contact_link.py),
-[hermes/l1/channel_model.py](../hermes/l1/channel_model.py),
-[hermes/mule/ferry.py](../hermes/mule/ferry.py),
-[hermes/processes/config.py](../hermes/processes/config.py),
-[experiments/exp4/driver.py](../experiments/exp4/driver.py).
+[hermes/l1/mission_clock.py](../../hermes/l1/mission_clock.py),
+[hermes/l1/contact_link.py](../../hermes/l1/contact_link.py),
+[hermes/l1/channel_model.py](../../hermes/l1/channel_model.py),
+[hermes/mule/ferry.py](../../hermes/mule/ferry.py),
+[hermes/processes/config.py](../../hermes/processes/config.py),
+[experiments/exp4/driver.py](../../experiments/exp4/driver.py).
 
 **What the clock charges.** Only the mule's supervisor advances the clock, and nothing sleeps for
 simulated time, so a leg of any length costs no wall time. Every charge names a kind, and each
@@ -903,13 +903,13 @@ wall-clock trace at the defaults keeps its recorded key sets.
 Pass-1 route as one decision, ranked by an age cap and a plan score, with stops reduced to the
 members that fit. The settings are the user's decisions of 2026-09-30 (build-plan decision D4 and
 the seven decisions of the Phase 4 spec) with the resolutions R1–R14 and the hover decision recorded
-in Freeze §5k. Code: [hermes/scheduler/plan/](../hermes/scheduler/plan/__init__.py) (`types.py`,
+in Freeze §5k. Code: [hermes/scheduler/plan/](../../hermes/scheduler/plan/__init__.py) (`types.py`,
 `plan_score.py`, `member_subset.py`, `plan_search.py`, `hover.py`),
-[hermes/scheduler/stages/s3d_age_cap.py](../hermes/scheduler/stages/s3d_age_cap.py),
-[hermes/scheduler/policies/cross_heuristic.py](../hermes/scheduler/policies/cross_heuristic.py),
-[hermes/scheduler/fl_scheduler.py](../hermes/scheduler/fl_scheduler.py) (`build_ferry_plan`),
-[hermes/processes/config.py](../hermes/processes/config.py),
-[experiments/analysis/age_cap_s_star.py](../experiments/analysis/age_cap_s_star.py).
+[hermes/scheduler/stages/s3d_age_cap.py](../../hermes/scheduler/stages/s3d_age_cap.py),
+[hermes/scheduler/policies/cross_heuristic.py](../../hermes/scheduler/policies/cross_heuristic.py),
+[hermes/scheduler/fl_scheduler.py](../../hermes/scheduler/fl_scheduler.py) (`build_ferry_plan`),
+[hermes/processes/config.py](../../hermes/processes/config.py),
+[experiments/analysis/age_cap_s_star.py](../../experiments/analysis/age_cap_s_star.py).
 
 **One plan-mode mission** (`FLScheduler.build_ferry_plan`, then `MuleSupervisor`):
 
@@ -1403,17 +1403,17 @@ slot with a learned (band, next stop) score; E3 is a numpy port of Chen et al.'s
 whole scheduler that names each next stop in flight; `H1+L1` is H1 with H3's adaptive backhaul;
 FerrySim (`experiments/ferrysim/`) trains and judges the learned fillings in process. The settings
 are the user's decisions of 2026-10-01 with the resolutions R1–R29 recorded in Freeze §5l. Code:
-[hermes/scheduler/policies/pair_slot.py](../hermes/scheduler/policies/pair_slot.py),
-[hermes/scheduler/selector/pair_features.py](../hermes/scheduler/selector/pair_features.py),
-[pair_q.py](../hermes/scheduler/selector/pair_q.py) and
-[pair_replay.py](../hermes/scheduler/selector/pair_replay.py),
-[hermes/scheduler/policies/chen_dqn.py](../hermes/scheduler/policies/chen_dqn.py) and
-[next_stop.py](../hermes/scheduler/policies/next_stop.py),
-[hermes/scheduler/plan/types.py](../hermes/scheduler/plan/types.py) (the pair types),
-[hermes/scheduler/fl_scheduler.py](../hermes/scheduler/fl_scheduler.py) (`fits_after_service`),
-[hermes/mule/mule_main.py](../hermes/mule/mule_main.py),
-[hermes/processes/config.py](../hermes/processes/config.py),
-[experiments/ferrysim/](../experiments/ferrysim/__init__.py).
+[hermes/scheduler/policies/pair_slot.py](../../hermes/scheduler/policies/pair_slot.py),
+[hermes/scheduler/selector/pair_features.py](../../hermes/scheduler/selector/pair_features.py),
+[pair_q.py](../../hermes/scheduler/selector/pair_q.py) and
+[pair_replay.py](../../hermes/scheduler/selector/pair_replay.py),
+[hermes/scheduler/policies/chen_dqn.py](../../hermes/scheduler/policies/chen_dqn.py) and
+[next_stop.py](../../hermes/scheduler/policies/next_stop.py),
+[hermes/scheduler/plan/types.py](../../hermes/scheduler/plan/types.py) (the pair types),
+[hermes/scheduler/fl_scheduler.py](../../hermes/scheduler/fl_scheduler.py) (`fits_after_service`),
+[hermes/mule/mule_main.py](../../hermes/mule/mule_main.py),
+[hermes/processes/config.py](../../hermes/processes/config.py),
+[experiments/ferrysim/](../../experiments/ferrysim/__init__.py).
 
 **One decision of the pair slot** (a Pass-1 arrival at stop k; `MuleSupervisor._ferry_pair_at_arrival`):
 
@@ -2430,7 +2430,7 @@ setting; each is a binary classifier over the canonical inputs with one sigmoid 
 training (FedProx included), the evaluation (the detection metrics included) and the merge treat
 them alike, and each is deterministic from the seed. θ at 21 inputs, float32:
 
-| `--model-arch` | Builder (`Config/modelStructures/NIDS/NIDS_Struct.py`) | θ |
+| `--model-arch` | Builder (`hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py`) | θ |
 |---|---|---|
 | `ciciot` (default, None) | `create_CICIOT_Model`: dense 64-32-16-8-4-1, every recorded run's | 18,756 B |
 | `balanced` | `create_balanced_nids`: separable Conv1D + GRU | 41,360 B |
@@ -2668,7 +2668,7 @@ Tests: `tests/unit/test_exp5_u11.py`.
 
 ### 20.13 The DDIL switches (build D1, the DDIL plan's step 1)
 
-Build D1 of [FeRRy_DDIL_Unified_Plan.md](FeRRy_DDIL_Unified_Plan.md) adds the environment switches
+Build D1 of [ferry/FeRRy_DDIL_Unified_Plan.md](ferry/FeRRy_DDIL_Unified_Plan.md) adds the environment switches
 of step 1 and the planner's channel estimate. Each is off (None) in every recorded run, left out of
 `ferry_params` while off, written to the trace only while on, and on the simulated clock only.
 
@@ -2700,6 +2700,6 @@ Tests: `tests/unit/test_ddil_d1.py`.
   §8 lists open decisions tied to several of these values
   (deadline clock semantics, FL_Threshold tuning, beacon channel,
   Tier-3 cadence).
-* [HERMES_Experiments_Implementation_Plan.md](HERMES_Experiments_Implementation_Plan.md)
+* [../experiments/HERMES_Experiments_Implementation_Plan.md](../experiments/HERMES_Experiments_Implementation_Plan.md)
   ties experiment-time constants (Pidle, εbit, εprop, Bnominal) into the
   trial harness via `experiments/calibration.toml`.

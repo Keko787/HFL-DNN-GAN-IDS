@@ -2,7 +2,7 @@
 
 **Current state (6 Oct 2026): §0 below.** FeRRy's Exp 5 runs nine state-of-the-art arms (H0, D1–D5,
 E3, O1, M1) and six aggregation rules, chosen in the build plan's Baselines section
-([`FeRRy_Build_Plan.html`](FeRRy_Build_Plan.html)). Batch 1 has measured D1–D4 against FeRRy. **§§1–7
+([`../../hermes/ferry/FeRRy_Build_Plan.html`](../../hermes/ferry/FeRRy_Build_Plan.html)). Batch 1 has measured D1–D4 against FeRRy. **§§1–7
 record the August 2026 selection for Exp 4, kept as written:** the arms named `B1` and `B2` there are
 `D1` (MAX-AoI) and `D2` (Oort) now.
 
@@ -29,7 +29,7 @@ The build plan's rule:
 **Verification column:**
 - **Read in full in August (§2, §6):** FedCS, Oort and Power-of-Choice.
 - **Read in full on 6 Oct:** FedEx, Cui, Zhai and Chen. Ho et al.: abstract only.
-- **Where the reading contradicted a description below,** the row now says so. The full list of corrections is in [`HERMES_Related_Work_Notes.md` §6a](HERMES_Related_Work_Notes.md#6a-corrections-the-6-oct-readings-made--where-the-plan-the-sota-document-or-the-code-say-otherwise).
+- **Where the reading contradicted a description below,** the row now says so. The full list of corrections is in [`HERMES_Related_Work_Notes.md` §6a](../../papers/ferry/HERMES_Related_Work_Notes.md#6a-corrections-the-6-oct-readings-made--where-the-plan-the-sota-document-or-the-code-say-otherwise).
 
 | Arm | Method and source | What it decides | The port, and its deviations | What it isolates against FeRRy | Built / run | Verified |
 |---|---|---|---|---|---|---|
@@ -57,7 +57,7 @@ The build plan's rule:
 
 ### 0.4 What batch 1 measured (6 Oct 2026)
 
-Time to τ = 0.71 in simulated seconds, lower is better. Twenty paired trials per cell; Holm within each study. The scores are in [`results/exp5/scores/b1/`](../results/exp5/scores/b1/index.md); the arm in bold is the faster one where the difference is a claim.
+Time to τ = 0.71 in simulated seconds, lower is better. Twenty paired trials per cell; Holm within each study. The scores are in [`results/exp5/scores/b1/`](../../../results/exp5/scores/b1/index.md); the arm in bold is the faster one where the difference is a claim.
 
 | Cell | F (FeRRy) | H1 | D1 | D2 | D3 | D4 (FedEx route) | D4fedex (FedEx route and merge) |
 |---|---|---|---|---|---|---|---|
@@ -87,7 +87,7 @@ un-implementable. The full text says the opposite. FedCS polls clients before se
 retrospective and runs on exactly the state a data mule has.
 
 > **Writing the paper, not choosing arms?** See
-> [`HERMES_Related_Work_Notes.md`](HERMES_Related_Work_Notes.md). This document decides *which
+> [`../../papers/ferry/HERMES_Related_Work_Notes.md`](../../papers/ferry/HERMES_Related_Work_Notes.md). This document decides *which
 > baselines we run*; that one holds *what we say about the literature* — including papers worth
 > discussing that are unusable as arms.
 
@@ -300,7 +300,7 @@ Checked 2026-08-13 against full text, not abstracts:
 **Added for FeRRy (Sep–Oct 2026), as the build plan's Sources list them.**
 
 - **References and links checked 6 Oct 2026** against Crossref, arXiv and the publishers' listings: title, authors, venue, DOI. This confirms each paper's identity only.
-- **Full texts read on 6 Oct:** FedEx, Cui, Zhai, Chen, FedAsync, FedBuff and Async-HFL; Ho abstract only. The readings, and what they corrected, are in [`HERMES_Related_Work_Notes.md`](HERMES_Related_Work_Notes.md) §§3–5b and §6a.
+- **Full texts read on 6 Oct:** FedEx, Cui, Zhai, Chen, FedAsync, FedBuff and Async-HFL; Ho abstract only. The readings, and what they corrected, are in [`../../papers/ferry/HERMES_Related_Work_Notes.md`](../../papers/ferry/HERMES_Related_Work_Notes.md) §§3–5b and §6a.
 
 - **FedEx** — Bian, Shen, Chen, Xu, *Indirect-Communication Federated Learning via Mobile Transporters*. **IEEE TMC 24(6), 2025, pp. 4845–4857** · [doi:10.1109/TMC.2025.3527405](https://doi.org/10.1109/TMC.2025.3527405) · [IEEE Xplore](https://ieeexplore.ieee.org/document/10833721/) · [open-access copy (NSF PAR)](https://par.nsf.gov/servlets/purl/10588590). An earlier 6-page version by Bian, Shen and Xu: [arXiv:2302.07323](https://arxiv.org/abs/2302.07323). The closest prior (arm D4).
 - **Cui et al.** — Cui, Yang, Wu, Feng, Hu, *The Data Value Based Asynchronous Federated Learning for UAV Swarm Under Unstable Communication Scenarios*. **IEEE TMC 23(6), 2024, pp. 7165–7179** · [doi:10.1109/TMC.2023.3331906](https://doi.org/10.1109/TMC.2023.3331906) · [IEEE Xplore](https://ieeexplore.ieee.org/document/10314794). The Whittle index (arm D3) and the sequential merge (`agg:seq`, decided out).

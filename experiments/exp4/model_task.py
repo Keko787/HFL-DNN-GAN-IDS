@@ -115,7 +115,7 @@ class CiciotTask:
 #: and the merge treat them alike; their weights (θ, and so the measured
 #: payload) differ in size. ``ciciot`` is the canonical model every recorded
 #: run trained (``create_CICIOT_Model``: dense 64-32-16-8-4-1, 18,756 B of θ
-#: at 21 inputs); the others are ``Config/modelStructures/NIDS/NIDS_Struct.py``'s
+#: at 21 inputs); the others are ``hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py``'s
 #: builders, not wired before: ``optimized`` (a dense residual stack,
 #: ``create_optimized_model``), ``balanced`` (separable Conv1D + GRU,
 #: ``create_balanced_nids``) and ``high_performance`` (Conv1D + GRU + LSTM,

@@ -1,7 +1,7 @@
 # HIFINS — Production-Grade Code Proposals
 
 **Status:** Proposal. **Not applied.** Requires approval per
-[`../01_Refactoring_Strategy.md` §5](../01_Refactoring_Strategy.md#5-approval-checklist).
+[`../01_Refactoring_Strategy.md` §5](../../overview/01_Refactoring_Strategy.md#5-approval-checklist).
 **Constraint:** every change below is behaviour-preserving unless a section is marked
 **⚠ BEHAVIOUR CHANGE**, in which case the change is stated explicitly and a
 behaviour-preserving variant is given.
@@ -115,7 +115,7 @@ def pytest_collection_modifyitems(config, items):
 ## 2. Path resolution
 
 **Defect (F-05).** `'../../../../datasets/CICIOT2023'` in six loaders resolves only from
-`App/TrainingApp/Client/`, while the README documents running from the repository root
+`hfl_nids/App/TrainingApp/Client/`, while the README documents running from the repository root
 and unzipping to `$HOME/datasets/`.
 
 **New file — `hifins/paths.py`:**
@@ -124,7 +124,7 @@ and unzipping to `$HOME/datasets/`.
 """Dataset and artefact path resolution.
 
 Replaces six copies of ``'../../../../datasets/<NAME>'``. That literal
-resolves correctly only when the process CWD is ``App/TrainingApp/Client/``
+resolves correctly only when the process CWD is ``hfl_nids/App/TrainingApp/Client/``
 — four levels up from there is the datasets root. The README instructs
 running from the repository root and unzipping to ``$HOME/datasets``, under
 which the literal points three levels *above* the repository's parent. The
@@ -139,7 +139,7 @@ Resolution order (first hit wins):
   5. ``../../../../datasets`` relative to CWD            — legacy, kept last
 
 Step 5 is retained deliberately: an existing run launched from
-``App/TrainingApp/Client/`` finds exactly the directory it always found, so
+``hfl_nids/App/TrainingApp/Client/`` finds exactly the directory it always found, so
 this change is behaviour-preserving for current users while making every
 other invocation work too.
 """
@@ -811,7 +811,7 @@ def make_local_train_provider(*, shard_path: str, **kwargs) -> KerasLocalTrain:
 ```
 
 Wire them in via config, not import
-([`../Hermes/HERMES_Production_Code.md` §6](../Hermes/HERMES_Production_Code.md#6-inverting-the-experiments-dependency)):
+([`../Hermes/HERMES_Production_Code.md` §6](../../hermes/code_review/HERMES_Production_Code.md#6-inverting-the-experiments-dependency)):
 
 ```jsonc
 {
@@ -829,7 +829,7 @@ condition, not a bug fix, and record it in the methodology docs.
 
 ## 6. AC-GAN hyperparameter wiring
 
-**⚠ BEHAVIOUR CHANGE — approval-gated ([R-14](../01_Refactoring_Strategy.md#r-14)).**
+**⚠ BEHAVIOUR CHANGE — approval-gated ([R-14](../../overview/01_Refactoring_Strategy.md#r-14)).**
 
 **Variant A (recommended, behaviour-preserving):**
 
@@ -1106,7 +1106,7 @@ delete a class before its golden passes against the new path.**
 
 ## 8. Characterization harness
 
-**This gates §7.** `Config/ModelTrainingConfig/` has zero tests; nothing may be
+**This gates §7.** `hfl_nids/Config/ModelTrainingConfig/` has zero tests; nothing may be
 consolidated until its current behaviour is captured.
 
 ```python
@@ -1222,7 +1222,7 @@ def test_acgan_central_one_epoch_is_stable(tiny_dataset, acgan_models):
 **Coverage target for the harness:** every trainer reachable from
 `modelCentralTrainingConfigLoad` or `modelFederatedTrainingConfigLoad` — approximately 14
 live classes out of the 47 on disk. The other 33 are unreachable and should be confirmed
-dead, then deleted under [R-05](../01_Refactoring_Strategy.md#r-05) rather than
+dead, then deleted under [R-05](../../overview/01_Refactoring_Strategy.md#r-05) rather than
 characterized.
 
 ---

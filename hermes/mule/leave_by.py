@@ -1,6 +1,6 @@
 """DDIL build D2: a leave-by time for each Pass-1 stop (the unified plan's step 2).
 
-``DeveloperDocs/FeRRy_DDIL_Unified_Plan.md``, step 2: each stop gets the plan's
+``docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md``, step 2: each stop gets the plan's
 predicted end plus its share of the mission's slack; after it no session,
 retry or re-poll starts (``ContactPlan.leave_by_ts``, ``ContactPlan.leaves_at``),
 and the members it cuts are committed as timeouts. It is what holds C2's

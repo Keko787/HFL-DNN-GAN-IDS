@@ -7,7 +7,7 @@ on every recorded comparison.
     py -3.11 scripts/exp5/loss_probes.py all [--score]
 
 Added 3 Nov 2026; not pre-registered. The probes, their cells and the commands that fly
-them are in DeveloperDocs/Experiment_5_Loss_Probes_Plan.md. Each probe is its own
+them are in docs/experiments/exp5/Experiment_5_Loss_Probes_Plan.md. Each probe is its own
 family. F is the reference, and every other arm in a cell is compared with it on
 
 - time to tau: the scorer's paired comparison (scoring.compare_pair), over the trials
@@ -111,7 +111,7 @@ def _s53x(extra: Sequence[str]) -> List[str]:
     return ["s53x.K=[1]", "s53x.h0=false", *extra]
 
 
-# DDIL build D1, step 1 of DeveloperDocs/FeRRy_DDIL_Unified_Plan.md (its NOMS slice): every
+# DDIL build D1, step 1 of docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md (its NOMS slice): every
 # environment switch on is the session model at t_out = 10 s with its retry, the re-poll and
 # shared interference (nested bands; every class takes the narrow class's term, so an arm on
 # narrow sees the recorded wave); FeRRy's arms plan from the causal estimate. Mission
@@ -191,7 +191,7 @@ def _d1_cells(cells) -> str:
     return "s515.d1_cells=[" + ",".join(rows) + "]"
 
 
-# DDIL build B10, the FQ track's cells for NOMS (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md, The
+# DDIL build B10, the FQ track's cells for NOMS (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md, The
 # FQ track; the task table's row 3): FQ-g75 (the recorded checkpoint, flown outside the physics
 # it trained on, as a declared test) and FQ-s1 (jittery56 on step 1's physics, family
 # jittery56-s1) in step 1's N = 6 cells, on the same tags and out-root as the DDIL1 probe; and
@@ -226,7 +226,7 @@ def _learned_arms() -> str:
     return "s515.learned_arms={FQ-s1={" + own + "}}"
 
 
-# DDIL build D2, step 2 (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md; the task table's row 4): F
+# DDIL build D2, step 2 (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md; the task table's row 4): F
 # with the risk-priced dwell, its reserve and the leave-by time (F-rp), and F-rp without the
 # leave-by time (F-rpnl), as variants of the runner's F. On step 1's model in step 1's cells
 # and out-root, so they pair with its F, FX and baselines; and on the recorded physics in
@@ -328,7 +328,7 @@ PROBES: Dict[str, Probe] = {p.name: p for p in [
                 "s59x.contact_regimes=['jittery']", "s59x.budgets=['knee']",
                 "s59x.payload_bytes=10000000"], "s59x"),
     ]),
-    # DDIL plan step 5a (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md): P1's radio cells at the
+    # DDIL plan step 5a (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md): P1's radio cells at the
     # measured payload (18.8 KB) and its knee (120 s), to see whether the 17 dB hover rise is
     # a 1 MB effect. Flown 16 Nov 2026; recorded physics, P1's seeds.
     Probe("DDIL5a", "Harsh radio at the measured payload", [
@@ -440,7 +440,7 @@ def compare_time(ref, var, tau: float, family: str, plan, SC):
     return SC.compare_pair(ref, var, f"sim_s_to_tau{tau:g}", spec, plan)
 
 
-#: DDIL build D0's paired endpoints (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md): (kind, the
+#: DDIL build D0's paired endpoints (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md): (kind, the
 #: scored column, which way is better). Hover and updates per mission are the summary's
 #: sim_dwell_s_mean and update_yield; the time to tau with a miss at the trial's end is the
 #: scorer's --ddil-columns column, so no trial leaves that comparison.
@@ -660,14 +660,14 @@ def probe_report(L, SC, probe: Probe, *, score: bool = False) -> List[str]:
               and c.favours != REFERENCE and not is_ferry(c.variant)
               and kind_of(c.metric) != "hover"]
     lines = [f"# {probe.name}: {probe.title}", "",
-             "Exploratory, not pre-registered (DeveloperDocs/Experiment_5_Loss_Probes_Plan.md). "
+             "Exploratory, not pre-registered (docs/experiments/exp5/Experiment_5_Loss_Probes_Plan.md). "
              f"Reference F. Time to tau = {TAU:g} over the trials both arms reach it, and reach "
              "at tau (exact McNemar on the paired outcomes), each with a 95% bootstrap CI. "
              "Holm per family: the baselines on time, on reach, and FX on each apart. "
              "Difference = F - arm: time, negative when F is faster; reach, positive when F "
              "reaches tau more often.", ""]
     if probe.ddil_endpoints:
-        lines += ["DDIL build D0's endpoints (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md), paired "
+        lines += ["DDIL build D0's endpoints (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md), paired "
                   "by trial and seed, each in a Holm family of its own: hover per mission "
                   "(sim_dwell_s_mean, lower is better), updates merged per mission "
                   "(update_yield, higher), and time to tau with a trial that missed it given "

@@ -419,7 +419,7 @@
       <span><strong>Date:</strong> 2026-08-10</span>
       <span><strong>Baseline:</strong> <code>main</code> @ <code>35e2eeb</code></span>
       <span><strong>Companion:</strong> <a href="01_Refactoring_Strategy.html"><code>01_Refactoring_Strategy.html</code></a> ·</span>
-      <span><a href="../architecture%20documents/System_Architecture_Overview.html">architecture review</a></span>
+      <span><a href="System_Architecture_Overview.html">architecture review</a></span>
     </div>
   </header>
 
@@ -537,7 +537,7 @@ the specific mechanism of failure — not a code smell, a consequence. Findings 
 <td><span class="g p1">P1</span></td>
 <td>ENV</td>
 <td><code>requirements_core.txt</code> is a workstation <code>pip freeze</code>; 4 pins cannot install</td>
-<td><code>AppSetup/requirements_core.txt</code></td>
+<td><code>setup/requirements_core.txt</code></td>
 </tr>
 <tr>
 <td><a href="#a-06">A-06</a></td>
@@ -614,7 +614,7 @@ the specific mechanism of failure — not a code smell, a consequence. Findings 
 <td><span class="g p2">P2</span></td>
 <td>ARCH</td>
 <td>5.8 K LOC vendored <code>FlightFramework</code> with zero importers</td>
-<td><code>FlightFramework/</code></td>
+<td><code>third_party/flight/</code></td>
 </tr>
 <tr>
 <td><a href="#a-08">A-08</a></td>
@@ -779,7 +779,7 @@ cluster-scope devices". Its persistence is:</p>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Phase-6 hook. Returns an empty registry until real persistence lands.&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="bp">cls</span><span class="p">()</span></code></pre></div>
 <p>Nothing else persists either — see the state-ownership table in the
-<a href="../architecture%20documents/System_Architecture_Overview.html#71-hermes-mission-flow-the-real-path">architecture overview §7.1</a>.
+<a href="System_Architecture_Overview.html#71-hermes-mission-flow-the-real-path">architecture overview §7.1</a>.
 <code>_pending</code> cluster rounds, <code>DeviceSchedulerState</code>, <code>_prepared_delta</code> on devices, and the
 mule's <code>_pending_delivery_report</code> are all in-process only.</p>
 <p><strong>Failure scenario.</strong> The cluster process is restarted mid-experiment (OOM, node
@@ -823,14 +823,14 @@ indefinitely.</p>
 <p class="pillrow"><span class="pill plain"><span class="dot"></span>CORR / ARCH</span><span class="pill warn"><span class="dot"></span>P1</span></p>
 <p>README, §"Legacy training pipeline":</p>
 <blockquote>
-<p><code>python3 App/TrainingApp/Client/TrainingClient.py &lt;usual-args&gt; --mode hermes  # HERMES path</code></p>
+<p><code>python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py &lt;usual-args&gt; --mode hermes  # HERMES path</code></p>
 </blockquote>
 <p>What the flag actually does:</p>
-<div class="codewrap"><span class="lang">python</span><pre class="code"><code><span class="c1"># App/TrainingApp/Client/TrainingClient.py:192-197</span>
+<div class="codewrap"><span class="lang">python</span><pre class="code"><code><span class="c1"># hfl_nids/App/TrainingApp/Client/TrainingClient.py:192-197</span>
 <span class="k">def</span> <span class="nf">_stub_train</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">synth</span><span class="p">):</span>
     <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
         <span class="s2">&quot;hermes-mode local_train not wired yet — Sprint 1.5 deliverable&quot;</span><span class="p">)</span></code></pre></div>
-<div class="codewrap wide"><span class="lang">python</span><pre class="code"><code><span class="c1"># App/TrainingApp/HFLHost/HFLHost.py:155-189  (_run_hermes_main)</span>
+<div class="codewrap wide"><span class="lang">python</span><pre class="code"><code><span class="c1"># hfl_nids/App/TrainingApp/HFLHost/HFLHost.py:155-189  (_run_hermes_main)</span>
 <span class="n">cluster</span> <span class="o">=</span> <span class="n">HFLHostCluster</span><span class="p">(</span><span class="n">registry</span><span class="o">=</span><span class="err">…</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">StubGeneratorHost</span><span class="p">(</span><span class="n">disc_weights</span><span class="o">=</span><span class="p">[]),</span>
                          <span class="n">dock</span><span class="o">=</span><span class="n">LoopbackDockLink</span><span class="p">(),</span> <span class="n">synth_batch_size</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="c1"># No serve_forever yet …</span>
@@ -903,7 +903,7 @@ needed for the legacy path."</em></p>
 </table></div>
 <p><code>hermes/</code> imports exactly two third-party names: <code>numpy</code> and (in tests) <code>pytest</code>.</p>
 <p><strong>Failure scenario.</strong> A collaborator or a fresh AERPAW node runs
-<code>pip install -r AppSetup/requirements_core.txt</code>. It fails on <code>gps==3.19</code>. If they
+<code>pip install -r setup/requirements_core.txt</code>. It fails on <code>gps==3.19</code>. If they
 <code>--no-deps</code> past it, <code>uuid==1.30</code> shadows the stdlib module and breaks imports in
 unrelated libraries. The documented install path does not work.</p>
 <hr />
@@ -1170,10 +1170,10 @@ checker or test can catch.</p>
 <hr />
 <h3 id="a-07"><span class="fid">A-07</span> 5.8 K LOC of vendored code with zero importers</h3>
 <p class="pillrow"><span class="pill plain"><span class="dot"></span>ARCH</span><span class="pill plain"><span class="dot"></span>P2</span></p>
-<p><code>FlightFramework/</code> is a copy of the third-party <strong>flight / FLoX</strong> project (Hudson &amp;
+<p><code>third_party/flight/</code> is a copy of the third-party <strong>flight / FLoX</strong> project (Hudson &amp;
 Hayot-Sasson, University of Chicago) — 82 files, 5,853 LOC, with its own
 <code>pyproject.toml</code>, <code>LICENSE</code>, <code>tox.ini</code>, and a <code>torch</code> dependency.</p>
-<p><code>grep -rn "from flight\|import flight"</code> outside <code>FlightFramework/</code>: <strong>zero hits.</strong></p>
+<p><code>grep -rn "from flight\|import flight"</code> outside <code>third_party/flight/</code>: <strong>zero hits.</strong></p>
 <p>Documentation says otherwise in four places, including
 <code>HERMES_FL_Scheduler_Implementation_Plan.md:30</code> and <code>README.md:157</code>. The plan changed —
 <code>partial_fedavg.py</code> is 105 lines of standalone numpy — but neither the vendored copy nor
@@ -1219,7 +1219,7 @@ appear — no branch inside a complexity-170 function is independently testable.
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">C:/Users/kskos/PycharmProjects/FLVision/iotbotnet2020_archive:/app/iotbotnet2020_archive</span></code></pre></div>
 <p>Absolute paths on one developer's Windows machine, pointing at a <strong>different project
 directory</strong> (<code>FLVision</code>) than this repository. The file also references <code>flwr-server</code> and
-<code>flwr-client</code> images that no <code>Dockerfile</code> in <code>AppSetup/DockerSetup/</code> builds under those
+<code>flwr-client</code> images that no <code>Dockerfile</code> in <code>setup/DockerSetup/</code> builds under those
 tags. The README presents this as the containerized deployment path.</p>
 <hr />
 <h3 id="e-03"><span class="fid">E-03</span> Hardcoded <code>192.168.129.x</code> server table, duplicated</h3>
@@ -1350,7 +1350,7 @@ this repository and it will be silently lost on a fresh clone.</p>
 </tr>
 <tr>
 <td>TODO / FIXME / HACK markers</td>
-<td>37 (20 of them in vendored <code>FlightFramework/</code>)</td>
+<td>37 (20 of them in vendored <code>third_party/flight/</code>)</td>
 </tr>
 <tr>
 <td>Cross-object private-attribute accesses</td>

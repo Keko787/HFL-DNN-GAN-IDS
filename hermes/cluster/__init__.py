@@ -9,7 +9,7 @@ Phase 1 of the HERMES build. Owns:
 
 θ_gen + synth-sample generation are *hosted* here too (slide 24 / design
 §2.5), but the actual GAN code is reused unchanged from the existing
-``App/TrainingApp/HFLHost`` pipeline — the cluster wires them in.
+``hfl_nids/App/TrainingApp/HFLHost`` pipeline — the cluster wires them in.
 """
 
 from .device_registry import DeviceRegistry, RegistrySnapshot

@@ -426,8 +426,8 @@
       <span><strong>Companions:</strong> <a href="#2-problem-statement">Problem statement §2</a> ·</span>
       <span><a href="#3-solution-statement">Solution statement §3</a> ·</span>
       <span><a href="#4-problem--solution-traceability">Traceability §4</a> ·</span>
-      <span><a href="../Comparative%20Analysis/CEDA_vs_HERMES.html">CEDA comparison</a> ·</span>
-      <span><a href="../Codebase%20Review/00_Critical_Problem_Areas.html">findings register</a></span>
+      <span><a href="../hermes/comparisons/CEDA_vs_HERMES.html">CEDA comparison</a> ·</span>
+      <span><a href="00_Critical_Problem_Areas.html">findings register</a></span>
     </div>
   </header>
 
@@ -476,10 +476,10 @@ explicitly — those gaps are findings in their own right.</p>
 </ol>
 <p>Companion documents:</p>
 <ul>
-<li><a href="Hermes/HERMES_Architecture.html"><code>Hermes/HERMES_Architecture.html</code></a> — deep dive on the distributed subsystem</li>
-<li><a href="HIFins/HIFINS_Architecture.html"><code>HIFins/HIFINS_Architecture.html</code></a> — deep dive on the ML/training stack</li>
-<li><a href="../Codebase%20Review/00_Critical_Problem_Areas.html"><code>../Codebase Review/00_Critical_Problem_Areas.html</code></a> — severity-ranked findings</li>
-<li><a href="../Codebase%20Review/01_Refactoring_Strategy.html"><code>../Codebase Review/01_Refactoring_Strategy.html</code></a> — phased plan</li>
+<li><a href="../hermes/architecture/HERMES_Architecture.html"><code>../hermes/architecture/HERMES_Architecture.html</code></a> — deep dive on the distributed subsystem</li>
+<li><a href="../hfl_nids/architecture/HIFINS_Architecture.html"><code>../hfl_nids/architecture/HIFINS_Architecture.html</code></a> — deep dive on the ML/training stack</li>
+<li><a href="00_Critical_Problem_Areas.html"><code>00_Critical_Problem_Areas.html</code></a> — severity-ranked findings</li>
+<li><a href="01_Refactoring_Strategy.html"><code>01_Refactoring_Strategy.html</code></a> — phased plan</li>
 </ul>
 <hr />
       </section>
@@ -531,9 +531,9 @@ not carry traffic.</p>
 </table></div>
 <p>The declared bridge between them is <code>--mode hermes</code> on both legacy binaries. <strong>It is a
 stub.</strong> On the client it raises <code>RuntimeError</code> the moment training is attempted
-(<a href="../../App/TrainingApp/Client/TrainingClient.py#L192"><code>TrainingClient.py:192-197</code></a>); on
+(<a href="../../hfl_nids/App/TrainingApp/Client/TrainingClient.py#L192"><code>TrainingClient.py:192-197</code></a>); on
 the host it constructs a cluster object, prints a banner, and returns without serving
-(<a href="../../App/TrainingApp/HFLHost/HFLHost.py#L176"><code>HFLHost.py:176-189</code></a>). The README
+(<a href="../../hfl_nids/App/TrainingApp/HFLHost/HFLHost.py#L176"><code>HFLHost.py:176-189</code></a>). The README
 presents this as "the HERMES path". It is not.</p>
 <p>The <strong>real</strong> integration point is much narrower and points the wrong way:
 <code>hermes/processes/cluster.py</code> and <code>hermes/processes/device.py</code> import
@@ -664,7 +664,7 @@ binding constraints on the others:</p>
 </ul>
 <p>This is the thesis the architecture is organized around, and it is shared with the
 lab's CEDA work on multi-drone medical delivery — see
-<a href="../Comparative%20Analysis/CEDA_vs_HERMES.html"><code>../Comparative Analysis/CEDA_vs_HERMES.html</code></a>,
+<a href="../hermes/comparisons/CEDA_vs_HERMES.html"><code>../hermes/comparisons/CEDA_vs_HERMES.html</code></a>,
 which reaches the same conclusion from a different domain and makes the <em>opposite</em> choice
 about how to act on it.</p>
 <hr />
@@ -1030,7 +1030,7 @@ does the work, where it lives, and the evidence that it works.</p>
 <tr>
 <td><strong>P-11 starvation</strong></td>
 <td>§3.6 metrics only</td>
-<td><strong>⚠ Measured, not enforced.</strong> No mechanism prevents a persistently low-priority device from never being visited. Bucket priority is strictly ordered with no weight-agnostic floor. See <a href="../Comparative%20Analysis/CEDA_vs_HERMES.html"><code>../Comparative Analysis/CEDA_vs_HERMES.html</code></a> §6 — CEDA's cheapest and most effective fairness device is a <strong>weight-agnostic</strong> miss penalty, which HERMES has no analogue for</td>
+<td><strong>⚠ Measured, not enforced.</strong> No mechanism prevents a persistently low-priority device from never being visited. Bucket priority is strictly ordered with no weight-agnostic floor. See <a href="../hermes/comparisons/CEDA_vs_HERMES.html"><code>../hermes/comparisons/CEDA_vs_HERMES.html</code></a> §6 — CEDA's cheapest and most effective fairness device is a <strong>weight-agnostic</strong> miss penalty, which HERMES has no analogue for</td>
 </tr>
 <tr>
 <td>P-12 cross-layer coupling</td>
@@ -1059,7 +1059,7 @@ the device-side training callback in <code>experiments/exp4/model_task.py:150-15
 explicitly discards the synth batch. Real DNN-IDS weights <em>are</em> aggregated on the EX-4.1
 path, so the FL results stand — but the <em>GAN</em> contribution to "GAN-based NIDS" has never
 executed inside HERMES. See finding
-<a href="../Codebase%20Review/00_Critical_Problem_Areas.html#a-01">A-01</a>.</p>
+<a href="00_Critical_Problem_Areas.html#a-01">A-01</a>.</p>
 <p><strong>D-3 — Two evaluation substrates, one name.</strong> The scheduling results (Tables VI–VII,
 Figs. 7–10) come from the abstracted mobile-relay simulation in
 <a href="../../experiments/exp3/sim_env.py"><code>experiments/exp3/sim_env.py</code></a>, not from the
@@ -1072,7 +1072,7 @@ describe the simulator.</p>
 and answers it the opposite way — one monolithic CTDE DQN that internalizes all three
 layers, against HERMES's deterministic gates plus a narrow tie-break. The full comparison,
 including CEDA's cross-layer <em>information</em> ablation and what it implies for P-12 here, is
-in <a href="../Comparative%20Analysis/CEDA_vs_HERMES.html"><code>../Comparative Analysis/CEDA_vs_HERMES.html</code></a>.</p>
+in <a href="../hermes/comparisons/CEDA_vs_HERMES.html"><code>../hermes/comparisons/CEDA_vs_HERMES.html</code></a>.</p>
 <hr />
       </section>
       <section id="5-repository-map">
@@ -1080,20 +1080,20 @@ in <a href="../Comparative%20Analysis/CEDA_vs_HERMES.html"><code>../Comparative 
         <h2>Repository map</h2>
 <div class="codewrap wide"><span class="lang">text</span><pre class="code"><code>HiFINS/                              LOC     Files   Role
 ├── hermes/                        14,147      69    HERMES distributed system  ← core
-├── Config/                        26,772      65    Model/dataset/training configuration
+├── hfl_nids/Config/               26,772      65    Model/dataset/training configuration
 │   ├── ModelTrainingConfig/       21,278      45      Per-model training loops (config-as-code)
 │   ├── DatasetConfig/              2,113       9      CICIoT2023 / IoTBotNet loaders + preprocessing
 │   ├── modelStructures/            1,722       4      Keras model definitions (NIDS, GAN, AC-GAN, WGAN)
 │   └── SessionConfig/              1,659       7      argparse + loader dispatch chain
 ├── tests/                         14,310      73    Unit (51) + integration (21)
 ├── experiments/                   12,053      40    Paper-experiment harness (Exp 1/3/4)
-├── FlightFramework/                5,853      82    Vendored third-party &quot;flight&quot; (FLoX) — UNUSED
+├── third_party/flight/             5,853      82    Vendored third-party &quot;flight&quot; (FLoX) — UNUSED
 ├── hermes_rl/                      2,251       4    Untracked nested git repo — drone RL prototype
-├── Analysis/                       2,185      12    Ad-hoc plotting / feature-selection scripts
-├── App/                            1,938       7    Legacy Flower binaries + inference apps
-├── AppSetup/                         187       2    Testbed bootstrap + Docker + requirements
-├── DeveloperDocs/                    338       3    Design docs + loose analysis scripts
-├── ModelArchive/                       —      —     Trained .h5 checkpoints
+├── hfl_nids/Analysis/              2,185      12    Ad-hoc plotting / feature-selection scripts
+├── hfl_nids/App/                   1,938       7    Legacy Flower binaries + inference apps
+├── setup/                         187       2    Testbed bootstrap + Docker + requirements
+├── docs/                             338       3    Design docs + loose analysis scripts
+├── hfl_nids/ModelArchive/              —      —     Trained .h5 checkpoints
 └── results/                            —      —     Experiment trial CSVs</code></pre></div>
 <p><strong>Absent from the root and material to the architecture:</strong> <code>pyproject.toml</code>,
 <code>setup.py</code>, <code>pytest.ini</code>, <code>LICENSE</code>, <code>conftest.py</code>. The README's repository-layout
@@ -1105,7 +1105,7 @@ any kind, which is why 16 modules carry <code>sys.path.append(os.path.abspath('.
       <section id="6-layer-model-and-dependency-direction">
         <div class="sec-eyebrow">§&nbsp;06 · Layer model and dependency direction</div>
         <h2>Layer model and dependency direction</h2>
-<figure class="dgfig"><div class="dgscroll"><svg class="dg" viewBox="0 0 1010 600" role="img" aria-label="Layer diagram. Dependencies flow downward from the experiment layer through process orchestration, the seven HERMES programs, and the transport and types layer. Two edges break the rule: hermes.processes imports the experiments package, and the legacy App stack&#x27;s --mode hermes branch points at the program layer but never executes. FlightFramework sits unconnected with zero importers." xmlns="http://www.w3.org/2000/svg"><defs><marker id="d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk"/></marker><marker id="d1-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-bad"/></marker><marker id="d1-dead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-dead"/></marker><marker id="d1-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-soft"/></marker></defs><rect x="46" y="60" width="518" height="74" rx="10" class="band"/><text x="58" y="77" text-anchor="start" class="t-hd">L4 · EXPERIMENT / ANALYSIS</text><rect x="60" y="86" width="152" height="38" rx="7" class="bx"/><text x="136.0" y="103.0" text-anchor="middle">experiments/</text><text x="136.0" y="115.0" text-anchor="middle" class="t-sm">exp1 · exp3 · exp4</text><rect x="226" y="86" width="152" height="38" rx="7" class="bx"/><text x="302.0" y="103.0" text-anchor="middle">experiments/runner</text><text x="302.0" y="115.0" text-anchor="middle" class="t-sm">grid · csv_log</text><rect x="392" y="86" width="158" height="38" rx="7" class="bx"/><text x="471.0" y="103.0" text-anchor="middle">experiments/analysis</text><text x="471.0" y="115.0" text-anchor="middle" class="t-sm">figures · stats</text><rect x="46" y="166" width="518" height="74" rx="10" class="band"/><text x="58" y="183" text-anchor="start" class="t-hd">L3 · PROCESS / ORCHESTRATION</text><rect x="60" y="192" width="152" height="38" rx="7" class="bx"/><text x="136.0" y="209.0" text-anchor="middle">MultiProcess</text><text x="136.0" y="221.0" text-anchor="middle" class="t-sm">Orchestrator</text><rect x="226" y="192" width="152" height="38" rx="7" class="bx"/><text x="302.0" y="209.0" text-anchor="middle">processes.cluster</text><text x="302.0" y="221.0" text-anchor="middle" class="t-sm">processes.mule</text><rect x="392" y="192" width="158" height="38" rx="7" class="bx"/><text x="471.0" y="215.0" text-anchor="middle">processes.device</text><rect x="46" y="272" width="518" height="96" rx="10" class="band ok-band"/><text x="58" y="289" text-anchor="start" class="t-hd">L2 · PROGRAM LAYER — 7 HERMES PROGRAMS</text><rect x="60" y="298" width="114" height="26" rx="7" class="bx"/><text x="117.0" y="315.0" text-anchor="middle" class="t-sm">HFLHostCluster</text><rect x="184" y="298" width="114" height="26" rx="7" class="bx"/><text x="241.0" y="315.0" text-anchor="middle" class="t-sm">MuleSupervisor</text><rect x="308" y="298" width="114" height="26" rx="7" class="bx"/><text x="365.0" y="315.0" text-anchor="middle" class="t-sm">FLScheduler</text><rect x="432" y="298" width="114" height="26" rx="7" class="bx"/><text x="489.0" y="315.0" text-anchor="middle" class="t-sm">HFLHostMission</text><rect x="60" y="330" width="114" height="26" rx="7" class="bx"/><text x="117.0" y="347.0" text-anchor="middle" class="t-sm">ClientCluster</text><rect x="184" y="330" width="114" height="26" rx="7" class="bx"/><text x="241.0" y="347.0" text-anchor="middle" class="t-sm">ClientMission</text><rect x="308" y="330" width="114" height="26" rx="7" class="bx"/><text x="365.0" y="347.0" text-anchor="middle" class="t-sm">ChannelDDQN</text><rect x="46" y="400" width="518" height="78" rx="10" class="band ok-band"/><text x="58" y="417" text-anchor="start" class="t-hd">L1 · TRANSPORT + TYPES + OBSERVABILITY</text><rect x="60" y="426" width="186" height="40" rx="7" class="bx"/><text x="153.0" y="444.0" text-anchor="middle">hermes.transport</text><text x="153.0" y="456.0" text-anchor="middle" class="t-sm">RFLink / DockLink ABCs</text><rect x="260" y="426" width="146" height="40" rx="7" class="bx"/><text x="333.0" y="444.0" text-anchor="middle">hermes.types</text><text x="333.0" y="456.0" text-anchor="middle" class="t-sm">bundles · messages</text><rect x="420" y="426" width="130" height="40" rx="7" class="bx"/><text x="485.0" y="444.0" text-anchor="middle">hermes.</text><text x="485.0" y="456.0" text-anchor="middle" class="t-sm">observability</text><rect x="660" y="60" width="336" height="418" rx="10" class="band bad-band"/><text x="672" y="77" text-anchor="start" class="t-hd">HIFINS LEGACY STACK</text><rect x="678" y="90" width="300" height="38" rx="7" class="bx"/><text x="828.0" y="113.0" text-anchor="middle" class="t-sm">App/TrainingApp · App/InferenceApp</text><rect x="678" y="162" width="300" height="44" rx="7" class="bx"/><text x="828.0" y="182.0" text-anchor="middle">Config/SessionConfig</text><text x="828.0" y="194.0" text-anchor="middle" class="t-sm">argparse → 41-arg dispatch</text><rect x="678" y="246" width="300" height="46" rx="7" class="bx"/><text x="828.0" y="267.0" text-anchor="middle">Config/ModelTrainingConfig</text><text x="828.0" y="279.0" text-anchor="middle" class="t-sm">47 classes / 45 files · 21.3K LOC</text><rect x="678" y="328" width="142" height="40" rx="7" class="bx"/><text x="749.0" y="346.0" text-anchor="middle">Config/</text><text x="749.0" y="358.0" text-anchor="middle" class="t-sm">DatasetConfig</text><rect x="836" y="328" width="142" height="40" rx="7" class="bx"/><text x="907.0" y="346.0" text-anchor="middle">Config/</text><text x="907.0" y="358.0" text-anchor="middle" class="t-sm">modelStructures</text><rect x="678" y="404" width="300" height="38" rx="7" class="bx"/><text x="828.0" y="427.0" text-anchor="middle" class="t-sm">ModelArchive/ · Analysis/</text><polyline points="828,128 828,158" class="ln" marker-end="url(#d1-a)"/><polyline points="828,206 828,242" class="ln" marker-end="url(#d1-a)"/><polyline points="760,292 760,324" class="ln" marker-end="url(#d1-a)"/><polyline points="910,292 910,324" class="ln" marker-end="url(#d1-a)"/><polyline points="206,134 206,162" class="ln" marker-end="url(#d1-a)"/><polyline points="206,240 206,268" class="ln" marker-end="url(#d1-a)"/><polyline points="206,368 206,396" class="ln" marker-end="url(#d1-a)"/><text x="216" y="388.0" text-anchor="start" class="t-lbl">depends on ABCs only</text><polyline points="54,100 26,100 26,322 54,322" class="ln" marker-end="url(#d1-a)"/><text x="26" y="208.0" text-anchor="middle" class="t-lbl">drives</text><polyline points="594,196 594,112" class="ln-bad" marker-end="url(#d1-bad)"/><text x="610" y="146.0" text-anchor="start" class="t-bad">INVERTED</text><text x="610" y="157.5" text-anchor="start" class="t-bad">IMPORT</text><text x="376" y="152.0" text-anchor="middle" class="t-lbl">hermes.processes imports experiments.exp4 — cluster.py:113</text><polyline points="674,109 636,109 636,520 446,520 446,372" class="ln-dead" marker-end="url(#d1-dead)"/><text x="346" y="512.0" text-anchor="middle" class="t-lbl">--mode hermes · STUB, never executes</text><text x="346" y="536" text-anchor="middle" class="t-x">✕</text><rect x="660" y="508" width="300" height="46" rx="7" class="bx dead"/><text x="810.0" y="528.5" text-anchor="middle">FlightFramework/ — 5,853 LOC</text><text x="810.0" y="541.5" text-anchor="middle" class="t-sm">0 importers · documented as reused</text><line x1="46" y1="578" x2="80" y2="578" class="ln"/><text x="88" y="582" text-anchor="start" class="t-lbl">import / depends on</text><line x1="236" y1="578" x2="270" y2="578" class="ln-bad"/><text x="278" y="582" text-anchor="start" class="t-lbl">inverted dependency</text><line x1="426" y1="578" x2="460" y2="578" class="ln-dead"/><text x="468" y="582" text-anchor="start" class="t-lbl">declared but dead</text></svg></div><figcaption><b>Dependencies flow downward — except twice.</b> The HERMES column (green) is acyclic and leaf-clean. The red edge is <code>hermes.processes</code> importing <code>experiments.exp4</code>; the grey edge is the <code>--mode hermes</code> bridge that never executes. <code>FlightFramework/</code> has no edges at all.</figcaption></figure>
+<figure class="dgfig"><div class="dgscroll"><svg class="dg" viewBox="0 0 1010 600" role="img" aria-label="Layer diagram. Dependencies flow downward from the experiment layer through process orchestration, the seven HERMES programs, and the transport and types layer. Two edges break the rule: hermes.processes imports the experiments package, and the legacy App stack&#x27;s --mode hermes branch points at the program layer but never executes. FlightFramework sits unconnected with zero importers." xmlns="http://www.w3.org/2000/svg"><defs><marker id="d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk"/></marker><marker id="d1-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-bad"/></marker><marker id="d1-dead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-dead"/></marker><marker id="d1-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-soft"/></marker></defs><rect x="46" y="60" width="518" height="74" rx="10" class="band"/><text x="58" y="77" text-anchor="start" class="t-hd">L4 · EXPERIMENT / ANALYSIS</text><rect x="60" y="86" width="152" height="38" rx="7" class="bx"/><text x="136.0" y="103.0" text-anchor="middle">experiments/</text><text x="136.0" y="115.0" text-anchor="middle" class="t-sm">exp1 · exp3 · exp4</text><rect x="226" y="86" width="152" height="38" rx="7" class="bx"/><text x="302.0" y="103.0" text-anchor="middle">experiments/runner</text><text x="302.0" y="115.0" text-anchor="middle" class="t-sm">grid · csv_log</text><rect x="392" y="86" width="158" height="38" rx="7" class="bx"/><text x="471.0" y="103.0" text-anchor="middle">experiments/analysis</text><text x="471.0" y="115.0" text-anchor="middle" class="t-sm">figures · stats</text><rect x="46" y="166" width="518" height="74" rx="10" class="band"/><text x="58" y="183" text-anchor="start" class="t-hd">L3 · PROCESS / ORCHESTRATION</text><rect x="60" y="192" width="152" height="38" rx="7" class="bx"/><text x="136.0" y="209.0" text-anchor="middle">MultiProcess</text><text x="136.0" y="221.0" text-anchor="middle" class="t-sm">Orchestrator</text><rect x="226" y="192" width="152" height="38" rx="7" class="bx"/><text x="302.0" y="209.0" text-anchor="middle">processes.cluster</text><text x="302.0" y="221.0" text-anchor="middle" class="t-sm">processes.mule</text><rect x="392" y="192" width="158" height="38" rx="7" class="bx"/><text x="471.0" y="215.0" text-anchor="middle">processes.device</text><rect x="46" y="272" width="518" height="96" rx="10" class="band ok-band"/><text x="58" y="289" text-anchor="start" class="t-hd">L2 · PROGRAM LAYER — 7 HERMES PROGRAMS</text><rect x="60" y="298" width="114" height="26" rx="7" class="bx"/><text x="117.0" y="315.0" text-anchor="middle" class="t-sm">HFLHostCluster</text><rect x="184" y="298" width="114" height="26" rx="7" class="bx"/><text x="241.0" y="315.0" text-anchor="middle" class="t-sm">MuleSupervisor</text><rect x="308" y="298" width="114" height="26" rx="7" class="bx"/><text x="365.0" y="315.0" text-anchor="middle" class="t-sm">FLScheduler</text><rect x="432" y="298" width="114" height="26" rx="7" class="bx"/><text x="489.0" y="315.0" text-anchor="middle" class="t-sm">HFLHostMission</text><rect x="60" y="330" width="114" height="26" rx="7" class="bx"/><text x="117.0" y="347.0" text-anchor="middle" class="t-sm">ClientCluster</text><rect x="184" y="330" width="114" height="26" rx="7" class="bx"/><text x="241.0" y="347.0" text-anchor="middle" class="t-sm">ClientMission</text><rect x="308" y="330" width="114" height="26" rx="7" class="bx"/><text x="365.0" y="347.0" text-anchor="middle" class="t-sm">ChannelDDQN</text><rect x="46" y="400" width="518" height="78" rx="10" class="band ok-band"/><text x="58" y="417" text-anchor="start" class="t-hd">L1 · TRANSPORT + TYPES + OBSERVABILITY</text><rect x="60" y="426" width="186" height="40" rx="7" class="bx"/><text x="153.0" y="444.0" text-anchor="middle">hermes.transport</text><text x="153.0" y="456.0" text-anchor="middle" class="t-sm">RFLink / DockLink ABCs</text><rect x="260" y="426" width="146" height="40" rx="7" class="bx"/><text x="333.0" y="444.0" text-anchor="middle">hermes.types</text><text x="333.0" y="456.0" text-anchor="middle" class="t-sm">bundles · messages</text><rect x="420" y="426" width="130" height="40" rx="7" class="bx"/><text x="485.0" y="444.0" text-anchor="middle">hermes.</text><text x="485.0" y="456.0" text-anchor="middle" class="t-sm">observability</text><rect x="660" y="60" width="336" height="418" rx="10" class="band bad-band"/><text x="672" y="77" text-anchor="start" class="t-hd">HIFINS LEGACY STACK</text><rect x="678" y="90" width="300" height="38" rx="7" class="bx"/><text x="828.0" y="113.0" text-anchor="middle" class="t-sm">App/TrainingApp · hfl_nids/App/InferenceApp</text><rect x="678" y="162" width="300" height="44" rx="7" class="bx"/><text x="828.0" y="182.0" text-anchor="middle">Config/SessionConfig</text><text x="828.0" y="194.0" text-anchor="middle" class="t-sm">argparse → 41-arg dispatch</text><rect x="678" y="246" width="300" height="46" rx="7" class="bx"/><text x="828.0" y="267.0" text-anchor="middle">Config/ModelTrainingConfig</text><text x="828.0" y="279.0" text-anchor="middle" class="t-sm">47 classes / 45 files · 21.3K LOC</text><rect x="678" y="328" width="142" height="40" rx="7" class="bx"/><text x="749.0" y="346.0" text-anchor="middle">Config/</text><text x="749.0" y="358.0" text-anchor="middle" class="t-sm">DatasetConfig</text><rect x="836" y="328" width="142" height="40" rx="7" class="bx"/><text x="907.0" y="346.0" text-anchor="middle">Config/</text><text x="907.0" y="358.0" text-anchor="middle" class="t-sm">modelStructures</text><rect x="678" y="404" width="300" height="38" rx="7" class="bx"/><text x="828.0" y="427.0" text-anchor="middle" class="t-sm">hfl_nids/ModelArchive/ · hfl_nids/Analysis/</text><polyline points="828,128 828,158" class="ln" marker-end="url(#d1-a)"/><polyline points="828,206 828,242" class="ln" marker-end="url(#d1-a)"/><polyline points="760,292 760,324" class="ln" marker-end="url(#d1-a)"/><polyline points="910,292 910,324" class="ln" marker-end="url(#d1-a)"/><polyline points="206,134 206,162" class="ln" marker-end="url(#d1-a)"/><polyline points="206,240 206,268" class="ln" marker-end="url(#d1-a)"/><polyline points="206,368 206,396" class="ln" marker-end="url(#d1-a)"/><text x="216" y="388.0" text-anchor="start" class="t-lbl">depends on ABCs only</text><polyline points="54,100 26,100 26,322 54,322" class="ln" marker-end="url(#d1-a)"/><text x="26" y="208.0" text-anchor="middle" class="t-lbl">drives</text><polyline points="594,196 594,112" class="ln-bad" marker-end="url(#d1-bad)"/><text x="610" y="146.0" text-anchor="start" class="t-bad">INVERTED</text><text x="610" y="157.5" text-anchor="start" class="t-bad">IMPORT</text><text x="376" y="152.0" text-anchor="middle" class="t-lbl">hermes.processes imports experiments.exp4 — cluster.py:113</text><polyline points="674,109 636,109 636,520 446,520 446,372" class="ln-dead" marker-end="url(#d1-dead)"/><text x="346" y="512.0" text-anchor="middle" class="t-lbl">--mode hermes · STUB, never executes</text><text x="346" y="536" text-anchor="middle" class="t-x">✕</text><rect x="660" y="508" width="300" height="46" rx="7" class="bx dead"/><text x="810.0" y="528.5" text-anchor="middle">third_party/flight/ — 5,853 LOC</text><text x="810.0" y="541.5" text-anchor="middle" class="t-sm">0 importers · documented as reused</text><line x1="46" y1="578" x2="80" y2="578" class="ln"/><text x="88" y="582" text-anchor="start" class="t-lbl">import / depends on</text><line x1="236" y1="578" x2="270" y2="578" class="ln-bad"/><text x="278" y="582" text-anchor="start" class="t-lbl">inverted dependency</text><line x1="426" y1="578" x2="460" y2="578" class="ln-dead"/><text x="468" y="582" text-anchor="start" class="t-lbl">declared but dead</text></svg></div><figcaption><b>Dependencies flow downward — except twice.</b> The HERMES column (green) is acyclic and leaf-clean. The red edge is <code>hermes.processes</code> importing <code>experiments.exp4</code>; the grey edge is the <code>--mode hermes</code> bridge that never executes. <code>third_party/flight/</code> has no edges at all.</figcaption></figure>
 <p><strong>Dependency rules the code actually obeys:</strong></p>
 <ul>
 <li>✅ <code>hermes.types</code> depends on nothing but stdlib + numpy. Clean leaf.</li>
@@ -1117,7 +1117,7 @@ any kind, which is why 16 modules carry <code>sys.path.append(os.path.abspath('.
 <li>❌ <code>hermes.processes.{cluster,device}</code> import <code>experiments.exp4.model_task</code>. Layer
   inversion: the reusable library depends on the throwaway harness.</li>
 <li>❌ <code>App/TrainingApp</code> "depends" on <code>hermes</code> through a dead branch.</li>
-<li>❌ <code>FlightFramework/</code> has zero importers anywhere in the repository, yet the design
+<li>❌ <code>third_party/flight/</code> has zero importers anywhere in the repository, yet the design
   documents and README describe it as reused for partial FedAvg.</li>
 </ul>
 <hr />
@@ -1193,19 +1193,19 @@ restart loses the whole registry; a mule restart loses the delivery-report carry
 See finding <strong>A-03</strong>.</p>
 <h3 id="72-hifins-legacy-training-flow">7.2 HIFINS legacy training flow</h3>
 <div class="codewrap wide"><span class="lang">text</span><pre class="code"><code>argv
- └─&gt; parse_training_client_args()            Config/SessionConfig/ArgumentConfigLoad.py:8
+ └─&gt; parse_training_client_args()            hfl_nids/Config/SessionConfig/ArgumentConfigLoad.py:8
       │  · 21 AC-GAN hyperparameter flags declared here
       │  · args.regularizationEnabled / DP_enabled / earlyStopEnabled … hardcoded post-parse
       ▼
-     datasetLoadProcess(args)                Config/SessionConfig/datasetLoadProcess.py:10
+     datasetLoadProcess(args)                hfl_nids/Config/SessionConfig/datasetLoadProcess.py:10
       │  └─&gt; loadCICIOT(...)                 DatasetConfig/CICIOT2023_Sampling/…LoadV2.py:250
       │        · DATASET_DIRECTORY = &#x27;../../../../datasets/CICIOT2023&#x27;   ← CWD-relative
       │  └─&gt; preprocess_dataset | preprocess_AC_dataset
       ▼
-     hyperparameterLoading(args, X_train)    Config/SessionConfig/hyperparameterLoading.py:1
+     hyperparameterLoading(args, X_train)    hfl_nids/Config/SessionConfig/hyperparameterLoading.py:1
       │  · returns a 20-element positional tuple
       ▼
-     modelCreateLoad(13 positional args)     Config/SessionConfig/modelCreateLoad.py:40
+     modelCreateLoad(13 positional args)     hfl_nids/Config/SessionConfig/modelCreateLoad.py:40
       │  · 375-line function, cyclomatic complexity 89
       │  · returns (nids, discriminator, generator, GAN)
       ▼
@@ -1223,7 +1223,7 @@ parameters).</p>
 <code>--AC_gen_learning_rate</code>, <code>--AC_d_to_g_ratio</code> and the other 18 appear exactly once in
 the repository — in <code>ArgumentConfigLoad.py</code>. The values that actually train the model
 are literals inside the trainer class
-(<a href="../../Config/ModelTrainingConfig/ClientModelTrainingConfig/CentralTrainingConfig/GAN/FullModel/ACGANCentralTrainingConfig.py#L107"><code>ACGANCentralTrainingConfig.py:107-113</code></a>).
+(<a href="../../hfl_nids/Config/ModelTrainingConfig/ClientModelTrainingConfig/CentralTrainingConfig/GAN/FullModel/ACGANCentralTrainingConfig.py#L107"><code>ACGANCentralTrainingConfig.py:107-113</code></a>).
 See finding <strong>C-01</strong> — this is the highest-impact correctness problem in the repository
 because it silently invalidates any hyperparameter sweep.</p>
 <h3 id="73-experiment-harness-flow">7.3 Experiment harness flow</h3>
@@ -1383,7 +1383,7 @@ were never joined".</p>
         <div class="sec-eyebrow">§&nbsp;11 · Architectural fault lines</div>
         <h2>Architectural fault lines</h2>
 <p>Summarized here; each is detailed with evidence in
-<a href="../Codebase%20Review/00_Critical_Problem_Areas.html"><code>../Codebase Review/00_Critical_Problem_Areas.html</code></a>.</p>
+<a href="00_Critical_Problem_Areas.html"><code>00_Critical_Problem_Areas.html</code></a>.</p>
 <div class="tablewrap"><table class="wide">
 <thead>
 <tr>
@@ -1504,7 +1504,7 @@ fatal in any realistic flight. See finding <strong>P-02</strong>.</p>
       <section id="13-recommended-target-architecture-summary">
         <div class="sec-eyebrow">§&nbsp;13 · Recommended target architecture (summary)</div>
         <h2>Recommended target architecture (summary)</h2>
-<p>Detailed in <a href="../Codebase%20Review/01_Refactoring_Strategy.html"><code>../Codebase Review/01_Refactoring_Strategy.html</code></a>.
+<p>Detailed in <a href="01_Refactoring_Strategy.html"><code>01_Refactoring_Strategy.html</code></a>.
 The shape to move toward:</p>
 <figure class="dgfig"><div class="dgscroll"><svg class="dg" viewBox="0 0 748 372" role="img" aria-label="Target architecture. One installable distribution holds hermes unchanged, a consolidated model and data layer, a frozen-dataclass config layer, and a new hermes_adapters package that implements the two existing HERMES protocols against the real Keras models. The experiments package depends on the distribution and nothing depends on the experiments package." xmlns="http://www.w3.org/2000/svg"><defs><marker id="d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk"/></marker><marker id="d3-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-bad"/></marker><marker id="d3-dead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-dead"/></marker><marker id="d3-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-soft"/></marker></defs><rect x="24" y="48" width="700" height="300" rx="10" class="band"/><text x="36" y="65" text-anchor="start" class="t-hd">hifins/ — ONE INSTALLABLE DISTRIBUTION (pyproject.toml)</text><rect x="48" y="84" width="274" height="66" rx="7" class="bx"/><text x="185.0" y="108.5" text-anchor="middle">hermes/</text><text x="185.0" y="121.0" text-anchor="middle" class="t-sm">unchanged public API</text><text x="185.0" y="133.5" text-anchor="middle" class="t-sm">+ transport &amp; persistence hardening</text><rect x="48" y="178" width="274" height="66" rx="7" class="bx"/><text x="185.0" y="202.5" text-anchor="middle">hifins_models/</text><text x="185.0" y="215.0" text-anchor="middle" class="t-sm">Keras structures + ONE</text><text x="185.0" y="227.5" text-anchor="middle" class="t-sm">parameterised trainer family</text><rect x="48" y="272" width="274" height="60" rx="7" class="bx"/><text x="185.0" y="293.5" text-anchor="middle">hifins_data/</text><text x="185.0" y="306.0" text-anchor="middle" class="t-sm">loaders · preprocessing</text><text x="185.0" y="318.5" text-anchor="middle" class="t-sm">· repo-anchored paths</text><rect x="422" y="84" width="278" height="66" rx="7" class="hl"/><text x="561.0" y="108.5" text-anchor="middle">hermes_adapters/</text><text x="561.0" y="121.0" text-anchor="middle" class="t-sm">KerasGeneratorHost : GeneratorHost</text><text x="561.0" y="133.5" text-anchor="middle" class="t-sm">KerasLocalTrain : LocalTrainFn</text><rect x="422" y="178" width="278" height="66" rx="7" class="bx"/><text x="561.0" y="202.5" text-anchor="middle">hifins_config/</text><text x="561.0" y="215.0" text-anchor="middle" class="t-sm">frozen dataclasses,</text><text x="561.0" y="227.5" text-anchor="middle" class="t-sm">not 41-arg positional tuples</text><rect x="422" y="272" width="278" height="60" rx="7" class="bx"/><text x="561.0" y="293.5" text-anchor="middle">experiments/</text><text x="561.0" y="306.0" text-anchor="middle" class="t-sm">depends on the package —</text><text x="561.0" y="318.5" text-anchor="middle" class="t-sm">nothing depends on it</text><polyline points="418,117 326,117" class="ln" marker-end="url(#d3-a)"/><text x="372" y="110.0" text-anchor="middle" class="t-lbl">implements</text><polyline points="561,174 561,154" class="ln" marker-end="url(#d3-a)"/><polyline points="418,205 326,205" class="ln" marker-end="url(#d3-a)"/><text x="372" y="198.0" text-anchor="middle" class="t-lbl">configures</text><polyline points="561,268 561,248" class="ln" marker-end="url(#d3-a)"/><polyline points="326,300 418,300" class="ln" marker-end="url(#d3-a)"/><polyline points="185,154 185,174" class="ln" marker-end="url(#d3-a)"/><polyline points="185,248 185,268" class="ln" marker-end="url(#d3-a)"/></svg></div><figcaption><b>One new package does the load-bearing work.</b> <code>hermes_adapters/</code> (highlighted) implements the two Protocols <code>hermes</code> already defines, so the stacks join with <i>zero</i> changes to <code>hermes/</code> — and the <code>experiments</code> arrow finally points only inward.</figcaption></figure>
 <p>The single highest-leverage change is <code>hermes_adapters/</code>: implementing the two existing
@@ -1520,7 +1520,7 @@ proves the seams hold.</p>
         <h2>Approval gate</h2>
 <p>Per the review brief, <strong>no project files have been modified</strong>. The proposed changes are
 documented as reference implementations in
-<a href="../Codebase%20Review/"><code>../Codebase Review/</code></a> and require sign-off before any of them
+<a href="./"><code>./</code></a> and require sign-off before any of them
 is applied. Two items in the refactoring plan are flagged as <strong>behaviour-changing</strong> and
 need explicit, separate approval:</p>
 <ol>

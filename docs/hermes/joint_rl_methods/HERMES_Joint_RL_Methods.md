@@ -1,6 +1,6 @@
 # Joint RL methods in HERMES / FeRRy — by joint optimisation and by layer
 
-*7 Oct 2026. A reading document: what is optimised jointly, what each layer contributes to it, which part is learned, and what the evidence says so far. It restates the code and the records; it decides nothing. Sources are named in each section; the status of every stage is in [Experiment_5_Readiness.md](Experiment_5_Readiness.md).*
+*7 Oct 2026. A reading document: what is optimised jointly, what each layer contributes to it, which part is learned, and what the evidence says so far. It restates the code and the records; it decides nothing. Sources are named in each section; the status of every stage is in [../../experiments/exp5/Experiment_5_Readiness.md](../../experiments/exp5/Experiment_5_Readiness.md).*
 
 ---
 
@@ -16,7 +16,7 @@ HERMES (built as **FeRRy**) couples three layers that were once designed separat
 | **J4** | One objective | Both | plan score V, flight reward, merge weight, age cap | L2 ↔ L3 | Reward only (and only for FQ) | Built; Study 5.7 flies FX variants, not run |
 | **J5** | Prototype and baselines | Flight | (waypoint, base station, channel); stop only | L1 + L2 | Yes | Lineage (`hermes_rl/`) and arm E3 |
 
-**What the evidence says so far.** The coupling itself is real and built. The learning claim is a **null**: a learned in-flight score matched the fixed rule FX and fell short of the one-step rule `greedy_1`; looking ahead (γ > 0) added nothing. FeRRy's lead over the baselines comes from the two-clock *structure* (plan at the dock, re-decide on measured signal at each stop), not from a learned policy. That is the honest description in [the calibration findings](Experiment_5_RL_Calibration_Findings.md), and the rest of this document is organised so that claim can be read against the layer that produced it.
+**What the evidence says so far.** The coupling itself is real and built. The learning claim is a **null**: a learned in-flight score matched the fixed rule FX and fell short of the one-step rule `greedy_1`; looking ahead (γ > 0) added nothing. FeRRy's lead over the baselines comes from the two-clock *structure* (plan at the dock, re-decide on measured signal at each stop), not from a learned policy. That is the honest description in [the calibration findings](../../experiments/exp5/Experiment_5_RL_Calibration_Findings.md), and the rest of this document is organised so that claim can be read against the layer that produced it.
 
 ### 0.1 The three layers, as they matter here
 
@@ -290,6 +290,6 @@ Rows: joint optimisations. Columns: layers. Each cell says what that layer does 
 
 ## 8. Sources
 
-[Layer redefinition and RL decision memo](architecture%20review/rl-decision-memo/HERMES_Layer_Redefinition_and_RL_Decision.md) · [Experiment 5 RL calibration findings](Experiment_5_RL_Calibration_Findings.md) · [Experiment 5 readiness](Experiment_5_Readiness.md) · [FeRRy build plan](FeRRy_Build_Plan.html) · [FeRRy learned pair score](FeRRy_Learned_Pair_Score.html) · [FL scheduler design](HERMES_FL_Scheduler_Design.md) · [System architecture overview](architecture%20documents/System_Architecture_Overview.md) · [SOTA baseline candidates](HERMES_SOTA_Baseline_Candidates.md) · module docstrings in `hermes/l1/contact_link.py`, `hermes/scheduler/plan/{plan_search,plan_score}.py`, `hermes/scheduler/policies/{cross_heuristic,pair_slot,chen_dqn,next_stop}.py`, `hermes/scheduler/routing/replan.py`, `hermes/scheduler/selector/{pair_q,pair_features,pair_replay}.py`, `hermes_rl/{drone_env,train_dqn}.py`.
+[Layer redefinition and RL decision memo](../architecture/rl_decision_memo/HERMES_Layer_Redefinition_and_RL_Decision.md) · [Experiment 5 RL calibration findings](../../experiments/exp5/Experiment_5_RL_Calibration_Findings.md) · [Experiment 5 readiness](../../experiments/exp5/Experiment_5_Readiness.md) · [FeRRy build plan](../ferry/FeRRy_Build_Plan.html) · [FeRRy learned pair score](../ferry/FeRRy_Learned_Pair_Score.html) · [FL scheduler design](../HERMES_FL_Scheduler_Design.md) · [System architecture overview](../../overview/System_Architecture_Overview.md) · [SOTA baseline candidates](../../experiments/exp5/HERMES_SOTA_Baseline_Candidates.md) · module docstrings in `hermes/l1/contact_link.py`, `hermes/scheduler/plan/{plan_search,plan_score}.py`, `hermes/scheduler/policies/{cross_heuristic,pair_slot,chen_dqn,next_stop}.py`, `hermes/scheduler/routing/replan.py`, `hermes/scheduler/selector/{pair_q,pair_features,pair_replay}.py`, `hermes_rl/{drone_env,train_dqn}.py`.
 
-*Numbers are copied from those records as of 7 Oct 2026; none were re-run for this document. Per-topic detail is in the [dedicated documents](Joint%20RL%20Methods/README.md).*
+*Numbers are copied from those records as of 7 Oct 2026; none were re-run for this document. Per-topic detail is in the [dedicated documents](README.md).*

@@ -1,12 +1,12 @@
 # Per-transfer band adaptation for FX and FQ — plan
 
-*Draft, 13 Nov 2026. Nothing here is built or flown. This page is the plan for the new arms and, once Stage 2 fixes their settings, the analysis plan of their probe (P12). As with the [loss probes](Experiment_5_Loss_Probes_Plan.md): change it before P12 flies, never after. **15 Nov 2026: [FeRRy_DDIL_Unified_Plan.md](FeRRy_DDIL_Unified_Plan.md) makes this page the DDIL plan's step 3. P12 is not flown; this page's Stages, P12 analysis plan and decisions are replaced there, and the rule takes five changes for the DDIL plan's step 1 model. Since 16 Nov that page's FQ track replaces FQ-txR: FQ is retrained on step 1's model and on a DDIL family whatever the rule does.***
+*Draft, 13 Nov 2026. Nothing here is built or flown. This page is the plan for the new arms and, once Stage 2 fixes their settings, the analysis plan of their probe (P12). As with the [loss probes](Experiment_5_Loss_Probes_Plan.md): change it before P12 flies, never after. **15 Nov 2026: [../../hermes/ferry/FeRRy_DDIL_Unified_Plan.md](../../hermes/ferry/FeRRy_DDIL_Unified_Plan.md) makes this page the DDIL plan's step 3. P12 is not flown; this page's Stages, P12 analysis plan and decisions are replaced there, and the rule takes five changes for the DDIL plan's step 1 model. Since 16 Nov that page's FQ track replaces FQ-txR: FQ is retrained on step 1's model and on a DDIL family whatever the rule does.***
 
 ---
 
 ## How this relates to the DDIL plan
 
-[FeRRy_DDIL_Robustness_Plan.md](FeRRy_DDIL_Robustness_Plan.md), written the same day, has the same idea as its step 3, "Decide per transfer, not per stop", as a new FX arm. This page details that step for FX and FQ: the rule, the arms, the builds and P12's analysis plan. The two differ in three places, to reconcile before anything is built (decision 8):
+[../../hermes/ferry/FeRRy_DDIL_Robustness_Plan.md](../../hermes/ferry/FeRRy_DDIL_Robustness_Plan.md), written the same day, has the same idea as its step 3, "Decide per transfer, not per stop", as a new FX arm. This page details that step for FX and FQ: the rule, the arms, the builds and P12's analysis plan. The two differ in three places, to reconcile before anything is built (decision 8):
 
 - **Order.** The DDIL plan first makes the simulator harsher (step 1: sessions can fail partway, band-dependent losses), then flies step 3 on that model. This page flies the arms on the recorded physics, where a session's rate is fixed at its start.
 - **A bounded wait.** Step 3 waits up to `w` seconds when every remaining member is in a trough. Here that is left out of v1 (*Not in this plan*).

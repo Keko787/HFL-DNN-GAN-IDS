@@ -3,7 +3,7 @@
 **Status:** Review only. No project code has been modified.
 **Date:** 2026-08-10 · **Baseline:** `main` @ `35e2eeb`
 **Companion:** [`01_Refactoring_Strategy.md`](01_Refactoring_Strategy.md) ·
-[architecture review](../architecture%20documents/System_Architecture_Overview.md)
+[architecture review](System_Architecture_Overview.md)
 
 ---
 
@@ -35,18 +35,18 @@ the specific mechanism of failure — not a code smell, a consequence. Findings 
 | [P-03](#p-03) | **P0** | PERF | `wait_for_dock(timeout=None)` is an uncancellable busy-poll — mule hangs forever on cluster loss | `client_cluster.py:215` |
 | [C-03](#c-03) | **P1** | CORR/ARCH | `--mode hermes` is a stub on both binaries; README presents it as the HERMES path | `TrainingClient.py:192` |
 | [A-01](#a-01) | **P1** | ARCH | Two disconnected stacks; the only real bridge points the wrong way | `cluster.py:113`, `device.py:89` |
-| [E-01](#e-01) | **P1** | ENV | `requirements_core.txt` is a workstation `pip freeze`; 4 pins cannot install | `AppSetup/requirements_core.txt` |
+| [E-01](#e-01) | **P1** | ENV | `requirements_core.txt` is a workstation `pip freeze`; 4 pins cannot install | `setup/requirements_core.txt` |
 | [A-06](#a-06) | **P1** | ARCH/ENV | No packaging metadata; `sys.path` hacks in 16 modules; CWD-dependent everything | repository root |
 | [S-01](#s-01) | **P1** | SEC | `pickle.loads` of an unauthenticated remote HTTP body | `cloud_link.py:171,242` |
 | [A-09](#a-09) | **P1** | SCALE | Single-threaded cluster service loop is the system throughput ceiling | `cluster.py:297-375` |
 | [P-01](#p-01) | **P1** | PERF/SCALE | Unbounded thread-per-device fan-out with per-thread joins | `host_mission.py:519-527` |
-| [A-04](#a-04) | **P1** | ARCH/DUP | Config-as-code: 47 trainer classes, 21.3 K LOC, one loss function copied 24× | `Config/ModelTrainingConfig/` |
-| [M-02](#m-02) | **P1** | MAINT | CWD-relative dataset paths contradict the documented invocation | `Config/DatasetConfig/**` |
+| [A-04](#a-04) | **P1** | ARCH/DUP | Config-as-code: 47 trainer classes, 21.3 K LOC, one loss function copied 24× | `hfl_nids/Config/ModelTrainingConfig/` |
+| [M-02](#m-02) | **P1** | MAINT | CWD-relative dataset paths contradict the documented invocation | `hfl_nids/Config/DatasetConfig/**` |
 | [Q-02](#q-02) | **P1** | CORR | Observability can crash the process it instruments | `events.py:108` |
-| [D-02](#d-02) | **P2** | DUP | `CANGANCentralTrainingConfig.py` is a 1,900-line byte-clone | `Config/…/FullModel/` |
+| [D-02](#d-02) | **P2** | DUP | `CANGANCentralTrainingConfig.py` is a 1,900-line byte-clone | `hfl_nids/Config/…/FullModel/` |
 | [D-01](#d-01) | **P2** | DUP | `run_contact` / `deliver_contact` ~90 % duplicated | `host_mission.py:342,566` |
 | [A-05](#a-05) | **P2** | MAINT | 41–42 positional-parameter dispatchers | `modelCentralTrainingConfigLoad.py:49` |
-| [A-07](#a-07) | **P2** | ARCH | 5.8 K LOC vendored `FlightFramework` with zero importers | `FlightFramework/` |
+| [A-07](#a-07) | **P2** | ARCH | 5.8 K LOC vendored `FlightFramework` with zero importers | `third_party/flight/` |
 | [A-08](#a-08) | **P2** | SCALE | Round-robin device→mule assignment ignores geography | `device_registry.py:159-165` |
 | [M-01](#m-01) | **P2** | MAINT | 863-line / complexity-170 function | `analysis/exp3.py:342` |
 | [E-02](#e-02) | **P2** | ENV | `docker-compose.yml` hardcodes another project's absolute Windows paths | `DockerSetup/docker-compose.yml` |
@@ -64,7 +64,7 @@ the specific mechanism of failure — not a code smell, a consequence. Findings 
 
 **Category:** CORR · **Grade:** P0
 
-`Config/SessionConfig/ArgumentConfigLoad.py:76-96` declares 21 AC-GAN training flags:
+`hfl_nids/Config/SessionConfig/ArgumentConfigLoad.py:76-96` declares 21 AC-GAN training flags:
 
 ```python
 parser.add_argument("--AC_disc_learning_rate", type=float, default=0.00001, …)
@@ -212,7 +212,7 @@ def load(cls, path: str) -> "DeviceRegistry":
 ```
 
 Nothing else persists either — see the state-ownership table in the
-[architecture overview §7.1](../architecture%20documents/System_Architecture_Overview.md#71-hermes-mission-flow-the-real-path).
+[architecture overview §7.1](System_Architecture_Overview.md#71-hermes-mission-flow-the-real-path).
 `_pending` cluster rounds, `DeviceSchedulerState`, `_prepared_delta` on devices, and the
 mule's `_pending_delivery_report` are all in-process only.
 
@@ -268,19 +268,19 @@ indefinitely.
 
 README, §"Legacy training pipeline":
 
-> `python3 App/TrainingApp/Client/TrainingClient.py <usual-args> --mode hermes  # HERMES path`
+> `python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py <usual-args> --mode hermes  # HERMES path`
 
 What the flag actually does:
 
 ```python
-# App/TrainingApp/Client/TrainingClient.py:192-197
+# hfl_nids/App/TrainingApp/Client/TrainingClient.py:192-197
 def _stub_train(theta, synth):
     raise RuntimeError(
         "hermes-mode local_train not wired yet — Sprint 1.5 deliverable")
 ```
 
 ```python
-# App/TrainingApp/HFLHost/HFLHost.py:155-189  (_run_hermes_main)
+# hfl_nids/App/TrainingApp/HFLHost/HFLHost.py:155-189  (_run_hermes_main)
 cluster = HFLHostCluster(registry=…, generator=StubGeneratorHost(disc_weights=[]),
                          dock=LoopbackDockLink(), synth_batch_size=1)
 # No serve_forever yet …
@@ -353,7 +353,7 @@ Four classes of pin cannot install:
 `hermes/` imports exactly two third-party names: `numpy` and (in tests) `pytest`.
 
 **Failure scenario.** A collaborator or a fresh AERPAW node runs
-`pip install -r AppSetup/requirements_core.txt`. It fails on `gps==3.19`. If they
+`pip install -r setup/requirements_core.txt`. It fails on `gps==3.19`. If they
 `--no-deps` past it, `uuid==1.30` shadows the stdlib module and breaks imports in
 unrelated libraries. The documented install path does not work.
 
@@ -480,7 +480,7 @@ Three problems in nine lines:
 
 **Category:** ARCH / DUP · **Grade:** P1
 
-`Config/ModelTrainingConfig/` holds 47 classes across 45 files, 21,278 LOC. Each
+`hfl_nids/Config/ModelTrainingConfig/` holds 47 classes across 45 files, 21,278 LOC. Each
 (model type × sub-model × training area) combination is a separate class carrying its
 own full copy of the training loop.
 
@@ -505,7 +505,7 @@ work (3:1 D:G ratio, label-smoothing rebalance, generator-LR slowdown, discrimin
 health monitoring) had to be applied by hand to each affected copy. `git log` shows
 `ACGANCentralTrainingConfig.py` as the single most-churned file in the current tree (40
 commits). Any copy that was missed still contains the pre-fix loop, and there is no test
-anywhere in `Config/` that would reveal which.
+anywhere in `hfl_nids/Config/` that would reveal which.
 
 **Test coverage of this subsystem: zero.**
 
@@ -519,12 +519,12 @@ Six loaders hardcode `'../../../../datasets/<NAME>'`
 (`ciciot2023DatasetLoad.py:73`, `ciciot2023DatasetLoadV2.py:255`,
 `iotbotnet2020DatasetLoad.py:68`, `loadLiveData.py:104`,
 `datasetLoadProcess.py:73`, plus a `/root/datasets/...` variant in the vendored
-framework). Four levels up resolves correctly only from `App/TrainingApp/Client/`.
+framework). Four levels up resolves correctly only from `hfl_nids/App/TrainingApp/Client/`.
 
 The README instructs:
 
 ```bash
-python3 App/TrainingApp/Client/TrainingClient.py <usual-args>   # from repo root
+python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py <usual-args>   # from repo root
 unzip $HOME/datasets/CICIoT2023.zip -d $HOME/datasets/CICIOT2023
 ```
 
@@ -593,7 +593,7 @@ hardcoded learning rates from [C-01](#c-01) — so every AC-GAN fix must be appl
 or the clone silently diverges. It already has: 40 commits touch the AC-GAN file, and
 the clone's history is shorter.
 
-Adjacent, same category: `Config/…/CentralTrainingConfig/misc/Copy of ACGANCentralTrainingConfig.py`
+Adjacent, same category: `hfl_nids/Config/…/CentralTrainingConfig/misc/Copy of ACGANCentralTrainingConfig.py`
 — a third copy, with a filename containing a space.
 
 ---
@@ -643,11 +643,11 @@ checker or test can catch.
 
 **Category:** ARCH · **Grade:** P2
 
-`FlightFramework/` is a copy of the third-party **flight / FLoX** project (Hudson &
+`third_party/flight/` is a copy of the third-party **flight / FLoX** project (Hudson &
 Hayot-Sasson, University of Chicago) — 82 files, 5,853 LOC, with its own
 `pyproject.toml`, `LICENSE`, `tox.ini`, and a `torch` dependency.
 
-`grep -rn "from flight\|import flight"` outside `FlightFramework/`: **zero hits.**
+`grep -rn "from flight\|import flight"` outside `third_party/flight/`: **zero hits.**
 
 Documentation says otherwise in four places, including
 `HERMES_FL_Scheduler_Implementation_Plan.md:30` and `README.md:157`. The plan changed —
@@ -717,7 +717,7 @@ volumes:
 
 Absolute paths on one developer's Windows machine, pointing at a **different project
 directory** (`FLVision`) than this repository. The file also references `flwr-server` and
-`flwr-client` images that no `Dockerfile` in `AppSetup/DockerSetup/` builds under those
+`flwr-client` images that no `Dockerfile` in `setup/DockerSetup/` builds under those
 tags. The README presents this as the containerized deployment path.
 
 ---
@@ -839,7 +839,7 @@ Measured across 357 first-party Python files (excluding `.claude/worktrees`, `__
 | Bare `except:` | 1 |
 | `threading.Thread` spawn sites | 46 (15 in `hermes/`, 31 in tests) |
 | `time.sleep` call sites | 18 |
-| TODO / FIXME / HACK markers | 37 (20 of them in vendored `FlightFramework/`) |
+| TODO / FIXME / HACK markers | 37 (20 of them in vendored `third_party/flight/`) |
 | Cross-object private-attribute accesses | 69 |
 | Unresolved name references | 5 (4 are guarded optional `scapy` imports) |
 | Star imports | 1 |

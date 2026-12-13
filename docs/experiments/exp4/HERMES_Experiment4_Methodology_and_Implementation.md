@@ -69,7 +69,7 @@ shards, initial θ, and per-device reliabilities in every arm.
 > replaced.
 
 > **Why these two, and why not FedCS.** Full-text verification (see
-> [`HERMES_SOTA_Baseline_Candidates.md`](HERMES_SOTA_Baseline_Candidates.md)) found the decisive
+> [`../exp5/HERMES_SOTA_Baseline_Candidates.md`](../exp5/HERMES_SOTA_Baseline_Candidates.md)) found the decisive
 > property is **when a policy obtains its ranking signal**. **FedCS** and Power-of-Choice's `pow-d`
 > require every candidate to *report* channel state, capacity or current loss **before** the round's
 > selection — a data mule cannot obtain that without flying there, so they are not implementable
@@ -268,7 +268,7 @@ model:
   figures come from a scheduler whose deadline is a sort key rather than a constraint.
   **Decided 2026-08-13: enforcement is ON in the re-run matrix**, at a measured −0.225 mission
   completion. When that lands, these figures are **superseded, not amended**
-  ([checklist](HERMES_PreRerun_Checklist.md) §5.1a).
+  ([checklist](../../hermes/HERMES_PreRerun_Checklist.md) §5.1a).
 * **The bucket tiers.** S3 classifies contacts into `NEW` / `SCHEDULED_THIS_ROUND` /
   `BEACON_ACTIVE` and walks them in priority order — but in Exp 4 **every round contains exactly
   one non-empty bucket** (`NEW` in round 1, `SCHEDULED_THIS_ROUND` after; beacons never fire, so
@@ -285,7 +285,7 @@ budget-scheduling claim (Observation 4).
 ## 8. Reproducing it
 
 Full instructions: [`Experiment_4_Run_Guide.md`](Experiment_4_Run_Guide.md).
-Pinned environment: `AppSetup/requirements_exp4.txt` (Python 3.11 stack that produced the CSVs).
+Pinned environment: `setup/requirements_exp4.txt` (Python 3.11 stack that produced the CSVs).
 
 ```bash
 bash experiments/exp4/run_paper_sweep_parallel.sh      # H0/H1 surface + clean reference
@@ -308,6 +308,6 @@ of trials failed to bootstrap.
 |---|---|
 | H0/H1 surface (519 ok rows) | `results/exp4_paper/h0h1_all.csv` |
 | H2/H3 L1 sweep (200 ok rows, 20/20 paired per cell) | `results/exp4_paper/h2h3_dz_*.csv` |
-| Figures + generators | `results/exp4_paper/fig_exp4_*.png`, `DeveloperDocs/exp4_figure*.py` |
+| Figures + generators | `results/exp4_paper/fig_exp4_*.png`, `scripts/exp4/exp4_figure*.py` |
 | Shared figure style + guards | `experiments/analysis/figstyle.py` |
 | Tests | `tests/unit/test_exp4_*.py`, `tests/integration/test_exp4_realmodel_smoke.py` |

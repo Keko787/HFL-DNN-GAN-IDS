@@ -2,14 +2,14 @@
 
 Scripts that produced the August 2026 architecture review and that rebuild its HTML
 deliverables. Everything here is **read-only with respect to the codebase under review**:
-nothing in this folder modifies `hermes/`, `Config/`, `App/`, or `experiments/`.
+nothing in this folder modifies `hermes/`, `hfl_nids/Config/`, `hfl_nids/App/`, or `experiments/`.
 
 ---
 
 ## One command
 
 ```bash
-python "DeveloperDocs/architecture review/build.py"
+python "docs/overview/review_tooling/build.py"
 ```
 
 Renders all ten documents, checks every diagram's layout, verifies every HTML file, and
@@ -31,7 +31,7 @@ from `__file__`, not from the CWD.
 | `Codebase Review/Hermes/HERMES_Production_Code.md` | `…/HERMES_Production_Code.html` |
 | `Codebase Review/HIFINS/HIFINS_Findings_and_Refactoring.md` | `…/HIFINS_Findings_and_Refactoring.html` |
 | `Codebase Review/HIFINS/HIFINS_Production_Code.md` | `…/HIFINS_Production_Code.html` |
-| `Comparative Analysis/CEDA_vs_HERMES.md` | `…/CEDA_vs_HERMES.html` |
+| `Comparative hfl_nids/Analysis/CEDA_vs_HERMES.md` | `…/CEDA_vs_HERMES.html` |
 
 **Markdown is the source of truth.** Edit the `.md`, re-run `build.py`, commit both.
 Never hand-edit the generated `.html` — the next build overwrites it.
@@ -72,9 +72,9 @@ covered automatically once it is registered — there is no second list to keep 
 | `read_pptx.py` | Slide text, tables, charts, notes, and picture inventory from a `.pptx`. Used for the CEDA comparison |
 
 ```bash
-python "DeveloperDocs/architecture review/audit.py"
-python "DeveloperDocs/architecture review/undef.py"
-python "DeveloperDocs/architecture review/read_pptx.py" deck.pptx > dump.txt
+python "docs/overview/review_tooling/audit.py"
+python "docs/overview/review_tooling/undef.py"
+python "docs/overview/review_tooling/read_pptx.py" deck.pptx > dump.txt
 ```
 
 Re-run `audit.py` after a refactoring phase lands to confirm the counts moved the way the
@@ -84,7 +84,7 @@ plan said they would.
 
 ## Adding a document
 
-1. Write the Markdown anywhere under `DeveloperDocs/`.
+1. Write the Markdown anywhere under `docs/`.
 2. Add a `FRONT` entry in `render_docs.py` — `out`, three `eyebrow` strings, `title`, `deck`.
 3. Add an entry to `SOURCES` — `(source_path, output_dir)`.
 4. Run `build.py`.

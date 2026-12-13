@@ -90,7 +90,7 @@ to run.
 since (§1a). Phase 2 — **done, full-text verified**; the reading *reversed* the first pass's
 recommendation (§4). Phase 3 — **matrix run and analysed** (§5.1, results doc). Phase 4 — the
 whole-scheduler SOTA comparison is **designed, not yet built**
-([`HERMES_SOTA_Comparison_Design.md`](HERMES_SOTA_Comparison_Design.md)).
+([`../experiments/exp4/HERMES_SOTA_Comparison_Design.md`](../experiments/exp4/HERMES_SOTA_Comparison_Design.md)).
 
 **Exit criteria status: 6 of 6 met — THE GATE IS OPEN.** ✅ 1 (Phase-0 items closed: two deferred
 with reasons, provenance table written — §2, §2a) · ✅ 2 (frozen; amended three times, each inert by
@@ -102,7 +102,7 @@ explicitly **out**).
 `H0 H1 H2 H3 B1 B2`. Enforcement is **ON**; S3c is **pinned off**.
 
 **✅ MATRIX RUN AND ANALYSED (2026-08-13) — results in
-[`HERMES_Matrix_Results.md`](HERMES_Matrix_Results.md).** 560 trials, 0 failures, 0 duplicates, every
+[`../experiments/exp4/HERMES_Matrix_Results.md`](../experiments/exp4/HERMES_Matrix_Results.md).** 560 trials, 0 failures, 0 duplicates, every
 sweep reconciled against its designed grid. Headline holds decisively: under jitter **H1 > H0 on all
 five metrics, every p ≤ 0.0001, all surviving Bonferroni** — and the surface shows the advantage is
 entirely a function of severity, with H1's AUC flat at 0.92–0.93 across all twelve cells while H0
@@ -129,7 +129,7 @@ rounds), and the whole effect is **reachability** — 39/40 vs 30/40 at τ=0.75,
 policies, which S3b makes vacuous: the gate fixes *who* is served before the policy runs, so all
 arms came out byte-identical. The replacement gives the baselines **admission authority** and
 measures **reach-rate at τ** — see
-[`HERMES_SOTA_Comparison_Design.md`](HERMES_SOTA_Comparison_Design.md). **Next action: its §5 pilot**
+[`../experiments/exp4/HERMES_SOTA_Comparison_Design.md`](../experiments/exp4/HERMES_SOTA_Comparison_Design.md). **Next action: its §5 pilot**
 (~30 trials, ~10 min sharded), which checks the admitted *sets* actually differ before anything
 larger runs.
 
@@ -280,7 +280,7 @@ Audit equations, code behaviour, provenance, calibration, trial counts, question
 
 - [x] **Manuscript deadline equation + Algorithm 1 print the update with the sign reversed** →
       **DEFERRED — prose-only, and it cannot be fixed from this repository.** The only manuscript
-      artefact here is `Presentation Documents/sec26-paper74.pdf`, a compiled PDF; the LaTeX source
+      artefact here is `docs/presentations/sec26-paper74.pdf`, a compiled PDF; the LaTeX source
       lives with the author. Recording the exact correction so it can be applied without re-deriving
       it. **The code is correct**; the paper is not:
 
@@ -366,7 +366,7 @@ box.
 
 ## 4. Phase 2 — SOTA baseline research  ✅ **FULL-TEXT VERIFIED — blocker cleared**
 
-> **Verified:** [`HERMES_SOTA_Baseline_Candidates.md`](HERMES_SOTA_Baseline_Candidates.md).
+> **Verified:** [`../experiments/exp5/HERMES_SOTA_Baseline_Candidates.md`](../experiments/exp5/HERMES_SOTA_Baseline_Candidates.md).
 > **The full text overturned the first pass.** The scan recommended **FedCS** and dismissed
 > **Oort**; the papers say the opposite:
 >
@@ -414,7 +414,7 @@ The gap flagged by 74A. Closed at the reading stage; implementation choices rema
       **Use it on the matrix run.** Without it, the next comparator a reviewer asks for costs a
       third full re-run; with it, future baselines are re-parses.
 - [ ] Document the chosen baselines + the fairness argument (same harness, same seeds) before running.
-- [x] **Related Work material captured** — [`HERMES_Related_Work_Notes.md`](HERMES_Related_Work_Notes.md)
+- [x] **Related Work material captured** — [`../papers/ferry/HERMES_Related_Work_Notes.md`](../papers/ferry/HERMES_Related_Work_Notes.md)
       holds the reading, the verified findings, the architectural taxonomy, and the starvation/fairness
       thread that positions Amendments 1–2 against prior art. *(No re-run; it is a writing input.)*
 
@@ -687,7 +687,7 @@ utility + staleness* ranking on mule-visible state, which is precisely the part 
 
 ### 5.1 The matrix — WRITTEN AND COSTED ✅ *(2026-08-13)*
 
-**Costed by [`experiments/exp4/cost_matrix.py`](../experiments/exp4/cost_matrix.py)**, not by
+**Costed by [`experiments/exp4/cost_matrix.py`](../../experiments/exp4/cost_matrix.py)**, not by
 arithmetic in prose — re-run it whenever an input changes.
 
 #### The design principle that shapes it
@@ -737,7 +737,7 @@ Upper bound if every arm ran at its sweep's slowest arm: **3.0 h**. Traces: **6.
 #### Statistics and provenance
 
 Paired Wilcoxon + Cliff's δ + percentile bootstrap CI, via
-[`experiments/analysis/stats.py`](../experiments/analysis/stats.py) — one implementation, so the
+[`experiments/analysis/stats.py`](../../experiments/analysis/stats.py) — one implementation, so the
 claim rule means the same thing everywhere. **Claim only when the CI excludes 0 AND p < 0.05.**
 With several metrics per comparison, **state the multiplicity position explicitly** rather than
 reporting the one that hit (the §5.0a pilot is the worked example of why). Every row carries
@@ -779,7 +779,7 @@ load affects wall-clock, not seeded trial outcomes, and no trial came near the 3
 
 ### 5.1b Sweep B is RETIRED — superseded by the whole-scheduler comparison
 
-> **Superseded 2026-08-13 by [`HERMES_SOTA_Comparison_Design.md`](HERMES_SOTA_Comparison_Design.md).**
+> **Superseded 2026-08-13 by [`../experiments/exp4/HERMES_SOTA_Comparison_Design.md`](../experiments/exp4/HERMES_SOTA_Comparison_Design.md).**
 > Sweep B compared *ordering* policies through the `target_selector` slot, which only permutes an
 > already-admitted list — so it was vacuous by construction, as the evidence below shows. The
 > replacement gives the baselines **admission authority** (they replace S3/S3b/S3.5, not just S3.5)

@@ -1,4 +1,4 @@
-"""DDIL build D1 (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md, step 1).
+"""DDIL build D1 (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md, step 1).
 
 The environment switches and the planner's channel estimate, each off (None)
 in every recorded run:

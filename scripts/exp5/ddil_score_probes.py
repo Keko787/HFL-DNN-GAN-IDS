@@ -3,7 +3,7 @@
 ``loss_probes.py <probe> --score`` runs the trace scorer one file at a time and writes no
 argv sidecar, so a later ``--score`` scores the same files again. This builds each flight's
 jobs and score plan as that does (with the flight's --set changes, so the DDIL probes score
-with ``--ddil-columns`` into ``_scored_ddil.csv``; DeveloperDocs/FeRRy_DDIL_Unified_Plan.md,
+with ``--ddil-columns`` into ``_scored_ddil.csv``; docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md,
 build D0), keeps the scored files the flight's own entries read that launch.py's ``done()``
 does not find current, and runs them with launch.py's ``cmd_run``: in parallel, an argv
 sidecar beside each scored file, and a manifest under the out-root's ``scores/``. A scored

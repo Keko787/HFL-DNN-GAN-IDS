@@ -23,7 +23,7 @@ Runnable directly::
     python -m experiments.analysis.exp1_jittery_deep_dive \\
         --csv-primary results/exp1_chameleon_no1gb.csv \\
         --csv-jittery results/exp1_chameleon_jittery.csv \\
-        --out-dir DeveloperDocs/figures/exp1_jittery
+        --out-dir docs/experiments/exp1/figures/exp1_jittery
 """
 
 from __future__ import annotations

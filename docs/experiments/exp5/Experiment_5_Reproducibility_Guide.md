@@ -26,11 +26,11 @@ Both use one command, `exp5`, described in [§3](#3-the-exp5-command).
 
 ## 1. What the experiment is
 
-Exp 5 evaluates FeRRy, the HERMES scheduler built from contributions C1–C5, in fifteen studies. The studies and their arms are in [`FeRRy_Build_Plan.html`](FeRRy_Build_Plan.html) (Experiments, Study overview and Addendum).
+Exp 5 evaluates FeRRy, the HERMES scheduler built from contributions C1–C5, in fifteen studies. The studies and their arms are in [`../../hermes/ferry/FeRRy_Build_Plan.html`](../../hermes/ferry/FeRRy_Build_Plan.html) (Experiments, Study overview and Addendum).
 
-Every trial runs on the real-process stack: one cluster, K mules and N device processes over loopback TCP, with real Keras training on CICIoT2023, on a simulated mission clock. A trial is one run of Exp 4's harness, `python -m experiments.exp4.runner_main`, with the FeRRy flags. Every flag is documented in the [Exp 4 Run Guide](Experiment_4_Run_Guide.md) §2.6–2.8 and the [Configuration Reference](HERMES_Configuration_Reference.md) §17–20.
+Every trial runs on the real-process stack: one cluster, K mules and N device processes over loopback TCP, with real Keras training on CICIoT2023, on a simulated mission clock. A trial is one run of Exp 4's harness, `python -m experiments.exp4.runner_main`, with the FeRRy flags. Every flag is documented in the [Exp 4 Run Guide](../exp4/Experiment_4_Run_Guide.md) §2.6–2.8 and the [Configuration Reference](../../hermes/HERMES_Configuration_Reference.md) §17–20.
 
-The launcher, [`scripts/exp5/launch.py`](../scripts/exp5/launch.py), turns each **stage** of the campaign into runner jobs (one process per study, cell and arm). It reads every setting from [`scripts/exp5/params.toml`](../scripts/exp5/params.toml): arms, cells, budgets, trial counts, machine limits, the pilots' outputs, the RL decisions and the analysis plan. Nothing about a study's design lives in code.
+The launcher, [`scripts/exp5/launch.py`](../../../scripts/exp5/launch.py), turns each **stage** of the campaign into runner jobs (one process per study, cell and arm). It reads every setting from [`scripts/exp5/params.toml`](../../../scripts/exp5/params.toml): arms, cells, budgets, trial counts, machine limits, the pilots' outputs, the RL decisions and the analysis plan. Nothing about a study's design lives in code.
 
 ### The stages
 
@@ -85,12 +85,12 @@ These limits are `"auto"` in `params.toml`, which scales them to the host that r
 
 ### 2.2 Python
 
-Use Python 3.11.9 with the pinned Exp 4 packages (TensorFlow 2.21, Keras 3.14, Flower 1.39 and the rest in [`AppSetup/requirements_exp4.txt`](../AppSetup/requirements_exp4.txt)):
+Use Python 3.11.9 with the pinned Exp 4 packages (TensorFlow 2.21, Keras 3.14, Flower 1.39 and the rest in [`setup/requirements_exp4.txt`](../../../setup/requirements_exp4.txt)):
 
 ```bash
 conda create -n ferry311 python==3.11.9
 conda activate ferry311
-python -m pip install -r AppSetup/requirements_exp4.txt pytest
+python -m pip install -r setup/requirements_exp4.txt pytest
 ```
 
 **On Windows, use a conda environment, not a venv.** A venv's `python.exe` there is a launcher stub that starts the real interpreter as a child process, so every trial process appears twice and Study 5.11's footprint probe measures the stub. The launcher refuses a venv interpreter.
@@ -226,7 +226,7 @@ The order matters. The pilots set the budgets every study flies. The learned sco
 
 ### 5.1 Settings
 
-Review [`scripts/exp5/params.toml`](../scripts/exp5/params.toml) before the first stage: the campaign seed, regimes and laws (`[campaign]`), the machine limits (`[machine]`), each stage's arms, cells and trial counts, and the analysis plan (`[score]`). A setting that is commented out is **unset**. Every job that needs it is refused, and `plan`, `check` and the refusal name it.
+Review [`scripts/exp5/params.toml`](../../../scripts/exp5/params.toml) before the first stage: the campaign seed, regimes and laws (`[campaign]`), the machine limits (`[machine]`), each stage's arms, cells and trial counts, and the analysis plan (`[score]`). A setting that is commented out is **unset**. Every job that needs it is refused, and `plan`, `check` and the refusal name it.
 
 ### 5.2 The pilots
 
@@ -272,7 +272,7 @@ From `params.toml`'s pilot outputs, `repin.py`:
 
 It stops if the quarter-period and half-period cells' ratio ranges would meet, or if a Study 5.6 cell's S\* differs from its base cell's cap. About 3 minutes with 2 workers (26 s with 8 on the second host).
 
-Then run the FerrySim tests it prints, review the documents it lists (their records are history, so it leaves them alone; references such as the Configuration Reference's cell table and the guides' commands are updated by hand), commit, and set `[rl] repinned = true`. A test that holds a renamed cell's budget as a bare number fails here, since the script renames names, not numbers. Every RL stage refuses until that is set. See also the [Exp 4 Run Guide](Experiment_4_Run_Guide.md) §2.8 ("The re-pin").
+Then run the FerrySim tests it prints, review the documents it lists (their records are history, so it leaves them alone; references such as the Configuration Reference's cell table and the guides' commands are updated by hand), commit, and set `[rl] repinned = true`. A test that holds a renamed cell's budget as a bare number fails here, since the script renames names, not numbers. Every RL stage refuses until that is set. See also the [Exp 4 Run Guide](../exp4/Experiment_4_Run_Guide.md) §2.8 ("The re-pin").
 
 ### 5.4 The learned score (RL)
 
@@ -358,8 +358,8 @@ exp5 run quick --jobs 2 --devices 12 --mem-gb 16 --yes
 
 `exp5 score <stage>` works in two steps.
 
-1. **Score.** The trace scorer ([`experiments/analysis/traces_scorer.py`](../experiments/analysis/traces_scorer.py)) runs once per trial CSV over its kept traces. It writes `<csv stem>_scored*.csv` beside the CSV, with the scorer's arguments in a sidecar file. It always adds the cost and pair columns. Some studies add more: 5.12 the compute columns, 5.13 the detection columns, and 5.8 and 5.14 an age cap at the study's S.
-2. **Compare** ([`scripts/exp5/scoring.py`](../scripts/exp5/scoring.py)). Within each study:
+1. **Score.** The trace scorer ([`experiments/analysis/traces_scorer.py`](../../../experiments/analysis/traces_scorer.py)) runs once per trial CSV over its kept traces. It writes `<csv stem>_scored*.csv` beside the CSV, with the scorer's arguments in a sidecar file. It always adds the cost and pair columns. Some studies add more: 5.12 the compute columns, 5.13 the detection columns, and 5.8 and 5.14 an age cap at the study's S.
+2. **Compare** ([`scripts/exp5/scoring.py`](../../../scripts/exp5/scoring.py)). Within each study:
    - Trials are grouped by cell (the job's tag before `__`) and by variant (after it: the arm, or the study's own label, such as 5.14's switch or 5.1's merge rule).
    - In each cell, every variant is compared with the study's reference variant on the study's primary metric. The comparison is trial by trial on the paired seeds: the mean paired difference with a bootstrap 95% CI, and a paired Wilcoxon test with Cliff's δ.
    - Then Holm's adjustment is applied across the study.

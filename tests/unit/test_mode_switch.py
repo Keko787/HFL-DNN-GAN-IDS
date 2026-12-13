@@ -42,8 +42,8 @@ def _flwr_available() -> bool:
     return importlib.util.find_spec("flwr") is not None
 
 
-# Make sure the repo root is importable so we can pull in
-# Config.SessionConfig.ArgumentConfigLoad without subprocessing.
+# Config lives in hfl_nids/, which pytest.ini puts on the path, so we can pull in
+# Config.SessionConfig.ArgumentConfigLoad without subprocessing; the repo root too.
 sys.path.insert(0, str(REPO_ROOT))
 
 

@@ -1,4 +1,4 @@
-"""DDIL build D0's scorer entries (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md, row 2 of the
+"""DDIL build D0's scorer entries (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md, row 2 of the
 task table): hover and updates per mission as paired endpoints, and time to tau with a
 missed trial given the trial's end.
 

@@ -136,17 +136,17 @@ def d1_layers() -> str:
     # ---- legacy column ----
     s.append(band(RX, 60, RW, 418, "HIFINS LEGACY STACK", cls="band bad-band"))
     s.append(box(RX + 18, 90, 300, 38,
-                 [("App/TrainingApp · App/InferenceApp", SM)], lh=12))
+                 ["hfl_nids/App", ("TrainingApp · InferenceApp", SM)], lh=12))
     s.append(box(RX + 18, 162, 300, 44,
-                 ["Config/SessionConfig", ("argparse → 41-arg dispatch", SM)], lh=12))
+                 ["hfl_nids/Config/SessionConfig", ("argparse → 41-arg dispatch", SM)], lh=12))
     s.append(box(RX + 18, 246, 300, 46,
-                 ["Config/ModelTrainingConfig",
+                 ["hfl_nids/Config/ModelTrainingConfig",
                   ("47 classes / 45 files · 21.3K LOC", SM)], lh=12))
     s.append(box(RX + 18, 328, 142, 40,
-                 ["Config/", ("DatasetConfig", SM)], lh=12))
+                 ["hfl_nids/Config/", ("DatasetConfig", SM)], lh=12))
     s.append(box(RX + 176, 328, 142, 40,
-                 ["Config/", ("modelStructures", SM)], lh=12))
-    s.append(box(RX + 18, 404, 300, 38, [("ModelArchive/ · Analysis/", SM)], lh=12))
+                 ["hfl_nids/Config/", ("modelStructures", SM)], lh=12))
+    s.append(box(RX + 18, 404, 300, 38, [("hfl_nids/ModelArchive/ · hfl_nids/Analysis/", SM)], lh=12))
     for y0, y1 in ((128, 158), (206, 242)):
         s.append(arrow([(RX + 168, y0), (RX + 168, y1)], f"{P}-a"))
     s.append(arrow([(RX + 100, 292), (RX + 100, 324)], f"{P}-a"))
@@ -178,7 +178,7 @@ def d1_layers() -> str:
 
     # ---- orphan ----
     s.append(box(RX, 508, 300, 46,
-                 ["FlightFramework/ — 5,853 LOC",
+                 ["third_party/flight/ — 5,853 LOC",
                   ("0 importers · documented as reused", SM)],
                  cls="bx dead", lh=13))
 
@@ -198,12 +198,12 @@ def d1_layers() -> str:
               "transport and types layer. Two edges break the rule: hermes.processes "
               "imports the experiments package, and the legacy App stack's "
               "--mode hermes branch points at the program layer but never executes. "
-              "FlightFramework sits unconnected with zero importers."),
+              "third_party/flight sits unconnected with zero importers."),
         caption=("<b>Dependencies flow downward — except twice.</b> The HERMES column "
                  "(green) is acyclic and leaf-clean. The red edge is "
                  "<code>hermes.processes</code> importing <code>experiments.exp4</code>; "
                  "the grey edge is the <code>--mode hermes</code> bridge that never "
-                 "executes. <code>FlightFramework/</code> has no edges at all."),
+                 "executes. <code>third_party/flight/</code> has no edges at all."),
     )
 
 
@@ -512,7 +512,7 @@ def d5_loader() -> str:
     s.append(label(CX + W + 14, 240,
                    ["DATASET_DIRECTORY ="], anchor="start"))
     s.append(label(CX + W + 14, 252,
-                   ["'../../../../datasets/…'", "← CWD-relative"],
+                   ["'../../../../../datasets/…'", "← CWD-relative"],
                    anchor="start", cls="t-bad"))
     s.append(arrow([(CM, 280), (CM, 298)], f"{P}-a"))
 

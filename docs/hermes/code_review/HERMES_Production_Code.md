@@ -1,7 +1,7 @@
 # HERMES — Production-Grade Code Proposals
 
 **Status:** Proposal. **Not applied.** Requires approval per
-[`../01_Refactoring_Strategy.md` §5](../01_Refactoring_Strategy.md#5-approval-checklist).
+[`../01_Refactoring_Strategy.md` §5](../../overview/01_Refactoring_Strategy.md#5-approval-checklist).
 **Constraint:** every change below is **behaviour-preserving** in the currently-tested
 regime. Where a change alters behaviour outside that regime (the >30 s idle case, which
 is broken today), that is stated explicitly.

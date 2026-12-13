@@ -17,7 +17,7 @@ Runnable directly::
     python -m experiments.analysis.exp1_sensitivity_combined \\
         --csv-primary results/exp1_chameleon_no1gb.csv \\
         --csv-jittery results/exp1_chameleon_jittery.csv \\
-        --out DeveloperDocs/figures/exp1/sensitivity_combined.png
+        --out docs/experiments/exp1/figures/exp1/sensitivity_combined.png
 """
 
 from __future__ import annotations

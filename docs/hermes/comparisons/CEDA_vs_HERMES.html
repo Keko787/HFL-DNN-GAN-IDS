@@ -422,9 +422,9 @@
       <span>Layered Coordination Framework for Federated Learning with Drones as Data Mules*</span>
       <span>(ACM/IEEE SEC 2026 submission)</span>
       <span><strong>Status:</strong> Analysis only. No project code or thesis material has been modified.</span>
-      <span><strong>See also:</strong> the HERMES <a href="../architecture%20documents/System_Architecture_Overview.html#2-problem-statement">problem statement</a>,</span>
-      <span><a href="../architecture%20documents/System_Architecture_Overview.html#3-solution-statement">solution statement</a>,</span>
-      <span>and <a href="../architecture%20documents/System_Architecture_Overview.html#4-problem--solution-traceability">traceability matrix</a></span>
+      <span><strong>See also:</strong> the HERMES <a href="../../overview/System_Architecture_Overview.html#2-problem-statement">problem statement</a>,</span>
+      <span><a href="../../overview/System_Architecture_Overview.html#3-solution-statement">solution statement</a>,</span>
+      <span>and <a href="../../overview/System_Architecture_Overview.html#4-problem--solution-traceability">traceability matrix</a></span>
     </div>
   </header>
 
@@ -459,7 +459,7 @@ edge devices and federated-learning model exchanges. The scheduling core is clos
 that the design choices transfer directly — and the two projects made <strong>opposite</strong> ones.</p>
 <p>A third artefact makes the comparison sharper. <code>hermes_rl/</code> — an untracked, un-ignored
 nested git repository sitting inside the HiFINS working tree (finding
-<a href="../Codebase%20Review/00_Critical_Problem_Areas.html#g-01">G-01</a>) — is a 2,251-LOC
+<a href="../../overview/00_Critical_Problem_Areas.html#g-01">G-01</a>) — is a 2,251-LOC
 single-drone data-relay RL prototype. Its problem statement is almost exactly CEDA's
 minus triage, and its architecture sits precisely between CEDA's and HERMES's. It is the
 missing middle term.</p>
@@ -842,7 +842,7 @@ that Experiment 4 exists to answer.</p>
         <h2>What else HERMES could take</h2>
 <p><strong>Fairness <em>enforcement</em>, not measurement.</strong> Both systems measure fairness, and HERMES's
 instrumentation is if anything the more careful of the two:
-<a href="../../experiments/exp3/metrics.py"><code>experiments/exp3/metrics.py</code></a> implements Jain's index
+<a href="../../../experiments/exp3/metrics.py"><code>experiments/exp3/metrics.py</code></a> implements Jain's index
 <code>J = (Σx)² / (N · Σx²)</code> over per-device service counts, Shannon participation entropy, and
 a separate <code>completion_fairness</code> on per-device <em>completion</em> counts — the last specifically
 because visit-based Jain is trivially 1.0 under the centralized arm's universal sampling
@@ -1007,7 +1007,7 @@ outright. CEDA's simplification was measured; HERMES's has not been.</p>
 <td>7</td>
 <td>Resolve <code>hermes_rl/</code>'s status — submodule, tracked, or removed</td>
 <td>~1 h</td>
-<td>Finding <a href="../Codebase%20Review/00_Critical_Problem_Areas.html#g-01">G-01</a>: an untracked nested repo is invisible to a fresh clone</td>
+<td>Finding <a href="../../overview/00_Critical_Problem_Areas.html#g-01">G-01</a>: an untracked nested repo is invisible to a fresh clone</td>
 </tr>
 </tbody>
 </table></div>

@@ -185,7 +185,7 @@ ended) and uplink seconds, with the device energy at the scorer's powers
 ``P_comp`` and ``P_tx`` (``--device-p-comp-w``, ``--device-p-tx-w``), in
 total and for the most loaded device.
 
-DDIL build D0 (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md): time to τ with no
+DDIL build D0 (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md): time to τ with no
 trial dropped. With ``ddil_columns`` (``--ddil-columns``) :func:`ddil_columns`
 come last (:func:`ddil_report`), on the simulated clock: ``sim_s_trial_end``,
 from the fleet's first takeoff to the later of the last landing and the last
@@ -1692,7 +1692,7 @@ def detection_report(obs: Exp4Observation, devices: Sequence[str],
 # --------------------------------------------------------------------------- #
 
 def ddil_columns(taus: Sequence[float]) -> Tuple[str, ...]:
-    """The scorer's DDIL columns (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md, build D0),
+    """The scorer's DDIL columns (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md, build D0),
     last in the row, and only with ``ddil_columns`` (``--ddil-columns``):
     ``sim_s_trial_end``, then ``sim_s_to_<τ>_or_end`` for each τ. Scorer-only."""
     return ("sim_s_trial_end",) + tuple(f"sim_s_to_{_tau_tag(t)}_or_end" for t in taus)

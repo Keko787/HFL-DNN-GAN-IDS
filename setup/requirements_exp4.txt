@@ -11,7 +11,7 @@
 #
 #   python3.11 -m venv .venv311
 #   source .venv311/Scripts/activate      # Git Bash on Windows
-#   pip install -r AppSetup/requirements_exp4.txt
+#   pip install -r setup/requirements_exp4.txt
 #   pip install pytest                    # test runner (markers in pytest.ini)
 #
 # On Windows, prefer an interpreter that is not a venv for Exp 5: a venv's
@@ -21,7 +21,7 @@
 # interpreter itself:
 #
 #   conda create -p <env> python==3.11.9
-#   <env>\python.exe -m pip install -r AppSetup/requirements_exp4.txt pytest
+#   <env>\python.exe -m pip install -r setup/requirements_exp4.txt pytest
 #
 # Data: place CICIOT-2023 at ../datasets/CICIOT2023 or set HERMES_CICIOT_DIR;
 # or pass `--data-source synthetic` to run without the dataset.
@@ -32,12 +32,12 @@
 #   scipy         - analysis/stats.py Wilcoxon signed-rank (scipy.stats)
 #   scikit-learn  - roc_auc_score (model eval) + train_test_split/scalers (loader)
 #   matplotlib    - the rebuttal figures (exp4_figure*.py)
-#   tensorflow    - create_CICIOT_Model (Config/modelStructures/NIDS/NIDS_Struct.py)
+#   tensorflow    - create_CICIOT_Model (hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py)
 #   keras         - Keras 3 backend that tf.keras routes to under tensorflow>=2.16
 #   psutil        - optional: the footprint probe only (Exp 5 addendum, Study 5.11,
 #                   --footprint-probe); nothing else imports it
 #   flwr          - not used by exp4, but the canonical loader's preprocess module
-#                   (Config/DatasetConfig/Dataset_Preprocessing/datasetPreprocess.py)
+#                   (hfl_nids/Config/DatasetConfig/Dataset_Preprocessing/datasetPreprocess.py)
 #                   imports it at load time, so `--data-source canonical` fails without
 #                   it. Added 2026-10-05; it moves protobuf to 6.33.6, inside tensorflow's
 #                   range (>=6.31.1,<8). requirements_core.txt's flwr==1.9.0 needs

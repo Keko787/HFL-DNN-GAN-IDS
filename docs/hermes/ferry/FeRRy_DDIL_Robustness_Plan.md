@@ -1,6 +1,6 @@
 # FeRRy under DDIL conditions — plan
 
-*Draft, 13 Nov 2026; revised 14 Nov 2026 (see [Revisions](#revisions) at the end). Nothing here has been built or flown. Every step that changes `hermes/` changes the planner or the simulator, so each needs the user's go-ahead before it is built, and its analysis plan below must be fixed before it flies, never after. Related: [Experiment_5_Loss_Probes_Plan.md](Experiment_5_Loss_Probes_Plan.md) (where the measurements below come from), [HERMES_Scheduler_Freeze.md](HERMES_Scheduler_Freeze.md) (Rules 1–3). **15 Nov 2026: [FeRRy_DDIL_Unified_Plan.md](FeRRy_DDIL_Unified_Plan.md) merges this page with the per-transfer plan and decides where they differ. It replaces this page's step 3, order and decisions, and amends steps 0, 1, 2, 4, 7a and 9 (2, 4 and 7a since its 16 Nov review, which also moves step 4's re-poll into step 1 for every arm).***
+*Draft, 13 Nov 2026; revised 14 Nov 2026 (see [Revisions](#revisions) at the end). Nothing here has been built or flown. Every step that changes `hermes/` changes the planner or the simulator, so each needs the user's go-ahead before it is built, and its analysis plan below must be fixed before it flies, never after. Related: [../../experiments/exp5/Experiment_5_Loss_Probes_Plan.md](../../experiments/exp5/Experiment_5_Loss_Probes_Plan.md) (where the measurements below come from), [../HERMES_Scheduler_Freeze.md](../HERMES_Scheduler_Freeze.md) (Rules 1–3). **15 Nov 2026: [FeRRy_DDIL_Unified_Plan.md](FeRRy_DDIL_Unified_Plan.md) merges this page with the per-transfer plan and decides where they differ. It replaces this page's step 3, order and decisions, and amends steps 0, 1, 2, 4, 7a and 9 (2, 4 and 7a since its 16 Nov review, which also moves step 4's re-poll into step 1 for every arm).***
 
 ---
 
@@ -21,7 +21,7 @@ Interference amplitude A raised from 5 to 17 dB (`s515.harsher_amp_db`), from `r
 | Updates merged per mission | 3.54 | 3.31 | 3.45 | 3.46 | 2.65 |
 | Time to τ = 0.71 | 194 s | 261 s | 216 s | 282 s | 265 s |
 
-- At 5 dB F beats all six baselines (194 s against 265–282 s, Holm 0.002–0.017). At 17 dB no comparison is a claim either way: F 261 s, baselines 244–277 s, FedEx 244 s. On the seconds backhaul: F 255 s, baselines 264–332 s, FX 209 s ([P1.md](../results/exp5/scores/probes/P1.md)).
+- At 5 dB F beats all six baselines (194 s against 265–282 s, Holm 0.002–0.017). At 17 dB no comparison is a claim either way: F 261 s, baselines 244–277 s, FedEx 244 s. On the seconds backhaul: F 255 s, baselines 264–332 s, FX 209 s ([P1.md](../../../results/exp5/scores/probes/P1.md)).
 - F loses time; the baselines lose updates. The CARE room's loss (baselines about 3× faster, 2 layouts, 1 seed) did not reproduce.
 - Path-loss exponent 2.7: F's transit rises from 15 to 35 s on the mission backhaul (narrow reaches less far, so more stops), and on the seconds backhaul FedEx averages 237 s against F's 257 s (no claim).
 - The adaptive backhaul carrier helps where the radio is bad: F+L1 beats F at 17 dB, n = 2.7 and 8 dB shadowing (Holm 0.029, 0.021, 0.045), but its controller sees the SNR that decides each loss, so it is close to an oracle.
@@ -108,7 +108,7 @@ Trial counts assume 20 trials a cell (40 for steps 8 and 9) and one new arm per 
 - (b) with the rate following the channel through the session, in 1 s steps, nothing delivered below the floor;
 - (c) as (b), on the fastest class that reaches the device from the stop.
 
-Re-walk each stop's sessions in order, each starting when the one before ends, so the knock-on timing is kept. That needs the traces to carry enough to rebuild the contact channel (salt, distances, stop times), which is checked first. If they do not, each session is priced at its recorded start and the report says the knock-on effects are missing. This is the [per-transfer plan](Experiment_5_Per_Transfer_Band_Plan.md)'s Stage 0 with (b) added.
+Re-walk each stop's sessions in order, each starting when the one before ends, so the knock-on timing is kept. That needs the traces to carry enough to rebuild the contact channel (salt, distances, stop times), which is checked first. If they do not, each session is priced at its recorded start and the report says the knock-on effects are missing. This is the [per-transfer plan](../../experiments/exp5/Experiment_5_Per_Transfer_Band_Plan.md)'s Stage 0 with (b) added.
 
 **Reads** (descriptive only): seconds of hover per mission under (a), (b) and (c); the share of sessions that start below the floor; how long the below-floor stretches last.
 
@@ -324,7 +324,7 @@ This is the plan's only pre-registered step; every other step stays exploratory.
 | 7 | D9, then step 9 | the criteria fixed; the steps that passed | ~12 |
 | 8 | D7, then step 8; D5, then step 5b | 5a's result for 5b | later |
 
-About 25 h of flights before steps 8 and 5b, and about 12 to 15 working days of builds (D1 is 3–4 of them). With time to re-fly, that is about 3–4 weeks on the one host, queued with the remaining optional Exp 5 runs ([Experiment_5_Remaining_Runs.md](Experiment_5_Remaining_Runs.md)). Check the host's memory before long runs (the SteelSeries capture leak failed P6's first ±300 m pilot). Failed rows are not retried on resume, so re-fly them under a fresh out-root.
+About 25 h of flights before steps 8 and 5b, and about 12 to 15 working days of builds (D1 is 3–4 of them). With time to re-fly, that is about 3–4 weeks on the one host, queued with the remaining optional Exp 5 runs ([../../experiments/exp5/Experiment_5_Remaining_Runs.md](../../experiments/exp5/Experiment_5_Remaining_Runs.md)). Check the host's memory before long runs (the SteelSeries capture leak failed P6's first ±300 m pilot). Failed rows are not retried on resume, so re-fly them under a fresh out-root.
 
 ---
 

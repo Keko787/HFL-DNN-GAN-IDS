@@ -2,7 +2,7 @@
 
 Experiment 4 is the *measured realization of Algorithm 2*: L1 + L2 + L3
 composed in a single trial, against traditional FL. See
-``DeveloperDocs/HERMES_Experiment4_Integrated_Design_and_Plan.md``.
+``docs/experiments/exp4/HERMES_Experiment4_Integrated_Design_and_Plan.html``.
 
 **Chunk EX-4.0 (this module) — instrumentation, no new physics.**
 It drives the *real* multi-process orchestrator (``MultiProcessOrchestrator``)

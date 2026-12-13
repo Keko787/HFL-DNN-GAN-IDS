@@ -416,7 +416,7 @@
     <p class="deck">Packaging, typed configuration, registry factories, and the <b>adapter package that finally joins the two stacks</b> — with the two behaviour-changing items flagged in place.</p>
     <div class="metabar">
       <span><strong>Status:</strong> Proposal. <strong>Not applied.</strong> Requires approval per</span>
-      <span><a href="../01_Refactoring_Strategy.html#5-approval-checklist"><code>../01_Refactoring_Strategy.html</code> §5</a>.</span>
+      <span><a href="../../overview/01_Refactoring_Strategy.html#5-approval-checklist"><code>../../overview/01_Refactoring_Strategy.html</code> §5</a>.</span>
       <span><strong>Constraint:</strong> every change below is behaviour-preserving unless a section is marked</span>
       <span><strong>⚠ BEHAVIOUR CHANGE</strong>, in which case the change is stated explicitly and a</span>
       <span>behaviour-preserving variant is given.</span>
@@ -548,7 +548,7 @@ and unzipping to <code>$HOME/datasets/</code>.</p>
 <div class="codewrap wide"><span class="lang">python</span><pre class="code"><code><span class="sd">&quot;&quot;&quot;Dataset and artefact path resolution.</span>
 
 <span class="sd">Replaces six copies of ``&#39;../../../../datasets/&lt;NAME&gt;&#39;``. That literal</span>
-<span class="sd">resolves correctly only when the process CWD is ``App/TrainingApp/Client/``</span>
+<span class="sd">resolves correctly only when the process CWD is ``hfl_nids/App/TrainingApp/Client/``</span>
 <span class="sd">— four levels up from there is the datasets root. The README instructs</span>
 <span class="sd">running from the repository root and unzipping to ``$HOME/datasets``, under</span>
 <span class="sd">which the literal points three levels *above* the repository&#39;s parent. The</span>
@@ -563,7 +563,7 @@ and unzipping to <code>$HOME/datasets/</code>.</p>
 <span class="sd">  5. ``../../../../datasets`` relative to CWD            — legacy, kept last</span>
 
 <span class="sd">Step 5 is retained deliberately: an existing run launched from</span>
-<span class="sd">``App/TrainingApp/Client/`` finds exactly the directory it always found, so</span>
+<span class="sd">``hfl_nids/App/TrainingApp/Client/`` finds exactly the directory it always found, so</span>
 <span class="sd">this change is behaviour-preserving for current users while making every</span>
 <span class="sd">other invocation work too.</span>
 <span class="sd">&quot;&quot;&quot;</span>
@@ -1203,7 +1203,7 @@ the right shape.</p>
     <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_xy</span><span class="p">(</span><span class="n">shard_path</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">KerasLocalTrain</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code></pre></div>
 <p>Wire them in via config, not import
-(<a href="../Hermes/HERMES_Production_Code.html#6-inverting-the-experiments-dependency"><code>../Hermes/HERMES_Production_Code.html</code> §6</a>):</p>
+(<a href="../../hermes/code_review/HERMES_Production_Code.html#6-inverting-the-experiments-dependency"><code>../../hermes/code_review/HERMES_Production_Code.html</code> §6</a>):</p>
 <div class="codewrap wide"><span class="lang">jsonc</span><pre class="code"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;generator_provider&quot;</span><span class="p">:</span><span class="w">   </span><span class="s2">&quot;hermes_adapters.keras_generator_host:make_generator_host&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;local_train_provider&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;hermes_adapters.keras_local_train:make_local_train_provider&quot;</span>
@@ -1217,7 +1217,7 @@ condition, not a bug fix, and record it in the methodology docs.</p>
       <section id="6-ac-gan-hyperparameter-wiring">
         <div class="sec-eyebrow">§&nbsp;06 · AC-GAN hyperparameter wiring</div>
         <h2>AC-GAN hyperparameter wiring</h2>
-<p><strong>⚠ BEHAVIOUR CHANGE — approval-gated (<a href="../01_Refactoring_Strategy.html#r-14">R-14</a>).</strong></p>
+<p><strong>⚠ BEHAVIOUR CHANGE — approval-gated (<a href="../../overview/01_Refactoring_Strategy.html#r-14">R-14</a>).</strong></p>
 <p><strong>Variant A (recommended, behaviour-preserving):</strong></p>
 <div class="codewrap"><span class="lang">python</span><pre class="code"><code><span class="c1"># hifins/config/from_args.py</span>
 <span class="k">def</span> <span class="nf">acgan_params_from_args</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ACGANHyperParams</span><span class="p">:</span>
@@ -1577,7 +1577,7 @@ consolidated until its current behaviour is captured.</p>
 <p><strong>Coverage target for the harness:</strong> every trainer reachable from
 <code>modelCentralTrainingConfigLoad</code> or <code>modelFederatedTrainingConfigLoad</code> — approximately 14
 live classes out of the 47 on disk. The other 33 are unreachable and should be confirmed
-dead, then deleted under <a href="../01_Refactoring_Strategy.html#r-05">R-05</a> rather than
+dead, then deleted under <a href="../../overview/01_Refactoring_Strategy.html#r-05">R-05</a> rather than
 characterized.</p>
 <hr />
       </section>

@@ -4,7 +4,7 @@ Sibling to ``hermes/``. Phases 0–7 of the system plan ship the
 *artefact* HERMES; this package ships the *measurements* that exercise
 the artefact and produce paper figures.
 
-See ``DeveloperDocs/HERMES_Experiments_Implementation_Plan.md`` for the
+See ``docs/experiments/HERMES_Experiments_Implementation_Plan.md`` for the
 chunk-by-chunk plan. Sub-packages:
 
 * ``experiments.runner`` — Chunk EX-0: shared trial-grid + CSV log +

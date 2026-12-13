@@ -838,7 +838,7 @@ def _from_config_without_the_addendum(source: str) -> str:
     return ast.dump(fn)
 
 
-#: DDIL build D1 (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md, step 1): the spec's four new
+#: DDIL build D1 (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md, step 1): the spec's four new
 #: fields, ``from_config``'s eight new keyword arguments (the four fields and the four
 #: channel switches it forwards to ``ContactChannel.from_link``), its module constants and
 #: its two new runtime methods. Every one is off at None, and at the defaults the runtime
@@ -998,7 +998,7 @@ def _without_d1(source: str) -> str:
     return ast.unparse(ast.fix_missing_locations(tree))
 
 
-#: DDIL build D2 (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md, step 2): the spec's three new
+#: DDIL build D2 (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md, step 2): the spec's three new
 #: fields, ``from_config``'s three keyword arguments, the module constants of the
 #: risk-priced dwell, and the runtime's three pricing methods with ``member_dwell_s``'s one
 #: guarded branch. Every one is off at None; tests/unit/test_ddil_d2.py pins what each does.

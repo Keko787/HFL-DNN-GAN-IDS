@@ -10,7 +10,7 @@ Time to tau is the simulated seconds to tau = 0.71 (``sim_s_to_tau0.71``) over t
 trials that reach it; a claim is the scorer's (paired seeds, bootstrap CI excludes
 0, Holm p < 0.05). The tables use booktabs and \\resizebox (graphicx), as the paper
 does, and cite the paper's own keys; MAX-AoI cites kadota2018scheduling, which
-DeveloperDocs/paper/biblio.bib adds.
+docs/papers/ferry/biblio.bib adds.
 """
 
 from __future__ import annotations

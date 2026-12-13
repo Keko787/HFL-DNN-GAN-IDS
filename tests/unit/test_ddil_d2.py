@@ -1,4 +1,4 @@
-"""DDIL build D2 (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md, step 2).
+"""DDIL build D2 (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md, step 2).
 
 Step 2's planner switches, each off (None) in every recorded run:
 

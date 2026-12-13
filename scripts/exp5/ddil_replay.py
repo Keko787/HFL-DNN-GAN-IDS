@@ -1,6 +1,6 @@
 """DDIL plan, step 0: re-price P1's kept traces under other contact physics (read-only).
 
-The unified plan (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md, "Step 0, extended") asks how
+The unified plan (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md, "Step 0, extended") asks how
 much of F's extra hover at 17 dB is the recorded model's fixed-rate charge, what step 1's
 session model does to it, and what a per-transfer rule could save on top. This script
 answers from the traces P1 kept, without flying anything:
@@ -704,7 +704,7 @@ def write_report(out_dir: str) -> str:
     w("# DDIL step 0: the trace replay")
     w("")
     w("*Read-only, from P1's kept traces; nothing flown. Script: `scripts/exp5/ddil_replay.py`; "
-      "plan: `DeveloperDocs/FeRRy_DDIL_Unified_Plan.md`, \"Step 0, extended\". Per-trial rows "
+      "plan: `docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md`, \"Step 0, extended\". Per-trial rows "
       "are in `step0_replay_trials.csv`, the rebuild checks in `step0_replay_checks.csv`.*")
     w("")
     w("All values are per mission, averaged over a trial's 4 missions and then over the 20 "

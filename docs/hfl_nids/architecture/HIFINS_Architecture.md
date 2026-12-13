@@ -1,9 +1,9 @@
 # HIFINS — ML / Training Stack Architecture (As-Built)
 
 **Status:** Review only. No project code has been modified.
-**Scope:** `App/`, `Config/`, `Analysis/`, `AppSetup/`, `ModelArchive/`, `experiments/`,
-`FlightFramework/` — 46.8 K LOC across 191 modules
-**Parent document:** [`../System_Architecture_Overview.md`](../System_Architecture_Overview.md)
+**Scope:** `hfl_nids/App/`, `hfl_nids/Config/`, `hfl_nids/Analysis/`, `setup/`, `hfl_nids/ModelArchive/`, `experiments/`,
+`third_party/flight/` — 46.8 K LOC across 191 modules
+**Parent document:** [`../../overview/System_Architecture_Overview.md`](../../overview/System_Architecture_Overview.md)
 
 ---
 
@@ -24,7 +24,7 @@ choice:
 object, each (model type × sub-model × training area) combination is a *separate class
 in a separate file* carrying its own copy of the training loop, its own loss functions,
 its own logger setup, and its own metric plumbing. There are 47 such classes across
-21,278 LOC in `Config/ModelTrainingConfig/` alone.
+21,278 LOC in `hfl_nids/Config/ModelTrainingConfig/` alone.
 
 **Positional-tuple plumbing.** State flows between stages as long positional tuples and
 41-parameter function calls rather than typed objects. `hyperparameterLoading` returns a
@@ -37,7 +37,7 @@ its own logger setup, and its own metric plumbing. There are 47 such classes acr
 ## 2. Module map
 
 ```
-App/                                1,938 LOC   entry points
+hfl_nids/App/                       1,938 LOC   entry points
 ├── TrainingApp/
 │   ├── Client/TrainingClient.py      216       centralized + Flower-client binary
 │   └── HFLHost/HFLHost.py            193       Flower-server binary
@@ -45,7 +45,7 @@ App/                                1,938 LOC   entry points
     ├── Detection/                  1,190       4 near-parallel detection scripts
     └── Generation/                   339       AC-GAN evaluation + distribution
 
-Config/                            26,772 LOC   the bulk of the stack
+hfl_nids/Config/                   26,772 LOC   the bulk of the stack
 ├── SessionConfig/                  1,659       argparse → dataset → hyperparams → models → trainer
 │   ├── ArgumentConfigLoad.py         456         2 parsers (154 + 144 lines) + 2 banner printers
 │   ├── datasetLoadProcess.py         120         dataset dispatch
@@ -63,9 +63,9 @@ Config/                            26,772 LOC   the bulk of the stack
                                                 generator + GAN assembly
 
 experiments/                       12,053 LOC   paper harness (see §7)
-FlightFramework/                    5,853 LOC   vendored "flight" (FLoX) — zero importers
-Analysis/                           2,185 LOC   ad-hoc plotting + feature selection
-AppSetup/                             187 LOC   testbed bootstrap + Docker + requirements
+third_party/flight/                 5,853 LOC   vendored "flight" (FLoX) — zero importers
+hfl_nids/Analysis/                  2,185 LOC   ad-hoc plotting + feature selection
+setup/                             187 LOC   testbed bootstrap + Docker + requirements
 ```
 
 ---
@@ -105,7 +105,7 @@ reason the 21 AC-GAN flags were declared and then never wired.
 
 ## 4. Model layer
 
-`Config/modelStructures/` holds pure Keras builders — the cleanest part of this stack,
+`hfl_nids/Config/modelStructures/` holds pure Keras builders — the cleanest part of this stack,
 though it carries heavy version sprawl.
 
 **NIDS (`NIDS_Struct.py`, 528 LOC, 13 builders).** The canonical one is
@@ -152,7 +152,7 @@ its only reference is a commented-out import at
 | `ACGANCentralTrainingConfig` vs `ACGANClientTrainingConfig` | 3,757 | 444 |
 | `ServerACDiscBothFitOnEndConfig` vs `ServerACDiscFitOnEndConfig` | 2,300 | 658 |
 | `ciciot2023DatasetLoad.py` vs `ciciot2023DatasetLoadV2.py` | 641 | — v1 is dead, args hardcoded |
-| `Config/…/iotbotnet2020DatasetLoad.py` vs `FlightFramework/quickstart/iotbotnetDatasetLoad.py` | 630 | same 267-line `loadIOTBOTNET` |
+| `hfl_nids/Config/…/iotbotnet2020DatasetLoad.py` vs `third_party/flight/quickstart/iotbotnetDatasetLoad.py` | 630 | same 267-line `loadIOTBOTNET` |
 
 **Repeated helpers**, counted across the whole stack: `discriminator_loss` ×24,
 `generator_loss` ×17, `evaluate_validation_disc` ×17, `evaluate_validation_NIDS` ×14,
@@ -200,8 +200,8 @@ Two structural problems:
 
 1. **`'../../../../datasets/CICIOT2023'` is CWD-relative and four levels up.** It
    resolves correctly only when the process working directory is
-   `App/TrainingApp/Client/`. The README instructs running
-   `python3 App/TrainingApp/Client/TrainingClient.py` **from the repository root**,
+   `hfl_nids/App/TrainingApp/Client/`. The README instructs running
+   `python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py` **from the repository root**,
    where the path resolves outside the repository's parent. The same literal appears in
    six loaders plus a `/root/datasets/...` variant in the vendored framework.
 2. **Whole-dataset materialization.** All selected CSVs are read into pandas, then
@@ -249,19 +249,19 @@ largest and most complex function in the codebase. `experiments/analysis/exp1.py
 
 ## 8. Vendored third-party code
 
-`FlightFramework/` is a wholesale copy of **flight / FLoX**, a serverless federated
+`third_party/flight/` is a wholesale copy of **flight / FLoX**, a serverless federated
 learning framework by Nathaniel Hudson and Valerie Hayot-Sasson (University of Chicago),
-per `FlightFramework/pyproject.toml`. It brings its own `pyproject.toml`, `LICENSE`,
+per `third_party/flight/pyproject.toml`. It brings its own `pyproject.toml`, `LICENSE`,
 `tox.ini`, `mkdocs.yml`, tests, and a torch dependency — 5,853 LOC across 82 files.
 
 **Nothing in the repository imports it.** `grep -rn "from flight\|import flight"` outside
-`FlightFramework/` returns zero hits. The design documents and README describe it as
+`third_party/flight/` returns zero hits. The design documents and README describe it as
 reused:
 
 > `HERMES_FL_Scheduler_Implementation_Plan.md:30` — "Reuse `strategies` for partial FedAvg
 > on mule; reuse `jobs` for round-close report emission; `partial_round_state` checkpoint
 > lives here."
-> `README.md:157` — "FlightFramework/ # Flight strategies / runtime reused for partial FedAvg"
+> `README.md:157` — "third_party/flight/ # Flight strategies / runtime reused for partial FedAvg"
 
 The plan changed — `hermes/mission/partial_fedavg.py` is 105 lines of standalone numpy —
 but the vendored copy and the documentation claiming it is used both remain. It also
@@ -276,7 +276,7 @@ file**, while the README declares MIT.
 
 ## 9. Deployment and environment
 
-**`AppSetup/requirements_core.txt`** is described in the README as "Core HERMES + test
+**`setup/requirements_core.txt`** is described in the README as "Core HERMES + test
 deps (always required)" and as sufficient on its own if you "only intend to run the
 multi-process HERMES path". In reality it is a `pip freeze` of a developer workstation:
 273 pinned packages including `torch`, `torchvision`, `transformers`, `tensorflow`,
@@ -295,7 +295,7 @@ Four of the pins cannot install from PyPI at all:
 
 `hermes/` actually needs **numpy and pytest**. Nothing more.
 
-**`AppSetup/DockerSetup/docker-compose.yml`** hardcodes a specific developer's Windows
+**`setup/DockerSetup/docker-compose.yml`** hardcodes a specific developer's Windows
 paths as bind mounts:
 
 ```yaml
@@ -323,10 +323,10 @@ every run.
 |---|---|
 | `hermes/` | 51 unit + 21 integration modules, ~14.3 K LOC. Strong. |
 | `experiments/` | 10 unit modules covering runner, grid, sim envs, metrics. Good. |
-| `Config/ModelTrainingConfig/` (21.3 K LOC) | **none** |
-| `Config/SessionConfig/` (1.7 K LOC) | none beyond `test_mode_switch.py`'s subprocess smoke |
-| `App/` | none |
-| `Analysis/` | none |
+| `hfl_nids/Config/ModelTrainingConfig/` (21.3 K LOC) | **none** |
+| `hfl_nids/Config/SessionConfig/` (1.7 K LOC) | none beyond `test_mode_switch.py`'s subprocess smoke |
+| `hfl_nids/App/` | none |
+| `hfl_nids/Analysis/` | none |
 
 Local run: **512 passed, 8 failed, 1 skipped**. Of the 8 failures, 7 are environment
 (TensorFlow-dependent `exp4_model_task` tests; `flwr`-dependent mode-switch subprocess
@@ -341,23 +341,23 @@ green on `main`.
 ## 11. Known architectural defects in this stack
 
 Full evidence in
-[`../../Codebase Review/HIFINS/HIFINS_Findings_and_Refactoring.md`](../../Codebase%20Review/HIFINS/HIFINS_Findings_and_Refactoring.md).
+[`../code_review/HIFINS_Findings_and_Refactoring.md`](../code_review/HIFINS_Findings_and_Refactoring.md).
 
 | ID | Defect | Location |
 |---|---|---|
 | **C-01** | 21 AC-GAN CLI hyperparameters declared and never read | `ArgumentConfigLoad.py:76-96` vs `ACGANCentralTrainingConfig.py:107-113` |
 | **C-02** | `--model_type CANGAN` and `NIDS-IOT-*` return `client = None` → `AttributeError` | `modelCentralTrainingConfigLoad.py:70-77,158-166` |
 | **C-03** | `--mode hermes` is a non-functional stub on both binaries | `TrainingClient.py:192`, `HFLHost.py:176` |
-| **A-04** | Config-as-code: 47 trainer classes, 21.3 K LOC, ×24 duplicated loss functions | `Config/ModelTrainingConfig/` |
+| **A-04** | Config-as-code: 47 trainer classes, 21.3 K LOC, ×24 duplicated loss functions | `hfl_nids/Config/ModelTrainingConfig/` |
 | **A-05** | 41–42 positional-parameter dispatchers | `modelCentralTrainingConfigLoad.py:49`, `HFLStrategyTrainingConfigLoad.py:69` |
 | **A-06** | No packaging metadata; `sys.path` hacks in 16 modules | repository root |
-| **A-07** | 5.8 K LOC vendored `FlightFramework`, zero importers, docs claim reuse | `FlightFramework/` |
-| **D-02** | `CANGANCentralTrainingConfig.py` is a 1,900-line byte clone | `Config/…/GAN/FullModel/` |
-| **E-01** | `requirements_core.txt` is a workstation `pip freeze` with 4 uninstallable pins | `AppSetup/requirements_core.txt` |
-| **E-02** | `docker-compose.yml` hardcodes another project's absolute Windows paths | `AppSetup/DockerSetup/docker-compose.yml` |
+| **A-07** | 5.8 K LOC vendored `FlightFramework`, zero importers, docs claim reuse | `third_party/flight/` |
+| **D-02** | `CANGANCentralTrainingConfig.py` is a 1,900-line byte clone | `hfl_nids/Config/…/GAN/FullModel/` |
+| **E-01** | `requirements_core.txt` is a workstation `pip freeze` with 4 uninstallable pins | `setup/requirements_core.txt` |
+| **E-02** | `docker-compose.yml` hardcodes another project's absolute Windows paths | `setup/DockerSetup/docker-compose.yml` |
 | **E-03** | Hardcoded `192.168.129.x` server table in two places | `TrainingClient.py:124-133`, `ArgumentConfigLoad.py:211-220` |
 | **M-01** | 863-line / complexity-170 `write_figures` | `experiments/analysis/exp3.py:342` |
-| **M-02** | CWD-relative dataset paths contradict the documented invocation | `Config/DatasetConfig/**` |
+| **M-02** | CWD-relative dataset paths contradict the documented invocation | `hfl_nids/Config/DatasetConfig/**` |
 
 ---
 
@@ -379,6 +379,6 @@ The target is **not** a rewrite. It is:
 5. **Packaging + path resolution** so the stack is installable and CWD-independent.
 
 Sequencing, effort, risk and definitions of done are in
-[`../../Codebase Review/01_Refactoring_Strategy.md`](../../Codebase%20Review/01_Refactoring_Strategy.md).
+[`../../overview/01_Refactoring_Strategy.md`](../../overview/01_Refactoring_Strategy.md).
 Reference implementations are in
-[`../../Codebase Review/HIFINS/HIFINS_Production_Code.md`](../../Codebase%20Review/HIFINS/HIFINS_Production_Code.md).
+[`../code_review/HIFINS_Production_Code.md`](../code_review/HIFINS_Production_Code.md).

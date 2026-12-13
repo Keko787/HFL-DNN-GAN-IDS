@@ -1,7 +1,7 @@
 Yes, there's a critical problem. The discriminator is being affected when the generator trains, despite the
    freeze/unfreeze logic. Here's the issue:
 
-  Looking at the training loop in /mnt/c/Users/kskos/HiFINS/Config/ModelTrainingConfig/ClientModelTrainingCon
+  Looking at the training loop in /mnt/c/Users/kskos/HiFINS/hfl_nids/Config/ModelTrainingConfig/ClientModelTrainingCon
   fig/CentralTrainingConfig/GAN/FullModel/ACGANCentralTrainingConfig.py:
 
   The Problem (lines 636-659):
@@ -208,7 +208,7 @@ You're right to be cautious about recompiling. The solution is NOT to recompile,
 1. Check if recompilation is even happening
    Let me first look at your current freeze methods:
 
-● Read(Config/ModelTrainingConfig/ClientModelTrainingConfig/CentralTrainingConfig/GAN/FullModel/ACGANCentralTrain
+● Read(hfl_nids/Config/ModelTrainingConfig/ClientModelTrainingConfig/CentralTrainingConfig/GAN/FullModel/ACGANCentralTrain
       ingConfig.py)
   ⎿  Read 50 lines (ctrl+o to expand)
 

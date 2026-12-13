@@ -1,6 +1,6 @@
 # Joint RL Methods — document set
 
-*7 Oct 2026. Start with the overview, [HERMES_Joint_RL_Methods.md](../HERMES_Joint_RL_Methods.md) (one page per joint optimisation, by layer). The nine documents below are the dedicated detail, one per component or decision. Each was written against the code and the records; claims it could not verify are marked "unverified" in the text, and each ends with the discrepancies it found between older documents and the code.*
+*7 Oct 2026. Start with the overview, [HERMES_Joint_RL_Methods.md](HERMES_Joint_RL_Methods.md) (one page per joint optimisation, by layer). The nine documents below are the dedicated detail, one per component or decision. Each was written against the code and the records; claims it could not verify are marked "unverified" in the text, and each ends with the discrepancies it found between older documents and the code.*
 
 | # | Document | What it covers | Lines |
 |---|---|---|---|

@@ -42,7 +42,7 @@ energy rather than less.
 
 #### 1. Detect `contact_uplink_kept = False` outcomes
 
-[`Exp3Sim.step`](../experiments/exp3/sim_env.py) already computes
+[`Exp3Sim.step`](../../../experiments/exp3/sim_env.py) already computes
 `contact_uplink_kept` as a per-contact Bernoulli. Currently the result is
 folded into per-device completion (`completed = contact_uplink_kept and …`).
 For retry support, surface that outcome in `Exp3StepResult` so the arm driver
@@ -299,11 +299,11 @@ For the current Experiment-3 paper:
 ## Pointers
 
 - Current propulsion model: [Eq. 5 in the paper, implemented in
-  `experiments/calibration.py::exp3_energy_proxy`](../experiments/calibration.py).
+  `experiments/calibration.py::exp3_energy_proxy`](../../../experiments/calibration.py).
 - Current step physics:
-  [`Exp3Sim.step`](../experiments/exp3/sim_env.py).
+  [`Exp3Sim.step`](../../../experiments/exp3/sim_env.py).
 - Current arm driver:
-  [`run_mule_trial` in `arm_mule.py`](../experiments/exp3/arm_mule.py).
+  [`run_mule_trial` in `arm_mule.py`](../../../experiments/exp3/arm_mule.py).
 - The energy-per-completion derived metric:
   [`Exp3Row.propulsion_energy_per_completion` in
-  `experiments/analysis/exp3.py`](../experiments/analysis/exp3.py).
+  `experiments/analysis/exp3.py`](../../../experiments/analysis/exp3.py).

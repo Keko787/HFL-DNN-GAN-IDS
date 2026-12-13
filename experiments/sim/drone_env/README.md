@@ -3,7 +3,7 @@
 **Source.** [github.com/FyneappleJuice/hermes_rl](https://github.com/FyneappleJuice/hermes_rl),
 commit `a8a453f` ("Initial commit", 2026-04-28), authored by FyneappleJuice. Copied into this
 repository on 2026-09-28 as Phase 0 of the FeRRy build plan, which settles the `hermes_rl/` part
-of finding G-01 (`DeveloperDocs/Codebase Review/00_Critical_Problem_Areas.md`). The original
+of finding G-01 (`docs/overview/00_Critical_Problem_Areas.md`). The original
 checkout was left untouched and still holds its git history. The source repository has no
 license file; confirm reuse terms with its author before this code is published anywhere.
 
@@ -87,4 +87,4 @@ environment is the starting point for the flight-clock experiments: the transit-
 period sweep (test c), the γ-sweep (test b), and the DQN over the contact graph after Chen et
 al. (arm E3). Mapping it onto HERMES — contact waypoints, a band on the contact link, seconds at
 the cruise speed, S3b as an action mask, rewards in FL units — is Phase 5 work; see
-`DeveloperDocs/FeRRy_Build_Plan.html`.
+`docs/hermes/ferry/FeRRy_Build_Plan.html`.

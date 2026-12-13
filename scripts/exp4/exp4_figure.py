@@ -44,7 +44,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-# This script lives in DeveloperDocs/, so put the repo root on sys.path — the
+# This script lives in scripts/exp4/ (three levels below the repo root), so put the
+# repo root on sys.path — the
 # figure must use the same estimator as the tables, not a reimplementation.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 

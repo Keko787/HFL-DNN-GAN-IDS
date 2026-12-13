@@ -7,7 +7,7 @@ under a loose budget, we produce better models under a tight one — which does 
 multiplicity correction but is mechanistically explained by admission behaviour in the traces.
 
 *(Original design below, kept as written.)* Supersedes the held sweep B
-([checklist §5.1b](HERMES_PreRerun_Checklist.md)), which compared *ordering* policies and was
+([checklist §5.1b](../../hermes/HERMES_PreRerun_Checklist.md)), which compared *ordering* policies and was
 vacuous by construction.
 
 ---
@@ -73,7 +73,7 @@ L1 comparison, conditional on reaching τ the arms took **identical** rounds (2.
   it, 38 reached neither.
 
 Both are recomputable from retained traces at any τ
-([`tau_from_traces.py`](../experiments/exp4/tau_from_traces.py)), so the threshold is an analysis
+([`tau_from_traces.py`](../../../experiments/exp4/tau_from_traces.py)), so the threshold is an analysis
 choice, not a re-run.
 
 > **Why this is the better claim.** "Our scheduler reaches the target in 70 % of missions where the

@@ -1,6 +1,6 @@
 # HERMES / FeRRy — work record for the joint-RL line
 
-*7 Oct 2026. A ledger of the work: how it started, what was built phase by phase, what each study has and has not produced, the defects found on the way, the decisions taken, and what is left. It restates git, the repository's records and the committed result files; it decides nothing. Commit hashes are the short hashes `git log` prints and were each checked against the log on 7 Oct 2026. Counts of tests and lines are the records' own and were not re-run unless a row says so. Companion to [HERMES_Joint_RL_Methods.md](../HERMES_Joint_RL_Methods.md) (what is optimised jointly) and [08_Decision_Register.md](08_Decision_Register.md) (every runtime decision).*
+*7 Oct 2026. A ledger of the work: how it started, what was built phase by phase, what each study has and has not produced, the defects found on the way, the decisions taken, and what is left. It restates git, the repository's records and the committed result files; it decides nothing. Commit hashes are the short hashes `git log` prints and were each checked against the log on 7 Oct 2026. Counts of tests and lines are the records' own and were not re-run unless a row says so. Companion to [HERMES_Joint_RL_Methods.md](HERMES_Joint_RL_Methods.md) (what is optimised jointly) and [08_Decision_Register.md](08_Decision_Register.md) (every runtime decision).*
 
 ---
 
@@ -20,7 +20,7 @@
 
 HERMES, as submitted to SEC 2026 (submission 74), had four reviews (74A to 74D). Their points, as the build plan records them: no recent UAV federated-learning baselines; a scheduler that looks like plain EDF; scale too small; no new algorithm and a deadline function printed with its sign reversed; layers only integration-tested, with the benefit of RL unclear; real versus simulated unclear; little real-world validation and no sensitivity analysis.
 
-An 18-agent audit of every implementation claim against the code was generated on **21 Jul 2026**, inside the rebuttal window of 18 to 22 Jul ([SEC26_Code_Audit.md](../SEC26_Code_Audit.md)). It found the following, in the order the audit ranks them:
+An 18-agent audit of every implementation claim against the code was generated on **21 Jul 2026**, inside the rebuttal window of 18 to 22 Jul ([SEC26_Code_Audit.md](../../papers/hermes_sec26/SEC26_Code_Audit.md)). It found the following, in the order the audit ranks them:
 
 | Finding | Why it matters here |
 |---|---|
@@ -32,11 +32,11 @@ An 18-agent audit of every implementation claim against the code was generated o
 | The selector is a single-agent DDQN trained in a toy simulator, not CTDE on a digital twin; its weight init is unseeded | The learned part of the paper was weaker than described |
 | `ChannelDDQN` is inference-only with no trainer; the paper's Eq. 1 controller was missing from the repo | Added as `l1/channel_utility.py` in EX-4.3 |
 
-The rebuttal draft ([SEC26_Rebuttal_Draft.md](../SEC26_Rebuttal_Draft.md)) conceded the platform and wording errors and named the missing end-to-end experiment as the first priority for a revision. **What the SEC'26 decision was is not recorded in the repository.** The draft anticipates a decision on 29 Jul, and later documents treat the work as a revision aimed first at ICNC (Paper Revision Plan v2) and then IPDPS 2027 (the build plan's addendum); the build plan calls SEC 2026 "the last submission".
+The rebuttal draft ([SEC26_Rebuttal_Draft.md](../../papers/hermes_sec26/SEC26_Rebuttal_Draft.md)) conceded the platform and wording errors and named the missing end-to-end experiment as the first priority for a revision. **What the SEC'26 decision was is not recorded in the repository.** The draft anticipates a decision on 29 Jul, and later documents treat the work as a revision aimed first at ICNC (Paper Revision Plan v2) and then IPDPS 2027 (the build plan's addendum); the build plan calls SEC 2026 "the last submission".
 
 ### 1.2 Experiment 4 and the freeze (23 Jul to 17 Aug)
 
-Experiment 4 is the integrated end-to-end run: real processes, real TCP, real Keras training, a two-pass mission, cross-mule FedAvg ([EX4_Development_Record.md](../Experiment%20documents/EX4_Development_Record.md)). It was built in four stages on 23 to 25 Jul (`efe6b382`, `ba45a9b3`, `5af7da45`, `31426c46`, `c1f0ae9b`, `24315ac7`, `fc71e702`, `38b3e0f6`, `e7492ac4`, `8575aea6`, `225109ff`), with a remediation cycle that dismantled a tilt toward the mule arm. Its headline, from the Phase-3 matrix of 13 Aug (640 trials): H1 beats H0 under a failing backhaul (final AUC +0.054, p < 0.0001) and loses to it when the network is healthy (update yield 1.75 against 3.51). The matrix's honest framing is that HERMES is an availability mechanism that costs throughput when availability is not the problem ([HERMES_Matrix_Results.md](../HERMES_Matrix_Results.md)).
+Experiment 4 is the integrated end-to-end run: real processes, real TCP, real Keras training, a two-pass mission, cross-mule FedAvg ([EX4_Development_Record.md](../Experiment%20documents/EX4_Development_Record.md)). It was built in four stages on 23 to 25 Jul (`efe6b382`, `ba45a9b3`, `5af7da45`, `31426c46`, `c1f0ae9b`, `24315ac7`, `fc71e702`, `38b3e0f6`, `e7492ac4`, `8575aea6`, `225109ff`), with a remediation cycle that dismantled a tilt toward the mule arm. Its headline, from the Phase-3 matrix of 13 Aug (640 trials): H1 beats H0 under a failing backhaul (final AUC +0.054, p < 0.0001) and loses to it when the network is healthy (update yield 1.75 against 3.51). The matrix's honest framing is that HERMES is an availability mechanism that costs throughput when availability is not the problem ([HERMES_Matrix_Results.md](../../experiments/exp4/HERMES_Matrix_Results.md)).
 
 Two things from this period shaped what followed:
 
@@ -47,7 +47,7 @@ Two things from this period shaped what followed:
 
 The team's own methodology review (a document the memo names, *HEREMES Methodology REDEFINED.docx*, which is **not in the repository**; unverified beyond the memo's account of it) judged the problem novel and drones-as-relay-hosts somewhat novel, but the solution method too simple to justify RL, with the open worry that a cross-heuristic would do as well. The proposal on the table was a trajectory-navigation layer plus joint optimisation with RF band selection.
 
-The answer is the decision memo, built as an interactive artifact over 26 Aug to 16 Sep and committed on 17 Sep (`fe1c9ed0`, `605c3aec`; [the memo](../architecture%20review/rl-decision-memo/HERMES_Layer_Redefinition_and_RL_Decision.md)). Its argument:
+The answer is the decision memo, built as an interactive artifact over 26 Aug to 16 Sep and committed on 17 Sep (`fe1c9ed0`, `605c3aec`; [the memo](../architecture/rl_decision_memo/HERMES_Layer_Redefinition_and_RL_Decision.md)). Its argument:
 
 - A trajectory layer composes into a chain, and a cross-heuristic solves a chain. **A coupling does not decompose**, and that is testable.
 - The coupling was severed in code at three cuts: the contact link had no band variable (cut 1); the band was decided once per mission, not per arrival (cut 2); dwell was a 1 s constant and the only upward edge could abort but not re-plan (cut 3).
@@ -64,7 +64,7 @@ The memo also fixes in advance what each outcome of its delayed-consequence test
 
 ### 1.5 The build plan (27 to 28 Sep)
 
-[FeRRy_Build_Plan.html](../FeRRy_Build_Plan.html) (dated 27 Sep; first committed with `9cc2c369`, 28 Sep) fixes five contributions: **C1** reach is a decision, **C2** one derived objective, **C3** one deadline in three roles, **C4** two clocks re-decided per stop, **C5** fairness under physical cost. It sets seven phases, one learned object, and a rule that every hard gate stays deterministic. Its inputs include a Novelty Audit Rev. 3 (23 Sep) and a Chen comparison note, which the Related Work Notes say **are not in the repository**, and a deck of 23 Sep, which I did not find either (unverified).
+[FeRRy_Build_Plan.html](../ferry/FeRRy_Build_Plan.html) (dated 27 Sep; first committed with `9cc2c369`, 28 Sep) fixes five contributions: **C1** reach is a decision, **C2** one derived objective, **C3** one deadline in three roles, **C4** two clocks re-decided per stop, **C5** fairness under physical cost. It sets seven phases, one learned object, and a rule that every hard gate stays deterministic. Its inputs include a Novelty Audit Rev. 3 (23 Sep) and a Chen comparison note, which the Related Work Notes say **are not in the repository**, and a deck of 23 Sep, which I did not find either (unverified).
 
 ---
 
@@ -136,7 +136,7 @@ Phases 4 and 5 and unit U11 needed no amendment (§5k, §5l, §5n): every change
 
 ## 4. Studies ledger (5.1 to 5.15)
 
-The launcher stages are in [the reproducibility guide](../Experiment_5_Reproducibility_Guide.md). "Scored" means paired comparisons by bootstrap CI, Wilcoxon and Holm per study at α = 0.05.
+The launcher stages are in [the reproducibility guide](../../experiments/exp5/Experiment_5_Reproducibility_Guide.md). "Scored" means paired comparisons by bootstrap CI, Wilcoxon and Holm per study at α = 0.05.
 
 | Study | Question | Batch | Status on 7 Oct | Headline where scored |
 |---|---|---|---|---|
@@ -156,7 +156,7 @@ The launcher stages are in [the reproducibility guide](../Experiment_5_Reproduci
 | **5.14** Component ablations | What does each mechanism contribute? | 1 | **Done and scored** (720 trials) | section 5.1 |
 | **5.15** Radio layer | How sensitive is F to the channel; does an adaptive backhaul pay? | 3 | **Blocked** on `pilot3` (harsher amplitude, lossier exponent) | none |
 
-**Pilots and stages.** TTL (session timeouts 36, 34, 34, 23 s at N = 6, 12, 18, 24), knee (150, 180, 240, 262 s; stress half; τ = 0.71; 600 trials), S\* (2 at every N), the FerrySim re-pin: all done on 5 Oct. `quick` (a reviewer's reproduction of 5.3's headline cell) and `pilot3` are ready. Batch 2 is 350 jobs and 9,220 trials (660 shared with batch 1), roughly 50 h; batch 3 is about 1,460 trials, roughly 3 h ([Readiness](../Experiment_5_Readiness.md)).
+**Pilots and stages.** TTL (session timeouts 36, 34, 34, 23 s at N = 6, 12, 18, 24), knee (150, 180, 240, 262 s; stress half; τ = 0.71; 600 trials), S\* (2 at every N), the FerrySim re-pin: all done on 5 Oct. `quick` (a reviewer's reproduction of 5.3's headline cell) and `pilot3` are ready. Batch 2 is 350 jobs and 9,220 trials (660 shared with batch 1), roughly 50 h; batch 3 is about 1,460 trials, roughly 3 h ([Readiness](../../experiments/exp5/Experiment_5_Readiness.md)).
 
 ---
 
@@ -188,7 +188,7 @@ What this supports and what it does not:
 
 ### 5.2 The learned score's calibration (6 Oct)
 
-Source: [the calibration findings](../Experiment_5_RL_Calibration_Findings.md), `results/exp5/rl/{headroom,calibration}/`, commit `78070e38` (the stages ran from `cb292ae5` and `c7846991`, per their launcher manifests).
+Source: [the calibration findings](../../experiments/exp5/Experiment_5_RL_Calibration_Findings.md), `results/exp5/rl/{headroom,calibration}/`, commit `78070e38` (the stages ran from `cb292ae5` and `c7846991`, per their launcher manifests).
 
 | | Result |
 |---|---|
@@ -307,6 +307,6 @@ These do not change a result; each is a place where two records disagree or one 
 
 ## 10. Sources
 
-Git: `git log` of the main branch to `c5b1b88f` (1,215 commits; 81 since 17 Sep). Records: [Experiment_5_Readiness.md](../Experiment_5_Readiness.md), [Experiment_5_RL_Calibration_Findings.md](../Experiment_5_RL_Calibration_Findings.md), [Experiment_5_Reproducibility_Guide.md](../Experiment_5_Reproducibility_Guide.md), [FeRRy_Build_Plan.html](../FeRRy_Build_Plan.html), [HERMES_Scheduler_Freeze.md](../HERMES_Scheduler_Freeze.md), [HERMES_Matrix_Results.md](../HERMES_Matrix_Results.md), [SEC26_Code_Audit.md](../SEC26_Code_Audit.md), [SEC26_Rebuttal_Draft.md](../SEC26_Rebuttal_Draft.md), [EX4_Development_Record.md](../Experiment%20documents/EX4_Development_Record.md), [HERMES_Paper_Revision_Plan.md](../Paper%20Revision/HERMES_Paper_Revision_Plan.md), [the decision memo](../architecture%20review/rl-decision-memo/HERMES_Layer_Redefinition_and_RL_Decision.md). Result files: `results/exp5/scores/{b1,sens}/`, `results/exp5/rl/{headroom,calibration,s55,e3}/`, `scripts/exp5/params.toml`.
+Git: `git log` of the main branch to `c5b1b88f` (1,215 commits; 81 since 17 Sep). Records: [Experiment_5_Readiness.md](../../experiments/exp5/Experiment_5_Readiness.md), [Experiment_5_RL_Calibration_Findings.md](../../experiments/exp5/Experiment_5_RL_Calibration_Findings.md), [Experiment_5_Reproducibility_Guide.md](../../experiments/exp5/Experiment_5_Reproducibility_Guide.md), [FeRRy_Build_Plan.html](../ferry/FeRRy_Build_Plan.html), [HERMES_Scheduler_Freeze.md](../HERMES_Scheduler_Freeze.md), [HERMES_Matrix_Results.md](../../experiments/exp4/HERMES_Matrix_Results.md), [SEC26_Code_Audit.md](../../papers/hermes_sec26/SEC26_Code_Audit.md), [SEC26_Rebuttal_Draft.md](../../papers/hermes_sec26/SEC26_Rebuttal_Draft.md), [EX4_Development_Record.md](../Experiment%20documents/EX4_Development_Record.md), [HERMES_Paper_Revision_Plan.md](../Paper%20Revision/HERMES_Paper_Revision_Plan.md), [the decision memo](../architecture/rl_decision_memo/HERMES_Layer_Redefinition_and_RL_Decision.md). Result files: `results/exp5/scores/{b1,sens}/`, `results/exp5/rl/{headroom,calibration,s55,e3}/`, `scripts/exp5/params.toml`.
 
 *Numbers are copied from those records and files as of 7 Oct 2026; none of the experiments was re-run for this document. Statements marked unverified rest on a record alone.*

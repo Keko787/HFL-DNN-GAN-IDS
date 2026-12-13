@@ -9,7 +9,7 @@ Steps 1 and 2 are done: the introduction, methods, evaluation, results and concl
 - **Target file:** `main_with_Risk_price_dwell_step2.tex`, the Overleaf copy, revised in commits ceab830 (step 1) and fd56fcc (step 2).
 - **Sources:** the abstract rewrite in commit a755132 (kept by e5732d4) and the advisor's comments on the abstract at the 19 Nov meeting, paraphrased here.
 - **Line numbers** are those of the file at e5732d4, before steps 1 and 2. They have drifted since, so use the passage each to-do names.
-- **Repo copy:** `DeveloperDocs/paper/noms_review/revision_plan_from_abstract.md` on branch `claude/abstract-revision-plan-hdnv6d`.
+- **Repo copy:** `docs/papers/ferry/noms_review/revision_plan_from_abstract.md` on branch `claude/abstract-revision-plan-hdnv6d`.
 
 Each to-do carries one of three tags:
 

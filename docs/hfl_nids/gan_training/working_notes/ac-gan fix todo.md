@@ -4,7 +4,7 @@
 
 ### 1. Discriminator Freezing Architecture - PARTIALLY DONE
 
-**File:** `Config/ModelTrainingConfig/ClientModelTrainingConfig/CentralTrainingConfig/GAN/FullModel/ACGANCentralTrainingConfig.py`
+**File:** `hfl_nids/Config/ModelTrainingConfig/ClientModelTrainingConfig/CentralTrainingConfig/GAN/FullModel/ACGANCentralTrainingConfig.py`
 
 **Issue:** Discriminator freezing is fundamentally broken - no recompilation after freeze/unfreeze, causing gradient conflicts and mode collapse.
 

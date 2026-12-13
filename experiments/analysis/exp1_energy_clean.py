@@ -19,7 +19,7 @@ Runnable directly::
 
     python -m experiments.analysis.exp1_energy_clean \\
         --csv results/exp1_chameleon_no1gb.csv \\
-        --out DeveloperDocs/figures/exp1/exp1_energy_clean.png
+        --out docs/experiments/exp1/figures/exp1/exp1_energy_clean.png
 """
 
 from __future__ import annotations

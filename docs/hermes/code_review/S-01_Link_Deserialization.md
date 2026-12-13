@@ -1,6 +1,6 @@
 # Unpickling of network bytes in the HERMES links: reachability and fix (13 Dec 2026)
 
-Follows up review finding [S-01](00_Critical_Problem_Areas.md#s-01), which covered the
+Follows up review finding [S-01](../../overview/00_Critical_Problem_Areas.md#s-01), which covered the
 cloud link only, and the 13 Dec 2026 review's note on `tcp_rf_link.py` and `urllib` in
 `cloud_link.py`.
 

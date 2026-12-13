@@ -6,9 +6,9 @@
 Layered Coordination Framework for Federated Learning with Drones as Data Mules*
 (ACM/IEEE SEC 2026 submission)
 **Status:** Analysis only. No project code or thesis material has been modified.
-**See also:** the HERMES [problem statement](../architecture%20documents/System_Architecture_Overview.md#2-problem-statement),
-[solution statement](../architecture%20documents/System_Architecture_Overview.md#3-solution-statement),
-and [traceability matrix](../architecture%20documents/System_Architecture_Overview.md#4-problem--solution-traceability)
+**See also:** the HERMES [problem statement](../../overview/System_Architecture_Overview.md#2-problem-statement),
+[solution statement](../../overview/System_Architecture_Overview.md#3-solution-statement),
+and [traceability matrix](../../overview/System_Architecture_Overview.md#4-problem--solution-traceability)
 
 ---
 
@@ -26,7 +26,7 @@ that the design choices transfer directly — and the two projects made **opposi
 
 A third artefact makes the comparison sharper. `hermes_rl/` — an untracked, un-ignored
 nested git repository sitting inside the HiFINS working tree (finding
-[G-01](../Codebase%20Review/00_Critical_Problem_Areas.md#g-01)) — is a 2,251-LOC
+[G-01](../../overview/00_Critical_Problem_Areas.md#g-01)) — is a 2,251-LOC
 single-drone data-relay RL prototype. Its problem statement is almost exactly CEDA's
 minus triage, and its architecture sits precisely between CEDA's and HERMES's. It is the
 missing middle term.
@@ -255,7 +255,7 @@ that Experiment 4 exists to answer.
 
 **Fairness *enforcement*, not measurement.** Both systems measure fairness, and HERMES's
 instrumentation is if anything the more careful of the two:
-[`experiments/exp3/metrics.py`](../../experiments/exp3/metrics.py) implements Jain's index
+[`experiments/exp3/metrics.py`](../../../experiments/exp3/metrics.py) implements Jain's index
 `J = (Σx)² / (N · Σx²)` over per-device service counts, Shannon participation entropy, and
 a separate `completion_fairness` on per-device *completion* counts — the last specifically
 because visit-based Jain is trivially 1.0 under the centralized arm's universal sampling
@@ -356,6 +356,6 @@ outright. CEDA's simplification was measured; HERMES's has not been.
 | 4 | Present the Exp-3 β × jittery slice as a 3 × 3 heatmap | ~0.5 d | Answers the integration question directly; reuses data already collected |
 | 5 | Record the DDQN bootstrap-staleness footnote in the design docs | ~1 h | Pre-empts a reviewer question that has a good answer |
 | 6 | Offer `experiments/runner/` to the CEDA work | — | Paired seeds would materially strengthen its baseline comparison |
-| 7 | Resolve `hermes_rl/`'s status — submodule, tracked, or removed | ~1 h | Finding [G-01](../Codebase%20Review/00_Critical_Problem_Areas.md#g-01): an untracked nested repo is invisible to a fresh clone |
+| 7 | Resolve `hermes_rl/`'s status — submodule, tracked, or removed | ~1 h | Finding [G-01](../../overview/00_Critical_Problem_Areas.md#g-01): an untracked nested repo is invisible to a fresh clone |
 
 Items 1–4 are the ones that would change what the next paper can claim.

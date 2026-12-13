@@ -1172,7 +1172,7 @@
 
   <div class="callout">
     <strong>Working checklist:</strong>
-    <code>DeveloperDocs/HERMES_PreRerun_Checklist.md</code> turns the phases below into a
+    <code>docs/hermes/HERMES_PreRerun_Checklist.md</code> turns the phases below into a
     <em>re-run gate</em> — a tracked list of what must be settled before any sweep is launched, plus
     a ledger of which open items actually force a re-run and which are re-analysis only. Sweeps cost
     ~30–60 min each and any decision that lands after one invalidates it, so the gate exists to make
@@ -1297,13 +1297,13 @@
   <table>
     <thead><tr><th>Artifact</th><th>Path</th></tr></thead>
     <tbody>
-      <tr><td>Validity record — surface, decomposition, L1 audit, figure standards</td><td><code>DeveloperDocs/HERMES_Experiment4_Jittery_Methodology.md</code> (§3.1, §5.1, §6, §6.1, §7–7.4)</td></tr>
-      <tr><td>Design &amp; build status</td><td><code>DeveloperDocs/HERMES_Experiment4_Integrated_Design_and_Plan.html</code></td></tr>
-      <tr><td>Reproducer</td><td><code>DeveloperDocs/Experiment_4_Run_Guide.md</code>; sweeps under <code>experiments/exp4/run_*.sh</code></td></tr>
+      <tr><td>Validity record — surface, decomposition, L1 audit, figure standards</td><td><code>docs/experiments/exp4/HERMES_Experiment4_Jittery_Methodology.md</code> (§3.1, §5.1, §6, §6.1, §7–7.4)</td></tr>
+      <tr><td>Design &amp; build status</td><td><code>docs/experiments/exp4/HERMES_Experiment4_Integrated_Design_and_Plan.html</code></td></tr>
+      <tr><td>Reproducer</td><td><code>docs/experiments/exp4/Experiment_4_Run_Guide.md</code>; sweeps under <code>experiments/exp4/run_*.sh</code></td></tr>
       <tr><td>Result data</td><td><code>results/exp4_paper/h0h1_all.csv</code> (519 rows), <code>h2h3_dz_*.csv</code> (200 rows, 20/20 paired per cell)</td></tr>
-      <tr><td>Figures + generators</td><td><code>results/exp4_paper/fig_exp4_{crossover,layer1}.png</code>; <code>DeveloperDocs/exp4_figure*.py</code>; shared style in <code>experiments/analysis/figstyle.py</code></td></tr>
+      <tr><td>Figures + generators</td><td><code>results/exp4_paper/fig_exp4_{crossover,layer1}.png</code>; <code>scripts/exp4/exp4_figure*.py</code>; shared style in <code>experiments/analysis/figstyle.py</code></td></tr>
       <tr><td>Paired statistics</td><td><code>python -m experiments.analysis.exp4 --csv &lt;sweep&gt;.csv --surface</code></td></tr>
-      <tr><td>Pinned environment</td><td><code>AppSetup/requirements_exp4.txt</code> (Python 3.11 stack that produced the CSVs)</td></tr>
+      <tr><td>Pinned environment</td><td><code>setup/requirements_exp4.txt</code> (Python 3.11 stack that produced the CSVs)</td></tr>
     </tbody>
   </table>
 </section>

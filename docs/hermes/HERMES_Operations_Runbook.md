@@ -51,11 +51,11 @@ python --version                     # → Python 3.10.x
 
 ```bash
 # Core HERMES + test deps (always required):
-pip install -r AppSetup/requirements_core.txt
+pip install -r setup/requirements_core.txt
 pip install pytest
 
 # Edge / training deps (legacy Flower path, AC-GAN, dataset loaders):
-pip install -r AppSetup/requirements_edge.txt
+pip install -r setup/requirements_edge.txt
 ```
 
 If you only intend to run the multi-process HERMES path (no
@@ -173,7 +173,7 @@ under that path as `cluster-c-smoke.jsonl`, `mule-m-smoke.jsonl`,
 post-hoc per §1.4.
 
 > **No `--mode hermes` flag is needed** for the multi-process
-> orchestrator path — that flag gates the legacy `App/TrainingApp/`
+> orchestrator path — that flag gates the legacy `hfl_nids/App/TrainingApp/`
 > Flower binaries. The orchestrator + entry points under
 > `hermes/processes/` are hermes-mode-only.
 
@@ -325,8 +325,8 @@ print(topo.device_to_mule)           # → {'d1':'m1','d2':'m2','d3':'m1','d4':'
 
 ## 3. Mode switching (`--mode legacy` vs `--mode hermes`)
 
-The legacy `App/TrainingApp/HFLHost/HFLHost.py` and
-`App/TrainingApp/Client/TrainingClient.py` binaries default to
+The legacy `hfl_nids/App/TrainingApp/HFLHost/HFLHost.py` and
+`hfl_nids/App/TrainingApp/Client/TrainingClient.py` binaries default to
 `--mode legacy` for zero-risk rollback. The flag is irrelevant for the
 multi-process orchestrator path under `hermes/processes/` — that path
 is hermes-mode by design.
@@ -334,21 +334,21 @@ is hermes-mode by design.
 ### 3.1 Run in hermes mode
 
 ```bash
-python App/TrainingApp/HFLHost/HFLHost.py <usual-args> --mode hermes
-python App/TrainingApp/Client/TrainingClient.py <usual-args> --mode hermes
+python hfl_nids/App/TrainingApp/HFLHost/HFLHost.py <usual-args> --mode hermes
+python hfl_nids/App/TrainingApp/Client/TrainingClient.py <usual-args> --mode hermes
 ```
 
 `<usual-args>` are whatever the legacy training pipeline already takes
 (model_type, dataset, save_name, etc.). See
-`Config/SessionConfig/ArgumentConfigLoad.py` for the full list.
+`hfl_nids/Config/SessionConfig/ArgumentConfigLoad.py` for the full list.
 
 ### 3.2 Roll back to legacy
 
 Just omit the flag:
 
 ```bash
-python App/TrainingApp/HFLHost/HFLHost.py <usual-args>
-python App/TrainingApp/Client/TrainingClient.py <usual-args>
+python hfl_nids/App/TrainingApp/HFLHost/HFLHost.py <usual-args>
+python hfl_nids/App/TrainingApp/Client/TrainingClient.py <usual-args>
 ```
 
 The legacy path runs the original Flower server / client byte-for-byte
@@ -821,7 +821,7 @@ git stash -u
 rm -rf .venv310
 python3.10 -m venv .venv310
 source .venv310/Scripts/activate
-pip install -r AppSetup/requirements_core.txt -r AppSetup/requirements_edge.txt pytest
+pip install -r setup/requirements_core.txt -r setup/requirements_edge.txt pytest
 pytest tests/integration/test_e2e_topology.py -v
 ```
 
@@ -835,7 +835,7 @@ pytest tests/integration/test_e2e_topology.py -v
   — what's actually built and what's pending.
 * [HERMES_Configuration_Reference.md](HERMES_Configuration_Reference.md)
   — every tunable, with rationale.
-* [HERMES_Experiments_Implementation_Plan.md](HERMES_Experiments_Implementation_Plan.md)
+* [../experiments/HERMES_Experiments_Implementation_Plan.md](../experiments/HERMES_Experiments_Implementation_Plan.md)
   — how to drive the system for paper experiments.
 * `tests/integration/` — every behaviour pinned by tests; if the runbook
   step claims X but a test expects Y, trust the test.

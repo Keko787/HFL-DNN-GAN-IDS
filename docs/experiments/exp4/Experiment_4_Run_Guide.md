@@ -1,7 +1,7 @@
 # Experiment 4 — Run Guide
 
 **Status:** Shipped. EX-4.0 → EX-4.3 are implemented on the real
-[`MultiProcessOrchestrator`](../hermes/processes/orchestrator.py); the paper-grade
+[`MultiProcessOrchestrator`](../../../hermes/processes/orchestrator.py); the paper-grade
 ≥20-seed paired sweep has been run and analysed. This guide is the reproducer:
 environment → smoke → the parallel paper sweep → analysis → figures.
 
@@ -11,8 +11,8 @@ environment → smoke → the parallel paper sweep → analysis → figures.
 - [`HERMES_Experiment4_L2_Scheduling_Layer.md`](HERMES_Experiment4_L2_Scheduling_Layer.md) — Layer 2 in depth: the gated scheduler and the bounded RL tie-break.
 - [`HERMES_Experiment4_Integrated_Design_and_Plan.html`](HERMES_Experiment4_Integrated_Design_and_Plan.html) — design, the arm-ablation ladder, and per-stage build status.
 - [`HERMES_Experiment4_Jittery_Methodology.md`](HERMES_Experiment4_Jittery_Methodology.md) — the validity record: the crossover surface (§6), the L1 audit + integrated result (§7), and the adversarial-review remediation table (§8).
-- [`HERMES_Operations_Runbook.md`](HERMES_Operations_Runbook.md) §0 — base environment setup this guide builds on.
-- [`Experiment_1_Run_Guide.md`](Experiment_1_Run_Guide.md) / [`Experiment_3_Run_Guide.md`](Experiment_3_Run_Guide.md) — sibling guides.
+- [`../../hermes/HERMES_Operations_Runbook.md`](../../hermes/HERMES_Operations_Runbook.md) §0 — base environment setup this guide builds on.
+- [`../exp1/Experiment_1_Run_Guide.md`](../exp1/Experiment_1_Run_Guide.md) / [`../exp3/Experiment_3_Run_Guide.md`](../exp3/Experiment_3_Run_Guide.md) — sibling guides.
 
 ---
 
@@ -48,24 +48,24 @@ The arms are a **layer-ablation ladder**, all paired-seeded:
 Exp 4 uses the same library set as the rest of HERMES — **no Exp 4-specific
 package**. Everything it imports (`numpy`, `pandas`, `matplotlib`, `tensorflow`/
 `keras`, plus the stdlib) is already pinned in
-[`AppSetup/requirements_core.txt`](../AppSetup/requirements_core.txt).
+[`setup/requirements_core.txt`](../../../setup/requirements_core.txt).
 
 Two ways to get a working environment:
 
-**A. The documented base venv** (Python 3.10, per [Runbook §0](HERMES_Operations_Runbook.md)):
+**A. The documented base venv** (Python 3.10, per [Runbook §0](../../hermes/HERMES_Operations_Runbook.md)):
 ```bash
 python3.10 -m venv .venv310
 source .venv310/Scripts/activate            # Git Bash on Windows
-pip install -r AppSetup/requirements_core.txt
+pip install -r setup/requirements_core.txt
 pip install pytest
 ```
 
 **B. The exact environment that produced the committed results**, pinned in
-[`AppSetup/requirements_exp4.txt`](../AppSetup/requirements_exp4.txt):
+[`setup/requirements_exp4.txt`](../../../setup/requirements_exp4.txt):
 ```bash
 python3.11 -m venv .venv311
 source .venv311/Scripts/activate            # Git Bash on Windows
-pip install -r AppSetup/requirements_exp4.txt
+pip install -r setup/requirements_exp4.txt
 pip install pytest
 ```
 The `results/exp4_paper/*.csv` in this repo were generated on Python 3.11.9 with:
@@ -99,7 +99,7 @@ pytest tests/unit/test_exp4_channel.py tests/unit/test_exp4_metrics.py \
 
 ## 2. The runner CLI
 
-One entry point drives every arm: [`experiments.exp4.runner_main`](../experiments/exp4/runner_main.py).
+One entry point drives every arm: [`experiments.exp4.runner_main`](../../../experiments/exp4/runner_main.py).
 `--help` for the canonical list; the load-bearing flags:
 
 | Flag | Default | Meaning |
@@ -859,7 +859,7 @@ and the federation metrics from the real two-pass orchestrator.
 The paper run is 20 seeds over the full `dead_zone × link_quality` jittery surface +
 a clean reference (H0/H1), plus the H2/H3 L1 comparison. Serially that is ~6 h; the
 committed results were produced in ~1 h by
-[`experiments/exp4/run_paper_sweep_parallel.sh`](../experiments/exp4/run_paper_sweep_parallel.sh),
+[`experiments/exp4/run_paper_sweep_parallel.sh`](../../../experiments/exp4/run_paper_sweep_parallel.sh),
 which fans the grid into **6 concurrent shards** (one per dead-zone + clean + L1),
 each an independent resumable CSV, with per-trial TF threads capped
 (`OMP_NUM_THREADS=2`) so the shards share cores instead of oversubscribing.
@@ -886,7 +886,7 @@ invocation.
 
 ## 5. Analysis
 
-[`experiments.analysis.exp4`](../experiments/analysis/exp4.py) forms the paired
+[`experiments.analysis.exp4`](../../../experiments/analysis/exp4.py) forms the paired
 `(treatment − baseline)` differences per regime × metric and reports paired Wilcoxon
 + Cliff's δ + a bootstrap 95% CI. A verdict is claimed only when the CI excludes 0.
 
@@ -932,14 +932,14 @@ python -m experiments.analysis.exp4 --csv results/exp4_paper/h2h3_l1.csv \
 The two rebuttal figures (grayscale-safe, hatches + greys) and their generators:
 
 ```bash
-python DeveloperDocs/exp4_figure.py         # -> results/exp4_paper/fig_exp4_crossover.png
-python DeveloperDocs/exp4_figure_layer1.py  # -> results/exp4_paper/fig_exp4_layer1.png
-python DeveloperDocs/exp4_analysis.py       # pure-stdlib Cliff's-δ tables to stdout
+python scripts/exp4/exp4_figure.py         # -> results/exp4_paper/fig_exp4_crossover.png
+python scripts/exp4/exp4_figure_layer1.py  # -> results/exp4_paper/fig_exp4_layer1.png
+python scripts/exp4/exp4_analysis.py       # pure-stdlib Cliff's-δ tables to stdout
 ```
 
 `exp4_figure.py` reads `h0h1_all.csv` (the crossover); `exp4_figure_layer1.py` reads
 `h2h3_dz_*.csv` (H2/H3 across the dead-zone sweep, produced by
-[`run_l1_deadzone_sweep.sh`](../experiments/exp4/run_l1_deadzone_sweep.sh)). Both
+[`run_l1_deadzone_sweep.sh`](../../../experiments/exp4/run_l1_deadzone_sweep.sh)). Both
 hard-code absolute `results/exp4_paper/` paths at the top — edit for a different
 checkout.
 
@@ -955,15 +955,15 @@ implies a spread that does not exist and renders above the metric's ceiling.
 
 | What | Path |
 |---|---|
-| Committed result CSVs | [`results/exp4_paper/`](../results/exp4_paper/) (`h0h1_all.csv`, `h0h1_*.csv`, `h2h3_l1.csv`, `h2h3_dz_*.csv`) |
+| Committed result CSVs | [`results/exp4_paper/`](../../../results/exp4_paper/) (`h0h1_all.csv`, `h0h1_*.csv`, `h2h3_l1.csv`, `h2h3_dz_*.csv`) |
 | Figures | `results/exp4_paper/fig_exp4_crossover.png`, `fig_exp4_layer1.png` |
-| Runner CLI | [`experiments/exp4/runner_main.py`](../experiments/exp4/runner_main.py) |
-| Driver (per-trial logic) | [`experiments/exp4/driver.py`](../experiments/exp4/driver.py) |
-| Real DNN-IDS task | [`experiments/exp4/model_task.py`](../experiments/exp4/model_task.py) |
-| L1 channel model + `U(c,t)` controller | [`experiments/exp4/channel.py`](../experiments/exp4/channel.py), [`hermes/l1/channel_utility.py`](../hermes/l1/channel_utility.py) |
-| Metrics / events consumer | [`experiments/exp4/metrics.py`](../experiments/exp4/metrics.py), [`events_consumer.py`](../experiments/exp4/events_consumer.py) |
-| Paired analysis | [`experiments/analysis/exp4.py`](../experiments/analysis/exp4.py) |
-| Parallel sweep script | [`experiments/exp4/run_paper_sweep_parallel.sh`](../experiments/exp4/run_paper_sweep_parallel.sh) |
+| Runner CLI | [`experiments/exp4/runner_main.py`](../../../experiments/exp4/runner_main.py) |
+| Driver (per-trial logic) | [`experiments/exp4/driver.py`](../../../experiments/exp4/driver.py) |
+| Real DNN-IDS task | [`experiments/exp4/model_task.py`](../../../experiments/exp4/model_task.py) |
+| L1 channel model + `U(c,t)` controller | [`experiments/exp4/channel.py`](../../../experiments/exp4/channel.py), [`hermes/l1/channel_utility.py`](../../../hermes/l1/channel_utility.py) |
+| Metrics / events consumer | [`experiments/exp4/metrics.py`](../../../experiments/exp4/metrics.py), [`events_consumer.py`](../../../experiments/exp4/events_consumer.py) |
+| Paired analysis | [`experiments/analysis/exp4.py`](../../../experiments/analysis/exp4.py) |
+| Parallel sweep script | [`experiments/exp4/run_paper_sweep_parallel.sh`](../../../experiments/exp4/run_paper_sweep_parallel.sh) |
 | Unit tests | `tests/unit/test_exp4_*.py` |
 | Integration tests | `tests/integration/test_exp4_realmodel_smoke.py` (marked `slow`) |
 

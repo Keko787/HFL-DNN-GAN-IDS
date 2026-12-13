@@ -116,7 +116,7 @@ justification, RL benefit, and model quality.
 
 Data: `results/exp4_paper/h2h3_dz_{clean,dz00,dz02,dz04,dz06}.csv` — **200 ok rows of 200,
 with 20/20 paired seeds in every cell**. Figure: `results/exp4_paper/fig_exp4_layer1.png`.
-Repro: `DeveloperDocs/exp4_figure_layer1.py`, sweep:
+Repro: `scripts/exp4/exp4_figure_layer1.py`, sweep:
 `experiments/exp4/run_l1_deadzone_sweep.sh`.
 
 Run at the H0/H1 settings (`--n-missions 4`, link quality 0.5, base seed 42), with
@@ -292,7 +292,7 @@ The note below is retained only in case you want the prior-work number for the r
 ## ACCURACY NUMBER — confirm, then optionally strengthen
 
 The body says the DNN-IDS is "separately validated on CICIOT-2023" WITHOUT a number, which is
-safe as-is. Found in `Analysis/TestAnalysis/ModelPerformance/Nids_Augmented_vs_Real_data_
+safe as-is. Found in `hfl_nids/Analysis/TestAnalysis/ModelPerformance/Nids_Augmented_vs_Real_data_
 evaluation_graph.py:9-12`: real-data DNN-IDS accuracy ≈ **99.1%**, precision ≈ 98.2%,
 recall ≈ 99.96%. These are prior-work numbers (the HFL-DNN-GAN-IDS model the paper cites), not
 from the HERMES experiments.

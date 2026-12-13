@@ -1,14 +1,14 @@
 # Experiment 3 — Run Guide
 
-**Status:** Experiment 3 chunks are in flight. This guide documents the current shipping path: train the A4 selector, then walk the A1×A2×A3×A4 grid against [`Exp3Sim`](../experiments/exp3/sim_env.py) and write a per-trial CSV.
+**Status:** Experiment 3 chunks are in flight. This guide documents the current shipping path: train the A4 selector, then walk the A1×A2×A3×A4 grid against [`Exp3Sim`](../../../experiments/exp3/sim_env.py) and write a per-trial CSV.
 
 **Companion docs:**
-- [`HERMES_Experiments_Implementation_Plan.md`](HERMES_Experiments_Implementation_Plan.md) — design and Definition of Done per chunk.
-- [`HERMES_Operations_Runbook.md`](HERMES_Operations_Runbook.md) — environment setup that this guide assumes is already done.
-- [`HERMES_Configuration_Reference.md`](HERMES_Configuration_Reference.md) — every tunable in the selector, sim, and reward shape.
+- [`../HERMES_Experiments_Implementation_Plan.md`](../HERMES_Experiments_Implementation_Plan.md) — design and Definition of Done per chunk.
+- [`../../hermes/HERMES_Operations_Runbook.md`](../../hermes/HERMES_Operations_Runbook.md) — environment setup that this guide assumes is already done.
+- [`../../hermes/HERMES_Configuration_Reference.md`](../../hermes/HERMES_Configuration_Reference.md) — every tunable in the selector, sim, and reward shape.
 - [`Exp3_Future_Energy_Models.md`](Exp3_Future_Energy_Models.md) — Option B (retry/revisit) and Option C (adaptive in-cluster positioning) propulsion-energy extensions.
-- [`Experiment_1_Run_Guide.md`](Experiment_1_Run_Guide.md) — sibling guide for the federated-vs-centralized experiment.
-- [`Experiment_4_Run_Guide.md`](Experiment_4_Run_Guide.md) — sibling guide for the integrated end-to-end experiment (all three layers, real DNN-IDS). Exp 4 runs the same policy objects through the **real** multi-process orchestrator rather than `Exp3Sim`.
+- [`../exp1/Experiment_1_Run_Guide.md`](../exp1/Experiment_1_Run_Guide.md) — sibling guide for the federated-vs-centralized experiment.
+- [`../exp4/Experiment_4_Run_Guide.md`](../exp4/Experiment_4_Run_Guide.md) — sibling guide for the integrated end-to-end experiment (all three layers, real DNN-IDS). Exp 4 runs the same policy objects through the **real** multi-process orchestrator rather than `Exp3Sim`.
 
 ---
 
@@ -18,12 +18,12 @@
 
 | Arm | What it represents | Where |
 |---|---|---|
-| **A1** | Centralized FL (no mule, long-range link, classical FedAvg) | [`experiments/exp3/arm_a1.py`](../experiments/exp3/arm_a1.py) |
-| **A2** | Round-robin mule (visit every device in declaration order) | [`experiments/exp3/arm_mule.py`](../experiments/exp3/arm_mule.py) |
-| **A3** | Deadline-feasibility mule (filter by EDF feasibility, then nearest-first) | [`experiments/exp3/arm_mule.py`](../experiments/exp3/arm_mule.py) |
-| **A4** | HERMES `TargetSelectorRL` (DDQN intra-bucket selection) | [`experiments/exp3/arm_mule.py`](../experiments/exp3/arm_mule.py) + [`hermes/scheduler/selector/`](../hermes/scheduler/selector/) |
+| **A1** | Centralized FL (no mule, long-range link, classical FedAvg) | [`experiments/exp3/arm_a1.py`](../../../experiments/exp3/arm_a1.py) |
+| **A2** | Round-robin mule (visit every device in declaration order) | [`experiments/exp3/arm_mule.py`](../../../experiments/exp3/arm_mule.py) |
+| **A3** | Deadline-feasibility mule (filter by EDF feasibility, then nearest-first) | [`experiments/exp3/arm_mule.py`](../../../experiments/exp3/arm_mule.py) |
+| **A4** | HERMES `TargetSelectorRL` (DDQN intra-bucket selection) | [`experiments/exp3/arm_mule.py`](../../../experiments/exp3/arm_mule.py) + [`hermes/scheduler/selector/`](../../../hermes/scheduler/selector/) |
 
-All four arms run against the same simulator ([`Exp3Sim`](../experiments/exp3/sim_env.py)), so cross-arm comparisons share the world model. The grid sweeps `N` (bucket size), `β` (deadline tightness), `rrf` (RF range), `deadline_het` (homogeneous vs heterogeneous deadlines), and `jittery` (clean vs degraded network).
+All four arms run against the same simulator ([`Exp3Sim`](../../../experiments/exp3/sim_env.py)), so cross-arm comparisons share the world model. The grid sweeps `N` (bucket size), `β` (deadline tightness), `rrf` (RF range), `deadline_het` (homogeneous vs heterogeneous deadlines), and `jittery` (clean vs degraded network).
 
 The harness produces a per-trial CSV that is **checkpoint-and-resume safe** — the runner consults `CSVTrialLog.already_done` before every trial, so multi-session AERPAW reservations don't lose work.
 
@@ -31,7 +31,7 @@ The harness produces a per-trial CSV that is **checkpoint-and-resume safe** — 
 
 ## 1. Prerequisites
 
-1. Python 3.10 venv at `.venv310/` with `requirements_core.txt` installed (see [`HERMES_Operations_Runbook.md` §0](HERMES_Operations_Runbook.md)). Exp 3 is sim-only — no `flwr`, no real subprocesses, no network shaping needed.
+1. Python 3.10 venv at `.venv310/` with `requirements_core.txt` installed (see [`HERMES_Operations_Runbook.md` §0](../../hermes/HERMES_Operations_Runbook.md)). Exp 3 is sim-only — no `flwr`, no real subprocesses, no network shaping needed.
 2. Repo cloned; `cwd = /path/to/FL-DNN-GAN-IDS`.
 
 Verify the install before the first run:
@@ -47,10 +47,10 @@ pytest tests/unit/test_exp3_sim_env.py tests/unit/test_exp3_drivers.py \
 
 A4 needs trained DDQN weights to be paper-grade. The runner has a smoke-only fallback to random-init weights, but flatly refuses to use it under `--require-trained-a4`. So:
 
-1. **Train the selector** with [`experiments.exp3.train_a4`](../experiments/exp3/train_a4.py) → `weights/a4_selector.npz`.
-2. **Run the trial grid** with [`experiments.exp3.runner_main`](../experiments/exp3/runner_main.py) → `results/exp3.csv`.
+1. **Train the selector** with [`experiments.exp3.train_a4`](../../../experiments/exp3/train_a4.py) → `weights/a4_selector.npz`.
+2. **Run the trial grid** with [`experiments.exp3.runner_main`](../../../experiments/exp3/runner_main.py) → `results/exp3.csv`.
 
-Step 1 is a one-time cost per reward-shape change. Weights transfer directly to the evaluation environment because the [`ContactSim`](../hermes/scheduler/selector/sim_env.py) trainer shares the contact-event reward shape with [`Exp3Sim`](../experiments/exp3/sim_env.py) (per implementation plan §4.2).
+Step 1 is a one-time cost per reward-shape change. Weights transfer directly to the evaluation environment because the [`ContactSim`](../../../hermes/scheduler/selector/sim_env.py) trainer shares the contact-event reward shape with [`Exp3Sim`](../../../experiments/exp3/sim_env.py) (per implementation plan §4.2).
 
 ---
 
@@ -147,14 +147,14 @@ If you omit `--selector-weights`, A4 silently falls back to a random-init DDQN �
 
 ## 6. Calibration sensitivity
 
-The grid above varies the experiment-level independent variables. Calibration constants in the sim env (`ENERGY_W`, `COMPLETION_BONUS`, idle-time prior, etc.) live in [`experiments/calibration.toml`](../experiments/calibration.toml) and the sensitivity-sweep TOMLs under [`experiments/calibration_sensitivity/`](../experiments/calibration_sensitivity/):
+The grid above varies the experiment-level independent variables. Calibration constants in the sim env (`ENERGY_W`, `COMPLETION_BONUS`, idle-time prior, etc.) live in [`experiments/calibration.toml`](../../../experiments/calibration.toml) and the sensitivity-sweep TOMLs under [`experiments/calibration_sensitivity/`](../../../experiments/calibration_sensitivity/):
 
 - `eps_high.toml` / `eps_low.toml` — energy-weight prior swings.
 - `p_idle_high.toml` / `p_idle_low.toml` — idle-time prior swings.
 
 Point the runner at one of these to produce the sensitivity panel; the sweep keeps every other knob fixed at the headline calibration.
 
-See [`HERMES_Configuration_Reference.md`](HERMES_Configuration_Reference.md) §4 (selector reward weights) and §6 (selector feature scaling) for the source of these defaults.
+See [`../../hermes/HERMES_Configuration_Reference.md`](../../hermes/HERMES_Configuration_Reference.md) §4 (selector reward weights) and §6 (selector feature scaling) for the source of these defaults.
 
 ---
 
@@ -188,7 +188,7 @@ Runner writes one row per `(cell_id, arm, trial_index)`. Columns:
 | Echo | `n_devices`, `beta`, `deadline_het`, `rf_range_m`, `jittery` |
 | Status | `status`, `duration_s`, `error` |
 
-The exact metric set lives in [`experiments/exp3/metrics.py`](../experiments/exp3/metrics.py). Adding columns to a partial CSV is safe — the resume key is the cell tuple, not the column set.
+The exact metric set lives in [`experiments/exp3/metrics.py`](../../../experiments/exp3/metrics.py). Adding columns to a partial CSV is safe — the resume key is the cell tuple, not the column set.
 
 ---
 
@@ -203,7 +203,7 @@ Loads the CSV, applies the calibration TOML, runs the paired tests, prints a one
 ```bash
 python -m experiments.analysis.exp3 \
     --csv results/exp3.csv \
-    --figures-dir DeveloperDocs/figures/exp3
+    --figures-dir docs/experiments/exp1/figures/exp3
 ```
 
 | Flag | Default | Meaning |
@@ -264,18 +264,18 @@ python -m experiments.exp3.audit_arm_agreement \
 # Step B — render the full panel for the all-regimes view:
 python -m experiments.analysis.exp3 \
     --csv results/exp3.csv \
-    --figures-dir DeveloperDocs/figures/exp3 \
+    --figures-dir docs/experiments/exp1/figures/exp3 \
     --jittery-filter all
 
 # Step C — regime-specific panels for the paper appendix:
 python -m experiments.analysis.exp3 \
     --csv results/exp3.csv \
-    --figures-dir DeveloperDocs/figures/exp3_clean \
+    --figures-dir docs/experiments/exp1/figures/exp3_clean \
     --jittery-filter clean
 
 python -m experiments.analysis.exp3 \
     --csv results/exp3.csv \
-    --figures-dir DeveloperDocs/figures/exp3_jittery \
+    --figures-dir docs/experiments/exp1/figures/exp3_jittery \
     --jittery-filter jittery
 ```
 
@@ -283,7 +283,7 @@ The audit comes first — if A4 is degenerate against A2 / A3 at the audit's `(N
 
 ### 9.4 Interactive / notebook use
 
-Loaders + helpers are importable from [`experiments/analysis/exp3.py`](../experiments/analysis/exp3.py):
+Loaders + helpers are importable from [`experiments/analysis/exp3.py`](../../../experiments/analysis/exp3.py):
 
 ```python
 from experiments.analysis.exp3 import load_trials
@@ -297,7 +297,7 @@ jittery = [r for r in rows if r.is_ok and r.jittery]
 print(f"{len(clean)} clean, {len(jittery)} jittery trials")
 ```
 
-Stats primitives (paired Wilcoxon + Cliff's δ, bootstrap CI) live in [`experiments/analysis/stats.py`](../experiments/analysis/stats.py) — shared with Exp 1.
+Stats primitives (paired Wilcoxon + Cliff's δ, bootstrap CI) live in [`experiments/analysis/stats.py`](../../../experiments/analysis/stats.py) — shared with Exp 1.
 
 ---
 
@@ -321,14 +321,14 @@ Stats primitives (paired Wilcoxon + Cliff's δ, bootstrap CI) live in [`experime
 
 | What | File |
 |---|---|
-| Runner CLI | [`experiments/exp3/runner_main.py`](../experiments/exp3/runner_main.py) |
-| A4 trainer CLI | [`experiments/exp3/train_a4.py`](../experiments/exp3/train_a4.py) |
-| Driver (per-trial logic) | [`experiments/exp3/driver.py`](../experiments/exp3/driver.py) |
-| Sim env | [`experiments/exp3/sim_env.py`](../experiments/exp3/sim_env.py) |
-| Per-trial metrics summary | [`experiments/exp3/metrics.py`](../experiments/exp3/metrics.py) |
-| A1 arm | [`experiments/exp3/arm_a1.py`](../experiments/exp3/arm_a1.py) |
-| A2 / A3 / A4 mule arms | [`experiments/exp3/arm_mule.py`](../experiments/exp3/arm_mule.py) |
-| Cross-arm audit | [`experiments/exp3/audit_arm_agreement.py`](../experiments/exp3/audit_arm_agreement.py) |
-| Selector (DDQN) | [`hermes/scheduler/selector/`](../hermes/scheduler/selector/) — `target_selector_rl.py`, `ddqn.py`, `features.py`, `replay.py`, `selector_train.py`, `sim_env.py` (`ContactSim`) |
-| Calibration | [`experiments/calibration.toml`](../experiments/calibration.toml), [`experiments/calibration_sensitivity/`](../experiments/calibration_sensitivity/) |
-| Trial harness (shared with Exp 1) | [`experiments/runner/`](../experiments/runner/) |
+| Runner CLI | [`experiments/exp3/runner_main.py`](../../../experiments/exp3/runner_main.py) |
+| A4 trainer CLI | [`experiments/exp3/train_a4.py`](../../../experiments/exp3/train_a4.py) |
+| Driver (per-trial logic) | [`experiments/exp3/driver.py`](../../../experiments/exp3/driver.py) |
+| Sim env | [`experiments/exp3/sim_env.py`](../../../experiments/exp3/sim_env.py) |
+| Per-trial metrics summary | [`experiments/exp3/metrics.py`](../../../experiments/exp3/metrics.py) |
+| A1 arm | [`experiments/exp3/arm_a1.py`](../../../experiments/exp3/arm_a1.py) |
+| A2 / A3 / A4 mule arms | [`experiments/exp3/arm_mule.py`](../../../experiments/exp3/arm_mule.py) |
+| Cross-arm audit | [`experiments/exp3/audit_arm_agreement.py`](../../../experiments/exp3/audit_arm_agreement.py) |
+| Selector (DDQN) | [`hermes/scheduler/selector/`](../../../hermes/scheduler/selector/) — `target_selector_rl.py`, `ddqn.py`, `features.py`, `replay.py`, `selector_train.py`, `sim_env.py` (`ContactSim`) |
+| Calibration | [`experiments/calibration.toml`](../../../experiments/calibration.toml), [`experiments/calibration_sensitivity/`](../../../experiments/calibration_sensitivity/) |
+| Trial harness (shared with Exp 1) | [`experiments/runner/`](../../../experiments/runner/) |

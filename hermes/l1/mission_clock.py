@@ -41,7 +41,7 @@ per-mission ledger of the seconds charged to each (:data:`LEDGER_KINDS`):
   caller caps.
 * *Never paced.* A charge is an addition. Nothing sleeps for simulated time, so
   a 5 km leg costs no wall time and cannot open the 30 s silence behind finding
-  P-02 (``DeveloperDocs/Codebase Review/00_Critical_Problem_Areas.md``).
+  P-02 (``docs/overview/00_Critical_Problem_Areas.md``).
 * *Absolute.* The clock is never reset: Deadline(j), ``last_clean_ts`` and the
   cluster's deadline overrides are absolute stamps compared across missions.
   Only the ledger is per mission (:meth:`MissionClock.reset_ledger`, at

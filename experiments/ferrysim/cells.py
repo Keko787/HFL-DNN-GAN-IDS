@@ -100,7 +100,7 @@ and 12, so a score flown here is out of practice (its /N features shift), a
 declared test.
 
 **The DDIL families** (build B10 of the DDIL unified plan, its FQ track;
-``DeveloperDocs/FeRRy_DDIL_Unified_Plan.md``). A cell may carry the honest
+``docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md``). A cell may carry the honest
 DDIL channel of build D1 (``hermes/l1/channel_model.py``, ``hermes/mule/ferry.py``):
 the channel's interference amplitude and burst process (:data:`DDIL_CHANNEL_FIELDS`,
 which vary by cell) and step 1's switches (:data:`DDIL_SWITCH_FIELDS`: the

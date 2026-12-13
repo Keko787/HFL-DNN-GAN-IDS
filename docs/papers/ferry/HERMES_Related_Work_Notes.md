@@ -4,7 +4,7 @@
 Related Work section is a *writing* task, not a re-reading task. This is **not** the section text —
 it is the raw material plus the decisions about how to use it.
 
-**Distinct from [`HERMES_SOTA_Baseline_Candidates.md`](HERMES_SOTA_Baseline_Candidates.md).** That
+**Distinct from [`../../experiments/exp5/HERMES_SOTA_Baseline_Candidates.md`](../../experiments/exp5/HERMES_SOTA_Baseline_Candidates.md).** That
 document answers *which baselines do we run* (its §0 has the arms, their ports and batch 1's
 numbers). This one answers *what do we say about the literature*. A paper can be worth discussing
 here while being unusable as an arm there — and several are.
@@ -315,7 +315,7 @@ Networks*, IAAA 2025 (Springer LNNS, 2026).** Abstract only; the chapter is payw
 - **So M1 is "in the style of" Ho:** one unplanned agent controlling mobility and radio together, not a port of Ho's method. M1 is built only if Study 5.5 keeps a learned score.
 
 **CEDA: monolithic multi-drone RL** (a lab thesis; see
-[`Comparative Analysis/CEDA_vs_HERMES.md`](Comparative%20Analysis/CEDA_vs_HERMES.md)).
+[`../../hermes/comparisons/CEDA_vs_HERMES.md`](../../hermes/comparisons/CEDA_vs_HERMES.md)).
 - **The source:** an MS thesis defence (Bhamidipati, advisor Calyam, 2026) on multi-drone medical delivery. It is structurally the same scheduling problem: visit spatially spread endpoints under battery, a time-varying channel and deadlines of unequal weight.
 - **The system:** a CTDE DQN over a 140-dimension observation per drone, choosing raw grid moves, with fairness pursued through six reward terms. Measured: 87.7% of patients delivered, weighted efficiency η 0.74–0.81 against 0.47–0.57 for EDF and nearest-weighted heuristics.
 - **Its strongest finding is a cross-layer information ablation:** hold the policy fixed, delete one information channel at a time. FeRRy's Study 5.14 is the policy-side counterpart (one mechanism switched off at a time). An information ablation of FQ's 36 columns would be the CEDA-style complement.
@@ -330,7 +330,7 @@ Networks*, IAAA 2025 (Springer LNNS, 2026).** Abstract only; the chapter is payw
 
 - ⚠ **Anonymity:** CEDA shares authors and an advisor with this work, and IPDPS 2027 review is double-anonymous. Cite it in the third person, if at all, and only as published. A defence deck may not be citable.
 
-**FeRRy's own learned score, FQ** ([design note](FeRRy_Learned_Pair_Score.html)).
+**FeRRy's own learned score, FQ** ([design note](../../hermes/ferry/FeRRy_Learned_Pair_Score.html)).
 - **What it decides:** at each Pass-1 stop it scores every (band, next stop) pair **inside a mask.** A pair is allowed only if the band covers the plan, the stop is in the plan, and the rest of the flight still fits.
 - **What it never does:** **FQ never leaves FeRRy's plan.** The plan decides which devices and which band class; the score only reorders the remaining stops and picks a band within them.
 - **The comparison arms:**
@@ -340,7 +340,7 @@ Networks*, IAAA 2025 (Springer LNNS, 2026).** Abstract only; the chapter is payw
 - **Study 5.5's verdict (6 Oct 2026, pre-registered): flat.**
   - No γ beat γ = 0 by ε = 0.01, and every γ > 0 is equivalent to γ = 0 within ±ε.
   - The best learned score sat **at FX's level (−0.0774 against −0.0786) and below greedy_1 (−0.0716)**, a simple one-step rule that sees the same inputs.
-  - So **FX is FeRRy's in-flight rule, and the null is published** ([verdict](Experiment_5_RL_Calibration_Findings.md#the-sweeps-verdict-6-oct-2026-2310--flat-fx-stays)).
+  - So **FX is FeRRy's in-flight rule, and the null is published** ([verdict](../../experiments/exp5/Experiment_5_RL_Calibration_Findings.md#the-sweeps-verdict-6-oct-2026-2310--flat-fx-stays)).
   - C4 rests on the two-clock structure (plan, then re-decide on measured signal), not on learning.
   - Report the copy-FX diagnosis with it. A one-revision learner screen remains for the revision window.
 
@@ -405,7 +405,7 @@ fix. None changes a result already run, except that D3's numbers are the "expect
 | FedAsync: *Asynchronous Federated Optimization* — Xie, Koyejo, Gupta | arXiv 2019, OPT2020 workshop version · [arXiv:1903.03934](https://arxiv.org/abs/1903.03934) | ✅ full text, v5 and v4 (6 Oct) |
 | FedBuff: *Federated Learning with Buffered Asynchronous Aggregation* — Nguyen, Malik, Zhan, Yousefpour, Rabbat, Malek, Huba | AISTATS 2022, PMLR 151:3581–3607 · [proceedings](https://proceedings.mlr.press/v151/nguyen22b.html) · [arXiv:2106.06639](https://arxiv.org/abs/2106.06639) | ✅ full text, the camera-ready version (6 Oct) |
 | Async-HFL — Yu, Cherkasova, Vardhan, Zhao, Ekaireb, Zhang, Mazumdar, Šimunić Rosing | IoTDI 2023 · [doi:10.1145/3576842.3582377](https://doi.org/10.1145/3576842.3582377) · [arXiv:2301.06646](https://arxiv.org/abs/2301.06646) | ✅ full text, arXiv v4 (6 Oct) |
-| CEDA — Bhamidipati (MS thesis defence, advisor Calyam) | 2026, unpublished slides · [our comparison](Comparative%20Analysis/CEDA_vs_HERMES.md) | read from the slides only. ⚠ shares authors; mind anonymity; may not be citable |
+| CEDA — Bhamidipati (MS thesis defence, advisor Calyam) | 2026, unpublished slides · [our comparison](../../hermes/comparisons/CEDA_vs_HERMES.md) | read from the slides only. ⚠ shares authors; mind anonymity; may not be citable |
 | Yang et al. (age cutoff; contextual bandit) | IEEE JSAC 2025 | ⚠ **reference pending** (not held in the repository) |
 | Shen et al. (proximal term) | IEEE IoTJ 2024 | ⚠ **reference pending** |
 | Chen et al. (mobility as mixing, the theory track) | IEEE TVT 2025 | ⚠ **reference pending** |

@@ -3,7 +3,7 @@
 **Companion to** [HERMES_FL_Scheduler_Design.md](HERMES_FL_Scheduler_Design.md).
 
 **Sibling docs:**
-* [HERMES_Experiments_Implementation_Plan.md](HERMES_Experiments_Implementation_Plan.md) — running the four paper experiments against the artefact this plan ships.
+* [../experiments/HERMES_Experiments_Implementation_Plan.md](../experiments/HERMES_Experiments_Implementation_Plan.md) — running the four paper experiments against the artefact this plan ships.
 * [HERMES_Configuration_Reference.md](HERMES_Configuration_Reference.md) — every tunable constant, weight, threshold, and timeout, with rationale.
 * [HERMES_Operations_Runbook.md](HERMES_Operations_Runbook.md) — cold-start, mode switching, diagnostics, AERPAW deployment.
 
@@ -25,17 +25,17 @@
 
 | Exists today | Path | Role in new design |
 |---|---|---|
-| `HFLHost.py` (141 LOC) | `App/TrainingApp/HFLHost/` | Becomes **`HFLHostCluster`** after dock-side endpoints are added. Today it runs a Flower server over the whole round; post-split it runs only cluster-scope cross-mule FedAvg. |
-| `TrainingClient.py` (159 LOC) | `App/TrainingApp/Client/` | Becomes **`ClientMission`** — add S2B utility, FL state, beacon driver, `FL_READY_ADV` payload. |
-| `FlightFramework/flight/` | strategies, jobs, nn, runtime | Reuse `strategies` for partial FedAvg on mule; reuse `jobs` for round-close report emission; `partial_round_state` checkpoint lives here. |
-| `Config/SessionConfig/` | arg parsing, model load, strategy wiring | Add new arg-group functions for `HFLHostMission`, `ClientCluster`, `FLScheduler`, selector. |
+| `HFLHost.py` (141 LOC) | `hfl_nids/App/TrainingApp/HFLHost/` | Becomes **`HFLHostCluster`** after dock-side endpoints are added. Today it runs a Flower server over the whole round; post-split it runs only cluster-scope cross-mule FedAvg. |
+| `TrainingClient.py` (159 LOC) | `hfl_nids/App/TrainingApp/Client/` | Becomes **`ClientMission`** — add S2B utility, FL state, beacon driver, `FL_READY_ADV` payload. |
+| `third_party/flight/flight/` | strategies, jobs, nn, runtime | Reuse `strategies` for partial FedAvg on mule; reuse `jobs` for round-close report emission; `partial_round_state` checkpoint lives here. |
+| `hfl_nids/Config/SessionConfig/` | arg parsing, model load, strategy wiring | Add new arg-group functions for `HFLHostMission`, `ClientCluster`, `FLScheduler`, selector. |
 | AERPAW channel-switch scripts | (deck slide 29) | Becomes the execution backend for L1's channel DDQN. |
 
 **Not yet present** (to be created): `FLScheduler`, `HFLHostMission`, `ClientCluster`, `TargetSelectorRL`, L1 channel DDQN wrapper, dock transport module, mule-NUC process supervisor.
 
 > **Phase 7 closeout (2026-05):** all the modules listed above now exist under `hermes/` — `hermes.scheduler.FLScheduler`, `hermes.mission.HFLHostMission` + `ClientMission`, `hermes.mule.MuleSupervisor` (the program supervisor) + `hermes.mule.client_cluster.ClientCluster`, `hermes.scheduler.selector.TargetSelectorRL`, `hermes.l1.channel_ddqn.ChannelDDQN`, `hermes.transport` (TCP RF + dock + cloud links with channel emulator), `hermes.processes.MultiProcessOrchestrator` (the multi-process supervisor), and `hermes.observability` (Sprint-2 chunk M JSONL events + metrics).
 >
-> **Phases 0–7 are closed.** Sprint 2 chunks A–O and Phase 7 chunks P1–P5 all landed; final test count is **410 passed, 22 deselected**. What's next is paper-experiment scaffolding (see [HERMES_Experiments_Implementation_Plan.md](HERMES_Experiments_Implementation_Plan.md)) and AERPAW deployment when the testbed returns. Chunk Q (per-device SpectrumSig plumbing) remains queued — see §3.6.3 — and is conditional on whether a paper claim demands it.
+> **Phases 0–7 are closed.** Sprint 2 chunks A–O and Phase 7 chunks P1–P5 all landed; final test count is **410 passed, 22 deselected**. What's next is paper-experiment scaffolding (see [../experiments/HERMES_Experiments_Implementation_Plan.md](../experiments/HERMES_Experiments_Implementation_Plan.md)) and AERPAW deployment when the testbed returns. Chunk Q (per-device SpectrumSig plumbing) remains queued — see §3.6.3 — and is conditional on whether a paper claim demands it.
 >
 > The §1 list above is preserved as the historical baseline.
 
@@ -44,7 +44,7 @@
 ## 2. Target Repo Layout (after the build)
 
 ```
-App/
+hfl_nids/App/
   TrainingApp/
     HFLHost/
       HFLHostCluster.py          (was HFLHost.py, narrowed)
@@ -68,7 +68,7 @@ App/
     channel_switch_runner.py     wraps AERPAW switch scripts
   MuleApp/                       NEW — process supervisor on NUC
     mule_main.py                 launches L1 + FLScheduler + HFLHostMission + ClientCluster
-Config/
+hfl_nids/Config/
   SessionConfig/
     ArgumentConfigLoad.py        extend: parse_mission_args, parse_cluster_args, parse_scheduler_args
 Transport/                       NEW
@@ -76,7 +76,7 @@ Transport/                       NEW
   rf_link.py                     Flower-over-RF wrapper (real or sim)
   dock_link.py                   bulk transfer for mule↔cluster bundles
   cloud_link.py                  Tier 2 ↔ Tier 3
-DeveloperDocs/
+docs/hermes/
   HERMES_FL_Scheduler_Design.md
   HERMES_FL_Scheduler_Implementation_Plan.md  (this file)
 tests/
@@ -131,7 +131,7 @@ Each phase ends with a **demo** and a **Definition of Done**. Demos run on a sin
 **Goal:** in-field FL round works end-to-end between one mule-side server and one device-side client, over the RF loopback.
 
 **Tasks — `HFLHostMission`**
-1. Flower server role, reusing `FlightFramework/flight/strategies` for FedAvg plumbing.
+1. Flower server role, reusing `third_party/flight/flight/strategies` for FedAvg plumbing.
 2. `fl_open_solicit()` / `fl_ready_adv()` handshake.
 3. `push_model(θ_disc, SynthBatch)` → `submit_gradient(Δθ_disc, meta)`.
 4. Gradient receipt verification (checksum, byte count, TTL).
@@ -278,7 +278,7 @@ The hardware target post-clarification is **4 stationary + 4 mobile AVNs** (1 cl
 - Bisectable bugs. A regression that appears only in hermes mode is provably caused by Phase 6 plumbing, not by something the legacy code already did.
 - Parallel acceptance. Existing Flower-based experiments keep running unchanged for as long as anyone needs them; the new cluster-mode path graduates on its own schedule.
 
-**Argparse contract** (added to `Config/SessionConfig/ArgumentConfigLoad.py`):
+**Argparse contract** (added to `hfl_nids/Config/SessionConfig/ArgumentConfigLoad.py`):
 
 ```python
 # in parse_HFL_Host_args() and the matching client-side parser
@@ -535,8 +535,8 @@ Sprint 2 was tracked at chunk granularity during execution. The full ledger:
 | **P1** | Principle assertion-test audit + new tests for principles 4, 6, 7, 9. `tests/unit/test_design_principles.py` documents the mapping for all 15 principles. | ✅ |
 | **P2** | Tier-3 refinement-fold. `GeneratorHost.apply_tier3_gen_refinement` added to the protocol; `StubGeneratorHost` implements with out-of-order guard; `ClusterService._poll_tier3_if_wired` now folds the refinement when one comes back. Pinned by 6 tests in `tests/unit/test_tier3_refinement_fold.py`. | ✅ |
 | **P3** | Loopback retirement. `LoopbackRFLink` / `LoopbackDockLink` docstrings updated to mark them tests-and-demos-only. `tests/unit/test_loopback_retirement.py` is an import-graph scan that asserts no production runtime module references them. 14 parametrized cases. | ✅ |
-| **P4** | Configuration reference doc. `DeveloperDocs/HERMES_Configuration_Reference.md` — single source of truth for every tunable: utility weights, FL_Threshold, selector reward weights, DDQN hyperparameters, scheduler stages, transport timeouts, channel emulator, cloud link, orchestration tunables, AERPAW calibration constants. | ✅ |
-| **P5** | Operations runbook. `DeveloperDocs/HERMES_Operations_Runbook.md` — environment setup, cold-start, expected event sequence, JSONL inspection (Python / `jq` / pandas variants), real-size topology config, mode switching, diagnostics by symptom, registry seeding, AERPAW deployment with `ssh` + `tmux` invocations, Phase 7 verification commands, cleanup procedures. | ✅ |
+| **P4** | Configuration reference doc. `docs/hermes/HERMES_Configuration_Reference.md` — single source of truth for every tunable: utility weights, FL_Threshold, selector reward weights, DDQN hyperparameters, scheduler stages, transport timeouts, channel emulator, cloud link, orchestration tunables, AERPAW calibration constants. | ✅ |
+| **P5** | Operations runbook. `docs/hermes/HERMES_Operations_Runbook.md` — environment setup, cold-start, expected event sequence, JSONL inspection (Python / `jq` / pandas variants), real-size topology config, mode switching, diagnostics by symptom, registry seeding, AERPAW deployment with `ssh` + `tmux` invocations, Phase 7 verification commands, cleanup procedures. | ✅ |
 
 Final test count at Phase 7 closeout: **410 passed, 22 deselected** (the 22 are pre-existing flakes — stochastic A/B at rf=60 m and Flower-mode subprocess timeouts — both documented).
 
@@ -600,10 +600,10 @@ Final test count at Phase 7 closeout: **410 passed, 22 deselected** (the 22 are 
 | `L1App/channel_ddqn.py` | 5 | new (reuse IDQN) | ~200 LOC |
 | `L1App/channel_switch_runner.py` | 5 | wrap AERPAW scripts | small |
 | `MuleApp/mule_main.py` | 6 | new supervisor | ~200 LOC |
-| `Config/SessionConfig/ArgumentConfigLoad.py` | 1–5 | extend per phase | incremental |
-| `Config/SessionConfig/ArgumentConfigLoad.py` | 6 | add `--mode {legacy,hermes}` to `parse_HFL_Host_args` and client parser; default `legacy` | +20 LOC |
-| `App/TrainingApp/HFLHost/HFLHost.py` | 6 (1B) | wrap new path in `if args.mode == "hermes":` shim (see §3.6.1); leave legacy branch untouched | +25 LOC, 0 deletions ✅ |
-| `App/TrainingApp/Client/TrainingClient.py` | 6 (1B) | wrap new path in `if args.mode == "hermes":` shim (see §3.6.1); leave legacy branch untouched | +20 LOC, 0 deletions ✅ |
+| `hfl_nids/Config/SessionConfig/ArgumentConfigLoad.py` | 1–5 | extend per phase | incremental |
+| `hfl_nids/Config/SessionConfig/ArgumentConfigLoad.py` | 6 | add `--mode {legacy,hermes}` to `parse_HFL_Host_args` and client parser; default `legacy` | +20 LOC |
+| `hfl_nids/App/TrainingApp/HFLHost/HFLHost.py` | 6 (1B) | wrap new path in `if args.mode == "hermes":` shim (see §3.6.1); leave legacy branch untouched | +25 LOC, 0 deletions ✅ |
+| `hfl_nids/App/TrainingApp/Client/TrainingClient.py` | 6 (1B) | wrap new path in `if args.mode == "hermes":` shim (see §3.6.1); leave legacy branch untouched | +20 LOC, 0 deletions ✅ |
 | `hermes/adapters/real_generator_host.py` | 6 (Sprint 2) | new AC-GAN ↔ `GeneratorHost` Protocol bridge | ~50 LOC |
 | `hermes/mule/mule_main.py` | 6 (1A) | new `MuleSupervisor` wiring L1 + scheduler + mission + client_cluster | ~250 LOC ✅ |
 | `hermes/mule/client_cluster.py` | 6 (1A) | add `bootstrap_down_only()` for the supervisor's initial dock | +25 LOC ✅ |

@@ -109,7 +109,7 @@ Great question! Let me list the proven, production-standard GAN stabilization te
   Let me check what your current ratio is:
 
 ● Search(pattern: "d_to_g_ratio", path:
-        "Config/ModelTrainingConfig/ClientModelTrainingConfig/CentralTrainingConfig/GAN/FullModel/ACGANCentralTrainingConfig.py", output_mode:
+        "hfl_nids/Config/ModelTrainingConfig/ClientModelTrainingConfig/CentralTrainingConfig/GAN/FullModel/ACGANCentralTrainingConfig.py", output_mode:
         "content")
   ⎿  Found 9 lines (ctrl+o to expand)
 

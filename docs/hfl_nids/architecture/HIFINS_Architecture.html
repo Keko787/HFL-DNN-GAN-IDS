@@ -416,9 +416,9 @@
     <p class="deck">The half of the system that can actually train a model, and the half nobody can safely change. <b>Configuration-as-code</b> and positional-tuple plumbing, and everything downstream of them.</p>
     <div class="metabar">
       <span><strong>Status:</strong> Review only. No project code has been modified.</span>
-      <span><strong>Scope:</strong> <code>App/</code>, <code>Config/</code>, <code>Analysis/</code>, <code>AppSetup/</code>, <code>ModelArchive/</code>, <code>experiments/</code>,</span>
-      <span><code>FlightFramework/</code> — 46.8 K LOC across 191 modules</span>
-      <span><strong>Parent document:</strong> <a href="../System_Architecture_Overview.html"><code>../System_Architecture_Overview.html</code></a></span>
+      <span><strong>Scope:</strong> <code>App/</code>, <code>Config/</code>, <code>Analysis/</code>, <code>setup/</code>, <code>hfl_nids/ModelArchive/</code>, <code>experiments/</code>,</span>
+      <span><code>third_party/flight/</code> — 46.8 K LOC across 191 modules</span>
+      <span><strong>Parent document:</strong> <a href="../../overview/System_Architecture_Overview.html"><code>../../overview/System_Architecture_Overview.html</code></a></span>
     </div>
   </header>
 
@@ -476,7 +476,7 @@ its own logger setup, and its own metric plumbing. There are 47 such classes acr
     ├── Detection/                  1,190       4 near-parallel detection scripts
     └── Generation/                   339       AC-GAN evaluation + distribution
 
-Config/                            26,772 LOC   the bulk of the stack
+hfl_nids/Config/                            26,772 LOC   the bulk of the stack
 ├── SessionConfig/                  1,659       argparse → dataset → hyperparams → models → trainer
 │   ├── ArgumentConfigLoad.py         456         2 parsers (154 + 144 lines) + 2 banner printers
 │   ├── datasetLoadProcess.py         120         dataset dispatch
@@ -494,9 +494,9 @@ Config/                            26,772 LOC   the bulk of the stack
                                                 generator + GAN assembly
 
 experiments/                       12,053 LOC   paper harness (see §7)
-FlightFramework/                    5,853 LOC   vendored &quot;flight&quot; (FLoX) — zero importers
-Analysis/                           2,185 LOC   ad-hoc plotting + feature selection
-AppSetup/                             187 LOC   testbed bootstrap + Docker + requirements</code></pre></div>
+third_party/flight/                    5,853 LOC   vendored &quot;flight&quot; (FLoX) — zero importers
+hfl_nids/Analysis/                           2,185 LOC   ad-hoc plotting + feature selection
+setup/                             187 LOC   testbed bootstrap + Docker + requirements</code></pre></div>
 <hr />
       </section>
       <section id="3-control-flow--the-loader-chain">
@@ -569,7 +569,7 @@ its only reference is a commented-out import at
 <td>— v1 is dead, args hardcoded</td>
 </tr>
 <tr>
-<td><code>Config/…/iotbotnet2020DatasetLoad.py</code> vs <code>FlightFramework/quickstart/iotbotnetDatasetLoad.py</code></td>
+<td><code>Config/…/iotbotnet2020DatasetLoad.py</code> vs <code>third_party/flight/quickstart/iotbotnetDatasetLoad.py</code></td>
 <td>630</td>
 <td>same 267-line <code>loadIOTBOTNET</code></td>
 </tr>
@@ -613,7 +613,7 @@ preprocess_dataset / preprocess_AC_dataset
 <li><strong><code>'../../../../datasets/CICIOT2023'</code> is CWD-relative and four levels up.</strong> It
    resolves correctly only when the process working directory is
    <code>App/TrainingApp/Client/</code>. The README instructs running
-   <code>python3 App/TrainingApp/Client/TrainingClient.py</code> <strong>from the repository root</strong>,
+   <code>python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py</code> <strong>from the repository root</strong>,
    where the path resolves outside the repository's parent. The same literal appears in
    six loaders plus a <code>/root/datasets/...</code> variant in the vendored framework.</li>
 <li><strong>Whole-dataset materialization.</strong> All selected CSVs are read into pandas, then
@@ -657,18 +657,18 @@ largest and most complex function in the codebase. <code>experiments/analysis/ex
       <section id="8-vendored-third-party-code">
         <div class="sec-eyebrow">§&nbsp;08 · Vendored third-party code</div>
         <h2>Vendored third-party code</h2>
-<p><code>FlightFramework/</code> is a wholesale copy of <strong>flight / FLoX</strong>, a serverless federated
+<p><code>third_party/flight/</code> is a wholesale copy of <strong>flight / FLoX</strong>, a serverless federated
 learning framework by Nathaniel Hudson and Valerie Hayot-Sasson (University of Chicago),
-per <code>FlightFramework/pyproject.toml</code>. It brings its own <code>pyproject.toml</code>, <code>LICENSE</code>,
+per <code>third_party/flight/pyproject.toml</code>. It brings its own <code>pyproject.toml</code>, <code>LICENSE</code>,
 <code>tox.ini</code>, <code>mkdocs.yml</code>, tests, and a torch dependency — 5,853 LOC across 82 files.</p>
 <p><strong>Nothing in the repository imports it.</strong> <code>grep -rn "from flight\|import flight"</code> outside
-<code>FlightFramework/</code> returns zero hits. The design documents and README describe it as
+<code>third_party/flight/</code> returns zero hits. The design documents and README describe it as
 reused:</p>
 <blockquote>
 <p><code>HERMES_FL_Scheduler_Implementation_Plan.md:30</code> — "Reuse <code>strategies</code> for partial FedAvg
 on mule; reuse <code>jobs</code> for round-close report emission; <code>partial_round_state</code> checkpoint
 lives here."
-<code>README.md:157</code> — "FlightFramework/ # Flight strategies / runtime reused for partial FedAvg"</p>
+<code>README.md:157</code> — "third_party/flight/ # Flight strategies / runtime reused for partial FedAvg"</p>
 </blockquote>
 <p>The plan changed — <code>hermes/mission/partial_fedavg.py</code> is 105 lines of standalone numpy —
 but the vendored copy and the documentation claiming it is used both remain. It also
@@ -682,7 +682,7 @@ file</strong>, while the README declares MIT.</p>
       <section id="9-deployment-and-environment">
         <div class="sec-eyebrow">§&nbsp;09 · Deployment and environment</div>
         <h2>Deployment and environment</h2>
-<p><strong><code>AppSetup/requirements_core.txt</code></strong> is described in the README as "Core HERMES + test
+<p><strong><code>setup/requirements_core.txt</code></strong> is described in the README as "Core HERMES + test
 deps (always required)" and as sufficient on its own if you "only intend to run the
 multi-process HERMES path". In reality it is a <code>pip freeze</code> of a developer workstation:
 273 pinned packages including <code>torch</code>, <code>torchvision</code>, <code>transformers</code>, <code>tensorflow</code>,
@@ -717,7 +717,7 @@ differs from it by 45 lines out of ~300.</p>
 </tbody>
 </table></div>
 <p><code>hermes/</code> actually needs <strong>numpy and pytest</strong>. Nothing more.</p>
-<p><strong><code>AppSetup/DockerSetup/docker-compose.yml</code></strong> hardcodes a specific developer's Windows
+<p><strong><code>setup/DockerSetup/docker-compose.yml</code></strong> hardcodes a specific developer's Windows
 paths as bind mounts:</p>
 <div class="codewrap wide"><span class="lang">yaml</span><pre class="code"><code><span class="nt">volumes</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">C:/Users/kskos/PycharmProjects/FLVision/ciciot2023_archive:/app/CICIOTDataset</span>
@@ -783,7 +783,7 @@ green on <code>main</code>.</p>
         <div class="sec-eyebrow">§&nbsp;11 · Known architectural defects in this stack</div>
         <h2>Known architectural defects in this stack</h2>
 <p>Full evidence in
-<a href="../../Codebase%20Review/HIFINS/HIFINS_Findings_and_Refactoring.html"><code>../../Codebase Review/HIFINS/HIFINS_Findings_and_Refactoring.html</code></a>.</p>
+<a href="../code_review/HIFINS_Findings_and_Refactoring.html"><code>../code_review/HIFINS_Findings_and_Refactoring.html</code></a>.</p>
 <div class="tablewrap"><table class="wide">
 <thead>
 <tr>
@@ -826,7 +826,7 @@ green on <code>main</code>.</p>
 <tr>
 <td><strong>A-07</strong></td>
 <td>5.8 K LOC vendored <code>FlightFramework</code>, zero importers, docs claim reuse</td>
-<td><code>FlightFramework/</code></td>
+<td><code>third_party/flight/</code></td>
 </tr>
 <tr>
 <td><strong>D-02</strong></td>
@@ -836,12 +836,12 @@ green on <code>main</code>.</p>
 <tr>
 <td><strong>E-01</strong></td>
 <td><code>requirements_core.txt</code> is a workstation <code>pip freeze</code> with 4 uninstallable pins</td>
-<td><code>AppSetup/requirements_core.txt</code></td>
+<td><code>setup/requirements_core.txt</code></td>
 </tr>
 <tr>
 <td><strong>E-02</strong></td>
 <td><code>docker-compose.yml</code> hardcodes another project's absolute Windows paths</td>
-<td><code>AppSetup/DockerSetup/docker-compose.yml</code></td>
+<td><code>setup/DockerSetup/docker-compose.yml</code></td>
 </tr>
 <tr>
 <td><strong>E-03</strong></td>
@@ -881,9 +881,9 @@ green on <code>main</code>.</p>
 <li><strong>Packaging + path resolution</strong> so the stack is installable and CWD-independent.</li>
 </ol>
 <p>Sequencing, effort, risk and definitions of done are in
-<a href="../../Codebase%20Review/01_Refactoring_Strategy.html"><code>../../Codebase Review/01_Refactoring_Strategy.html</code></a>.
+<a href="../../overview/01_Refactoring_Strategy.html"><code>../../overview/01_Refactoring_Strategy.html</code></a>.
 Reference implementations are in
-<a href="../../Codebase%20Review/HIFINS/HIFINS_Production_Code.html"><code>../../Codebase Review/HIFINS/HIFINS_Production_Code.html</code></a>.</p>
+<a href="../code_review/HIFINS_Production_Code.html"><code>../code_review/HIFINS_Production_Code.html</code></a>.</p>
       </section>
 
       <div class="foot">

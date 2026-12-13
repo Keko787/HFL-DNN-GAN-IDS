@@ -1,12 +1,12 @@
 # Experiment 1 — Run Guide
 
-**Status:** Experiment 1 complete (2026-05-01). This guide documents how to reproduce the runs whose CSVs sit under [`results/exp1_chameleon*.csv`](../results/).
+**Status:** Experiment 1 complete (2026-05-01). This guide documents how to reproduce the runs whose CSVs sit under [`results/exp1_chameleon*.csv`](../../../results/).
 
 **Companion docs:**
-- [`HERMES_Experiments_Implementation_Plan.md`](HERMES_Experiments_Implementation_Plan.md) — design and Definition of Done for the experiment.
-- [`HERMES_Operations_Runbook.md`](HERMES_Operations_Runbook.md) — environment setup that this guide assumes is already done.
-- [`Experiment_3_Run_Guide.md`](Experiment_3_Run_Guide.md) — sibling guide for the A1–A4 ablation.
-- [`Experiment_4_Run_Guide.md`](Experiment_4_Run_Guide.md) — sibling guide for the integrated end-to-end experiment (L1+L2+L3, real DNN-IDS, crossover surface).
+- [`../HERMES_Experiments_Implementation_Plan.md`](../HERMES_Experiments_Implementation_Plan.md) — design and Definition of Done for the experiment.
+- [`../../hermes/HERMES_Operations_Runbook.md`](../../hermes/HERMES_Operations_Runbook.md) — environment setup that this guide assumes is already done.
+- [`../exp3/Experiment_3_Run_Guide.md`](../exp3/Experiment_3_Run_Guide.md) — sibling guide for the A1–A4 ablation.
+- [`../exp4/Experiment_4_Run_Guide.md`](../exp4/Experiment_4_Run_Guide.md) — sibling guide for the integrated end-to-end experiment (L1+L2+L3, real DNN-IDS, crossover surface).
 
 ---
 
@@ -20,9 +20,9 @@ The harness produces a per-trial CSV with one row per `(cell_id, arm, trial_inde
 
 ## 1. Prerequisites
 
-1. Python 3.10 venv at `.venv310/` with `requirements_core.txt` + `requirements_edge.txt` installed (see [`HERMES_Operations_Runbook.md` §0](HERMES_Operations_Runbook.md)).
+1. Python 3.10 venv at `.venv310/` with `requirements_core.txt` + `requirements_edge.txt` installed (see [`HERMES_Operations_Runbook.md` §0](../../hermes/HERMES_Operations_Runbook.md)).
 2. Repo cloned; `cwd = /path/to/FL-DNN-GAN-IDS`.
-3. CIC-IoT-2023 unzipped under `$HOME/datasets/CICIOT2023` (loader: [`Config/SessionConfig/datasetLoadProcess.py`](../Config/SessionConfig/datasetLoadProcess.py)).
+3. CIC-IoT-2023 unzipped under `$HOME/datasets/CICIOT2023` (loader: [`hfl_nids/Config/SessionConfig/datasetLoadProcess.py`](../../../hfl_nids/Config/SessionConfig/datasetLoadProcess.py)).
 4. For **shaped runs only:** root access on each client node so `tc` / `netem` can install qdiscs.
 
 Verify the install before the first run:
@@ -45,7 +45,7 @@ Three configuration modes are supported (server side):
 | Explicit CLI | `--client d1@192.168.1.11:partition=0 --client d2@…` | One-off runs. |
 | Discovery | `--discover --n-clients 4` | Dev-mode convenience — accepts the first N clients with unique partitions covering `0..N-1`. |
 
-A pre-built Chameleon topology lives at [`experiments/exp1/setup/configs/exp1_chameleon.json`](../experiments/exp1/setup/configs/exp1_chameleon.json) (substitute the `${IP}` placeholders with your reservation's addresses).
+A pre-built Chameleon topology lives at [`experiments/exp1/setup/configs/exp1_chameleon.json`](../../../experiments/exp1/setup/configs/exp1_chameleon.json) (substitute the `${IP}` placeholders with your reservation's addresses).
 
 ---
 
@@ -64,7 +64,7 @@ bash experiments/exp1/setup/launch_local.sh
 OUT=results/exp1_jittery.csv bash experiments/exp1/setup/launch_local.sh
 ```
 
-Environment knobs accepted by [`launch_local.sh`](../experiments/exp1/setup/launch_local.sh):
+Environment knobs accepted by [`launch_local.sh`](../../../experiments/exp1/setup/launch_local.sh):
 
 | Var | Default | Meaning |
 |---|---|---|
@@ -178,7 +178,7 @@ Already-done detection keys on `(cell_id, arm, trial_index)`, so adding new colu
 
 ## 8. Analysis
 
-Driver scripts under [`experiments/analysis/`](../experiments/analysis/) consume the trial CSVs directly. They use stdlib `csv` (no pandas dependency) plus `numpy` + `matplotlib` for the figures, so the same `requirements_core.txt` venv that ran the experiment can render the analysis.
+Driver scripts under [`experiments/analysis/`](../../../experiments/analysis/) consume the trial CSVs directly. They use stdlib `csv` (no pandas dependency) plus `numpy` + `matplotlib` for the figures, so the same `requirements_core.txt` venv that ran the experiment can render the analysis.
 
 ### 8.1 The full panel — `exp1.py`
 
@@ -187,7 +187,7 @@ The top-level driver. Loads the CSV, applies the calibration TOML, runs the pape
 ```bash
 python -m experiments.analysis.exp1 \
     --csv results/exp1_chameleon_no1gb.csv \
-    --figures-dir DeveloperDocs/figures/exp1
+    --figures-dir docs/experiments/exp1/figures/exp1
 ```
 
 | Flag | Default | Meaning |
@@ -207,13 +207,13 @@ Each script below replaces or augments one panel from `exp1.py` with a publicati
 # 3-bar energy figure (FL pooled across Dpd, Centralized broken out by Dpd):
 python -m experiments.analysis.exp1_energy_clean \
     --csv results/exp1_chameleon_no1gb.csv \
-    --out DeveloperDocs/figures/exp1/exp1_energy_clean.png \
+    --out docs/experiments/exp1/figures/exp1/exp1_energy_clean.png \
     --alpha 1.0
 
 # R* regression in the clean cell + residuals + per-cell-means table:
 python -m experiments.analysis.exp1_rstar_clean \
     --csv results/exp1_chameleon_no1gb.csv \
-    --out-dir DeveloperDocs/figures/exp1
+    --out-dir docs/experiments/exp1/figures/exp1
 # Writes: exp1_Rstar_regression_clean.png, exp1_Rstar_residuals.png,
 #         exp1_Rstar_with_data.png, exp1_Rstar_per_cell_means.csv
 
@@ -221,23 +221,23 @@ python -m experiments.analysis.exp1_rstar_clean \
 python -m experiments.analysis.exp1_jittery_deep_dive \
     --csv-primary results/exp1_chameleon_no1gb.csv \
     --csv-jittery results/exp1_chameleon_jittery.csv \
-    --out-dir DeveloperDocs/figures/exp1_jittery \
+    --out-dir docs/experiments/exp1/figures/exp1_jittery \
     --Dpd 100MB --alpha 1.0 --R 20
 # Writes: jittery_walltime.png, jittery_energy.png, jittery_per_trial.png
 
 # Sensitivity grid — 5 calibrations side by side (P_idle ±50%, eps_bit ±50%, baseline):
 python -m experiments.analysis.exp1_sensitivity_panel \
     --csv results/exp1_chameleon_no1gb.csv \
-    --out DeveloperDocs/figures/exp1/sensitivity_grid.png
+    --out docs/experiments/exp1/figures/exp1/sensitivity_grid.png
 
 # Combined 2×5 sensitivity grid (rows = primary / jittery, cols = 5 calibrations):
 python -m experiments.analysis.exp1_sensitivity_combined \
     --csv-primary results/exp1_chameleon_no1gb.csv \
     --csv-jittery results/exp1_chameleon_jittery.csv \
-    --out DeveloperDocs/figures/exp1/sensitivity_combined.png
+    --out docs/experiments/exp1/figures/exp1/sensitivity_combined.png
 ```
 
-`exp1_sensitivity_panel` and `exp1_sensitivity_combined` both default `--variants-dir` to [`experiments/calibration_sensitivity/`](../experiments/calibration_sensitivity/) and read `p_idle_low.toml`, `p_idle_high.toml`, `eps_low.toml`, `eps_high.toml` from there. Override with `--variants-dir` or `--baseline-toml` if you have a custom calibration.
+`exp1_sensitivity_panel` and `exp1_sensitivity_combined` both default `--variants-dir` to [`experiments/calibration_sensitivity/`](../../../experiments/calibration_sensitivity/) and read `p_idle_low.toml`, `p_idle_high.toml`, `eps_low.toml`, `eps_high.toml` from there. Override with `--variants-dir` or `--baseline-toml` if you have a custom calibration.
 
 ### 8.3 End-to-end procedure (paper-grade)
 
@@ -245,39 +245,39 @@ python -m experiments.analysis.exp1_sensitivity_combined \
 # Step A — render the full panel + summary for each CSV:
 python -m experiments.analysis.exp1 \
     --csv results/exp1_chameleon.csv \
-    --figures-dir DeveloperDocs/figures/exp1
+    --figures-dir docs/experiments/exp1/figures/exp1
 
 python -m experiments.analysis.exp1 \
     --csv results/exp1_chameleon_jittery.csv \
-    --figures-dir DeveloperDocs/figures/exp1_jittery
+    --figures-dir docs/experiments/exp1/figures/exp1_jittery
 
 # Step B — replace the energy + R* panels with the cleaner versions:
 python -m experiments.analysis.exp1_energy_clean \
     --csv results/exp1_chameleon_no1gb.csv \
-    --out DeveloperDocs/figures/exp1/exp1_energy_clean.png
+    --out docs/experiments/exp1/figures/exp1/exp1_energy_clean.png
 
 python -m experiments.analysis.exp1_rstar_clean \
     --csv results/exp1_chameleon_no1gb.csv \
-    --out-dir DeveloperDocs/figures/exp1
+    --out-dir docs/experiments/exp1/figures/exp1
 
 # Step C — primary-vs-jittery deep dive:
 python -m experiments.analysis.exp1_jittery_deep_dive \
     --csv-primary results/exp1_chameleon_no1gb.csv \
     --csv-jittery results/exp1_chameleon_jittery.csv \
-    --out-dir DeveloperDocs/figures/exp1_jittery
+    --out-dir docs/experiments/exp1/figures/exp1_jittery
 
 # Step D — calibration sensitivity:
 python -m experiments.analysis.exp1_sensitivity_combined \
     --csv-primary results/exp1_chameleon_no1gb.csv \
     --csv-jittery results/exp1_chameleon_jittery.csv \
-    --out DeveloperDocs/figures/exp1/sensitivity_combined.png
+    --out docs/experiments/exp1/figures/exp1/sensitivity_combined.png
 ```
 
 The order above (full panel first, cleaner figures second, deep-dives last) mirrors the order the paper draft uses. Each step is independent — re-run any single script after a CSV refresh without redoing the others.
 
 ### 8.4 Interactive / notebook use
 
-Every script above is also importable. Loaders + helpers live in [`experiments/analysis/exp1.py`](../experiments/analysis/exp1.py):
+Every script above is also importable. Loaders + helpers live in [`experiments/analysis/exp1.py`](../../../experiments/analysis/exp1.py):
 
 ```python
 from experiments.analysis.exp1 import load_trials, summarize, per_row_energy
@@ -290,16 +290,16 @@ print(summarize(rows))
 energy = per_row_energy([r for r in rows if r.alpha == 1.0], cal)
 ```
 
-Stats primitives (paired Wilcoxon + Cliff's δ, R\* bootstrap CI, crossover-round solver) live in [`experiments/analysis/stats.py`](../experiments/analysis/stats.py).
+Stats primitives (paired Wilcoxon + Cliff's δ, R\* bootstrap CI, crossover-round solver) live in [`experiments/analysis/stats.py`](../../../experiments/analysis/stats.py).
 
 ### 8.5 Existing inputs and outputs
 
 CSVs to compare against:
-- [`results/exp1_chameleon.csv`](../results/exp1_chameleon.csv) — clean cell, Chameleon hardware.
-- [`results/exp1_chameleon_jittery.csv`](../results/exp1_chameleon_jittery.csv) — jittery cell.
-- [`results/exp1_chameleon_no1gb.csv`](../results/exp1_chameleon_no1gb.csv) — unshaped variant.
+- [`results/exp1_chameleon.csv`](../../../results/exp1_chameleon.csv) — clean cell, Chameleon hardware.
+- [`results/exp1_chameleon_jittery.csv`](../../../results/exp1_chameleon_jittery.csv) — jittery cell.
+- [`results/exp1_chameleon_no1gb.csv`](../../../results/exp1_chameleon_no1gb.csv) — unshaped variant.
 
-Pre-rendered figures live under [`DeveloperDocs/figures/exp1/`](figures/exp1/), [`DeveloperDocs/figures/exp1_jittery/`](figures/exp1_jittery/), and the `exp1_sens_*` / `exp1_jittery_sens_*` siblings — use them as a sanity-check target when re-rendering.
+Pre-rendered figures live under [`docs/experiments/exp1/figures/exp1/`](figures/exp1/), [`docs/experiments/exp1/figures/exp1_jittery/`](figures/exp1_jittery/), and the `exp1_sens_*` / `exp1_jittery_sens_*` siblings — use them as a sanity-check target when re-rendering.
 
 ---
 
@@ -324,12 +324,12 @@ Pre-rendered figures live under [`DeveloperDocs/figures/exp1/`](figures/exp1/), 
 
 | What | File |
 |---|---|
-| Server | [`experiments/exp1/server.py`](../experiments/exp1/server.py) |
-| Client | [`experiments/exp1/client.py`](../experiments/exp1/client.py) |
-| Wire protocol (control + data frames) | [`experiments/exp1/protocol.py`](../experiments/exp1/protocol.py) |
-| Topology config | [`experiments/exp1/topology.py`](../experiments/exp1/topology.py) |
-| Data partitioning | [`experiments/exp1/data_partition.py`](../experiments/exp1/data_partition.py) |
-| Local launcher | [`experiments/exp1/setup/launch_local.sh`](../experiments/exp1/setup/launch_local.sh) |
-| Link shaping | [`experiments/exp1/setup/shape_link.sh`](../experiments/exp1/setup/shape_link.sh) |
-| Chameleon JSON | [`experiments/exp1/setup/configs/exp1_chameleon.json`](../experiments/exp1/setup/configs/exp1_chameleon.json) |
-| Trial harness (shared with Exp 3) | [`experiments/runner/`](../experiments/runner/) |
+| Server | [`experiments/exp1/server.py`](../../../experiments/exp1/server.py) |
+| Client | [`experiments/exp1/client.py`](../../../experiments/exp1/client.py) |
+| Wire protocol (control + data frames) | [`experiments/exp1/protocol.py`](../../../experiments/exp1/protocol.py) |
+| Topology config | [`experiments/exp1/topology.py`](../../../experiments/exp1/topology.py) |
+| Data partitioning | [`experiments/exp1/data_partition.py`](../../../experiments/exp1/data_partition.py) |
+| Local launcher | [`experiments/exp1/setup/launch_local.sh`](../../../experiments/exp1/setup/launch_local.sh) |
+| Link shaping | [`experiments/exp1/setup/shape_link.sh`](../../../experiments/exp1/setup/shape_link.sh) |
+| Chameleon JSON | [`experiments/exp1/setup/configs/exp1_chameleon.json`](../../../experiments/exp1/setup/configs/exp1_chameleon.json) |
+| Trial harness (shared with Exp 3) | [`experiments/runner/`](../../../experiments/runner/) |

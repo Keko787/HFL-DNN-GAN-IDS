@@ -12,7 +12,7 @@
   - 300 s: `results/exp5/b2/s53x/n6k1_relaxed__*` (commit `5ca8f3de`).
   - 1800 s: `results/exp5_relaxed1800/b2/s53x/n6k1_relaxed__*` (commit `6531c422`), from the same command with `--out-root results/exp5_relaxed1800 --set batch2.relaxed_factor=12`.
   - Both: N = 6, one mule, all ten arms plus FedEx's merge, 20 trials on the knee cell's seeds, every row ok.
-- **Slides:** `Presentation Documents/FeRRy_Draft3.pptx`: slide 13 (the FX rules), 21 (energy), 22–23 (budget).
+- **Slides:** `docs/presentations/FeRRy_Draft3.pptx`: slide 13 (the FX rules), 21 (energy), 22–23 (budget).
 
 ## How energy is counted
 

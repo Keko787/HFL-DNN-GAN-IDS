@@ -108,7 +108,7 @@ deadline had passed was still queued and still visited, so "deadline-aware sched
 of the code.
 
 **The gap is now closed** by **S3b — the deadline feasibility gate**
-([`stages/s3b_feasibility.py`](../hermes/scheduler/stages/s3b_feasibility.py)). It runs between S3a
+([`stages/s3b_feasibility.py`](../../../hermes/scheduler/stages/s3b_feasibility.py)). It runs between S3a
 and the bucket walk — i.e. **before ordering**, so the learned selector cannot resurrect anything it
 drops, preserving the architectural contract. A contact is dropped when either:
 
@@ -131,7 +131,7 @@ logged, so a device that is not served can be explained rather than vanishing.
 
 Two measurements, one cheap and one real.
 
-**(a) Where the gate binds** — [`probe_s3b_binding.py`](../experiments/exp4/probe_s3b_binding.py)
+**(a) Where the gate binds** — [`probe_s3b_binding.py`](../../../experiments/exp4/probe_s3b_binding.py)
 runs the real scheduler over the real device layouts with no subprocesses, and separates the two
 ways the gate can bite (N=6, rf_range 60 m, field radius 100 m, cruise 5 m/s, 20 layouts):
 
@@ -143,7 +143,7 @@ ways the gate can bite (N=6, rf_range 60 m, field radius 100 m, cruise 5 m/s, 20
 **(b) What it costs end-to-end** — a 5-shard sweep (H1, jittery, N=6, `n_missions=4`, **20 paired
 seeds per shard, 100/100 valid trials**), each budget compared to the gate-off control *paired by
 seed* (`results/exp4_s3b/`, analysed by
-[`analyze_s3b_sweep.py`](../experiments/exp4/analyze_s3b_sweep.py)):
+[`analyze_s3b_sweep.py`](../../../experiments/exp4/analyze_s3b_sweep.py)):
 
 | Budget | update_yield | mission_completion | round_close@2 | Δ completion vs control |
 |---|---|---|---|---|
@@ -350,12 +350,12 @@ different weights; no seed → still nondeterministic, by design. Regression-tes
 
 | What | Path |
 |---|---|
-| Scheduler entry points (Exp-4 path) | `FLScheduler.build_contact_queue` / `build_pass_2_queue` — [`hermes/scheduler/fl_scheduler.py`](../hermes/scheduler/fl_scheduler.py) |
-| Stages | [`hermes/scheduler/stages/`](../hermes/scheduler/stages/) — `s1_eligibility`, `s2a_readiness`*, `s2b_flag`*, `s3_deadline`, `s3a_cluster`, `s3b_feasibility`, `s3c_mission_window`, `s35_selector`* (*not on the Exp-4 path) |
-| Baseline policies (arms B1/B2) | [`hermes/scheduler/policies/`](../hermes/scheduler/policies/) — `max_aoi.py` (MAX-AoI greedy, B1), `oort.py` (Oort statistical utility, B2), plus Exp-3's `arrival_order` / `edf_feasibility`. All expose `rank_contacts`, so they swap through the same `target_selector` slot. **Outside the frozen surface** |
-| In-flight abort + abandoned-device widening | `MuleSupervisor._remaining_is_feasible` / `._widen_abandoned` — [`hermes/mule/mule_main.py`](../hermes/mule/mule_main.py) |
-| Mission accounting that feeds S3c | `mission_planned_devices` / `mission_served_devices` — [`hermes/mule/mule_main.py`](../hermes/mule/mule_main.py) |
-| Selector | [`hermes/scheduler/selector/`](../hermes/scheduler/selector/) — `target_selector_rl.py`, `features.py`, `ddqn.py`, `scope_guard.py` |
-| Mule supervisor / two-pass mission | [`hermes/mule/mule_main.py`](../hermes/mule/mule_main.py) |
-| Subprocess wiring (`use_rl_selector`) | [`hermes/processes/mule.py`](../hermes/processes/mule.py) |
-| Arm definition | [`experiments/exp4/driver.py`](../experiments/exp4/driver.py) |
+| Scheduler entry points (Exp-4 path) | `FLScheduler.build_contact_queue` / `build_pass_2_queue` — [`hermes/scheduler/fl_scheduler.py`](../../../hermes/scheduler/fl_scheduler.py) |
+| Stages | [`hermes/scheduler/stages/`](../../../hermes/scheduler/stages/) — `s1_eligibility`, `s2a_readiness`*, `s2b_flag`*, `s3_deadline`, `s3a_cluster`, `s3b_feasibility`, `s3c_mission_window`, `s35_selector`* (*not on the Exp-4 path) |
+| Baseline policies (arms B1/B2) | [`hermes/scheduler/policies/`](../../../hermes/scheduler/policies/) — `max_aoi.py` (MAX-AoI greedy, B1), `oort.py` (Oort statistical utility, B2), plus Exp-3's `arrival_order` / `edf_feasibility`. All expose `rank_contacts`, so they swap through the same `target_selector` slot. **Outside the frozen surface** |
+| In-flight abort + abandoned-device widening | `MuleSupervisor._remaining_is_feasible` / `._widen_abandoned` — [`hermes/mule/mule_main.py`](../../../hermes/mule/mule_main.py) |
+| Mission accounting that feeds S3c | `mission_planned_devices` / `mission_served_devices` — [`hermes/mule/mule_main.py`](../../../hermes/mule/mule_main.py) |
+| Selector | [`hermes/scheduler/selector/`](../../../hermes/scheduler/selector/) — `target_selector_rl.py`, `features.py`, `ddqn.py`, `scope_guard.py` |
+| Mule supervisor / two-pass mission | [`hermes/mule/mule_main.py`](../../../hermes/mule/mule_main.py) |
+| Subprocess wiring (`use_rl_selector`) | [`hermes/processes/mule.py`](../../../hermes/processes/mule.py) |
+| Arm definition | [`experiments/exp4/driver.py`](../../../experiments/exp4/driver.py) |

@@ -419,7 +419,7 @@
       <span><strong>Date:</strong> 2026-08-10</span>
       <span><strong>Baseline:</strong> <code>main</code> @ <code>35e2eeb</code></span>
       <span><strong>Inputs:</strong> <a href="00_Critical_Problem_Areas.html"><code>00_Critical_Problem_Areas.html</code></a> ·</span>
-      <span><a href="../architecture%20documents/System_Architecture_Overview.html">architecture review</a></span>
+      <span><a href="System_Architecture_Overview.html">architecture review</a></span>
     </div>
   </header>
 
@@ -558,7 +558,7 @@ harness exists.</p>
   as the real entry point.</li>
 <li>Remove <code>pytest.ini</code> from the repository-layout block (or add the file — see
   <a href="#r-06">R-06</a>).</li>
-<li>Correct the <code>FlightFramework/</code> line: "vendored third-party FLoX; currently unused".</li>
+<li>Correct the <code>third_party/flight/</code> line: "vendored third-party FLoX; currently unused".</li>
 <li>Correct the test-count claim ("410 passed") to the measured figure, with the
   environment caveat.</li>
 <li>State the working-directory requirement explicitly for every documented command.</li>
@@ -568,7 +568,7 @@ is marked as not-yet-working.</p>
 <h3 id="r-02"><span class="fid">R-02</span> Add <code>LICENSE</code></h3>
 <p>The README declares MIT and links a file that does not exist, while the repository
 vendors a third-party MIT project. Add the MIT text with the correct copyright line, and
-record <code>FlightFramework/</code>'s provenance in a <code>THIRD_PARTY_NOTICES.md</code> — or delete it per
+record <code>third_party/flight/</code>'s provenance in a <code>THIRD_PARTY_NOTICES.md</code> — or delete it per
 <a href="#r-05">R-05</a>.</p>
 <p><strong>DoD:</strong> <code>LICENSE</code> exists; every vendored tree's origin and licence is recorded.</p>
 <h3 id="r-03"><span class="fid">R-03</span> Extend <code>.gitignore</code></h3>
@@ -611,7 +611,7 @@ Each of these has zero importers — verified by repo-wide grep:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>FlightFramework/</code></td>
+<td><code>third_party/flight/</code></td>
 <td>5,853</td>
 <td>zero <code>import flight</code> outside itself</td>
 </tr>
@@ -650,7 +650,7 @@ succeeds.</p>
 <p>Fixes <a href="00_Critical_Problem_Areas.html#a-06">A-06</a>. Add <code>pyproject.toml</code> declaring
 <code>hermes</code>, <code>experiments</code>, and <code>Config</code> as packages, plus <code>pytest.ini</code> (or <code>[tool.pytest]</code>)
 registering the <code>slow</code> marker and setting <code>testpaths</code>. Reference implementation in
-<a href="HIFINS/HIFINS_Production_Code.html#1-packaging"><code>HIFINS/HIFINS_Production_Code.html</code> §1</a>.</p>
+<a href="../hfl_nids/code_review/HIFINS_Production_Code.html#1-packaging"><code>../hfl_nids/code_review/HIFINS_Production_Code.html</code> §1</a>.</p>
 <p>Then remove all 16 <code>sys.path.append(os.path.abspath('../../..'))</code> lines, since
 <code>pip install -e .</code> makes them unnecessary.</p>
 <p><strong>DoD:</strong> <code>pip install -e .</code> succeeds; <code>pytest</code> runs from any directory; no
@@ -661,7 +661,7 @@ dataset root from, in order: an explicit argument, <code>$HIFINS_DATASET_ROOT</c
 <code>$HOME/datasets</code>, then the legacy <code>../../../../datasets</code> for backward compatibility.
 Replace the six hardcoded literals with calls to it.</p>
 <p>Reference implementation in
-<a href="HIFINS/HIFINS_Production_Code.html#2-path-resolution"><code>HIFINS/HIFINS_Production_Code.html</code> §2</a>.</p>
+<a href="../hfl_nids/code_review/HIFINS_Production_Code.html#2-path-resolution"><code>../hfl_nids/code_review/HIFINS_Production_Code.html</code> §2</a>.</p>
 <p><strong>Behaviour preservation:</strong> the legacy relative path stays last in the resolution order,
 so an existing run from <code>App/TrainingApp/Client/</code> finds exactly the same directory.</p>
 <p><strong>DoD:</strong> training runs identically from the repository root and from
@@ -697,7 +697,7 @@ Mark the TensorFlow- and <code>flwr</code>-dependent tests with <code>@pytest.ma
         <h2>Phase 2 — HERMES hardening (~1.5 weeks, low–medium risk)</h2>
 <p>All items are behaviour-preserving in the tested regime and behaviour-<em>restoring</em> in the
 untested one. Reference implementations in
-<a href="Hermes/HERMES_Production_Code.html"><code>Hermes/HERMES_Production_Code.html</code></a>.</p>
+<a href="../hermes/code_review/HERMES_Production_Code.html"><code>../hermes/code_review/HERMES_Production_Code.html</code></a>.</p>
 <h3 id="r-10"><span class="fid">R-10</span> Fix RF-link socket lifetime</h3>
 <p>Fixes <a href="00_Critical_Problem_Areas.html#p-02">P-02</a>. <strong>Highest-value single change in the
 subsystem.</strong> Mirror <code>tcp_dock_link.py</code>'s approach exactly:</p>
@@ -804,7 +804,7 @@ banner that misrepresents state.</p>
 <h3 id="r-17"><span class="fid">R-17</span> Build <code>hermes_adapters/</code></h3>
 <p>Fixes <a href="00_Critical_Problem_Areas.html#a-01">A-01</a>; the inverted <code>experiments</code>
 dependency it depends on is detailed as
-<a href="Hermes/HERMES_Findings_and_Refactoring.html#h-08">H-08</a>.
+<a href="../hermes/code_review/HERMES_Findings_and_Refactoring.html#h-08">H-08</a>.
 <strong>The single highest-leverage change in the repository</strong>, and it requires <strong>zero changes
 to <code>hermes/</code></strong> because the seams already exist:</p>
 <div class="codewrap wide"><span class="lang">python</span><pre class="code"><code><span class="c1"># hermes_adapters/keras_generator_host.py</span>
@@ -823,9 +823,9 @@ to <code>hermes/</code></strong> because the seams already exist:</p>
 the config (<code>"model_provider": "hermes_adapters:KerasLocalTrain"</code>) resolved at runtime,
 so <code>hermes/</code> names no concrete provider.</p>
 <p>Skeletons in
-<a href="Hermes/HERMES_Production_Code.html#6-inverting-the-experiments-dependency"><code>Hermes/HERMES_Production_Code.html</code> §6</a>
+<a href="../hermes/code_review/HERMES_Production_Code.html#6-inverting-the-experiments-dependency"><code>../hermes/code_review/HERMES_Production_Code.html</code> §6</a>
 and
-<a href="HIFINS/HIFINS_Production_Code.html#5-hermes_adapters"><code>HIFINS/HIFINS_Production_Code.html</code> §5</a>.</p>
+<a href="../hfl_nids/code_review/HIFINS_Production_Code.html#5-hermes_adapters"><code>../hfl_nids/code_review/HIFINS_Production_Code.html</code> §5</a>.</p>
 <p><strong>DoD:</strong> an end-to-end HERMES topology trains the real DNN-IDS with real AC-GAN synth
 samples; <code>grep -rn "import experiments" hermes/</code> returns nothing; <code>hermes/</code> installs and
 tests standalone.</p>
@@ -992,7 +992,7 @@ does not come as a surprise.</p>
 <p>Sign-off required before any code change. Recommended granularity:</p>
 <ul>
 <li>[ ] <strong>Phase 0</strong> (R-01…R-05) — docs, gitignore, requirements, ~9 K LOC deletion</li>
-<li>[ ] Confirm <code>FlightFramework/</code> may be deleted (or specify: keep + <code>THIRD_PARTY_NOTICES.md</code>)</li>
+<li>[ ] Confirm <code>third_party/flight/</code> may be deleted (or specify: keep + <code>THIRD_PARTY_NOTICES.md</code>)</li>
 <li>[ ] Confirm <code>hermes_rl/</code>'s disposition: submodule / track / remove</li>
 <li>[ ] <strong>Phase 1</strong> (R-06…R-09) — packaging, paths, characterization harness, test hygiene</li>
 <li>[ ] <strong>Phase 2</strong> (R-10…R-13) — HERMES transport + concurrency hardening</li>
@@ -1006,8 +1006,8 @@ does not come as a surprise.</p>
 <li>[ ] <strong>Phase 6</strong> (R-23…R-26) — persistence, concurrency, locality, analysis split</li>
 </ul>
 <p>Reference implementations for the code-bearing items:
-<a href="Hermes/HERMES_Production_Code.html"><code>Hermes/HERMES_Production_Code.html</code></a> ·
-<a href="HIFINS/HIFINS_Production_Code.html"><code>HIFINS/HIFINS_Production_Code.html</code></a></p>
+<a href="../hermes/code_review/HERMES_Production_Code.html"><code>../hermes/code_review/HERMES_Production_Code.html</code></a> ·
+<a href="../hfl_nids/code_review/HIFINS_Production_Code.html"><code>../hfl_nids/code_review/HIFINS_Production_Code.html</code></a></p>
       </section>
 
       <div class="foot">

@@ -46,8 +46,8 @@ not the system but the experiment scaffolding around it.
 * **A4 (HERMES RL scheduler)** — `TargetSelectorRL` + two-pass mission +
   per-contact partial-FedAvg, exercised end-to-end via
   `MultiProcessOrchestrator` (Sprint 2 chunks A–O).
-* **DNN-IDS classifier (canonical)** — [`create_CICIOT_Model`](Config/modelStructures/NIDS/NIDS_Struct.py:214) at `Config/modelStructures/NIDS/NIDS_Struct.py:214`. 5-layer Dense stack (`64 → 32 → 16 → 8 → 4 → 1`) with `BatchNormalization` + `Dropout(0.4)` and L2-regularized kernels; ~4.7K params, ~18.8 KB at float32. Instantiated by the project from [`modelCreateLoad.py:60-63`](Config/SessionConfig/modelCreateLoad.py:60). This is the model `--mode hermes` and Experiment 4 will wire in; see [HERMES_Configuration_Reference.md §13](HERMES_Configuration_Reference.md#13-canonical-model-choice--ciciot-nids) for the authoritative entry. *Other architectures in the same module (Conv1D → GRU → LSTM hybrids, IoT variants) are alternatives, not the project default.*
-* **CICIOT-2023 loader** — `Config/SessionConfig/datasetLoadProcess.py`.
+* **DNN-IDS classifier (canonical)** — [`create_CICIOT_Model`](../../hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py#L214) at `hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py:214`. 5-layer Dense stack (`64 → 32 → 16 → 8 → 4 → 1`) with `BatchNormalization` + `Dropout(0.4)` and L2-regularized kernels; ~4.7K params, ~18.8 KB at float32. Instantiated by the project from [`modelCreateLoad.py:60-63`](../../hfl_nids/Config/SessionConfig/modelCreateLoad.py#L60). This is the model `--mode hermes` and Experiment 4 will wire in; see [HERMES_Configuration_Reference.md §13](../hermes/HERMES_Configuration_Reference.md#13-canonical-model-choice--ciciot-nids) for the authoritative entry. *Other architectures in the same module (Conv1D → GRU → LSTM hybrids, IoT variants) are alternatives, not the project default.*
+* **CICIOT-2023 loader** — `hfl_nids/Config/SessionConfig/datasetLoadProcess.py`.
 * **rrf sweep harness** — `tests/integration/test_contact_selector_ab.py`
   already runs `rf_range_m ∈ {30, 60, 120}` at one β; the parametric
   template extends.
@@ -114,7 +114,7 @@ After the testbed-agnostic redesign, EX-1.1 became a **server + client pair** ra
 |---|---|---|
 | FedAvg / FL arm | ✅ | `Exp1ServerDriver._run_fl` in `experiments/exp1/server.py` (testbed-agnostic; clients ship per-round uplink + receive per-round downlink) |
 | Centralized arm (raw data → server, no FL) | ✅ | `Exp1ServerDriver._run_centralized` (one-shot bulk uplink per client) |
-| DNN-IDS model | ✅ | unchanged at `Config/modelStructures/NIDS/NIDS_Struct.py`; the wire-level metrics don't depend on the model running |
+| DNN-IDS model | ✅ | unchanged at `hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py`; the wire-level metrics don't depend on the model running |
 | 4-way fixed-seed CICIOT partition | ✅ | `experiments/exp1/data_partition.py` — deterministic SHA-256-seeded `numpy.random.Generator` permutation; supports both index-only and serialized shard outputs |
 | Trial harness with CSV | ✅ | EX-0: `experiments/runner/` |
 | 6 metrics: Tproc, Bpw, Ttx, η, E, Pcomplete | ✅ | Tproc/Ttx/Bpw/η/Pcomplete recorded by the server per row; E (idle + tx decomposition) computed post-hoc by `experiments/calibration.exp1_energy_proxy` |

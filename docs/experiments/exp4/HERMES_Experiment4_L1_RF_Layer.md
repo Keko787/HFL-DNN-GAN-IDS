@@ -178,11 +178,11 @@ significant cell against five ties is **not a robust result**.
 
 | What | Path |
 |---|---|
-| `U(c,t)` controller | [`hermes/l1/channel_utility.py`](../hermes/l1/channel_utility.py) |
-| Channel model + loss map + `BackhaulPlan` | [`experiments/exp4/channel.py`](../experiments/exp4/channel.py) |
-| Per-arm plan construction (`adaptive = arm=="H3"`) | [`experiments/exp4/driver.py`](../experiments/exp4/driver.py) |
-| Schedule → cluster | `ClusterConfig.backhaul_loss_schedule` → `_backhaul_dropped()` in [`hermes/processes/cluster.py`](../hermes/processes/cluster.py) |
-| RF prior → mule/selector | `MuleConfig.rf_prior_snr_db` → [`hermes/processes/mule.py`](../hermes/processes/mule.py) → `build_target_queue` |
-| Unit tests (31, deterministic) | [`tests/unit/test_exp4_channel.py`](../tests/unit/test_exp4_channel.py) |
+| `U(c,t)` controller | [`hermes/l1/channel_utility.py`](../../../hermes/l1/channel_utility.py) |
+| Channel model + loss map + `BackhaulPlan` | [`experiments/exp4/channel.py`](../../../experiments/exp4/channel.py) |
+| Per-arm plan construction (`adaptive = arm=="H3"`) | [`experiments/exp4/driver.py`](../../../experiments/exp4/driver.py) |
+| Schedule → cluster | `ClusterConfig.backhaul_loss_schedule` → `_backhaul_dropped()` in [`hermes/processes/cluster.py`](../../../hermes/processes/cluster.py) |
+| RF prior → mule/selector | `MuleConfig.rf_prior_snr_db` → [`hermes/processes/mule.py`](../../../hermes/processes/mule.py) → `build_target_queue` |
+| Unit tests (31, deterministic) | [`tests/unit/test_exp4_channel.py`](../../../tests/unit/test_exp4_channel.py) |
 | End-to-end smoke | `tests/integration/test_exp4_realmodel_smoke.py::test_exp4_h3_l1_channel_runs_end_to_end` |
 | CLI | `--l1-channel`, `--l1-channel-bands` on `experiments.exp4.runner_main` |

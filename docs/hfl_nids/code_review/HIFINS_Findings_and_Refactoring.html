@@ -416,12 +416,12 @@
     <p class="deck">21,278 LOC of training loops with <b>zero test coverage</b>, and 21 CLI hyperparameters that nothing reads. One pattern choice causes almost all of it.</p>
     <div class="metabar">
       <span><strong>Status:</strong> Review only. No project code has been modified.</span>
-      <span><strong>Scope:</strong> <code>App/</code>, <code>Config/</code>, <code>Analysis/</code>, <code>AppSetup/</code>, <code>experiments/</code>, <code>FlightFramework/</code></span>
+      <span><strong>Scope:</strong> <code>App/</code>, <code>Config/</code>, <code>Analysis/</code>, <code>setup/</code>, <code>experiments/</code>, <code>third_party/flight/</code></span>
       <span>— 46.8 K LOC</span>
-      <span><strong>Companions:</strong> <a href="../00_Critical_Problem_Areas.html"><code>../00_Critical_Problem_Areas.html</code></a> ·</span>
-      <span><a href="../01_Refactoring_Strategy.html"><code>../01_Refactoring_Strategy.html</code></a> ·</span>
+      <span><strong>Companions:</strong> <a href="../../overview/00_Critical_Problem_Areas.html"><code>../../overview/00_Critical_Problem_Areas.html</code></a> ·</span>
+      <span><a href="../../overview/01_Refactoring_Strategy.html"><code>../../overview/01_Refactoring_Strategy.html</code></a> ·</span>
       <span><a href="HIFINS_Production_Code.html"><code>HIFINS_Production_Code.html</code></a> ·</span>
-      <span><a href="../../architecture%20documents/HIFins/HIFINS_Architecture.html">architecture</a></span>
+      <span><a href="../architecture/HIFINS_Architecture.html">architecture</a></span>
     </div>
   </header>
 
@@ -480,7 +480,7 @@ trainer requires touching the parser, <code>hyperparameterLoading</code>'s 20-tu
 41-parameter dispatcher signatures, and the trainer's <code>__init__</code>. Nobody paid it 21
 times. That is <a href="#f-04">F-04</a> causing <a href="#f-01">F-01</a> — fixing the plumbing is what makes
 the hyperparameters cheap to wire.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-14">R-14</a>.</strong> Variant A (defaults pinned to the
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-14">R-14</a>.</strong> Variant A (defaults pinned to the
 current literals) preserves behaviour exactly while making the flags live. Plus a
 regression guard asserting every <code>--AC_*</code> flag is read somewhere, so this cannot recur.</p>
 <hr />
@@ -497,9 +497,9 @@ regression guard asserting every <code>--AC_*</code> flag is read somewhere, so 
 <code>--dataset_processing</code>), each with a matching commented-out branch
 (<code>datasetLoadProcess.py:77</code>, <code>:120</code>) — so the incompleteness is consistent, deliberate,
 and undocumented.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-15">R-15</a>.</strong> Validate
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-15">R-15</a>.</strong> Validate
 <code>(model_type, model_training, training_area)</code> against a factory registry at parse time.
-<a href="../01_Refactoring_Strategy.html#r-20">R-20</a> then makes <code>client = None</code> unrepresentable.</p>
+<a href="../../overview/01_Refactoring_Strategy.html#r-20">R-20</a> then makes <code>client = None</code> unrepresentable.</p>
 <hr />
 <span class="anchor-alias" id="f-03"></span><h3 id="f-03-p1----mode-hermes-is-a-stub-the-tests-certify-as-working"><span class="fid">F-03</span> <span class="g p1">P1</span> <code>--mode hermes</code> is a stub the tests certify as working</h3>
 <p>The client's hermes branch installs a training callback that raises
@@ -508,8 +508,8 @@ returns without serving (<code>HFLHost.py:155-189</code>). Both print success-sh
 <p><code>tests/unit/test_mode_switch.py</code> asserts the <strong>banner text</strong>, which is why CI has never
 noticed. The in-code comments say "awaiting Sprint 1.5 + Sprint 2 wiring"; both sprints
 are recorded as closed in the README.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-16">R-16</a></strong> (fail loudly now), then
-<a href="../01_Refactoring_Strategy.html#r-17">R-17</a> (make it real via <code>hermes_adapters/</code>).</p>
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-16">R-16</a></strong> (fail loudly now), then
+<a href="../../overview/01_Refactoring_Strategy.html#r-17">R-17</a> (make it real via <code>hermes_adapters/</code>).</p>
 <hr />
 <h3 id="f-04"><span class="fid">F-04</span> <span class="g p1">P1</span> Config-as-code, and the plumbing that enforces it</h3>
 <p><strong>Scale.</strong> 47 classes / 45 files / 21,278 LOC in <code>Config/ModelTrainingConfig/</code>.</p>
@@ -532,10 +532,10 @@ ratio, label-smoothing rebalance, generator-LR slowdown, discriminator health mo
 had to be hand-applied per copy. <code>ACGANCentralTrainingConfig.py</code> is the most-churned file
 in the current tree (40 commits). Whether any copy was missed is currently
 undeterminable, because <strong>there are no tests</strong>.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-08">R-08</a> (characterization first),
-<a href="../01_Refactoring_Strategy.html#r-19">R-19</a> (typed configs),
-<a href="../01_Refactoring_Strategy.html#r-20">R-20</a> (registry factories),
-<a href="../01_Refactoring_Strategy.html#r-21">R-21</a> (one trainer family).</strong>
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-08">R-08</a> (characterization first),
+<a href="../../overview/01_Refactoring_Strategy.html#r-19">R-19</a> (typed configs),
+<a href="../../overview/01_Refactoring_Strategy.html#r-20">R-20</a> (registry factories),
+<a href="../../overview/01_Refactoring_Strategy.html#r-21">R-21</a> (one trainer family).</strong>
 Projected 21,278 → ~4,000 LOC.</p>
 <hr />
 <span class="anchor-alias" id="f-05"></span><h3 id="f-05-p1--environment-and-deployment-are-not-reproducible"><span class="fid">F-05</span> <span class="g p1">P1</span> Environment and deployment are not reproducible</h3>
@@ -575,8 +575,8 @@ Projected 21,278 → ~4,000 LOC.</p>
 </table></div>
 <p><code>hermes/</code> actually needs numpy. The published "lightweight core" pulls TensorFlow,
 PyTorch, PyQt5, and Ansible.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-04">R-04</a>,
-<a href="../01_Refactoring_Strategy.html#r-06">R-06</a>, <a href="../01_Refactoring_Strategy.html#r-07">R-07</a>.</strong></p>
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-04">R-04</a>,
+<a href="../../overview/01_Refactoring_Strategy.html#r-06">R-06</a>, <a href="../../overview/01_Refactoring_Strategy.html#r-07">R-07</a>.</strong></p>
 <hr />
 <span class="anchor-alias" id="f-06"></span><h3 id="f-06-p2--dead-code-and-vendored-trees"><span class="fid">F-06</span> <span class="g p2">P2</span> Dead code and vendored trees</h3>
 <div class="tablewrap"><table class="wide">
@@ -589,7 +589,7 @@ PyTorch, PyQt5, and Ansible.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>FlightFramework/</code></td>
+<td><code>third_party/flight/</code></td>
 <td>5,853</td>
 <td>zero <code>import flight</code> outside itself, despite four documentation claims of reuse</td>
 </tr>
@@ -620,13 +620,13 @@ PyTorch, PyQt5, and Ansible.</p>
 </tr>
 </tbody>
 </table></div>
-<p><code>FlightFramework/quickstart/iotbotnetDatasetLoad.py</code> is additionally a verbatim copy of
+<p><code>third_party/flight/quickstart/iotbotnetDatasetLoad.py</code> is additionally a verbatim copy of
 the project's own 267-line <code>loadIOTBOTNET</code> with <code>/root/datasets/...</code> baked in — the same
 function existing in three places.</p>
 <p>Beyond dead weight, this is a licence-provenance question: a copied MIT third-party
 project sits inside a repository with no <code>LICENSE</code> of its own.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-05">R-05</a>,
-<a href="../01_Refactoring_Strategy.html#r-02">R-02</a>.</strong></p>
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-05">R-05</a>,
+<a href="../../overview/01_Refactoring_Strategy.html#r-02">R-02</a>.</strong></p>
 <hr />
 <span class="anchor-alias" id="f-07"></span><h3 id="f-07-p2--model-builder-version-sprawl"><span class="fid">F-07</span> <span class="g p2">P2</span> Model-builder version sprawl</h3>
 <p><code>discriminatorStruct.py</code> contains eight AC-GAN discriminator builders:
@@ -636,7 +636,7 @@ contains 13 NIDS builders. None carries a deprecation marker or a docstring nami
 current one; identifying the live builder requires tracing <code>modelCreateLoad</code>'s 375-line,
 complexity-89 branch tree.</p>
 <p><code>_ver_last</code> followed by <code>_ver_3b</code>, <code>_ver_4</code> and <code>_v5</code> is a good summary of the problem.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-22">R-22</a>.</strong></p>
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-22">R-22</a>.</strong></p>
 <hr />
 <span class="anchor-alias" id="f-08"></span><h3 id="f-08-p2--analysis-monolith"><span class="fid">F-08</span> <span class="g p2">P2</span> Analysis monolith</h3>
 <p><code>experiments/analysis/exp3.py:342</code> — <code>write_figures</code>, <strong>863 lines, cyclomatic complexity
@@ -648,7 +648,7 @@ testable (<code>test_write_figures_smoke</code> can only assert files appear); a
 <p>Note the contrast with <code>experiments/runner/</code> in the same package — 567 LOC, small pure
 functions, correct paired-seed derivation, honest resume semantics, well tested. The
 harness is exemplary; only the figure layer is not.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-26">R-26</a>.</strong></p>
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-26">R-26</a>.</strong></p>
 <hr />
 <span class="anchor-alias" id="f-09"></span><h3 id="f-09-p2--test-posture"><span class="fid">F-09</span> <span class="g p2">P2</span> Test posture</h3>
 <div class="tablewrap"><table class="wide">
@@ -696,8 +696,8 @@ harness is exemplary; only the figure layer is not.</p>
 failures are environmental with no skip guard; one is a genuine stale assertion
 (<code>test_experiments_calibration.py:36</code> still asserts <code>status == "placeholder"</code> after the
 shipped TOML was promoted to <code>"verified"</code>).</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-08">R-08</a>,
-<a href="../01_Refactoring_Strategy.html#r-09">R-09</a>.</strong></p>
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-08">R-08</a>,
+<a href="../../overview/01_Refactoring_Strategy.html#r-09">R-09</a>.</strong></p>
 <hr />
       </section>
       <section id="2-ordered-work-plan-for-this-stack">
@@ -841,7 +841,7 @@ shipped TOML was promoted to <code>"verified"</code>).</p>
 </tr>
 <tr>
 <td><code>Config/modelStructures/</code> builder signatures</td>
-<td>Pure Keras factories with no side effects. Prune versions (<a href="../01_Refactoring_Strategy.html#r-22">R-22</a>); don't restructure.</td>
+<td>Pure Keras factories with no side effects. Prune versions (<a href="../../overview/01_Refactoring_Strategy.html#r-22">R-22</a>); don't restructure.</td>
 </tr>
 <tr>
 <td>The <code>preprocess_*</code> split by dataset-processing mode</td>
@@ -853,7 +853,7 @@ shipped TOML was promoted to <code>"verified"</code>).</p>
 </tr>
 <tr>
 <td>Published figure <em>output</em></td>
-<td>Validated by published results. Decompose the code (<a href="../01_Refactoring_Strategy.html#r-26">R-26</a>); never re-derive the numbers.</td>
+<td>Validated by published results. Decompose the code (<a href="../../overview/01_Refactoring_Strategy.html#r-26">R-26</a>); never re-derive the numbers.</td>
 </tr>
 <tr>
 <td>The AC-GAN training <em>algorithm</em></td>

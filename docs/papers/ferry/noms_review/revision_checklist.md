@@ -15,9 +15,9 @@ This checklist covers the next revision of the Ferry paper, for a 10-page, doubl
 - [ ] **Consider adding a formal problem statement in Section III.**
   - Section III gives no objective or constraints, so the method reads as a procedure.
   - The planner optimality analysis supplies one:
-    - a problem statement (`DeveloperDocs/planner_optimality/problem_statement.md`);
+    - a problem statement (`docs/experiments/planner_optimality/problem_statement.md`);
     - an NP-hardness proof (T1);
-    - an exact solver that matched the planner's exact search on all 528 small layouts (`DeveloperDocs/planner_optimality/phase3_results.md`).
+    - an exact solver that matched the planner's exact search on all 528 small layouts (`docs/experiments/planner_optimality/phase3_results.md`).
   - A short statement plus one hardness sentence would justify a heuristic planner.
   - The optimality gap at larger N (Phase 4) is not done yet, so don't promise it.
 

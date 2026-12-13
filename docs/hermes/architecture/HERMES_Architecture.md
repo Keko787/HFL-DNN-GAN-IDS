@@ -2,7 +2,7 @@
 
 **Status:** Review only. No project code has been modified.
 **Scope:** `hermes/` (69 modules, 14,147 LOC) + its process entry points and tests
-**Parent document:** [`../System_Architecture_Overview.md`](../System_Architecture_Overview.md)
+**Parent document:** [`../../overview/System_Architecture_Overview.md`](../../overview/System_Architecture_Overview.md)
 
 ---
 
@@ -271,7 +271,7 @@ Things it does not:
 
 ## 9. Known architectural defects in this subsystem
 
-Full evidence in [`../../Codebase Review/Hermes/HERMES_Findings_and_Refactoring.md`](../../Codebase%20Review/Hermes/HERMES_Findings_and_Refactoring.md).
+Full evidence in [`../code_review/HERMES_Findings_and_Refactoring.md`](../code_review/HERMES_Findings_and_Refactoring.md).
 
 | ID | Defect | Location |
 |---|---|---|

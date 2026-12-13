@@ -1,12 +1,12 @@
 # HIFINS — Findings and Refactoring Plan
 
 **Status:** Review only. No project code has been modified.
-**Scope:** `App/`, `Config/`, `Analysis/`, `AppSetup/`, `experiments/`, `FlightFramework/`
+**Scope:** `hfl_nids/App/`, `hfl_nids/Config/`, `hfl_nids/Analysis/`, `setup/`, `experiments/`, `third_party/flight/`
 — 46.8 K LOC
-**Companions:** [`../00_Critical_Problem_Areas.md`](../00_Critical_Problem_Areas.md) ·
-[`../01_Refactoring_Strategy.md`](../01_Refactoring_Strategy.md) ·
+**Companions:** [`../../overview/00_Critical_Problem_Areas.md`](../../overview/00_Critical_Problem_Areas.md) ·
+[`../../overview/01_Refactoring_Strategy.md`](../../overview/01_Refactoring_Strategy.md) ·
 [`HIFINS_Production_Code.md`](HIFINS_Production_Code.md) ·
-[architecture](../../architecture%20documents/HIFins/HIFINS_Architecture.md)
+[architecture](../architecture/HIFINS_Architecture.md)
 
 ---
 
@@ -15,7 +15,7 @@
 This is the half of the repository that can actually train a model, and it is the half
 nobody can safely change.
 
-`Config/ModelTrainingConfig/` is 21,278 LOC across 47 classes with **zero test
+`hfl_nids/Config/ModelTrainingConfig/` is 21,278 LOC across 47 classes with **zero test
 coverage**. The 500-line `fit` methods carry the September-2025 mode-collapse fixes in
 some copies and not others, and no mechanism exists to tell which. Meanwhile 21 CLI
 hyperparameters that the code advertises are read by nothing, so any sweep run through
@@ -66,7 +66,7 @@ trainer requires touching the parser, `hyperparameterLoading`'s 20-tuple, both
 times. That is [F-04](#f-04) causing [F-01](#f-01) — fixing the plumbing is what makes
 the hyperparameters cheap to wire.
 
-**Plan → [R-14](../01_Refactoring_Strategy.md#r-14).** Variant A (defaults pinned to the
+**Plan → [R-14](../../overview/01_Refactoring_Strategy.md#r-14).** Variant A (defaults pinned to the
 current literals) preserves behaviour exactly while making the flags live. Plus a
 regression guard asserting every `--AC_*` flag is read somewhere, so this cannot recur.
 
@@ -91,9 +91,9 @@ The `CANGAN` value is offered on three flags (`--model_type`, `--dataset`,
 (`datasetLoadProcess.py:77`, `:120`) — so the incompleteness is consistent, deliberate,
 and undocumented.
 
-**Plan → [R-15](../01_Refactoring_Strategy.md#r-15).** Validate
+**Plan → [R-15](../../overview/01_Refactoring_Strategy.md#r-15).** Validate
 `(model_type, model_training, training_area)` against a factory registry at parse time.
-[R-20](../01_Refactoring_Strategy.md#r-20) then makes `client = None` unrepresentable.
+[R-20](../../overview/01_Refactoring_Strategy.md#r-20) then makes `client = None` unrepresentable.
 
 ---
 
@@ -107,14 +107,14 @@ returns without serving (`HFLHost.py:155-189`). Both print success-shaped banner
 noticed. The in-code comments say "awaiting Sprint 1.5 + Sprint 2 wiring"; both sprints
 are recorded as closed in the README.
 
-**Plan → [R-16](../01_Refactoring_Strategy.md#r-16)** (fail loudly now), then
-[R-17](../01_Refactoring_Strategy.md#r-17) (make it real via `hermes_adapters/`).
+**Plan → [R-16](../../overview/01_Refactoring_Strategy.md#r-16)** (fail loudly now), then
+[R-17](../../overview/01_Refactoring_Strategy.md#r-17) (make it real via `hermes_adapters/`).
 
 ---
 
 ### F-04 (P1) — Config-as-code, and the plumbing that enforces it {#f-04}
 
-**Scale.** 47 classes / 45 files / 21,278 LOC in `Config/ModelTrainingConfig/`.
+**Scale.** 47 classes / 45 files / 21,278 LOC in `hfl_nids/Config/ModelTrainingConfig/`.
 
 **Duplication census** (whole stack): `discriminator_loss` ×24, `generator_loss` ×17,
 `evaluate_validation_disc` ×17, `evaluate_validation_NIDS` ×14, `setup_logger` ×12,
@@ -140,10 +140,10 @@ had to be hand-applied per copy. `ACGANCentralTrainingConfig.py` is the most-chu
 in the current tree (40 commits). Whether any copy was missed is currently
 undeterminable, because **there are no tests**.
 
-**Plan → [R-08](../01_Refactoring_Strategy.md#r-08) (characterization first),
-[R-19](../01_Refactoring_Strategy.md#r-19) (typed configs),
-[R-20](../01_Refactoring_Strategy.md#r-20) (registry factories),
-[R-21](../01_Refactoring_Strategy.md#r-21) (one trainer family).**
+**Plan → [R-08](../../overview/01_Refactoring_Strategy.md#r-08) (characterization first),
+[R-19](../../overview/01_Refactoring_Strategy.md#r-19) (typed configs),
+[R-20](../../overview/01_Refactoring_Strategy.md#r-20) (registry factories),
+[R-21](../../overview/01_Refactoring_Strategy.md#r-21) (one trainer family).**
 Projected 21,278 → ~4,000 LOC.
 
 ---
@@ -156,14 +156,14 @@ Projected 21,278 → ~4,000 LOC.
 | `docker-compose.yml` | Bind-mounts `C:/Users/kskos/PycharmProjects/FLVision/...` — one developer's machine, a *different project*. References `flwr-server` / `flwr-client` images no Dockerfile builds under those tags. |
 | Missing root files | No `pyproject.toml`, `setup.py`, `pytest.ini`, `conftest.py`, `LICENSE`. README's layout block lists `pytest.ini`; README's footer links `LICENSE`. |
 | `sys.path` hacks | 16 modules carry `sys.path.append(os.path.abspath('../../..'))`. |
-| Dataset paths | `'../../../../datasets/CICIOT2023'` in six loaders; resolves only from `App/TrainingApp/Client/`, while the README documents running from the repository root and unzipping to `$HOME/datasets/`. |
+| Dataset paths | `'../../../../datasets/CICIOT2023'` in six loaders; resolves only from `hfl_nids/App/TrainingApp/Client/`, while the README documents running from the repository root and unzipping to `$HOME/datasets/`. |
 | Server addresses | `192.168.129.{3,6,7,8}:8080` hardcoded in two places (`TrainingClient.py:124-133`, `ArgumentConfigLoad.py:211-220`). |
 
 `hermes/` actually needs numpy. The published "lightweight core" pulls TensorFlow,
 PyTorch, PyQt5, and Ansible.
 
-**Plan → [R-04](../01_Refactoring_Strategy.md#r-04),
-[R-06](../01_Refactoring_Strategy.md#r-06), [R-07](../01_Refactoring_Strategy.md#r-07).**
+**Plan → [R-04](../../overview/01_Refactoring_Strategy.md#r-04),
+[R-06](../../overview/01_Refactoring_Strategy.md#r-06), [R-07](../../overview/01_Refactoring_Strategy.md#r-07).**
 
 ---
 
@@ -171,22 +171,22 @@ PyTorch, PyQt5, and Ansible.
 
 | Path | LOC | Evidence it is dead |
 |---|---|---|
-| `FlightFramework/` | 5,853 | zero `import flight` outside itself, despite four documentation claims of reuse |
+| `third_party/flight/` | 5,853 | zero `import flight` outside itself, despite four documentation claims of reuse |
 | `CANGANCentralTrainingConfig.py` | 1,900 | only reference is a commented-out import |
 | `misc/Copy of ACGANCentralTrainingConfig.py` | ~600 | filename; also has a space in it |
 | `ciciot2023DatasetLoad.py` | 271 | superseded by `…LoadV2`; hardcodes its own arguments |
 | `iotbotnet2020DatasetLoad.py` | 315 | superseded by `…LoadV2` |
 | **Total** | **~8,900** | |
 
-`FlightFramework/quickstart/iotbotnetDatasetLoad.py` is additionally a verbatim copy of
+`third_party/flight/quickstart/iotbotnetDatasetLoad.py` is additionally a verbatim copy of
 the project's own 267-line `loadIOTBOTNET` with `/root/datasets/...` baked in — the same
 function existing in three places.
 
 Beyond dead weight, this is a licence-provenance question: a copied MIT third-party
 project sits inside a repository with no `LICENSE` of its own.
 
-**Plan → [R-05](../01_Refactoring_Strategy.md#r-05),
-[R-02](../01_Refactoring_Strategy.md#r-02).**
+**Plan → [R-05](../../overview/01_Refactoring_Strategy.md#r-05),
+[R-02](../../overview/01_Refactoring_Strategy.md#r-02).**
 
 ---
 
@@ -201,7 +201,7 @@ complexity-89 branch tree.
 
 `_ver_last` followed by `_ver_3b`, `_ver_4` and `_v5` is a good summary of the problem.
 
-**Plan → [R-22](../01_Refactoring_Strategy.md#r-22).**
+**Plan → [R-22](../../overview/01_Refactoring_Strategy.md#r-22).**
 
 ---
 
@@ -219,7 +219,7 @@ Note the contrast with `experiments/runner/` in the same package — 567 LOC, sm
 functions, correct paired-seed derivation, honest resume semantics, well tested. The
 harness is exemplary; only the figure layer is not.
 
-**Plan → [R-26](../01_Refactoring_Strategy.md#r-26).**
+**Plan → [R-26](../../overview/01_Refactoring_Strategy.md#r-26).**
 
 ---
 
@@ -227,10 +227,10 @@ harness is exemplary; only the figure layer is not.
 
 | Area | LOC | Tests |
 |---|---|---|
-| `Config/ModelTrainingConfig/` | 21,278 | **0** |
-| `Config/SessionConfig/` | 1,659 | 0 (beyond a subprocess banner smoke) |
-| `App/` | 1,938 | 0 |
-| `Analysis/` | 2,185 | 0 |
+| `hfl_nids/Config/ModelTrainingConfig/` | 21,278 | **0** |
+| `hfl_nids/Config/SessionConfig/` | 1,659 | 0 (beyond a subprocess banner smoke) |
+| `hfl_nids/App/` | 1,938 | 0 |
+| `hfl_nids/Analysis/` | 2,185 | 0 |
 | `experiments/` | 12,053 | 10 unit modules — good |
 | `hermes/` | 14,147 | 72 modules — strong |
 
@@ -239,8 +239,8 @@ failures are environmental with no skip guard; one is a genuine stale assertion
 (`test_experiments_calibration.py:36` still asserts `status == "placeholder"` after the
 shipped TOML was promoted to `"verified"`).
 
-**Plan → [R-08](../01_Refactoring_Strategy.md#r-08),
-[R-09](../01_Refactoring_Strategy.md#r-09).**
+**Plan → [R-08](../../overview/01_Refactoring_Strategy.md#r-08),
+[R-09](../../overview/01_Refactoring_Strategy.md#r-09).**
 
 ---
 
@@ -271,10 +271,10 @@ Item 5 is the gate. Items 1–4 are pure cleanup and can ship immediately.
 | Keep | Why |
 |---|---|
 | `experiments/runner/` | Correct paired-seed derivation, honest resume, small pure functions. Reference-quality. |
-| `Config/modelStructures/` builder signatures | Pure Keras factories with no side effects. Prune versions ([R-22](../01_Refactoring_Strategy.md#r-22)); don't restructure. |
+| `hfl_nids/Config/modelStructures/` builder signatures | Pure Keras factories with no side effects. Prune versions ([R-22](../../overview/01_Refactoring_Strategy.md#r-22)); don't restructure. |
 | The `preprocess_*` split by dataset-processing mode | The dispatch is verbose but the boundary is right. |
 | v2 dataset loaders' argument handling | They genuinely honour their parameters. Only the v1 copies are broken. |
-| Published figure *output* | Validated by published results. Decompose the code ([R-26](../01_Refactoring_Strategy.md#r-26)); never re-derive the numbers. |
+| Published figure *output* | Validated by published results. Decompose the code ([R-26](../../overview/01_Refactoring_Strategy.md#r-26)); never re-derive the numbers. |
 | The AC-GAN training *algorithm* | Mode-collapse tuning is a research result. Consolidation must preserve it byte-for-byte, which is what the goldens are for. |
 
 ---

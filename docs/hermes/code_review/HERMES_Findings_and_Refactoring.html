@@ -417,10 +417,10 @@
     <div class="metabar">
       <span><strong>Status:</strong> Review only. No project code has been modified.</span>
       <span><strong>Scope:</strong> <code>hermes/</code> (69 modules, 14,147 LOC)</span>
-      <span><strong>Companions:</strong> <a href="../00_Critical_Problem_Areas.html"><code>../00_Critical_Problem_Areas.html</code></a> ·</span>
-      <span><a href="../01_Refactoring_Strategy.html"><code>../01_Refactoring_Strategy.html</code></a> ·</span>
+      <span><strong>Companions:</strong> <a href="../../overview/00_Critical_Problem_Areas.html"><code>../../overview/00_Critical_Problem_Areas.html</code></a> ·</span>
+      <span><a href="../../overview/01_Refactoring_Strategy.html"><code>../../overview/01_Refactoring_Strategy.html</code></a> ·</span>
       <span><a href="HERMES_Production_Code.html"><code>HERMES_Production_Code.html</code></a> ·</span>
-      <span><a href="../../architecture%20documents/Hermes/HERMES_Architecture.html">architecture</a></span>
+      <span><a href="../architecture/HERMES_Architecture.html">architecture</a></span>
     </div>
   </header>
 
@@ -461,8 +461,8 @@ dependency injection, and observability-by-construction are all correct choices,
       <section id="1-findings-by-severity">
         <div class="sec-eyebrow">§&nbsp;01 · Findings by severity</div>
         <h2>Findings by severity</h2>
-<p>Cross-cutting findings (<a href="../00_Critical_Problem_Areas.html#a-01">A-01</a>,
-<a href="../00_Critical_Problem_Areas.html#a-03">A-03</a>, <a href="../00_Critical_Problem_Areas.html#s-01">S-01</a>)
+<p>Cross-cutting findings (<a href="../../overview/00_Critical_Problem_Areas.html#a-01">A-01</a>,
+<a href="../../overview/00_Critical_Problem_Areas.html#a-03">A-03</a>, <a href="../../overview/00_Critical_Problem_Areas.html#s-01">S-01</a>)
 are detailed in the main register. This document adds HERMES-specific mechanism and the
 per-item plan.</p>
 <span class="anchor-alias" id="h-01"></span><h3 id="h-01-p0--rf-link-socket-lifetime"><span class="fid">H-01</span> <span class="g p0">P0</span> RF link socket lifetime</h3>
@@ -488,7 +488,7 @@ send-only; the implementation is both.</p>
 Linux <code>timeval</code>. Windows expects a 4-byte DWORD of milliseconds, so <code>setsockopt</code> raises
 and is swallowed by <code>except OSError</code> — the dock send timeout is silently absent on
 Windows, the platform this repository is developed on.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-10">R-10</a>.</strong> Extract a platform-correct
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-10">R-10</a>.</strong> Extract a platform-correct
 <code>_sockopt.py</code>; <code>settimeout(None)</code> on RF reader sockets; heartbeat frame; bounded
 reconnect with backoff on the client; sleep on the device's idle path. Regression test:
 45-second inter-contact gap.</p>
@@ -531,7 +531,7 @@ reconnect with backoff on the client; sleep on the device's idle path. Regressio
 <code>self._report</code>; <code>close_round</code> (<code>:166-209</code>) sets <code>self._report = None</code> under the same lock.
 A worker arriving between those two moments returns early — its outcome vanishes with no
 log. A worker arriving after the <em>next</em> <code>open_round</code> appends to the <em>new</em> round's report.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-11">R-11</a>.</strong> Bounded <code>ThreadPoolExecutor</code>,
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-11">R-11</a>.</strong> Bounded <code>ThreadPoolExecutor</code>,
 single wall-clock deadline via <code>concurrent.futures.wait</code>, and a monotonic round epoch
 checked inside <code>_record_outcome</code> so a stale worker's write is dropped <strong>with a warning</strong>
 rather than silently.</p>
@@ -549,7 +549,7 @@ There is no way to ask for "the advert from device X", so each contact must drai
 shared queue, keep what it wants, and stash the rest for the next contact. The stash is
 a correct workaround; a per-device advert queue (mirroring the existing per-device
 <code>_gradient_q</code> / <code>_delivery_ack_q</code>) would remove the need for it entirely.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-11">R-11</a></strong> for the immediate de-duplication.
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-11">R-11</a></strong> for the immediate de-duplication.
 Consider a follow-up adding <code>_ready_q</code> per device so <code>_misrouted_advs</code> can be deleted;
 that is a transport-level change and should be separately scoped.</p>
 <hr />
@@ -562,7 +562,7 @@ that is a transport-level change and should be separately scoped.</p>
 wait is therefore absorbed until <code>shutdown_all</code>'s 15 s timeout expires and the mule is
 <code>SIGKILL</code>ed — discarding the Pass-1 aggregate and the delivery-report carryover that
 were about to upload.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-12">R-12</a>.</strong> Thread the stop event through;
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-12">R-12</a>.</strong> Thread the stop event through;
 wait on <code>Event.wait(interval)</code> rather than <code>sleep</code>; replace <code>timeout=None</code> with a
 configured bound so an unreachable cluster produces a logged error.</p>
 <hr />
@@ -575,7 +575,7 @@ SHA-256 over the whole model + socket send).</p>
 reader thread per mule. The serialization is purely the service loop's shape.</p>
 <p>Also at <code>:300</code>: <code>except Exception: up = None</code> swallows every failure from <code>recv_up</code>,
 including programming errors, and continues as though nothing arrived.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-24">R-24</a>.</strong> Move DOWN dispatch and model
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-24">R-24</a>.</strong> Move DOWN dispatch and model
 evaluation onto a bounded pool; keep aggregation serialized; index the registry by
 <code>assigned_mule</code>; narrow the exception handler to the link's own error types.</p>
 <hr />
@@ -588,7 +588,7 @@ recorded as closed in the README.</p>
 <code>"no submissions to aggregate"</code> failures with no operator-visible cause. All scheduler
 adaptation (<code>on_time_history</code>, <code>missed_history</code>, <code>delivery_priority</code>,
 <code>deadline_fulfilment_s</code>) is lost.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-23">R-23</a>.</strong> <code>RegistryStore</code> Protocol,
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-23">R-23</a>.</strong> <code>RegistryStore</code> Protocol,
 <code>InMemoryStore</code> default (today's behaviour), <code>SQLiteStore</code> for deployment, snapshot on
 round close, <code>registry_restored</code> event on load.</p>
 <hr />
@@ -597,7 +597,7 @@ round close, <code>registry_restored</code> event on load.</p>
 guards every emit. <code>_coerce</code> handles <code>tuple</code> and <code>Path</code> but not numpy scalars — the exact
 case its own docstring claims is caught. A single <code>emit(..., auc=np.float64(...))</code>
 anywhere takes down the emitting service loop.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-13">R-13</a>.</strong> One-line move plus numpy-aware
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-13">R-13</a>.</strong> One-line move plus numpy-aware
 coercion and a <code>default=repr</code> fallback.</p>
 <hr />
 <span class="anchor-alias" id="h-08"></span><h3 id="h-08-p1--hermesprocesses-imports-experimentsexp4"><span class="fid">H-08</span> <span class="g p1">P1</span> <code>hermes.processes</code> imports <code>experiments.exp4</code></h3>
@@ -608,7 +608,7 @@ subprocess whose CWD is the repo root".</p>
 <p>Consequence: <code>hermes/</code> cannot be packaged, installed, or deployed independently — and the
 <code>GeneratorHost</code> / <code>LocalTrainFn</code> Protocols that exist precisely to avoid this are bypassed
 on the cluster side.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-17">R-17</a>.</strong> Resolve the provider from a
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-17">R-17</a>.</strong> Resolve the provider from a
 config-supplied entry-point string; move the concrete implementations into
 <code>hermes_adapters/</code>.</p>
 <hr />
@@ -622,7 +622,7 @@ fleet and invalidating each moved device's cached <code>DeviceSchedulerState</co
 <p>Currently masked because <code>ClusterService</code> overrides <code>assigned_mule</code> from config after
 seeding and never calls <code>rebalance</code> again — so <code>HFLHostCluster.rebalance_for</code> is dead in
 production while being the only path that matters at scale.</p>
-<p><strong>Plan → <a href="../01_Refactoring_Strategy.html#r-25">R-25</a>.</strong> Spatial partitioning +
+<p><strong>Plan → <a href="../../overview/01_Refactoring_Strategy.html#r-25">R-25</a>.</strong> Spatial partitioning +
 rendezvous-hash tie-break, behind a strategy flag defaulting to today's behaviour.</p>
 <hr />
 <span class="anchor-alias" id="h-10"></span><h3 id="h-10-p2--small-hygiene-items"><span class="fid">H-10</span> <span class="g p2">P2</span> Small hygiene items</h3>
@@ -713,7 +713,7 @@ class of bug.</p>
 </tr>
 <tr>
 <td>Pickle on the LAN transports</td>
-<td>Justified in-comment, bounded threat model. Fix the <em>cloud</em> link only (<a href="../00_Critical_Problem_Areas.html#s-01">S-01</a>).</td>
+<td>Justified in-comment, bounded threat model. Fix the <em>cloud</em> link only (<a href="../../overview/00_Critical_Problem_Areas.html#s-01">S-01</a>).</td>
 </tr>
 <tr>
 <td>Fix-provenance comments (<code>H1</code>, <code>S2-M3</code>, <code>L-H2</code>, <code>EX-4.2</code>)</td>

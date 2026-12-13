@@ -87,7 +87,7 @@ class GeneratorHost(Protocol):
     """Minimum surface the cluster needs from the θ_gen + synth pipeline.
 
     This is intentionally tiny — the heavy AC-GAN code in
-    ``App/TrainingApp/HFLHost`` plugs in unchanged behind this protocol.
+    ``hfl_nids/App/TrainingApp/HFLHost`` plugs in unchanged behind this protocol.
     """
 
     def make_synth_batch(self, n: int) -> List[np.ndarray]: ...

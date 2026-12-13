@@ -21,7 +21,7 @@ Runnable directly::
 
     python -m experiments.analysis.exp1_rstar_clean \\
         --csv results/exp1_chameleon_no1gb.csv \\
-        --out-dir DeveloperDocs/figures/exp1
+        --out-dir docs/experiments/exp1/figures/exp1
 """
 
 from __future__ import annotations

@@ -6,8 +6,8 @@ Top-level package for the new programs introduced by the HERMES design:
 * ``hermes.transport``    — pluggable transports (loopback today, real later).
 * ``hermes.cluster``      — HFLHostCluster (Phase 1).
 
-See ``DeveloperDocs/HERMES_FL_Scheduler_Design.md`` and
-``DeveloperDocs/HERMES_FL_Scheduler_Implementation_Plan.md`` for context.
+See ``docs/hermes/HERMES_FL_Scheduler_Design.md`` and
+``docs/hermes/HERMES_FL_Scheduler_Implementation_Plan.md`` for context.
 """
 
 __all__ = ["__version__"]

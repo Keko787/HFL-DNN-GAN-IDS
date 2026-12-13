@@ -1,6 +1,6 @@
 """Build and verify every review document in one command.
 
-    python "DeveloperDocs/architecture review/build.py"
+    python "docs/overview/review_tooling/build.py"
 
 Runs, in order:
 

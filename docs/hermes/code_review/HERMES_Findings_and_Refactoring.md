@@ -2,10 +2,10 @@
 
 **Status:** Review only. No project code has been modified.
 **Scope:** `hermes/` (69 modules, 14,147 LOC)
-**Companions:** [`../00_Critical_Problem_Areas.md`](../00_Critical_Problem_Areas.md) ·
-[`../01_Refactoring_Strategy.md`](../01_Refactoring_Strategy.md) ·
+**Companions:** [`../../overview/00_Critical_Problem_Areas.md`](../../overview/00_Critical_Problem_Areas.md) ·
+[`../../overview/01_Refactoring_Strategy.md`](../../overview/01_Refactoring_Strategy.md) ·
 [`HERMES_Production_Code.md`](HERMES_Production_Code.md) ·
-[architecture](../../architecture%20documents/Hermes/HERMES_Architecture.md)
+[architecture](../architecture/HERMES_Architecture.md)
 
 ---
 
@@ -34,8 +34,8 @@ Nothing here needs a rewrite. Every item below is a bounded, testable change.
 
 ## 1. Findings by severity
 
-Cross-cutting findings ([A-01](../00_Critical_Problem_Areas.md#a-01),
-[A-03](../00_Critical_Problem_Areas.md#a-03), [S-01](../00_Critical_Problem_Areas.md#s-01))
+Cross-cutting findings ([A-01](../../overview/00_Critical_Problem_Areas.md#a-01),
+[A-03](../../overview/00_Critical_Problem_Areas.md#a-03), [S-01](../../overview/00_Critical_Problem_Areas.md#s-01))
 are detailed in the main register. This document adds HERMES-specific mechanism and the
 per-item plan.
 
@@ -71,7 +71,7 @@ Linux `timeval`. Windows expects a 4-byte DWORD of milliseconds, so `setsockopt`
 and is swallowed by `except OSError` — the dock send timeout is silently absent on
 Windows, the platform this repository is developed on.
 
-**Plan → [R-10](../01_Refactoring_Strategy.md#r-10).** Extract a platform-correct
+**Plan → [R-10](../../overview/01_Refactoring_Strategy.md#r-10).** Extract a platform-correct
 `_sockopt.py`; `settimeout(None)` on RF reader sockets; heartbeat frame; bounded
 reconnect with backoff on the client; sleep on the device's idle path. Regression test:
 45-second inter-contact gap.
@@ -103,7 +103,7 @@ Three independent problems:
 A worker arriving between those two moments returns early — its outcome vanishes with no
 log. A worker arriving after the *next* `open_round` appends to the *new* round's report.
 
-**Plan → [R-11](../01_Refactoring_Strategy.md#r-11).** Bounded `ThreadPoolExecutor`,
+**Plan → [R-11](../../overview/01_Refactoring_Strategy.md#r-11).** Bounded `ThreadPoolExecutor`,
 single wall-clock deadline via `concurrent.futures.wait`, and a monotonic round epoch
 checked inside `_record_outcome` so a stale worker's write is dropped **with a warning**
 rather than silently.
@@ -127,7 +127,7 @@ shared queue, keep what it wants, and stash the rest for the next contact. The s
 a correct workaround; a per-device advert queue (mirroring the existing per-device
 `_gradient_q` / `_delivery_ack_q`) would remove the need for it entirely.
 
-**Plan → [R-11](../01_Refactoring_Strategy.md#r-11)** for the immediate de-duplication.
+**Plan → [R-11](../../overview/01_Refactoring_Strategy.md#r-11)** for the immediate de-duplication.
 Consider a follow-up adding `_ready_q` per device so `_misrouted_advs` can be deleted;
 that is a transport-level change and should be separately scoped.
 
@@ -145,7 +145,7 @@ wait is therefore absorbed until `shutdown_all`'s 15 s timeout expires and the m
 `SIGKILL`ed — discarding the Pass-1 aggregate and the delivery-report carryover that
 were about to upload.
 
-**Plan → [R-12](../01_Refactoring_Strategy.md#r-12).** Thread the stop event through;
+**Plan → [R-12](../../overview/01_Refactoring_Strategy.md#r-12).** Thread the stop event through;
 wait on `Event.wait(interval)` rather than `sleep`; replace `timeout=None` with a
 configured bound so an unreachable cluster produces a logged error.
 
@@ -164,7 +164,7 @@ reader thread per mule. The serialization is purely the service loop's shape.
 Also at `:300`: `except Exception: up = None` swallows every failure from `recv_up`,
 including programming errors, and continues as though nothing arrived.
 
-**Plan → [R-24](../01_Refactoring_Strategy.md#r-24).** Move DOWN dispatch and model
+**Plan → [R-24](../../overview/01_Refactoring_Strategy.md#r-24).** Move DOWN dispatch and model
 evaluation onto a bounded pool; keep aggregation serialized; index the registry by
 `assigned_mule`; narrow the exception handler to the link's own error types.
 
@@ -182,7 +182,7 @@ The blast radius is larger than the registry: a cluster restart yields empty
 adaptation (`on_time_history`, `missed_history`, `delivery_priority`,
 `deadline_fulfilment_s`) is lost.
 
-**Plan → [R-23](../01_Refactoring_Strategy.md#r-23).** `RegistryStore` Protocol,
+**Plan → [R-23](../../overview/01_Refactoring_Strategy.md#r-23).** `RegistryStore` Protocol,
 `InMemoryStore` default (today's behaviour), `SQLiteStore` for deployment, snapshot on
 round close, `registry_restored` event on load.
 
@@ -195,7 +195,7 @@ guards every emit. `_coerce` handles `tuple` and `Path` but not numpy scalars �
 case its own docstring claims is caught. A single `emit(..., auc=np.float64(...))`
 anywhere takes down the emitting service loop.
 
-**Plan → [R-13](../01_Refactoring_Strategy.md#r-13).** One-line move plus numpy-aware
+**Plan → [R-13](../../overview/01_Refactoring_Strategy.md#r-13).** One-line move plus numpy-aware
 coercion and a `default=repr` fallback.
 
 ---
@@ -211,7 +211,7 @@ Consequence: `hermes/` cannot be packaged, installed, or deployed independently 
 `GeneratorHost` / `LocalTrainFn` Protocols that exist precisely to avoid this are bypassed
 on the cluster side.
 
-**Plan → [R-17](../01_Refactoring_Strategy.md#r-17).** Resolve the provider from a
+**Plan → [R-17](../../overview/01_Refactoring_Strategy.md#r-17).** Resolve the provider from a
 config-supplied entry-point string; move the concrete implementations into
 `hermes_adapters/`.
 
@@ -231,7 +231,7 @@ Currently masked because `ClusterService` overrides `assigned_mule` from config 
 seeding and never calls `rebalance` again — so `HFLHostCluster.rebalance_for` is dead in
 production while being the only path that matters at scale.
 
-**Plan → [R-25](../01_Refactoring_Strategy.md#r-25).** Spatial partitioning +
+**Plan → [R-25](../../overview/01_Refactoring_Strategy.md#r-25).** Spatial partitioning +
 rendezvous-hash tie-break, behind a strategy flag defaulting to today's behaviour.
 
 ---
@@ -267,7 +267,7 @@ class of bug.
 | The two-pass mission design | Structurally eliminates async-FL drift. The best idea in the project. |
 | numpy DDQN | ~200 ops per bucket; a framework would dominate the cost and add a heavy dep to `hermes/`. |
 | Wire framing (magic + version + length cap) | Correct defensive design; changing it is a compat break for no gain. |
-| Pickle on the LAN transports | Justified in-comment, bounded threat model. Fix the *cloud* link only ([S-01](../00_Critical_Problem_Areas.md#s-01)). |
+| Pickle on the LAN transports | Justified in-comment, bounded threat model. Fix the *cloud* link only ([S-01](../../overview/00_Critical_Problem_Areas.md#s-01)). |
 | Fix-provenance comments (`H1`, `S2-M3`, `L-H2`, `EX-4.2`) | Institutional memory. Carry them through any move. |
 
 ---

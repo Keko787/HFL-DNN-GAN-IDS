@@ -146,7 +146,7 @@ _PHYSICS_FLAGS = (
                                  "clause on (binds only with a budget; default off)."),
     ("p_move_w", float, "D3: SIMULATED flight power (W; default Zeng 2019 at the speed)."),
     ("p_hover_w", float, "D3: SIMULATED hover power (W; default Zeng 2019, 168.5)."),
-    # DDIL build D1 (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md, step 1); each off
+    # DDIL build D1 (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md, step 1); each off
     # unless given.
     ("session_t_out_s", float, "DDIL D1: the session model; the rate follows the channel, "
                                "a session fails after this many seconds below the floor "

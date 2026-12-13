@@ -10,8 +10,8 @@ the code as read
 **Companions:** [Problem statement §2](#2-problem-statement) ·
 [Solution statement §3](#3-solution-statement) ·
 [Traceability §4](#4-problem--solution-traceability) ·
-[CEDA comparison](../Comparative%20Analysis/CEDA_vs_HERMES.md) ·
-[findings register](../Codebase%20Review/00_Critical_Problem_Areas.md)
+[CEDA comparison](../hermes/comparisons/CEDA_vs_HERMES.md) ·
+[findings register](00_Critical_Problem_Areas.md)
 
 ---
 
@@ -25,8 +25,8 @@ Method:
 
 1. Read every entry point, every transport, every scheduler stage, and the full
    mission/cluster/device lifecycle in `hermes/`.
-2. Read the legacy training and inference binaries in `App/`, the loader chain in
-   `Config/SessionConfig/`, and a representative sample of `Config/ModelTrainingConfig/`.
+2. Read the legacy training and inference binaries in `hfl_nids/App/`, the loader chain in
+   `hfl_nids/Config/SessionConfig/`, and a representative sample of `hfl_nids/Config/ModelTrainingConfig/`.
 3. Read the experiment harness (`experiments/runner`, `exp1`, `exp3`, `exp4`).
 4. Ran a static AST audit across all 357 first-party Python files measuring function
    length, cyclomatic complexity, parameter counts, exception-handling shape,
@@ -37,10 +37,10 @@ Method:
 
 Companion documents:
 
-- [`Hermes/HERMES_Architecture.md`](Hermes/HERMES_Architecture.md) — deep dive on the distributed subsystem
-- [`HIFins/HIFINS_Architecture.md`](HIFins/HIFINS_Architecture.md) — deep dive on the ML/training stack
-- [`../Codebase Review/00_Critical_Problem_Areas.md`](../Codebase%20Review/00_Critical_Problem_Areas.md) — severity-ranked findings
-- [`../Codebase Review/01_Refactoring_Strategy.md`](../Codebase%20Review/01_Refactoring_Strategy.md) — phased plan
+- [`../hermes/architecture/HERMES_Architecture.md`](../hermes/architecture/HERMES_Architecture.md) — deep dive on the distributed subsystem
+- [`../hfl_nids/architecture/HIFINS_Architecture.md`](../hfl_nids/architecture/HIFINS_Architecture.md) — deep dive on the ML/training stack
+- [`00_Critical_Problem_Areas.md`](00_Critical_Problem_Areas.md) — severity-ranked findings
+- [`01_Refactoring_Strategy.md`](01_Refactoring_Strategy.md) — phased plan
 
 ---
 
@@ -52,7 +52,7 @@ not carry traffic.
 | | **HIFINS stack** (2024–2025) | **HERMES stack** (2025–2026) |
 |---|---|---|
 | Purpose | Centralized / Flower-federated AC-GAN + DNN-IDS training and inference | Mule-assisted hierarchical FL scheduling, transport, and orchestration |
-| Entry points | `App/TrainingApp/*`, `App/InferenceApp/*` | `python -m hermes.processes.{cluster,mule,device}` |
+| Entry points | `hfl_nids/App/TrainingApp/*`, `hfl_nids/App/InferenceApp/*` | `python -m hermes.processes.{cluster,mule,device}` |
 | Style | Procedural, TensorFlow-coupled, config-as-code | Layered, framework-free, protocol-driven, dependency-injected |
 | Size | ~30.9 K LOC (`App` + `Config` + `Analysis`) | ~14.1 K LOC (`hermes/`) |
 | Test coverage | Effectively none | ~14.3 K LOC of tests, 512 passing |
@@ -60,9 +60,9 @@ not carry traffic.
 
 The declared bridge between them is `--mode hermes` on both legacy binaries. **It is a
 stub.** On the client it raises `RuntimeError` the moment training is attempted
-([`TrainingClient.py:192-197`](../../App/TrainingApp/Client/TrainingClient.py#L192)); on
+([`TrainingClient.py:192-197`](../../hfl_nids/App/TrainingApp/Client/TrainingClient.py#L192)); on
 the host it constructs a cluster object, prints a banner, and returns without serving
-([`HFLHost.py:176-189`](../../App/TrainingApp/HFLHost/HFLHost.py#L176)). The README
+([`HFLHost.py:176-189`](../../hfl_nids/App/TrainingApp/HFLHost/HFLHost.py#L176)). The README
 presents this as "the HERMES path". It is not.
 
 The **real** integration point is much narrower and points the wrong way:
@@ -196,7 +196,7 @@ binding constraints on the others:
 
 This is the thesis the architecture is organized around, and it is shared with the
 lab's CEDA work on multi-drone medical delivery — see
-[`../Comparative Analysis/CEDA_vs_HERMES.md`](../Comparative%20Analysis/CEDA_vs_HERMES.md),
+[`../hermes/comparisons/CEDA_vs_HERMES.md`](../hermes/comparisons/CEDA_vs_HERMES.md),
 which reaches the same conclusion from a different domain and makes the *opposite* choice
 about how to act on it.
 
@@ -417,7 +417,7 @@ does the work, where it lives, and the evidence that it works.
 | P-8 sequential servicing | S-6 | **Solved** — measured as `ρ_contact` |
 | P-9 async drift | S-11 | **Solved structurally** — the strongest claim in the design |
 | P-10 stalling | S-13 | **Solved** |
-| **P-11 starvation** | §3.6 metrics only | **⚠ Measured, not enforced.** No mechanism prevents a persistently low-priority device from never being visited. Bucket priority is strictly ordered with no weight-agnostic floor. See [`../Comparative Analysis/CEDA_vs_HERMES.md`](../Comparative%20Analysis/CEDA_vs_HERMES.md) §6 — CEDA's cheapest and most effective fairness device is a **weight-agnostic** miss penalty, which HERMES has no analogue for |
+| **P-11 starvation** | §3.6 metrics only | **⚠ Measured, not enforced.** No mechanism prevents a persistently low-priority device from never being visited. Bucket priority is strictly ordered with no weight-agnostic floor. See [`../hermes/comparisons/CEDA_vs_HERMES.md`](../hermes/comparisons/CEDA_vs_HERMES.md) §6 — CEDA's cheapest and most effective fairness device is a **weight-agnostic** miss penalty, which HERMES has no analogue for |
 | P-12 cross-layer coupling | S-2, S-3, S-7, §3.5 | **Partial** — the interfaces exist and are typed, but no experiment has isolated which layer's *information* actually carries the result. See §4.3 |
 
 Two open items, both actionable: the fairness floor (P-11) and a cross-layer information
@@ -444,7 +444,7 @@ the device-side training callback in `experiments/exp4/model_task.py:150-152` ac
 explicitly discards the synth batch. Real DNN-IDS weights *are* aggregated on the EX-4.1
 path, so the FL results stand — but the *GAN* contribution to "GAN-based NIDS" has never
 executed inside HERMES. See finding
-[A-01](../Codebase%20Review/00_Critical_Problem_Areas.md#a-01).
+[A-01](00_Critical_Problem_Areas.md#a-01).
 
 **D-3 — Two evaluation substrates, one name.** The scheduling results (Tables VI–VII,
 Figs. 7–10) come from the abstracted mobile-relay simulation in
@@ -460,7 +460,7 @@ The lab's CEDA work reaches the same cross-layer conclusion (P-12) in a differen
 and answers it the opposite way — one monolithic CTDE DQN that internalizes all three
 layers, against HERMES's deterministic gates plus a narrow tie-break. The full comparison,
 including CEDA's cross-layer *information* ablation and what it implies for P-12 here, is
-in [`../Comparative Analysis/CEDA_vs_HERMES.md`](../Comparative%20Analysis/CEDA_vs_HERMES.md).
+in [`../hermes/comparisons/CEDA_vs_HERMES.md`](../hermes/comparisons/CEDA_vs_HERMES.md).
 
 ---
 
@@ -469,20 +469,20 @@ in [`../Comparative Analysis/CEDA_vs_HERMES.md`](../Comparative%20Analysis/CEDA_
 ```
 HiFINS/                              LOC     Files   Role
 ├── hermes/                        14,147      69    HERMES distributed system  ← core
-├── Config/                        26,772      65    Model/dataset/training configuration
+├── hfl_nids/Config/               26,772      65    Model/dataset/training configuration
 │   ├── ModelTrainingConfig/       21,278      45      Per-model training loops (config-as-code)
 │   ├── DatasetConfig/              2,113       9      CICIoT2023 / IoTBotNet loaders + preprocessing
 │   ├── modelStructures/            1,722       4      Keras model definitions (NIDS, GAN, AC-GAN, WGAN)
 │   └── SessionConfig/              1,659       7      argparse + loader dispatch chain
 ├── tests/                         14,310      73    Unit (51) + integration (21)
 ├── experiments/                   12,053      40    Paper-experiment harness (Exp 1/3/4)
-├── FlightFramework/                5,853      82    Vendored third-party "flight" (FLoX) — UNUSED
+├── third_party/flight/             5,853      82    Vendored third-party "flight" (FLoX) — UNUSED
 ├── hermes_rl/                      2,251       4    Untracked nested git repo — drone RL prototype
-├── Analysis/                       2,185      12    Ad-hoc plotting / feature-selection scripts
-├── App/                            1,938       7    Legacy Flower binaries + inference apps
-├── AppSetup/                         187       2    Testbed bootstrap + Docker + requirements
-├── DeveloperDocs/                    338       3    Design docs + loose analysis scripts
-├── ModelArchive/                       —      —     Trained .h5 checkpoints
+├── hfl_nids/Analysis/              2,185      12    Ad-hoc plotting / feature-selection scripts
+├── hfl_nids/App/                   1,938       7    Legacy Flower binaries + inference apps
+├── setup/                         187       2    Testbed bootstrap + Docker + requirements
+├── docs/                             338       3    Design docs + loose analysis scripts
+├── hfl_nids/ModelArchive/              —      —     Trained .h5 checkpoints
 └── results/                            —      —     Experiment trial CSVs
 ```
 
@@ -528,15 +528,15 @@ graph TD
     end
 
     subgraph LEG["HIFINS legacy stack"]
-        APPT["App/TrainingApp/*"]
-        APPI["App/InferenceApp/*"]
-        SESS["Config/SessionConfig<br/>(argparse + dispatch)"]
-        MTC["Config/ModelTrainingConfig<br/>(47 classes / 45 files)"]
-        DSC["Config/DatasetConfig"]
-        MSTR["Config/modelStructures"]
+        APPT["hfl_nids/App/TrainingApp/*"]
+        APPI["hfl_nids/App/InferenceApp/*"]
+        SESS["hfl_nids/Config/SessionConfig<br/>(argparse + dispatch)"]
+        MTC["hfl_nids/Config/ModelTrainingConfig<br/>(47 classes / 45 files)"]
+        DSC["hfl_nids/Config/DatasetConfig"]
+        MSTR["hfl_nids/Config/modelStructures"]
     end
 
-    FF["FlightFramework/<br/>(vendored, 0 importers)"]
+    FF["third_party/flight/<br/>(vendored, 0 importers)"]
 
     EXP --> RUN
     ANA --> RUN
@@ -573,8 +573,8 @@ graph TD
   never branches on `emitter is not None`.
 - ❌ `hermes.processes.{cluster,device}` import `experiments.exp4.model_task`. Layer
   inversion: the reusable library depends on the throwaway harness.
-- ❌ `App/TrainingApp` "depends" on `hermes` through a dead branch.
-- ❌ `FlightFramework/` has zero importers anywhere in the repository, yet the design
+- ❌ `hfl_nids/App/TrainingApp` "depends" on `hermes` through a dead branch.
+- ❌ `third_party/flight/` has zero importers anywhere in the repository, yet the design
   documents and README describe it as reused for partial FedAvg.
 
 ---
@@ -669,19 +669,19 @@ See finding **A-03**.
 
 ```
 argv
- └─> parse_training_client_args()            Config/SessionConfig/ArgumentConfigLoad.py:8
+ └─> parse_training_client_args()            hfl_nids/Config/SessionConfig/ArgumentConfigLoad.py:8
       │  · 21 AC-GAN hyperparameter flags declared here
       │  · args.regularizationEnabled / DP_enabled / earlyStopEnabled … hardcoded post-parse
       ▼
-     datasetLoadProcess(args)                Config/SessionConfig/datasetLoadProcess.py:10
+     datasetLoadProcess(args)                hfl_nids/Config/SessionConfig/datasetLoadProcess.py:10
       │  └─> loadCICIOT(...)                 DatasetConfig/CICIOT2023_Sampling/…LoadV2.py:250
       │        · DATASET_DIRECTORY = '../../../../datasets/CICIOT2023'   ← CWD-relative
       │  └─> preprocess_dataset | preprocess_AC_dataset
       ▼
-     hyperparameterLoading(args, X_train)    Config/SessionConfig/hyperparameterLoading.py:1
+     hyperparameterLoading(args, X_train)    hfl_nids/Config/SessionConfig/hyperparameterLoading.py:1
       │  · returns a 20-element positional tuple
       ▼
-     modelCreateLoad(13 positional args)     Config/SessionConfig/modelCreateLoad.py:40
+     modelCreateLoad(13 positional args)     hfl_nids/Config/SessionConfig/modelCreateLoad.py:40
       │  · 375-line function, cyclomatic complexity 89
       │  · returns (nids, discriminator, generator, GAN)
       ▼
@@ -702,7 +702,7 @@ parameters).
 `--AC_gen_learning_rate`, `--AC_d_to_g_ratio` and the other 18 appear exactly once in
 the repository — in `ArgumentConfigLoad.py`. The values that actually train the model
 are literals inside the trainer class
-([`ACGANCentralTrainingConfig.py:107-113`](../../Config/ModelTrainingConfig/ClientModelTrainingConfig/CentralTrainingConfig/GAN/FullModel/ACGANCentralTrainingConfig.py#L107)).
+([`ACGANCentralTrainingConfig.py:107-113`](../../hfl_nids/Config/ModelTrainingConfig/ClientModelTrainingConfig/CentralTrainingConfig/GAN/FullModel/ACGANCentralTrainingConfig.py#L107)).
 See finding **C-01** — this is the highest-impact correctness problem in the repository
 because it silently invalidates any hyperparameter sweep.
 
@@ -818,7 +818,7 @@ Stating this plainly, because the problem register that follows is long:
 ## 11. Architectural fault lines
 
 Summarized here; each is detailed with evidence in
-[`../Codebase Review/00_Critical_Problem_Areas.md`](../Codebase%20Review/00_Critical_Problem_Areas.md).
+[`00_Critical_Problem_Areas.md`](00_Critical_Problem_Areas.md).
 
 | # | Fault line | Consequence |
 |---|---|---|
@@ -856,7 +856,7 @@ fatal in any realistic flight. See finding **P-02**.
 
 ## 13. Recommended target architecture (summary)
 
-Detailed in [`../Codebase Review/01_Refactoring_Strategy.md`](../Codebase%20Review/01_Refactoring_Strategy.md).
+Detailed in [`01_Refactoring_Strategy.md`](01_Refactoring_Strategy.md).
 The shape to move toward:
 
 ```mermaid
@@ -892,7 +892,7 @@ proves the seams hold.
 
 Per the review brief, **no project files have been modified**. The proposed changes are
 documented as reference implementations in
-[`../Codebase Review/`](../Codebase%20Review/) and require sign-off before any of them
+[`./`](./) and require sign-off before any of them
 is applied. Two items in the refactoring plan are flagged as **behaviour-changing** and
 need explicit, separate approval:
 

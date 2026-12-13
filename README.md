@@ -3,7 +3,7 @@
 A **Hierarchical Federated Learning + GAN-based Network Intrusion Detection System** for private and IoT networks, deployed over a mobile-mule-assisted four-tier architecture. The scheduling/transport substrate that drives mules, devices, edge servers, and the cloud is called **HERMES**.
 
 The repo ships:
-- The legacy single-server Flower training pipeline (`App/TrainingApp/`), kept for backwards compatibility.
+- The legacy single-server Flower training pipeline (`hfl_nids/App/TrainingApp/`), kept for backwards compatibility.
 - The HERMES multi-process system (`hermes/`) with a deterministic FL scheduler, a DDQN-based intra-bucket target selector, partial cross-mule FedAvg, RF / dock / cloud transports, and a TCP-backed orchestrator that brings the whole topology up on a single laptop.
 - AC-GAN / DNN-IDS model code with the mode-collapse fixes from the September 2025 analysis.
 - A paper-experiment harness (`experiments/`) that drives Experiments 1, 3, 4 and 5 (federated-vs-centralized, the A1–A4 scheduler ablation, the integrated HERMES stack, and the FeRRy studies) and writes resumable per-trial CSVs.
@@ -57,7 +57,7 @@ The repo ships:
 - **Experiment 1** (federated vs centralized at fixed radio) is complete (results under `results/`); **Experiment 3** (A1–A4 ablation) chunks are in flight.
 - The next milestones are paper-experiment scaffolding and AERPAW deployment when the testbed returns.
 
-See [`DeveloperDocs/HERMES_FL_Scheduler_Implementation_Plan.md`](DeveloperDocs/HERMES_FL_Scheduler_Implementation_Plan.md) for phase-by-phase status.
+See [`docs/hermes/HERMES_FL_Scheduler_Implementation_Plan.md`](docs/hermes/HERMES_FL_Scheduler_Implementation_Plan.md) for phase-by-phase status.
 
 ---
 
@@ -100,18 +100,18 @@ Each mission is **two-pass**:
 
 Why two passes: every Δθ collected in Pass 1 was trained against the θ the cluster delivered in the previous mission's Pass 2, so cross-mule FedAvg is mathematically exact — async-FL drift becomes structurally impossible.
 
-A textual diagram and the full happy-path / exception-path walkthrough live in [`DeveloperDocs/HERMES_FL_Scheduler_Design.md`](DeveloperDocs/HERMES_FL_Scheduler_Design.md) §§3–4.
+A textual diagram and the full happy-path / exception-path walkthrough live in [`docs/hermes/HERMES_FL_Scheduler_Design.md`](docs/hermes/HERMES_FL_Scheduler_Design.md) §§3–4.
 
 ---
 
 ## Models
 
-- **NIDS (canonical)** — DNN binary classifier defined by `create_CICIOT_Model` in [`Config/modelStructures/NIDS/NIDS_Struct.py`](Config/modelStructures/NIDS/NIDS_Struct.py). 5-layer Dense stack (`64 → 32 → 16 → 8 → 4 → 1`) with `BatchNormalization`, `Dropout(0.4)`, and L2-regularized kernels — ~4.7K params, ~18.8 KB at float32. This is what `--mode hermes` and Experiment 4 wire in. Conv1D → GRU → LSTM hybrids and IoT variants in the same module are alternatives, not the project default.
-- **Discriminator** — multi-class real-vs-synthetic classifier ([`Config/modelStructures/GAN/discriminatorStruct.py`](Config/modelStructures/GAN/discriminatorStruct.py)).
-- **Generator** — GAN-based traffic synthesizer ([`Config/modelStructures/GAN/generatorStruct.py`](Config/modelStructures/GAN/generatorStruct.py)).
-- **GAN / AC-GAN / WGAN** — combined adversarial models ([`Config/modelStructures/GAN/ganStruct.py`](Config/modelStructures/GAN/ganStruct.py)). The AC-GAN central trainer carries the September-2025 mode-collapse fixes (3:1 D-to-G ratio, label-smoothing rebalance, generator-LR slowdown, discriminator health monitoring). See [`DeveloperDocs/ACGAN_Mode_Collapse_Fix_Implementation_Plan.md`](DeveloperDocs/ACGAN_Mode_Collapse_Fix_Implementation_Plan.md) and [`DeveloperDocs/GAN_Training_Mode_Collapse_Analysis.md`](DeveloperDocs/GAN_Training_Mode_Collapse_Analysis.md).
+- **NIDS (canonical)** — DNN binary classifier defined by `create_CICIOT_Model` in [`hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py`](hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py). 5-layer Dense stack (`64 → 32 → 16 → 8 → 4 → 1`) with `BatchNormalization`, `Dropout(0.4)`, and L2-regularized kernels — ~4.7K params, ~18.8 KB at float32. This is what `--mode hermes` and Experiment 4 wire in. Conv1D → GRU → LSTM hybrids and IoT variants in the same module are alternatives, not the project default.
+- **Discriminator** — multi-class real-vs-synthetic classifier ([`hfl_nids/Config/modelStructures/GAN/discriminatorStruct.py`](hfl_nids/Config/modelStructures/GAN/discriminatorStruct.py)).
+- **Generator** — GAN-based traffic synthesizer ([`hfl_nids/Config/modelStructures/GAN/generatorStruct.py`](hfl_nids/Config/modelStructures/GAN/generatorStruct.py)).
+- **GAN / AC-GAN / WGAN** — combined adversarial models ([`hfl_nids/Config/modelStructures/GAN/ganStruct.py`](hfl_nids/Config/modelStructures/GAN/ganStruct.py)). The AC-GAN central trainer carries the September-2025 mode-collapse fixes (3:1 D-to-G ratio, label-smoothing rebalance, generator-LR slowdown, discriminator health monitoring). See [`docs/hfl_nids/gan_training/ACGAN_Mode_Collapse_Fix_Implementation_Plan.md`](docs/hfl_nids/gan_training/ACGAN_Mode_Collapse_Fix_Implementation_Plan.md) and [`docs/hfl_nids/gan_training/GAN_Training_Mode_Collapse_Analysis.md`](docs/hfl_nids/gan_training/GAN_Training_Mode_Collapse_Analysis.md).
 
-Trained checkpoints are kept under [`ModelArchive/`](ModelArchive/) (NIDS, GAN, AC-GAN, WGAN versions).
+Trained checkpoints are kept under [`hfl_nids/ModelArchive/`](hfl_nids/ModelArchive/) (NIDS, GAN, AC-GAN, WGAN versions).
 
 ---
 
@@ -132,10 +132,10 @@ FL-DNN-GAN-IDS/
 │   ├── types/               # bundles, fl_messages, fl_state, ids, registry, signatures, ...
 │   ├── processes/           # MultiProcessOrchestrator + cluster/mule/device entrypoints
 │   └── observability/       # JSONL events + MetricsRegistry
-├── App/
+├── hfl_nids/App/
 │   ├── TrainingApp/         # Legacy Flower path (HFLHost, Client) + --mode hermes hook
 │   └── InferenceApp/        # Detection (live + adversarial) + Generation (AC-GAN eval)
-├── Config/
+├── hfl_nids/Config/
 │   ├── modelStructures/     # NIDS_Struct.py, GAN/ (generator, discriminator, gan)
 │   ├── ModelTrainingConfig/ # Client (Central, HFL) + Host (FitOnEnd, ModelManagement)
 │   ├── SessionConfig/       # ArgumentConfigLoad, datasetLoadProcess, modelCreateLoad, hyperparameterLoading
@@ -151,17 +151,17 @@ FL-DNN-GAN-IDS/
 ├── tests/
 │   ├── unit/                # ~370+ unit tests across hermes + experiments
 │   └── integration/         # e2e topology, faults, two-pass contact, TCP links, observability, ...
-├── AppSetup/
+├── setup/
 │   ├── AERPAW_node_Setup.py
 │   ├── Chameleon_node_Setup.py
 │   ├── DockerSetup/         # Dockerfile.client, Dockerfile.server, docker-compose.yml
 │   ├── requirements_core.txt
 │   └── requirements_edge.txt
-├── FlightFramework/         # Flight strategies / runtime reused for partial FedAvg
-├── Analysis/                # FLMetrics, TestAnalysis, logs
-├── ModelArchive/            # Trained NIDS / GAN / AC-GAN / WGAN checkpoints
+├── third_party/flight/      # Flight strategies / runtime reused for partial FedAvg
+├── hfl_nids/Analysis/       # FLMetrics, TestAnalysis, logs
+├── hfl_nids/ModelArchive/   # Trained NIDS / GAN / AC-GAN / WGAN checkpoints
 ├── results/                 # Experiment 1 trial CSVs (chameleon, jittery, no1gb)
-├── DeveloperDocs/           # Design + plan + runbook + AC-GAN analyses
+├── docs/                    # Design + plan + runbook + AC-GAN analyses
 └── pytest.ini
 ```
 
@@ -191,22 +191,22 @@ source .venv310/bin/activate                # Linux / macOS
 # .venv310\Scripts\Activate.ps1             # PowerShell
 
 # Core HERMES + test deps (always required):
-pip install -r AppSetup/requirements_core.txt
+pip install -r setup/requirements_core.txt
 pip install pytest
 
 # Edge / training deps (legacy Flower path, AC-GAN, dataset loaders):
-pip install -r AppSetup/requirements_edge.txt
+pip install -r setup/requirements_edge.txt
 ```
 
 If you only intend to run the multi-process HERMES path, `requirements_core.txt` + pytest is enough — `flwr` is only needed for the legacy path and the M3–M5 mode-switch tests.
 
 **Testbed-node bootstrap (optional):**
 ```bash
-python3 AppSetup/AERPAW_node_Setup.py        # AERPAW node
-python3 AppSetup/Chameleon_node_Setup.py     # Chameleon node
+python3 setup/AERPAW_node_Setup.py        # AERPAW node
+python3 setup/Chameleon_node_Setup.py     # Chameleon node
 ```
 
-**Containerized deploy:** Dockerfiles for client + server and a `docker-compose.yml` are under [`AppSetup/DockerSetup/`](AppSetup/DockerSetup/).
+**Containerized deploy:** Dockerfiles for client + server and a `docker-compose.yml` are under [`setup/DockerSetup/`](setup/DockerSetup/).
 
 ---
 
@@ -219,7 +219,7 @@ python3 AppSetup/Chameleon_node_Setup.py     # Chameleon node
 unzip $HOME/datasets/CICIoT2023.zip -d $HOME/datasets/CICIOT2023
 ```
 
-Loader: [`Config/SessionConfig/datasetLoadProcess.py`](Config/SessionConfig/datasetLoadProcess.py). IoTBotnet is also supported as an alternate dataset for the legacy client.
+Loader: [`hfl_nids/Config/SessionConfig/datasetLoadProcess.py`](hfl_nids/Config/SessionConfig/datasetLoadProcess.py). IoTBotnet is also supported as an alternate dataset for the legacy client.
 
 ---
 
@@ -288,7 +288,7 @@ devices = [DeviceConfig(device_id=f"d{i+1}", position=(i*10.0, 0.0, 0.0))
 
 `rf_range_m` controls how aggressively S3a clusters in-range devices into a single contact event: `30` → mostly N=1 contacts, `60` (validated default) → 2–3 devices per contact, `120` → most of a slice falls into one or two large contacts.
 
-The full cold-start guide, diagnostics, and dock/cloud topology recipes are in [`DeveloperDocs/HERMES_Operations_Runbook.md`](DeveloperDocs/HERMES_Operations_Runbook.md).
+The full cold-start guide, diagnostics, and dock/cloud topology recipes are in [`docs/hermes/HERMES_Operations_Runbook.md`](docs/hermes/HERMES_Operations_Runbook.md).
 
 ---
 
@@ -298,16 +298,16 @@ The original Flower-based binaries are preserved for backwards compatibility and
 
 ### Federated Training (Host)
 ```bash
-python3 App/TrainingApp/HFLHost/HFLHost.py --help
-python3 App/TrainingApp/HFLHost/HFLHost.py <usual-args>                  # legacy Flower server
-python3 App/TrainingApp/HFLHost/HFLHost.py <usual-args> --mode hermes    # HERMES path
+python3 hfl_nids/App/TrainingApp/HFLHost/HFLHost.py --help
+python3 hfl_nids/App/TrainingApp/HFLHost/HFLHost.py <usual-args>                  # legacy Flower server
+python3 hfl_nids/App/TrainingApp/HFLHost/HFLHost.py <usual-args> --mode hermes    # HERMES path
 ```
 
 ### Localized & Federated Training (Client)
 ```bash
-python3 App/TrainingApp/Client/TrainingClient.py --help
-python3 App/TrainingApp/Client/TrainingClient.py <usual-args>                  # legacy Flower client
-python3 App/TrainingApp/Client/TrainingClient.py <usual-args> --mode hermes    # HERMES path
+python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py --help
+python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py <usual-args>                  # legacy Flower client
+python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py <usual-args> --mode hermes    # HERMES path
 # Default uses CICIOT2023 dataset; use --dataset IOTBOTNET for IoTBotnet.
 ```
 
@@ -330,16 +330,16 @@ The paper-experiment harness is under [`experiments/`](experiments/). It owns th
 | **1** | Federated vs Centralized at fixed radio (10 Mbps shaped link) | **complete** (results in [`results/exp1_chameleon*.csv`](results/)) |
 | **2** | Traditional vs adaptive radio (RL channel selection) | deferred — telemetry-side, not FL |
 | **3** | Centralized FL vs mule heuristics vs HERMES scheduling (A1–A4 ablation) | in-flight |
-| **4** | Integrated HERMES vs traditional FL — all metrics | run (results in [`results/exp4_*`](results/)); some budgeted cells owe a re-run before they are cited ([pre-re-run checklist](DeveloperDocs/HERMES_PreRerun_Checklist.md)) |
-| **5** | FeRRy: Studies 5.1–5.15 on the real-process stack (IPDPS 2027) | built; pilots running ([reproducibility guide](DeveloperDocs/Experiment_5_Reproducibility_Guide.md)) |
+| **4** | Integrated HERMES vs traditional FL — all metrics | run (results in [`results/exp4_*`](results/)); some budgeted cells owe a re-run before they are cited ([pre-re-run checklist](docs/hermes/HERMES_PreRerun_Checklist.md)) |
+| **5** | FeRRy: Studies 5.1–5.15 on the real-process stack (IPDPS 2027) | built; pilots running ([reproducibility guide](docs/experiments/exp5/Experiment_5_Reproducibility_Guide.md)) |
 
-Per-experiment drivers, sim envs, arm definitions (`arm_a1.py`, `arm_mule.py`, `train_a4.py`), metrics, and analysis notebooks live under `experiments/exp1/`, `experiments/exp3/`, and `experiments/analysis/`. See [`DeveloperDocs/HERMES_Experiments_Implementation_Plan.md`](DeveloperDocs/HERMES_Experiments_Implementation_Plan.md) for the full design and Definition of Done per chunk; [`DeveloperDocs/Exp3_Future_Energy_Models.md`](DeveloperDocs/Exp3_Future_Energy_Models.md) covers the Option B / Option C propulsion-energy extensions kept in the back pocket.
+Per-experiment drivers, sim envs, arm definitions (`arm_a1.py`, `arm_mule.py`, `train_a4.py`), metrics, and analysis notebooks live under `experiments/exp1/`, `experiments/exp3/`, and `experiments/analysis/`. See [`docs/experiments/HERMES_Experiments_Implementation_Plan.md`](docs/experiments/HERMES_Experiments_Implementation_Plan.md) for the full design and Definition of Done per chunk; [`docs/experiments/exp3/Exp3_Future_Energy_Models.md`](docs/experiments/exp3/Exp3_Future_Energy_Models.md) covers the Option B / Option C propulsion-energy extensions kept in the back pocket.
 
 **Standalone run guides** (full prerequisites, topology, knobs, resume, troubleshooting):
-- [`DeveloperDocs/Experiment_1_Run_Guide.md`](DeveloperDocs/Experiment_1_Run_Guide.md)
-- [`DeveloperDocs/Experiment_3_Run_Guide.md`](DeveloperDocs/Experiment_3_Run_Guide.md)
-- [`DeveloperDocs/Experiment_4_Run_Guide.md`](DeveloperDocs/Experiment_4_Run_Guide.md) (Exp 4, and in §2.6–2.8 every Exp 5 flag)
-- [`DeveloperDocs/Experiment_5_Reproducibility_Guide.md`](DeveloperDocs/Experiment_5_Reproducibility_Guide.md) (Exp 5: setup, stages, levers, scoring, reproduction)
+- [`docs/experiments/exp1/Experiment_1_Run_Guide.md`](docs/experiments/exp1/Experiment_1_Run_Guide.md)
+- [`docs/experiments/exp3/Experiment_3_Run_Guide.md`](docs/experiments/exp3/Experiment_3_Run_Guide.md)
+- [`docs/experiments/exp4/Experiment_4_Run_Guide.md`](docs/experiments/exp4/Experiment_4_Run_Guide.md) (Exp 4, and in §2.6–2.8 every Exp 5 flag)
+- [`docs/experiments/exp5/Experiment_5_Reproducibility_Guide.md`](docs/experiments/exp5/Experiment_5_Reproducibility_Guide.md) (Exp 5: setup, stages, levers, scoring, reproduction)
 
 The subsections below are quick-reference distillations of those guides.
 
@@ -392,34 +392,34 @@ sudo bash experiments/exp1/setup/shape_link.sh remove              # drop ALL sh
 
 **Analysis.** Six driver scripts under [`experiments/analysis/`](experiments/analysis/) consume the trial CSVs directly. Run the top-level panel first, then the cleaner / single-purpose figures:
 ```bash
-# Full panel + summary + paired-tests CSV → DeveloperDocs/figures/exp1/
+# Full panel + summary + paired-tests CSV → docs/experiments/exp1/figures/exp1/
 python -m experiments.analysis.exp1 \
     --csv results/exp1_chameleon.csv \
-    --figures-dir DeveloperDocs/figures/exp1
+    --figures-dir docs/experiments/exp1/figures/exp1
 
 # Cleaner energy figure (FL pooled across Dpd, Centralized broken out by Dpd):
 python -m experiments.analysis.exp1_energy_clean \
     --csv results/exp1_chameleon_no1gb.csv \
-    --out DeveloperDocs/figures/exp1/exp1_energy_clean.png
+    --out docs/experiments/exp1/figures/exp1/exp1_energy_clean.png
 
 # R* regression + residuals + per-cell-means table:
 python -m experiments.analysis.exp1_rstar_clean \
     --csv results/exp1_chameleon_no1gb.csv \
-    --out-dir DeveloperDocs/figures/exp1
+    --out-dir docs/experiments/exp1/figures/exp1
 
 # Primary-vs-jittery deep dive (3 figures: walltime, energy, per-trial scatter):
 python -m experiments.analysis.exp1_jittery_deep_dive \
     --csv-primary results/exp1_chameleon_no1gb.csv \
     --csv-jittery results/exp1_chameleon_jittery.csv \
-    --out-dir DeveloperDocs/figures/exp1_jittery
+    --out-dir docs/experiments/exp1/figures/exp1_jittery
 
 # Calibration sensitivity (combined 2×5 grid, primary vs jittery):
 python -m experiments.analysis.exp1_sensitivity_combined \
     --csv-primary results/exp1_chameleon_no1gb.csv \
     --csv-jittery results/exp1_chameleon_jittery.csv \
-    --out DeveloperDocs/figures/exp1/sensitivity_combined.png
+    --out docs/experiments/exp1/figures/exp1/sensitivity_combined.png
 ```
-Each script also exposes loaders (`load_trials`, `summarize`, `per_row_energy`) for notebook use; `--help` lists the full knob set. See [`DeveloperDocs/Experiment_1_Run_Guide.md` §8](DeveloperDocs/Experiment_1_Run_Guide.md) for the end-to-end procedure.
+Each script also exposes loaders (`load_trials`, `summarize`, `per_row_energy`) for notebook use; `--help` lists the full knob set. See [`docs/experiments/exp1/Experiment_1_Run_Guide.md` §8](docs/experiments/exp1/Experiment_1_Run_Guide.md) for the end-to-end procedure.
 
 ### Experiment 3 — A1–A4 scheduler ablation
 
@@ -471,26 +471,26 @@ python -m experiments.exp3.audit_arm_agreement \
 # Step B — full panel (all regimes pooled, paired clean+jittery boxes per arm):
 python -m experiments.analysis.exp3 \
     --csv results/exp3.csv \
-    --figures-dir DeveloperDocs/figures/exp3 \
+    --figures-dir docs/experiments/exp1/figures/exp3 \
     --jittery-filter all
 
 # Step C — regime-specific panels for the appendix:
 python -m experiments.analysis.exp3 --csv results/exp3.csv \
-    --figures-dir DeveloperDocs/figures/exp3_clean   --jittery-filter clean
+    --figures-dir docs/experiments/exp1/figures/exp3_clean   --jittery-filter clean
 python -m experiments.analysis.exp3 --csv results/exp3.csv \
-    --figures-dir DeveloperDocs/figures/exp3_jittery --jittery-filter jittery
+    --figures-dir docs/experiments/exp1/figures/exp3_jittery --jittery-filter jittery
 ```
-The panel writes six figures (A2-vs-A1, A3-vs-A2, A4-vs-A3, β-sweep, rrf-sweep, ρ_contact bar chart) plus `exp3_paired_tests.csv` for paper-table reproducibility. Sensitivity TOMLs under [`experiments/calibration_sensitivity/`](experiments/calibration_sensitivity/) swap the energy / idle priors for the calibration sweep. See [`DeveloperDocs/Experiment_3_Run_Guide.md` §9](DeveloperDocs/Experiment_3_Run_Guide.md) for the end-to-end procedure.
+The panel writes six figures (A2-vs-A1, A3-vs-A2, A4-vs-A3, β-sweep, rrf-sweep, ρ_contact bar chart) plus `exp3_paired_tests.csv` for paper-table reproducibility. Sensitivity TOMLs under [`experiments/calibration_sensitivity/`](experiments/calibration_sensitivity/) swap the energy / idle priors for the calibration sweep. See [`docs/experiments/exp3/Experiment_3_Run_Guide.md` §9](docs/experiments/exp3/Experiment_3_Run_Guide.md) for the end-to-end procedure.
 
 ### Experiment 5 — FeRRy (IPDPS 2027)
 
-**Full procedure: [`DeveloperDocs/Experiment_5_Reproducibility_Guide.md`](DeveloperDocs/Experiment_5_Reproducibility_Guide.md)** covers setup, every stage, the levers, scoring, outputs and provenance, determinism, troubleshooting, and the open decisions. **What is ready to run, and what is not and why:** [`DeveloperDocs/Experiment_5_Readiness.md`](DeveloperDocs/Experiment_5_Readiness.md).
+**Full procedure: [`docs/experiments/exp5/Experiment_5_Reproducibility_Guide.md`](docs/experiments/exp5/Experiment_5_Reproducibility_Guide.md)** covers setup, every stage, the levers, scoring, outputs and provenance, determinism, troubleshooting, and the open decisions. **What is ready to run, and what is not and why:** [`docs/experiments/exp5/Experiment_5_Readiness.md`](docs/experiments/exp5/Experiment_5_Readiness.md).
 
 **What it is.** Exp 5 evaluates FeRRy, the HERMES build of contributions C1–C5, in fifteen studies (5.1–5.15). It runs on the real-process stack: one cluster, K mules and N device processes over loopback TCP, with real Keras training on CICIoT2023, on a simulated mission clock.
 
 It reuses Exp 4's harness: every trial is one run of `python -m experiments.exp4.runner_main` with the FeRRy flags. [`scripts/exp5/launch.py`](scripts/exp5/launch.py) turns each stage of the campaign into those runs, using the settings in [`scripts/exp5/params.toml`](scripts/exp5/params.toml).
 
-The studies and their arms are in [`FeRRy_Build_Plan.html`](DeveloperDocs/FeRRy_Build_Plan.html) (Experiments). Every flag is in the [Exp 4 Run Guide](DeveloperDocs/Experiment_4_Run_Guide.md) §2.6–2.8 and the [Configuration Reference](DeveloperDocs/HERMES_Configuration_Reference.md) §17–20.
+The studies and their arms are in [`FeRRy_Build_Plan.html`](docs/hermes/ferry/FeRRy_Build_Plan.html) (Experiments). Every flag is in the [Exp 4 Run Guide](docs/experiments/exp4/Experiment_4_Run_Guide.md) §2.6–2.8 and the [Configuration Reference](docs/hermes/HERMES_Configuration_Reference.md) §17–20.
 
 **Does a stack trial train the RL score?** No. A trial only *flies* a learned score from a checkpoint (`--pair-checkpoint`, `--policy-checkpoint`). Training is the separate FerrySim campaign (the `rl` stages). It runs after the knee pilot and before batch 2, because Study 5.5's verdict decides F's in-flight slot.
 
@@ -498,7 +498,7 @@ The studies and their arms are in [`FeRRy_Build_Plan.html`](DeveloperDocs/FeRRy_
 - `scripts/exp5/exp5.sh` on Linux or macOS;
 - `scripts\exp5\exp5` on Windows.
 
-Below, `exp5` stands for either. They run the launcher with the interpreter in `EXP5_PYTHON`. Use a conda environment with Python 3.11.9 and `AppSetup/requirements_exp4.txt`, not a Windows venv. Put the 169 CICIoT2023 CSVs in `../datasets/CICIOT2023/`.
+Below, `exp5` stands for either. They run the launcher with the interpreter in `EXP5_PYTHON`. Use a conda environment with Python 3.11.9 and `setup/requirements_exp4.txt`, not a Windows venv. Put the 169 CICIoT2023 CSVs in `../datasets/CICIOT2023/`.
 
 ```bash
 exp5 check
@@ -551,8 +551,8 @@ A supporting study of Ferry's route planner, separate from the paper's experimen
 
 | What | Where |
 |---|---|
-| Problem statement and results write-ups | [`DeveloperDocs/planner_optimality/`](DeveloperDocs/planner_optimality/) |
-| Proofs (T1: how hard the problem is; T3: the planner's stop placement and route search; T4: when the long-reach setting wins) | [`DeveloperDocs/planner_optimality/proofs/proofs.tex`](DeveloperDocs/planner_optimality/proofs/proofs.tex) |
+| Problem statement and results write-ups | [`docs/experiments/planner_optimality/`](docs/experiments/planner_optimality/) |
+| Proofs (T1: how hard the problem is; T3: the planner's stop placement and route search; T4: when the long-reach setting wins) | [`docs/experiments/planner_optimality/proofs/proofs.tex`](docs/experiments/planner_optimality/proofs/proofs.tex) |
 | Code | [`experiments/planner_optimality/`](experiments/planner_optimality/) |
 | Tests | `tests/unit/test_planner_optimality_*.py` |
 | Frozen results and their provenance | [`results/planner_optimality/`](results/planner_optimality/) ([`PROVENANCE.md`](results/planner_optimality/PROVENANCE.md)) |
@@ -592,33 +592,33 @@ Integration coverage spans the e2e topology, two-pass contact, fault injection, 
 
 ## Operations & Configuration
 
-- **Cold-start, mode switching, diagnostics, AERPAW deployment** → [`DeveloperDocs/HERMES_Operations_Runbook.md`](DeveloperDocs/HERMES_Operations_Runbook.md).
-- **Every tunable** (utility weights, FL_Threshold, min-participation, selector reward weights, DDQN hyperparameters, feature scaling, deadline floors, beacon window, bucket priority order) with `file:line`, default, surface (config field / constructor arg / module constant), and rationale → [`DeveloperDocs/HERMES_Configuration_Reference.md`](DeveloperDocs/HERMES_Configuration_Reference.md).
+- **Cold-start, mode switching, diagnostics, AERPAW deployment** → [`docs/hermes/HERMES_Operations_Runbook.md`](docs/hermes/HERMES_Operations_Runbook.md).
+- **Every tunable** (utility weights, FL_Threshold, min-participation, selector reward weights, DDQN hyperparameters, feature scaling, deadline floors, beacon window, bucket priority order) with `file:line`, default, surface (config field / constructor arg / module constant), and rationale → [`docs/hermes/HERMES_Configuration_Reference.md`](docs/hermes/HERMES_Configuration_Reference.md).
 - **Observability**: each process emits JSONL events under the orchestrator's run dir; counters/gauges/timers go through `MetricsRegistry` and surface in `metrics_snapshot` events at shutdown.
 
 ---
 
 ## Developer documentation
 
-Authoritative design / planning docs (under [`DeveloperDocs/`](DeveloperDocs/)):
+Authoritative design / planning docs (under [`docs/`](docs/)):
 
-- [`HERMES_FL_Scheduler_Design.md`](DeveloperDocs/HERMES_FL_Scheduler_Design.md) — tier/program responsibilities, two-pass mission flow, state machines, message schemas.
-- [`HERMES_FL_Scheduler_Implementation_Plan.md`](DeveloperDocs/HERMES_FL_Scheduler_Implementation_Plan.md) — phase-by-phase build plan with DoD per chunk.
-- [`HERMES_Configuration_Reference.md`](DeveloperDocs/HERMES_Configuration_Reference.md) — single source of truth for every tunable.
-- [`HERMES_Operations_Runbook.md`](DeveloperDocs/HERMES_Operations_Runbook.md) — first-boot guide, diagnostics, deployment.
-- [`HERMES_Experiments_Implementation_Plan.md`](DeveloperDocs/HERMES_Experiments_Implementation_Plan.md) — paper-experiment scaffolding (Exp 1, Exp 3, shared trial harness).
-- [`Experiment_1_Run_Guide.md`](DeveloperDocs/Experiment_1_Run_Guide.md) — standalone run guide for Experiment 1.
-- [`Experiment_3_Run_Guide.md`](DeveloperDocs/Experiment_3_Run_Guide.md) — standalone run guide for Experiment 3.
-- [`Experiment_4_Run_Guide.md`](DeveloperDocs/Experiment_4_Run_Guide.md) — Experiment 4, and every Exp 5 runner flag (§2.6–2.8).
-- [`Experiment_5_Reproducibility_Guide.md`](DeveloperDocs/Experiment_5_Reproducibility_Guide.md) — Experiment 5: setup, stages, levers, scoring and reproduction.
-- [`Exp3_Future_Energy_Models.md`](DeveloperDocs/Exp3_Future_Energy_Models.md) — Option B (retry/revisit) and Option C (adaptive in-cluster positioning) propulsion-energy extensions.
+- [`HERMES_FL_Scheduler_Design.md`](docs/hermes/HERMES_FL_Scheduler_Design.md) — tier/program responsibilities, two-pass mission flow, state machines, message schemas.
+- [`HERMES_FL_Scheduler_Implementation_Plan.md`](docs/hermes/HERMES_FL_Scheduler_Implementation_Plan.md) — phase-by-phase build plan with DoD per chunk.
+- [`HERMES_Configuration_Reference.md`](docs/hermes/HERMES_Configuration_Reference.md) — single source of truth for every tunable.
+- [`HERMES_Operations_Runbook.md`](docs/hermes/HERMES_Operations_Runbook.md) — first-boot guide, diagnostics, deployment.
+- [`HERMES_Experiments_Implementation_Plan.md`](docs/experiments/HERMES_Experiments_Implementation_Plan.md) — paper-experiment scaffolding (Exp 1, Exp 3, shared trial harness).
+- [`Experiment_1_Run_Guide.md`](docs/experiments/exp1/Experiment_1_Run_Guide.md) — standalone run guide for Experiment 1.
+- [`Experiment_3_Run_Guide.md`](docs/experiments/exp3/Experiment_3_Run_Guide.md) — standalone run guide for Experiment 3.
+- [`Experiment_4_Run_Guide.md`](docs/experiments/exp4/Experiment_4_Run_Guide.md) — Experiment 4, and every Exp 5 runner flag (§2.6–2.8).
+- [`Experiment_5_Reproducibility_Guide.md`](docs/experiments/exp5/Experiment_5_Reproducibility_Guide.md) — Experiment 5: setup, stages, levers, scoring and reproduction.
+- [`Exp3_Future_Energy_Models.md`](docs/experiments/exp3/Exp3_Future_Energy_Models.md) — Option B (retry/revisit) and Option C (adaptive in-cluster positioning) propulsion-energy extensions.
 - AC-GAN analyses & fix plans:
-  - [`GAN_Training_Mode_Collapse_Analysis.md`](DeveloperDocs/GAN_Training_Mode_Collapse_Analysis.md)
-  - [`ACGAN_Mode_Collapse_Fix_Implementation_Plan.md`](DeveloperDocs/ACGAN_Mode_Collapse_Fix_Implementation_Plan.md)
-  - [`ACGAN_Discriminator_Freezing_Analysis.md`](DeveloperDocs/ACGAN_Discriminator_Freezing_Analysis.md)
-  - [`ACGAN_Additional_Training_Flaws_Analysis.md`](DeveloperDocs/ACGAN_Additional_Training_Flaws_Analysis.md)
-  - [`Validity_Training_NaN_Issue_Analysis_And_Solutions.md`](DeveloperDocs/Validity_Training_NaN_Issue_Analysis_And_Solutions.md)
-  - [`ac-gan arch.md`](DeveloperDocs/ac-gan%20arch.md) and [`ac-gan batch processing.md`](DeveloperDocs/ac-gan%20batch%20processing.md)
+  - [`GAN_Training_Mode_Collapse_Analysis.md`](docs/hfl_nids/gan_training/GAN_Training_Mode_Collapse_Analysis.md)
+  - [`ACGAN_Mode_Collapse_Fix_Implementation_Plan.md`](docs/hfl_nids/gan_training/ACGAN_Mode_Collapse_Fix_Implementation_Plan.md)
+  - [`ACGAN_Discriminator_Freezing_Analysis.md`](docs/hfl_nids/gan_training/ACGAN_Discriminator_Freezing_Analysis.md)
+  - [`ACGAN_Additional_Training_Flaws_Analysis.md`](docs/hfl_nids/gan_training/ACGAN_Additional_Training_Flaws_Analysis.md)
+  - [`Validity_Training_NaN_Issue_Analysis_And_Solutions.md`](docs/hfl_nids/gan_training/Validity_Training_NaN_Issue_Analysis_And_Solutions.md)
+  - [`ac-gan arch.md`](docs/hfl_nids/gan_training/working_notes/ac-gan%20arch.md) and [`ac-gan batch processing.md`](docs/hfl_nids/gan_training/working_notes/ac-gan%20batch%20processing.md)
 
 ---
 

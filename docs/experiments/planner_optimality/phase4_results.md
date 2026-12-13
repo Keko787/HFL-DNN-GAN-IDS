@@ -2,7 +2,7 @@
 
 Planner optimality analysis, steps 4.1 to 4.11, 5 December 2026. The code, tests and results are commit `263a4506` (made under the old name `cs8050`). The runs record commit `d98ad847`, its parent: the Phase 4 files were not yet committed then (they are as in `263a4506`), and `hermes/` was clean. The planner (`hermes/scheduler/plan/`) is unchanged; the new code only imports from it.
 
-The proofs are in `DeveloperDocs/planner_optimality/proofs/t3_t4.tex`, included in `proofs.tex` after T1.
+The proofs are in `docs/experiments/planner_optimality/proofs/t3_t4.tex`, included in `proofs.tex` after T1.
 
 ## What was built
 
@@ -18,7 +18,7 @@ The proofs are in `DeveloperDocs/planner_optimality/proofs/t3_t4.tex`, included 
 | 4.8 Tipping formula | `experiments/planner_optimality/tipping.py`; T4 Prop. 9 | `tests/unit/test_planner_optimality_tipping.py` |
 | 4.9 Fit the constant | `tipping.fit_beta`; `phase4 tour` | `test_planner_optimality_tipping.py` |
 | 4.10 Skip rule | `tipping.served_upper_bound`, `tipping.skip`; T4 Prop. 10 | `test_planner_optimality_tipping.py` |
-| 4.11 Write T3 and T4 | `DeveloperDocs/planner_optimality/proofs/t3_t4.tex` | needs a LaTeX build (Overleaf) |
+| 4.11 Write T3 and T4 | `docs/experiments/planner_optimality/proofs/t3_t4.tex` | needs a LaTeX build (Overleaf) |
 
 `experiments/planner_optimality/exact.py` changed too: `solve_grouped` now expands its states by the number of devices served and prunes, within a stop, every member set that contains one already refused. Its tests pass and the Phase 3 match of 528 layouts still shows no differences.
 

@@ -3,7 +3,7 @@
 **Status:** Proposal. Requires approval before any code change.
 **Date:** 2026-08-10 · **Baseline:** `main` @ `35e2eeb`
 **Inputs:** [`00_Critical_Problem_Areas.md`](00_Critical_Problem_Areas.md) ·
-[architecture review](../architecture%20documents/System_Architecture_Overview.md)
+[architecture review](System_Architecture_Overview.md)
 
 ---
 
@@ -17,7 +17,7 @@ These constrain every item below. If a proposed change violates one, it is out o
 2. **Do not rewrite `hermes/`.** It is the best code here, it has 512 passing tests, and
    its abstractions are the right ones. Harden it in place; extend it through the
    Protocols it already defines.
-3. **Tests before structure.** `Config/ModelTrainingConfig/` has zero test coverage and
+3. **Tests before structure.** `hfl_nids/Config/ModelTrainingConfig/` has zero test coverage and
    21.3 K LOC. Consolidating it without a characterization harness first is not a
    refactor, it is a rewrite with extra steps.
 4. **Sequence by unblocking, not by severity.** Packaging is P1 but comes first, because
@@ -62,7 +62,7 @@ Fixes the documentation half of [C-03](00_Critical_Problem_Areas.md#c-03),
   as the real entry point.
 - Remove `pytest.ini` from the repository-layout block (or add the file — see
   [R-06](#r-06)).
-- Correct the `FlightFramework/` line: "vendored third-party FLoX; currently unused".
+- Correct the `third_party/flight/` line: "vendored third-party FLoX; currently unused".
 - Correct the test-count claim ("410 passed") to the measured figure, with the
   environment caveat.
 - State the working-directory requirement explicitly for every documented command.
@@ -74,7 +74,7 @@ is marked as not-yet-working.
 
 The README declares MIT and links a file that does not exist, while the repository
 vendors a third-party MIT project. Add the MIT text with the correct copyright line, and
-record `FlightFramework/`'s provenance in a `THIRD_PARTY_NOTICES.md` — or delete it per
+record `third_party/flight/`'s provenance in a `THIRD_PARTY_NOTICES.md` — or delete it per
 [R-05](#r-05).
 
 **DoD:** `LICENSE` exists; every vendored tree's origin and licence is recorded.
@@ -128,11 +128,11 @@ Each of these has zero importers — verified by repo-wide grep:
 
 | Path | LOC | Evidence |
 |---|---|---|
-| `FlightFramework/` | 5,853 | zero `import flight` outside itself |
-| `Config/…/GAN/FullModel/CANGANCentralTrainingConfig.py` | 1,900 | only reference is a commented-out import |
-| `Config/…/CentralTrainingConfig/misc/Copy of ACGANCentralTrainingConfig.py` | ~600 | filename says it |
-| `Config/DatasetConfig/CICIOT2023_Sampling/ciciot2023DatasetLoad.py` | 271 | superseded by `…LoadV2`; hardcodes its arguments |
-| `Config/DatasetConfig/IOTBotNet2020_Sampling/iotbotnet2020DatasetLoad.py` | 315 | superseded by `…LoadV2` |
+| `third_party/flight/` | 5,853 | zero `import flight` outside itself |
+| `hfl_nids/Config/…/GAN/FullModel/CANGANCentralTrainingConfig.py` | 1,900 | only reference is a commented-out import |
+| `hfl_nids/Config/…/CentralTrainingConfig/misc/Copy of ACGANCentralTrainingConfig.py` | ~600 | filename says it |
+| `hfl_nids/Config/DatasetConfig/CICIOT2023_Sampling/ciciot2023DatasetLoad.py` | 271 | superseded by `…LoadV2`; hardcodes its arguments |
+| `hfl_nids/Config/DatasetConfig/IOTBotNet2020_Sampling/iotbotnet2020DatasetLoad.py` | 315 | superseded by `…LoadV2` |
 
 **~9 K LOC removed, zero behaviour change.** Git history preserves them; tag the commit
 before deletion (`pre-deadcode-removal`) so recovery is one command.
@@ -149,7 +149,7 @@ succeeds.
 Fixes [A-06](00_Critical_Problem_Areas.md#a-06). Add `pyproject.toml` declaring
 `hermes`, `experiments`, and `Config` as packages, plus `pytest.ini` (or `[tool.pytest]`)
 registering the `slow` marker and setting `testpaths`. Reference implementation in
-[`HIFINS/HIFINS_Production_Code.md` §1](HIFINS/HIFINS_Production_Code.md#1-packaging).
+[`HIFINS/HIFINS_Production_Code.md` §1](../hfl_nids/code_review/HIFINS_Production_Code.md#1-packaging).
 
 Then remove all 16 `sys.path.append(os.path.abspath('../../..'))` lines, since
 `pip install -e .` makes them unnecessary.
@@ -165,20 +165,20 @@ dataset root from, in order: an explicit argument, `$HIFINS_DATASET_ROOT`,
 Replace the six hardcoded literals with calls to it.
 
 Reference implementation in
-[`HIFINS/HIFINS_Production_Code.md` §2](HIFINS/HIFINS_Production_Code.md#2-path-resolution).
+[`HIFINS/HIFINS_Production_Code.md` §2](../hfl_nids/code_review/HIFINS_Production_Code.md#2-path-resolution).
 
 **Behaviour preservation:** the legacy relative path stays last in the resolution order,
-so an existing run from `App/TrainingApp/Client/` finds exactly the same directory.
+so an existing run from `hfl_nids/App/TrainingApp/Client/` finds exactly the same directory.
 
 **DoD:** training runs identically from the repository root and from
-`App/TrainingApp/Client/`; a missing dataset raises a clear error naming every path
+`hfl_nids/App/TrainingApp/Client/`; a missing dataset raises a clear error naming every path
 tried, instead of `FileNotFoundError` on a mangled relative path.
 
 ### R-08 — Characterization harness for the training stack {#r-08}
 
 **This is the precondition for phase 5 and the highest-value item in phase 1.**
 
-`Config/ModelTrainingConfig/` has zero tests. Before consolidating 47 classes, capture
+`hfl_nids/Config/ModelTrainingConfig/` has zero tests. Before consolidating 47 classes, capture
 what they currently do:
 
 1. A tiny synthetic dataset fixture (200 rows, correct schema, fixed seed).
@@ -210,7 +210,7 @@ Mark the TensorFlow- and `flwr`-dependent tests with `@pytest.mark.requires_tf` 
 
 All items are behaviour-preserving in the tested regime and behaviour-*restoring* in the
 untested one. Reference implementations in
-[`Hermes/HERMES_Production_Code.md`](Hermes/HERMES_Production_Code.md).
+[`../hermes/code_review/HERMES_Production_Code.md`](../hermes/code_review/HERMES_Production_Code.md).
 
 ### R-10 — Fix RF-link socket lifetime {#r-10}
 
@@ -340,7 +340,7 @@ banner that misrepresents state.
 
 Fixes [A-01](00_Critical_Problem_Areas.md#a-01); the inverted `experiments`
 dependency it depends on is detailed as
-[H-08](Hermes/HERMES_Findings_and_Refactoring.md#h-08).
+[H-08](../hermes/code_review/HERMES_Findings_and_Refactoring.md#h-08).
 **The single highest-leverage change in the repository**, and it requires **zero changes
 to `hermes/`** because the seams already exist:
 
@@ -364,9 +364,9 @@ the config (`"model_provider": "hermes_adapters:KerasLocalTrain"`) resolved at r
 so `hermes/` names no concrete provider.
 
 Skeletons in
-[`Hermes/HERMES_Production_Code.md` §6](Hermes/HERMES_Production_Code.md#6-inverting-the-experiments-dependency)
+[`Hermes/HERMES_Production_Code.md` §6](../hermes/code_review/HERMES_Production_Code.md#6-inverting-the-experiments-dependency)
 and
-[`HIFINS/HIFINS_Production_Code.md` §5](HIFINS/HIFINS_Production_Code.md#5-hermes_adapters).
+[`HIFINS/HIFINS_Production_Code.md` §5](../hfl_nids/code_review/HIFINS_Production_Code.md#5-hermes_adapters).
 
 **DoD:** an end-to-end HERMES topology trains the real DNN-IDS with real AC-GAN synth
 samples; `grep -rn "import experiments" hermes/` returns nothing; `hermes/` installs and
@@ -400,7 +400,7 @@ DatasetConfig | ModelConfig | TrainingConfig | GANHyperParams | CallbackConfig |
 Mechanical, incremental, behaviour-preserving: build the dataclass from the existing
 tuple, pass it alongside, migrate call sites one at a time, delete the tuple last.
 
-**DoD:** no function in `Config/SessionConfig/` has more than 6 parameters; golden
+**DoD:** no function in `hfl_nids/Config/SessionConfig/` has more than 6 parameters; golden
 snapshots unchanged.
 
 ### R-20 — Registry-based factories {#r-20}
@@ -555,7 +555,7 @@ does not come as a surprise.
 Sign-off required before any code change. Recommended granularity:
 
 - [ ] **Phase 0** (R-01…R-05) — docs, gitignore, requirements, ~9 K LOC deletion
-  - [ ] Confirm `FlightFramework/` may be deleted (or specify: keep + `THIRD_PARTY_NOTICES.md`)
+  - [ ] Confirm `third_party/flight/` may be deleted (or specify: keep + `THIRD_PARTY_NOTICES.md`)
   - [ ] Confirm `hermes_rl/`'s disposition: submodule / track / remove
 - [ ] **Phase 1** (R-06…R-09) — packaging, paths, characterization harness, test hygiene
 - [ ] **Phase 2** (R-10…R-13) — HERMES transport + concurrency hardening
@@ -569,5 +569,5 @@ Sign-off required before any code change. Recommended granularity:
 - [ ] **Phase 6** (R-23…R-26) — persistence, concurrency, locality, analysis split
 
 Reference implementations for the code-bearing items:
-[`Hermes/HERMES_Production_Code.md`](Hermes/HERMES_Production_Code.md) ·
-[`HIFINS/HIFINS_Production_Code.md`](HIFINS/HIFINS_Production_Code.md)
+[`../hermes/code_review/HERMES_Production_Code.md`](../hermes/code_review/HERMES_Production_Code.md) ·
+[`../hfl_nids/code_review/HIFINS_Production_Code.md`](../hfl_nids/code_review/HIFINS_Production_Code.md)

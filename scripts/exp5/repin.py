@@ -10,8 +10,8 @@ them, and everything that follows from them, together (R29):
    BUDGET_STRESS and BUDGET_KNEE.
 2. The names, which carry the budget (jit-n12-120 -> jit-n12-<stress>, and
    Study 5.6's -q and -h cells with them): renamed in one pass over the code,
-   the tests, the launcher and params.toml. DeveloperDocs is listed, not
-   edited: its records are history.
+   the tests, the launcher and params.toml. The docs (DOC_GLOBS: docs/, the
+   README) are listed, not edited: their records are history.
 3. The caps: the S* tool's S for F at each size's two budgets, per contact
    regime, never below 2 (cells' module docstring), as the cap test computes it.
 4. Study 5.6's lags: FX's arrival-to-arrival lags over the first 200 validation
@@ -55,7 +55,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 CELLS_PY = REPO / "experiments" / "ferrysim" / "cells.py"
 PINS_PY = REPO / "tests" / "unit" / "test_p5_ferrysim_runner.py"
-#: Where the cells' names are renamed (DeveloperDocs is only listed).
+#: Where the cells' names are renamed (the docs, DOC_GLOBS, are only listed).
 RENAME_GLOBS = ("experiments/**/*.py", "scripts/exp5/*.py", "scripts/exp5/params.toml",
                 "tests/**/*.py")
 DOC_GLOBS = ("docs/**/*.md", "docs/**/*.html", "README.md")

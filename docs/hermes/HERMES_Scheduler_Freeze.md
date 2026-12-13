@@ -520,13 +520,13 @@ the code never ran:
   channel actor to the mule; where a test passes one, its choice is logged, not actuated. The
   contact link has no band. Notes that presented L1 as a working DDQN are corrected in place:
   `README.md`, `architecture documents/Hermes/HERMES_Architecture.md` and its HTML,
-  `Comparative Analysis/CEDA_vs_HERMES.md` and its HTML, and the Sprint 2 entry-point item of
+  `Comparative hfl_nids/Analysis/CEDA_vs_HERMES.md` and its HTML, and the Sprint 2 entry-point item of
   `HERMES_FL_Scheduler_Implementation_Plan.md`.
 - `TargetSelectorRL` was trained, where it was trained at all, in the single-agent simulators of
   `selector/sim_env.py` (BucketSim, then ContactSim) — not under CTDE on an AERPAW twin — and
   every committed Exp 4 H2/H3 row used random-init weights (D4). The two selector docstrings that
   said otherwise (`replay.py`, `selector_train.py`) are corrected; no code changed.
-- The April presentation (`Presentation Documents/HERMES Improved Presentation 4-7-26.pptx`:
+- The April presentation (`docs/presentations/HERMES Improved Presentation 4-7-26.pptx`:
   MA-P-DQN with a joint (Δposition, channel) action on slides 20–22, repeated on 41, 46, 51–53
   and 67–70) and SEC'26 Fig. 2 ("Training: CTDE on AERPAW digital twin"; divergence D-1 in
   `architecture documents/System_Architecture_Overview.md`) show designs the code never ran.

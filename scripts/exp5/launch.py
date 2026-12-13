@@ -1215,7 +1215,7 @@ class Builder:
                 st, "s515", arm=arm, n=n515, k=1, level=s.get("s515.budget"),
                 payload=s.get("s515.payload_bytes"), n_trials=int(s.get("s515.n_trials")),
                 tag_extra="_missionbh", footprint=True))
-        # DDIL build D1 (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md, step 1): cells given
+        # DDIL build D1 (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md, step 1): cells given
         # whole in ``s515.d1_cells``, each {tag, args, arms?, budget?}, beside the axes
         # above and on the same seeds. params.toml has none, so the recorded stage's jobs
         # are unchanged; the DDIL1 probe (loss_probes.py) passes them with --set.

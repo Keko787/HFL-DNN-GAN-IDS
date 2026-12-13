@@ -10,7 +10,7 @@ Runnable directly::
 
     python -m experiments.analysis.exp1_sensitivity_panel \\
         --csv results/exp1_chameleon_no1gb.csv \\
-        --out DeveloperDocs/figures/exp1/sensitivity_grid.png
+        --out docs/experiments/exp1/figures/exp1/sensitivity_grid.png
 
 The five-panel layout is 2 rows x 3 columns with the bottom-right cell
 blank so the figure fits on a half-page in two-column papers.
