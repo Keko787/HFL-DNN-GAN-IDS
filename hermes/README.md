@@ -342,3 +342,11 @@ These modules are kept for the earlier HERMES experiments, and no Exp 5 arm uses
 - `transport/cloud_link.py`: the Tier-3 cloud link. It connects only when
   `ClusterConfig.tier3_url` is set, and the Exp 5 runs leave that unset.
 - Each package's `__main__.py`: a small phase demo, for example `python -m hermes.mule`.
+
+## 11. How this connects to the NIDS app
+
+The NIDS app, [`../hfl_nids/`](../hfl_nids/), supplies the model and the data that HERMES federates. The full account, with the files on both sides, is [`../docs/overview/How_The_Apps_Connect.md`](../docs/overview/How_The_Apps_Connect.md). In short:
+
+- **The real-model path.** `processes/cluster.py` and `processes/device.py` load the DNN-IDS and the CICIoT2023 data through `../experiments/exp4/model_task.py`. That module puts `hfl_nids/` on `sys.path` and imports `hfl_nids/Config/modelStructures/NIDS` and `hfl_nids/Config/DatasetConfig` from it. Without a train shard or a weights file, the processes use a stub trainer.
+- **The GAN side is a stub.** Nothing here imports the NIDS app's GAN models. `StubGeneratorHost` in `cluster/host_cluster.py` stands in for them.
+- **The `--mode hermes` switch.** `../hfl_nids/App/TrainingApp/Client/TrainingClient.py` and `../hfl_nids/App/TrainingApp/HFLHost/HFLHost.py` import `ClientMission` and `HFLHostCluster` from this package, only in that mode. It is a wiring check: the local-training function it passes raises if called.

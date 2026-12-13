@@ -1,12 +1,17 @@
 # HFL-DNN-GAN-NIDS / HERMES
 
-A **Hierarchical Federated Learning + GAN-based Network Intrusion Detection System** for private and IoT networks, deployed over a mobile-mule-assisted four-tier architecture. The scheduling/transport substrate that drives mules, devices, edge servers, and the cloud is called **HERMES**.
+A **Hierarchical Federated Learning + GAN-based Network Intrusion Detection System** for private and IoT networks, deployed over a mobile-mule-assisted four-tier architecture.
 
-The repo ships:
-- The legacy single-server Flower training pipeline (`hfl_nids/App/TrainingApp/`), kept for backwards compatibility.
-- The HERMES multi-process system (`hermes/`) with a deterministic FL scheduler, a DDQN-based intra-bucket target selector, partial cross-mule FedAvg, RF / dock / cloud transports, and a TCP-backed orchestrator that brings the whole topology up on a single laptop.
-- AC-GAN / DNN-IDS model code with the mode-collapse fixes from the September 2025 analysis.
-- A paper-experiment harness (`experiments/`) that drives Experiments 1, 3, 4 and 5 (federated-vs-centralized, the A1–A4 scheduler ablation, the integrated HERMES stack, and the FeRRy studies) and writes resumable per-trial CSVs.
+The repository holds two applications:
+
+- **HFL-DNN-GAN-NIDS** in [`hfl_nids/`](hfl_nids/). The DNN intrusion-detection model, the GAN / AC-GAN / WGAN models (with the mode-collapse fixes from the September 2025 analysis), the CICIoT2023 and IoTBotNet data pipeline, and the Flower training and inference programs. See [`hfl_nids/README.md`](hfl_nids/README.md).
+- **HERMES** in [`hermes/`](hermes/). The scheduling and transport substrate that drives mules, devices, edge servers and the cloud: a deterministic FL scheduler, a DDQN-based target selector, partial cross-mule FedAvg, RF / dock / cloud transports, and a TCP-backed orchestrator that brings the whole topology up on one laptop. FeRRy, its mission planner and pair learner, is inside it. See [`hermes/README.md`](hermes/README.md).
+
+They connect at five points; see [How the apps connect](#how-the-apps-connect). Around them:
+
+- [`experiments/`](experiments/) is the paper-experiment harness: Experiments 1, 3, 4 and 5 (federated vs centralized, the A1–A4 scheduler ablation, the integrated HERMES stack, and the FeRRy studies) and the planner optimality analysis. It writes resumable per-trial CSVs.
+- [`scripts/`](scripts/) launches, scores and draws those runs. [`results/`](results/) holds what they recorded.
+- [`tests/`](tests/), [`setup/`](setup/), [`docs/`](docs/) and [`third_party/flight/`](third_party/flight/) are described in [Repository layout](#repository-layout).
 
 ## Table of Contents
 
@@ -16,6 +21,7 @@ The repo ships:
   - [Tiers](#tiers)
   - [Programs (HERMES)](#programs-hermes)
   - [Two-pass mission flow](#two-pass-mission-flow)
+- [How the apps connect](#how-the-apps-connect)
 - [Models](#models)
 - [Repository layout](#repository-layout)
 - [Prerequisites](#prerequisites)
@@ -30,6 +36,7 @@ The repo ships:
 - [Operations & Configuration](#operations--configuration)
 - [Developer documentation](#developer-documentation)
 - [License](#license)
+- [Old paths to new paths](#old-paths-to-new-paths)
 
 ---
 
@@ -104,6 +111,31 @@ A textual diagram and the full happy-path / exception-path walkthrough live in [
 
 ---
 
+## How the apps connect
+
+The two applications are not joined by one bridge folder. They touch at five places. HERMES coordinates and carries the federated learning. The NIDS app supplies the model and the data being learned.
+
+```mermaid
+flowchart LR
+    H["hermes: the scheduler, the transports, the mission, cluster and device programs"]
+    X["experiments: exp1, exp3, exp4, exp5, planner_optimality"]
+    N["hfl_nids: the NIDS model, the GAN models, the loaders, the training programs"]
+    H -->|"1 loads the model and data through exp4 model_task.py"| N
+    H -.->|"2 the GAN side is a stub today"| N
+    N -->|"3 --mode hermes starts a HERMES program"| H
+    X -->|"5 runs HERMES, and the NIDS model in Exp 4 and 5"| H
+```
+
+1. **HERMES federates the NIDS model.** `hermes/processes/cluster.py` and `device.py` load the model and data through `experiments/exp4/model_task.py`, which imports `hfl_nids/Config`.
+2. **The GAN side is planned, not wired.** `StubGeneratorHost` (`hermes/cluster/host_cluster.py`) stands in for the NIDS app's GAN models.
+3. **`--mode hermes`.** `TrainingClient.py` and `HFLHost.py` start a HERMES `ClientMission` or `HFLHostCluster`. It is a wiring check; its local-training function is a stub.
+4. **Shared environment.** Both apps use `setup/` and the `datasets` folder next to the repository.
+5. **Experiments drive both.** `scripts/` launches and scores the runs.
+
+The files on both sides of each point are in [`docs/overview/How_The_Apps_Connect.md`](docs/overview/How_The_Apps_Connect.md).
+
+---
+
 ## Models
 
 - **NIDS (canonical)** — DNN binary classifier defined by `create_CICIOT_Model` in [`hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py`](hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py). 5-layer Dense stack (`64 → 32 → 16 → 8 → 4 → 1`) with `BatchNormalization`, `Dropout(0.4)`, and L2-regularized kernels — ~4.7K params, ~18.8 KB at float32. This is what `--mode hermes` and Experiment 4 wire in. Conv1D → GRU → LSTM hybrids and IoT variants in the same module are alternatives, not the project default.
@@ -118,52 +150,30 @@ Trained checkpoints are kept under [`hfl_nids/ModelArchive/`](hfl_nids/ModelArch
 ## Repository layout
 
 ```
-FL-DNN-GAN-IDS/
-├── hermes/                  # NEW — HERMES system
-│   ├── cluster/             # HFLHostCluster, cross_mule_fedavg, device_registry
-│   ├── mission/             # HFLHostMission, ClientMission, partial_fedavg, utility
-│   ├── mule/                # MuleSupervisor, ClientCluster
-│   ├── scheduler/           # FLScheduler + S1/S2A/S2B/S3/S3a/S3.5 stages
-│   │   ├── stages/          # s1_eligibility, s2a_readiness, s2b_flag, s3_deadline, s3a_cluster, s35_selector
-│   │   ├── selector/        # TargetSelectorRL (DDQN), features, replay, sim_env, scope_guard
-│   │   └── policies/        # arrival_order, edf_feasibility
-│   ├── l1/                  # U(c,t) channel controller, ChannelDDQN (unwired), RF prior
-│   ├── transport/           # rf_link, dock_link, cloud_link, tcp_*, channel_emulator, wire
-│   ├── types/               # bundles, fl_messages, fl_state, ids, registry, signatures, ...
-│   ├── processes/           # MultiProcessOrchestrator + cluster/mule/device entrypoints
-│   └── observability/       # JSONL events + MetricsRegistry
-├── hfl_nids/App/
-│   ├── TrainingApp/         # Legacy Flower path (HFLHost, Client) + --mode hermes hook
-│   └── InferenceApp/        # Detection (live + adversarial) + Generation (AC-GAN eval)
-├── hfl_nids/Config/
-│   ├── modelStructures/     # NIDS_Struct.py, GAN/ (generator, discriminator, gan)
-│   ├── ModelTrainingConfig/ # Client (Central, HFL) + Host (FitOnEnd, ModelManagement)
-│   ├── SessionConfig/       # ArgumentConfigLoad, datasetLoadProcess, modelCreateLoad, hyperparameterLoading
-│   └── DatasetConfig/
-├── experiments/             # NEW — paper experiment harness
-│   ├── runner/              # grid, csv_log, runner
-│   ├── exp1/                # client/server, data_partition, protocol, topology
-│   ├── exp3/                # arm_a1, arm_mule, train_a4, driver, sim_env, metrics
-│   ├── analysis/            # exp1.py, exp1_*, exp3.py, stats
-│   ├── planner_optimality/  # planner optimality analysis (supplementary)
-│   ├── calibration_sensitivity/  # eps / p_idle high/low TOMLs
-│   └── calibration.{py,toml}
-├── tests/
-│   ├── unit/                # ~370+ unit tests across hermes + experiments
-│   └── integration/         # e2e topology, faults, two-pass contact, TCP links, observability, ...
-├── setup/
-│   ├── AERPAW_node_Setup.py
-│   ├── Chameleon_node_Setup.py
-│   ├── DockerSetup/         # Dockerfile.client, Dockerfile.server, docker-compose.yml
-│   ├── requirements_core.txt
-│   └── requirements_edge.txt
-├── third_party/flight/      # Flight strategies / runtime reused for partial FedAvg
-├── hfl_nids/Analysis/       # FLMetrics, TestAnalysis, logs
-├── hfl_nids/ModelArchive/   # Trained NIDS / GAN / AC-GAN / WGAN checkpoints
-├── results/                 # Experiment 1 trial CSVs (chameleon, jittery, no1gb)
-├── docs/                    # Design + plan + runbook + AC-GAN analyses
-└── pytest.ini
+README.md               this file
+hfl_nids/               HFL-DNN-GAN-NIDS application
+  README.md             what it is, how to run it, how it connects to HERMES
+  App/                  TrainingApp (HFLHost, Client) and InferenceApp (Detection, Generation)
+  Config/               modelStructures (NIDS, GAN), ModelTrainingConfig, SessionConfig, DatasetConfig
+  Analysis/             dataset, model-performance and system-performance analysis
+  ModelArchive/         saved model checkpoints
+hermes/                 HERMES: scheduler, mission, mule, cluster, l1, transport, types, processes, observability
+  README.md             code map of the package, and how it connects to the NIDS app
+experiments/            code that runs and that training imports (commit-checked)
+  README.md             study index: code, tooling, results, docs, paper, which app each exercises
+scripts/                tooling around the runs: launch, score, tables, figures (not commit-checked)
+  exp3/ exp4/ exp5/     per-study scripts; exp5 holds the campaign launcher
+results/                what the runs recorded (never edited)
+tests/                  unit/, integration/, golden/; README says which tests cover which app
+setup/                  requirements files, testbed node setup, Docker files
+third_party/flight/     vendored Flight (successor of FLoX); nothing imports it, kept for comparison
+docs/                   the documents, filed by association
+  overview/             the whole repository, including How_The_Apps_Connect.md
+  hfl_nids/  hermes/  experiments/  papers/  presentations/  notes/
+LICENSE  pytest.ini  .gitignore  .gitattributes
 ```
+
+Each top folder has a README that says what it is. [`docs/README.md`](docs/README.md) indexes the documents.
 
 ---
 
@@ -213,10 +223,11 @@ python3 setup/Chameleon_node_Setup.py     # Chameleon node
 ## Datasets
 
 1. Download **CIC IoT2023** from the [CIC website](https://www.unb.ca/cic/datasets/iotdataset-2023.html).
-2. Upload `CICIoT2023.zip` to `$HOME/datasets/`, then:
+2. Put the CSV files in a `datasets` folder **next to the repository folder** (the same parent), under `datasets/CICIOT2023/`:
 
 ```bash
-unzip $HOME/datasets/CICIoT2023.zip -d $HOME/datasets/CICIOT2023
+mkdir -p ../datasets
+unzip CICIoT2023.zip -d ../datasets/CICIOT2023      # run from the repository root
 ```
 
 Loader: [`hfl_nids/Config/SessionConfig/datasetLoadProcess.py`](hfl_nids/Config/SessionConfig/datasetLoadProcess.py). IoTBotnet is also supported as an alternate dataset for the legacy client.
@@ -296,24 +307,31 @@ The full cold-start guide, diagnostics, and dock/cloud topology recipes are in [
 
 The original Flower-based binaries are preserved for backwards compatibility and to provide a zero-risk rollback path. They default to `--mode legacy`; pass `--mode hermes` to dispatch into the new code.
 
+The programs use paths relative to their own folder, so run each from its folder, with the repository root and `hfl_nids/` on `PYTHONPATH`. Write `<repo>` as the full path of the repository folder. [`hfl_nids/README.md`](hfl_nids/README.md) has the PyCharm setup and more.
+
 ### Federated Training (Host)
 ```bash
-python3 hfl_nids/App/TrainingApp/HFLHost/HFLHost.py --help
-python3 hfl_nids/App/TrainingApp/HFLHost/HFLHost.py <usual-args>                  # legacy Flower server
-python3 hfl_nids/App/TrainingApp/HFLHost/HFLHost.py <usual-args> --mode hermes    # HERMES path
+cd hfl_nids/App/TrainingApp/HFLHost
+PYTHONPATH="<repo>:<repo>/hfl_nids" python3 HFLHost.py --help
+PYTHONPATH="<repo>:<repo>/hfl_nids" python3 HFLHost.py <usual-args>                  # legacy Flower server
+PYTHONPATH="<repo>:<repo>/hfl_nids" python3 HFLHost.py <usual-args> --mode hermes    # HERMES path (wiring check)
 ```
 
 ### Localized & Federated Training (Client)
 ```bash
-python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py --help
-python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py <usual-args>                  # legacy Flower client
-python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py <usual-args> --mode hermes    # HERMES path
+cd hfl_nids/App/TrainingApp/Client
+PYTHONPATH="<repo>:<repo>/hfl_nids" python3 TrainingClient.py --help
+PYTHONPATH="<repo>:<repo>/hfl_nids" python3 TrainingClient.py <usual-args>                  # legacy Flower client
+PYTHONPATH="<repo>:<repo>/hfl_nids" python3 TrainingClient.py <usual-args> --mode hermes    # HERMES path (wiring check)
 # Default uses CICIOT2023 dataset; use --dataset IOTBOTNET for IoTBotnet.
 ```
 
+On Windows (PowerShell), set the variable first, with `;` between the paths: `$env:PYTHONPATH = "<repo>;<repo>/hfl_nids"`, then `py -3.11 TrainingClient.py ...`.
+
 ### Demo (centralized AC-GAN)
 ```bash
-python3 TrainingClient.py --model_type AC-GAN --model_training Both \
+cd hfl_nids/App/TrainingApp/Client
+PYTHONPATH="<repo>:<repo>/hfl_nids" python3 TrainingClient.py --model_type AC-GAN --model_training Both \
                           --trainingArea Central --dataset CICIOT --save_name Test1
 ```
 
@@ -625,3 +643,61 @@ Authoritative design / planning docs (under [`docs/`](docs/)):
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+---
+
+## Old paths to new paths
+
+Folders and files that moved. File names did not change. Where an old folder has a more specific row, the more specific row applies.
+
+| Old path | New path |
+|---|---|
+| `App/` | `hfl_nids/App/` |
+| `Config/` | `hfl_nids/Config/` |
+| `Analysis/` | `hfl_nids/Analysis/` |
+| `ModelArchive/` | `hfl_nids/ModelArchive/` |
+| `AppSetup/` | `setup/` |
+| `FlightFramework/` | `third_party/flight/` |
+| `Presentation Documents/` | `docs/presentations/` |
+| `DeveloperDocs/architecture review/rl-decision-memo/` | `docs/hermes/architecture/rl_decision_memo/` |
+| `DeveloperDocs/architecture review/` | `docs/overview/review_tooling/` |
+| `DeveloperDocs/architecture documents/Hermes/` | `docs/hermes/architecture/` |
+| `DeveloperDocs/architecture documents/HIFins/` | `docs/hfl_nids/architecture/` |
+| `DeveloperDocs/architecture documents/` (the other files) | `docs/overview/` |
+| `DeveloperDocs/Codebase Review/Hermes/` | `docs/hermes/code_review/` |
+| `DeveloperDocs/Codebase Review/HIFINS/` | `docs/hfl_nids/code_review/` |
+| `DeveloperDocs/Codebase Review/S-01_Link_Deserialization.md` | `docs/hermes/code_review/S-01_Link_Deserialization.md` |
+| `DeveloperDocs/Codebase Review/` (the other files) | `docs/overview/` |
+| `DeveloperDocs/Comparative Analysis/` | `docs/hermes/comparisons/` |
+| `DeveloperDocs/Joint RL Methods/` | `docs/hermes/joint_rl_methods/` |
+| `DeveloperDocs/figures/` | `docs/experiments/exp1/figures/` |
+| `DeveloperDocs/planner_optimality/` | `docs/experiments/planner_optimality/` |
+| `DeveloperDocs/paper/` | `docs/papers/ferry/` |
+| `DeveloperDocs/` (everything else, by association) | `docs/` |
+
+Files that sat directly in `DeveloperDocs/`, by where they went:
+
+| Files that sat directly in `DeveloperDocs/` | New folder |
+|---|---|
+| `HERMES_FL_Scheduler_Design.md`, `HERMES_FL_Scheduler_Implementation_Plan.md`, `HERMES_Configuration_Reference.md`, `HERMES_Operations_Runbook.md`, `HERMES_Scheduler_Freeze.md`, `HERMES_PreRerun_Checklist.md` | `docs/hermes/` |
+| `HERMES_Joint_RL_Methods.md` | `docs/hermes/joint_rl_methods/` |
+| `FeRRy_Build_Plan.html`, `FeRRy_Learned_Pair_Score.html`, `FeRRy_DDIL_Robustness_Plan.md`, `FeRRy_DDIL_Unified_Plan.md` | `docs/hermes/ferry/` |
+| `ACGAN_Additional_Training_Flaws_Analysis.md`, `ACGAN_Discriminator_Freezing_Analysis.md`, `ACGAN_Mode_Collapse_Fix_Implementation_Plan.md`, `GAN_Training_Mode_Collapse_Analysis.md`, `Validity_Training_NaN_Issue_Analysis_And_Solutions.md` | `docs/hfl_nids/gan_training/` |
+| `ac-gan arch.md`, `ac-gan batch processing.md`, `ac-gan fix todo.md`, `ac-gan improvements 2.md`, `gan model architecture and freezing fix todo.txt`, `gan-production-statndards-need-to-add.txt`, `Saved Batch processing code snippet.md` | `docs/hfl_nids/gan_training/working_notes/` |
+| `ac-gan output 2.txt`, `trainingOutput.txt` | `docs/hfl_nids/gan_training/training_logs/` |
+| `HERMES_Experiments_Implementation_Plan.md` | `docs/experiments/` |
+| `Experiment_1_Run_Guide.md` | `docs/experiments/exp1/` |
+| `Experiment_3_Run_Guide.md`, `Exp3_Future_Energy_Models.md` | `docs/experiments/exp3/` |
+| `Experiment_4_Run_Guide.md`, `HERMES_Experiment4_Integrated_Design_and_Plan.html`, `HERMES_Experiment4_Methodology_and_Implementation.md`, `HERMES_Experiment4_Jittery_Methodology.md`, `HERMES_Experiment4_L1_RF_Layer.md`, `HERMES_Experiment4_L2_Scheduling_Layer.md`, `HERMES_Matrix_Results.md`, `HERMES_SOTA_Comparison_Design.md`, `HERMES_SOTA_Results.md` | `docs/experiments/exp4/` |
+| `Experiment_5_Energy_and_Budget_Findings.md`, `Experiment_5_Loss_Probes_Plan.md`, `Experiment_5_Per_Transfer_Band_Plan.md`, `Experiment_5_RL_Calibration_Findings.md`, `Experiment_5_Readiness.md`, `Experiment_5_Remaining_Runs.md`, `Experiment_5_Reproducibility_Guide.md`, `HERMES_SOTA_Baseline_Candidates.md` | `docs/experiments/exp5/` |
+| `SEC26_Code_Audit.md`, `SEC26_Rebuttal_Draft.md`, `HERMES_Holistic_Paper_Revision_Plan.html` | `docs/papers/hermes_sec26/` |
+| `HERMES_Related_Work_Notes.md` | `docs/papers/ferry/` |
+| `exp4_analysis.py`, `exp4_figure.py`, `exp4_figure_layer1.py` | `scripts/exp4/` |
+| `reslice.py`, `reslice2.py` | `scripts/exp3/` |
+| `VR Education.md` | `docs/notes/` |
+
+Notes:
+
+- `results/`, `scripts/exp5/`, `experiments/`, `hermes/`, `tests/` and `pytest.ini` did not move.
+- The Exp 3 analysis command writes its figures to `docs/experiments/exp1/figures/exp3*`, beside Exp 1's. No Exp 3 figure folder is committed.
+- A `.html` file moved with its `.md` twin where both exist.
