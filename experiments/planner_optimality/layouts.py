@@ -1,4 +1,4 @@
-"""CMP_SC 8050 project, Phase 3 step 3.1: the seeded layout generator.
+"""Planner optimality analysis, Phase 3 step 3.1: the seeded layout generator.
 
 A layout is where the devices stand, how much each sends, and how tight the
 time limit is, with the seed that drew it. Three families:
@@ -21,7 +21,7 @@ seconds, because the tour's time needs the radio physics. The shares here are
 provisional until step 5.2 fixes them.
 
 Layout ``k`` of a family, size and field has the seed
-``u32(n, "cs8050", family, field_m, k)``, the same hash as
+``u32(n, LAYOUT_SEED_LABEL, family, field_m, k)``, the same hash as
 ``experiments.exp4.model_task._u32`` (re-stated here so this module does not
 load the trial code). Each layout saves as JSON with its seed and reloads
 equal.
@@ -40,11 +40,15 @@ from typing import Any, Callable, Dict, Iterator, Mapping, Optional, Sequence, T
 from experiments.exp4.topology_builder import device_positions
 
 __all__ = [
-    "FAMILY_SPREAD", "FAMILY_CLUSTERED", "FAMILY_TRICKY", "FAMILIES",
+    "LAYOUT_SEED_LABEL", "FAMILY_SPREAD", "FAMILY_CLUSTERED", "FAMILY_TRICKY", "FAMILIES",
     "LIMIT_LOOSE", "LIMIT_TIGHT", "LIMIT_SHARES",
     "Layout", "layout_seed", "spread", "clustered", "tricky", "register_tricky",
     "tricky_names", "make", "layouts", "save", "load",
 ]
+
+# Frozen: part of every layout's seed. Changing it changes every layout and breaks
+# reproduction of results/planner_optimality (the label is the study's first name).
+LAYOUT_SEED_LABEL = "cs8050"
 
 FAMILY_SPREAD = "spread"
 FAMILY_CLUSTERED = "clustered"
@@ -67,8 +71,8 @@ Point = Tuple[float, float]
 
 
 def layout_seed(n_devices: int, family: str, field_m: float, index: int) -> int:
-    """Layout ``index``'s seed: ``_u32(n, "cs8050", family, field_m, index)``."""
-    payload = "|".join([str(int(n_devices)), "cs8050", family, f"{float(field_m):g}", str(int(index))])
+    """Layout ``index``'s seed: ``_u32(n, LAYOUT_SEED_LABEL, family, field_m, index)``."""
+    payload = "|".join([str(int(n_devices)), LAYOUT_SEED_LABEL, family, f"{float(field_m):g}", str(int(index))])
     return int.from_bytes(hashlib.sha256(payload.encode()).digest()[:4], "big")
 
 

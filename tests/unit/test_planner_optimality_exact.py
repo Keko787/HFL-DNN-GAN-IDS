@@ -1,4 +1,4 @@
-"""CMP_SC 8050 Phase 3: the exact solver and the one-stop methods (steps 3.2 to 3.4).
+"""Planner optimality analysis, Phase 3: the exact solver and the one-stop methods (steps 3.2 to 3.4).
 
 Step 3.4's check: the solver equals plain enumeration on 500 random cases of
 at most 7 devices, and every plan it returns passes check_plan with the value
@@ -15,15 +15,15 @@ import random
 
 import pytest
 
-from experiments.cs8050.exact import (
+from experiments.planner_optimality.exact import (
     TooLarge,
     best_one_site,
     best_one_stop,
     solve,
     solve_grouped,
 )
-from experiments.cs8050.problem import Device, Instance, Plan, Setting, Stop, check_plan
-from tests.unit._cs8050_brute import (
+from experiments.planner_optimality.problem import Device, Instance, Plan, Setting, Stop, check_plan
+from tests.unit._planner_optimality_brute import (
     brute_general,
     brute_grouped,
     brute_singleton,
@@ -68,7 +68,7 @@ def test_one_device_stops_lose_nothing_on_150_cases():
 
 
 def test_the_solver_splits_a_late_stop_into_two_valid_ones():
-    # tests/unit/test_cs8050_problem.py's instance: a at (100, 0) by 13 s, b at
+    # tests/unit/test_planner_optimality_problem.py's instance: a at (100, 0) by 13 s, b at
     # (100, 30) with no deadline, c at (-100, 0) by 40 s. There, serving a and b
     # as one stop at (100, 0) finishes at 14 s, late for a. As two stops at the
     # same site, a first (done at 12 s) and then b (14 s), it is valid; then c

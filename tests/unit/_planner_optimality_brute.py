@@ -1,6 +1,6 @@
-"""Brute-force references for the CMP_SC 8050 exact solver (step 3.4).
+"""Brute-force references for the exact solver (step 3.4).
 
-Independent of ``experiments.cs8050.exact``: plain depth-first enumeration of
+Independent of ``experiments.planner_optimality.exact``: plain depth-first enumeration of
 plans, with no earliest-time dominance. A prefix that breaks a rule is cut
 off, which loses nothing: a late stop stays late, and by the triangle
 inequality a prefix that cannot get home in time has no extension that can.
@@ -23,7 +23,7 @@ import random
 from itertools import combinations
 from typing import List, Optional, Sequence, Tuple
 
-from experiments.cs8050.problem import TOL, Device, Instance, Plan, Setting, Stop
+from experiments.planner_optimality.problem import TOL, Device, Instance, Plan, Setting, Stop
 
 
 def _options(inst: Instance, setting: Setting, sites):

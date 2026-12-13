@@ -1,4 +1,4 @@
-"""CMP_SC 8050 project, Phase 4 steps 4.1 to 4.3: the planner's stop placement and its limit.
+"""Planner optimality analysis, Phase 4 steps 4.1 to 4.3: the planner's stop placement and its limit.
 
 **The rule (step 4.1).** ``hermes.scheduler.stages.s3a_cluster.cluster_by_rf_range``
 places a setting's stops, at the setting's reach r:
@@ -19,7 +19,7 @@ anchor: a device within r of an earlier anchor joined that anchor's group. A
 disc of radius r holds at most 5 points that are pairwise more than r apart.
 Every anchor lies in some disc of a smallest cover, so the rule makes at most
 5 times the fewest stops possible (T3, Theorem 2, in
-``DeveloperDocs/cs8050/report/t3_t4.tex``).
+``DeveloperDocs/planner_optimality/proofs/t3_t4.tex``).
 
 **The fewest stops** (:func:`min_stops`). A disc of radius r that covers two or
 more points can be moved, keeping them covered, until two of them lie on its
@@ -43,7 +43,7 @@ from typing import List, Optional, Sequence, Tuple
 
 import numpy as np
 
-from experiments.cs8050.harness import circle_crossings
+from experiments.planner_optimality.harness import circle_crossings
 
 __all__ = [
     "Group", "s3a_groups", "anchors", "candidate_centres", "min_stops", "MinCover",

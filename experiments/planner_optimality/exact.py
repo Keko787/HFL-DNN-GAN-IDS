@@ -1,4 +1,4 @@
-"""CMP_SC 8050 project, Phase 3 steps 3.2 and 3.3: the exact solver and the one-stop methods.
+"""Planner optimality analysis, Phase 3 steps 3.2 and 3.3: the exact solver and the one-stop methods.
 
 :func:`solve` is the true best plan of the simplified problem
 (``problem.py``) over the instance's site list. It rests on one fact from T1
@@ -30,7 +30,7 @@ dynamic program in order of the latest finish. Both keep a Pareto front of
 exact on float send times.
 
 Every method returns a :class:`Solution` whose plan passes
-:func:`~experiments.cs8050.problem.check_plan` with the reported value (the
+:func:`~experiments.planner_optimality.problem.check_plan` with the reported value (the
 tests check this).
 """
 
@@ -44,7 +44,7 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
-from experiments.cs8050.problem import TOL, Instance, Plan, Setting, Stop
+from experiments.planner_optimality.problem import TOL, Instance, Plan, Setting, Stop
 
 __all__ = [
     "Solution", "TooLarge", "MAX_CELLS",

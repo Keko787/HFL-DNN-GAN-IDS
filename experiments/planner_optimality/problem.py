@@ -1,9 +1,9 @@
-"""CMP_SC 8050 project, Phase 1: the simplified trip-planning problem and its plan checker.
+"""Planner optimality analysis, Phase 1: the simplified trip-planning problem and its plan checker.
 
 The project asks how hard FeRRy's trip-planning problem is and how close the
 planner (``hermes/scheduler/plan/plan_search.py``) gets to the best plan. This
 module fixes the simplified problem that every proof and solver in the project
-uses (``DeveloperDocs/cs8050/problem_statement.md``) and checks a plan against
+uses (``DeveloperDocs/planner_optimality/problem_statement.md``) and checks a plan against
 it. It imports nothing from ``hermes``; the Phase 3 harness translates between
 the two.
 
@@ -168,7 +168,7 @@ class Setting:
     d_2 at rho_2, and so on. The d are strictly increasing and end at
     ``reach_m``; the rho are positive and never increase, as the CQI steps of
     ``hermes/l1/contact_link.py`` fall with distance. One step is a constant
-    rate, the proposal's model (:meth:`constant`).
+    rate, the simplest model (:meth:`constant`).
     """
 
     name: str
@@ -234,10 +234,10 @@ class Instance:
     * ``time_limit_s``: T; ``math.inf`` for none.
     * ``upload_s``: u, charged once when the drone lands with data. The empty
       plan never takes off, so it pays no upload, as in the planner.
-    * ``sites``: the allowed stop positions. Decision 1.5 makes them a finite
+    * ``sites``: the allowed stop positions, a finite
       list in the input; the experiments use two lists (the planner's stops,
       and the full list). None lifts the rule, to check a plan without a list.
-    * ``travel_quantum_s``: decision 1.6. The proofs round each leg's time up
+    * ``travel_quantum_s``: the proofs round each leg's time up
       to a multiple of a quantum; the experiments use None, the exact
       Euclidean time, as the planner does. Rounding up keeps the triangle
       inequality: ceil(a + b) <= ceil(a) + ceil(b).

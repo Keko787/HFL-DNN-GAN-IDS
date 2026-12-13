@@ -1,19 +1,19 @@
-"""CMP_SC 8050 project, Phase 5 runs: the gap study, the parts switched off, planning
+"""Planner optimality analysis, Phase 5 runs: the gap study, the parts switched off, planning
 time, the tipping point and the parallel test.
 
 The grid is frozen first (step 5.1) and every run reads it::
 
-    python -m experiments.cs8050.phase5 grid        # 5.1, 5.2: write grid.json once
-    python -m experiments.cs8050.phase5 gap         # 5.3, 5.4 (worker processes)
-    python -m experiments.cs8050.phase5 switched    # 5.5
-    python -m experiments.cs8050.phase5 tipping     # 5.7
-    python -m experiments.cs8050.phase5 parallel    # 5.8
-    python -m experiments.cs8050.phase5 timing      # 5.6 (one process; run it alone)
-    python -m experiments.cs8050.phase5 all         # all of the above, then the report
+    python -m experiments.planner_optimality.phase5 grid        # 5.1, 5.2: write grid.json once
+    python -m experiments.planner_optimality.phase5 gap         # 5.3, 5.4 (worker processes)
+    python -m experiments.planner_optimality.phase5 switched    # 5.5
+    python -m experiments.planner_optimality.phase5 tipping     # 5.7
+    python -m experiments.planner_optimality.phase5 parallel    # 5.8
+    python -m experiments.planner_optimality.phase5 timing      # 5.6 (one process; run it alone)
+    python -m experiments.planner_optimality.phase5 all         # all of the above, then the report
 
-``experiments.cs8050.phase5_report`` builds the tables and charts (steps 5.9 and
+``experiments.planner_optimality.phase5_report`` builds the tables and charts (steps 5.9 and
 5.10) from the saved files alone. Each run appends one JSON row per case to
-``<name>.jsonl`` under ``--out`` (default ``results/cs8050/phase5``) and skips
+``<name>.jsonl`` under ``--out`` (default ``results/planner_optimality/phase5``) and skips
 cases already there, so a stopped run resumes; ``--fresh`` starts over.
 
 What each gap row holds (step 5.3). The planner runs unchanged (harness.py,
@@ -51,14 +51,14 @@ from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait  # noq
 from pathlib import Path  # noqa: E402
 from typing import Any, Callable, Dict, Iterable, Iterator, List, Mapping, Optional, Sequence  # noqa: E402
 
-from experiments.cs8050 import layouts as L  # noqa: E402
+from experiments.planner_optimality import layouts as L  # noqa: E402
 
 GRID_FILE = "grid.json"
-DEFAULT_OUT = "results/cs8050/phase5"
+DEFAULT_OUT = "results/planner_optimality/phase5"
 EPS = 1e-9
 
-#: The frozen grid (steps 5.1 and 5.2), as the user settled it on 6 Dec 2026:
-#: the proposal's cells with the two random families, 30 layouts a cell, tight
+#: The frozen grid (steps 5.1 and 5.2), as settled on 6 Dec 2026:
+#: the study's cells with the two random families, 30 layouts a cell, tight
 #: and loose at 0.4 and 0.8 of a full tour.
 GRID: Dict[str, Any] = {
     "version": 1,
@@ -75,7 +75,7 @@ GRID: Dict[str, Any] = {
     "seed_rule": "layouts.layout_seed(n, family, field, index); index 0..per_cell-1",
     "full_list_max_devices": 16,
     "lp_full_max_devices": 96,
-    "tricky": "every case in experiments/cs8050/tricky.py at its own budget",
+    "tricky": "every case in experiments/planner_optimality/tricky.py at its own budget",
     "switched": {
         "6": ["exact_off"],
         "7-20": ["local_only", "whole", "weighted", "fixed:wide", "fixed:medium", "fixed:narrow"],
@@ -84,7 +84,7 @@ GRID: Dict[str, Any] = {
     "tipping": {"sizes": [6, 12, 24, 48, 96], "fields_m": [200.0, 300.0, 500.0],
                 "payload_mb": [0.25, 0.5, 1.0, 2.0, 4.0], "per_cell": 10,
                 "limits": ["none", L.LIMIT_LOOSE], "beta": 1.022257230140748,
-                "beta_source": "results/cs8050/phase4/tour_summary.json"},
+                "beta_source": "results/planner_optimality/phase4/tour_summary.json"},
     "parallel": {"sizes": [6, 12, 24, 48, 96], "per_size": 10, "repeats": 5, "startup_repeats": 3},
 }
 
@@ -103,11 +103,11 @@ def _commit() -> str:
     """HEAD, with ``+dirty`` when the study's code differs from it (see :func:`code_hash`)."""
     import subprocess
 
-    from experiments.cs8050.runs import _commit as c
+    from experiments.planner_optimality.runs import _commit as c
 
     head = c()
     try:
-        dirty = subprocess.run(["git", "status", "--porcelain", "--", "experiments/cs8050"],
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", "experiments/planner_optimality"],
                                capture_output=True, text=True, check=True).stdout.strip()
     except Exception:  # noqa: BLE001 - outside a checkout
         dirty = ""
@@ -115,7 +115,7 @@ def _commit() -> str:
 
 
 def code_hash() -> str:
-    """A hash of the study's code (``experiments/cs8050/*.py`` but the report), line
+    """A hash of the study's code (``experiments/planner_optimality/*.py`` but the report), line
     endings normalized, so a later commit can be matched to the code that ran."""
     h = hashlib.sha256()
     for path in sorted(Path(__file__).resolve().parent.glob("*.py")):
@@ -161,7 +161,7 @@ def gap_cases(grid: Mapping[str, Any]) -> List[Dict[str, Any]]:
                         for k in range(grid["per_cell"]):
                             out.append({"kind": kind, "family": fam, "n": n, "field": field,
                                         "limit": lim, "index": k})
-    from experiments.cs8050 import tricky as TR
+    from experiments.planner_optimality import tricky as TR
 
     for name in TR.names():
         out.append({"kind": "tricky", "family": L.FAMILY_TRICKY, "name": name,
@@ -174,7 +174,7 @@ def gap_cases(grid: Mapping[str, Any]) -> List[Dict[str, Any]]:
 def layout_of(spec: Mapping[str, Any], payload_bytes: Optional[float] = None) -> L.Layout:
     kw = {} if payload_bytes is None else {"size_bytes": float(payload_bytes)}
     if spec["family"] == L.FAMILY_TRICKY:
-        from experiments.cs8050 import tricky as TR
+        from experiments.planner_optimality import tricky as TR
 
         lay = TR.case(spec["name"]).layout
         if payload_bytes is not None:
@@ -184,10 +184,10 @@ def layout_of(spec: Mapping[str, Any], payload_bytes: Optional[float] = None) ->
 
 
 def config_of(spec: Mapping[str, Any], **changes: Any):
-    from experiments.cs8050.harness import HarnessConfig
+    from experiments.planner_optimality.harness import HarnessConfig
 
     if spec["family"] == L.FAMILY_TRICKY:
-        from experiments.cs8050 import tricky as TR
+        from experiments.planner_optimality import tricky as TR
 
         changes.setdefault("budget_s", TR.case(spec["name"]).budget_s)
     return HarnessConfig(**changes)
@@ -212,11 +212,11 @@ def _plan_json(plan) -> Dict[str, Any]:
 
 def gap_case(spec: Mapping[str, Any], grid: Mapping[str, Any]) -> Dict[str, Any]:
     """The planner and every best and bound for one case (module docstring)."""
-    from experiments.cs8050.bounds import lp_bound
-    from experiments.cs8050.exact import solve, solve_grouped
-    from experiments.cs8050.harness import instances, run_planner
-    from experiments.cs8050.problem import check_plan
-    from experiments.cs8050.tipping import served_upper_bound
+    from experiments.planner_optimality.bounds import lp_bound
+    from experiments.planner_optimality.exact import solve, solve_grouped
+    from experiments.planner_optimality.harness import instances, run_planner
+    from experiments.planner_optimality.problem import check_plan
+    from experiments.planner_optimality.tipping import served_upper_bound
 
     lay = layout_of(spec)
     n = lay.n_devices
@@ -318,8 +318,8 @@ def switched_cases(grid: Mapping[str, Any]) -> List[Dict[str, Any]]:
 
 
 def switched_case(spec: Mapping[str, Any], grid: Mapping[str, Any]) -> Dict[str, Any]:
-    from experiments.cs8050.harness import instances, run_planner
-    from experiments.cs8050.problem import check_plan
+    from experiments.planner_optimality.harness import instances, run_planner
+    from experiments.planner_optimality.problem import check_plan
 
     lay = layout_of(spec)
     world = run_planner(lay, config_of(spec, **SWITCHED[spec["variant"]]))
@@ -356,9 +356,9 @@ def predict_setting(lay: L.Layout, rt, beta: float) -> Dict[str, Any]:
     """The formula's pick (T4): each setting's time with its own stop count."""
     from hermes.types import MissionPass
 
-    from experiments.cs8050 import placement as P
-    from experiments.cs8050 import tipping as TP
-    from experiments.cs8050.harness import _setting
+    from experiments.planner_optimality import placement as P
+    from experiments.planner_optimality import tipping as TP
+    from experiments.planner_optimality.harness import _setting
 
     session = float(rt.session_bytes(MissionPass.COLLECT))
     classes = rt.plan_classes()
@@ -377,7 +377,7 @@ def predict_setting(lay: L.Layout, rt, beta: float) -> Dict[str, Any]:
 
 
 def tipping_case(spec: Mapping[str, Any], grid: Mapping[str, Any]) -> Dict[str, Any]:
-    from experiments.cs8050.harness import HarnessConfig, _runtime, run_planner
+    from experiments.planner_optimality.harness import HarnessConfig, _runtime, run_planner
 
     lay = layout_of(spec, payload_bytes=spec["payload_mb"] * 1e6)
     cfg = HarnessConfig(budget_s=1e7) if spec["budget"] == "none" else HarnessConfig()
@@ -507,9 +507,9 @@ def timing_cases(grid: Mapping[str, Any]) -> List[Dict[str, Any]]:
 
 
 def timing_case(spec: Mapping[str, Any], grid: Mapping[str, Any]) -> Dict[str, Any]:
-    from experiments.cs8050.bounds import lp_bound
-    from experiments.cs8050.exact import solve
-    from experiments.cs8050.harness import instances, run_planner
+    from experiments.planner_optimality.bounds import lp_bound
+    from experiments.planner_optimality.exact import solve
+    from experiments.planner_optimality.harness import instances, run_planner
 
     lay = layout_of(spec)
     walls = []
@@ -549,7 +549,7 @@ def _capture(lay: L.Layout, config) -> Dict[str, Any]:
     """Run the planner once and keep the inputs it gave plan_search."""
     import hermes.scheduler.plan.plan_search as PS
 
-    from experiments.cs8050.harness import run_planner
+    from experiments.planner_optimality.harness import run_planner
 
     got: Dict[str, Any] = {}
     orig = PS.plan_search
@@ -572,7 +572,7 @@ def _summary(result) -> Dict[str, Any]:
 
 
 def _par_prepare(layout_json: Mapping[str, Any]) -> bool:
-    from experiments.cs8050.harness import HarnessConfig
+    from experiments.planner_optimality.harness import HarnessConfig
 
     _PAR.clear()
     _PAR.update(_capture(L.Layout.from_json(layout_json), HarnessConfig()))
@@ -614,7 +614,7 @@ def parallel_rows(grid: Mapping[str, Any]) -> Iterator[Dict[str, Any]]:
             f.result()
         for n in g["sizes"]:
             for k in range(g["per_size"]):
-                from experiments.cs8050.harness import HarnessConfig
+                from experiments.planner_optimality.harness import HarnessConfig
 
                 lay = L.spread(n, 300.0, k)
                 cap = _capture(lay, HarnessConfig())
@@ -743,7 +743,7 @@ def cmd_all(args) -> int:
         rc |= fn(argparse.Namespace(out=args.out, workers=args.workers, fresh=args.fresh, only=None))
     rc |= cmd_parallel(args)
     rc |= cmd_timing(args)
-    from experiments.cs8050 import phase5_report
+    from experiments.planner_optimality import phase5_report
 
     rc |= phase5_report.main(["--out", args.out])
     return rc

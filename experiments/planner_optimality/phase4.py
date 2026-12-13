@@ -1,13 +1,13 @@
-"""CMP_SC 8050 project, Phase 4 runs: the placement limit, stop count and importance,
+"""Planner optimality analysis, Phase 4 runs: the placement limit, stop count and importance,
 the route search's bad cases, and the tour constant behind the tipping point.
 
-    python -m experiments.cs8050.phase4 placement   # steps 4.2, 4.3
-    python -m experiments.cs8050.phase4 stopcount   # step 4.4
-    python -m experiments.cs8050.phase4 route       # steps 4.6, 4.7
-    python -m experiments.cs8050.phase4 tour        # steps 4.8, 4.9
+    python -m experiments.planner_optimality.phase4 placement   # steps 4.2, 4.3
+    python -m experiments.planner_optimality.phase4 stopcount   # step 4.4
+    python -m experiments.planner_optimality.phase4 route       # steps 4.6, 4.7
+    python -m experiments.planner_optimality.phase4 tour        # steps 4.8, 4.9
 
 Each writes ``<name>.jsonl`` (one row per case) and ``<name>_summary.json``
-under ``--out`` (default ``results/cs8050/phase4``), with the git commit.
+under ``--out`` (default ``results/planner_optimality/phase4``), with the git commit.
 """
 
 from __future__ import annotations
@@ -22,15 +22,15 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
-from experiments.cs8050 import layouts as L
-from experiments.cs8050 import placement as P
-from experiments.cs8050 import tipping as TP
-from experiments.cs8050 import tricky as TR
-from experiments.cs8050.exact import solve, solve_grouped
-from experiments.cs8050.harness import (HarnessConfig, _runtime, _setting, full_tour_s,
+from experiments.planner_optimality import layouts as L
+from experiments.planner_optimality import placement as P
+from experiments.planner_optimality import tipping as TP
+from experiments.planner_optimality import tricky as TR
+from experiments.planner_optimality.exact import solve, solve_grouped
+from experiments.planner_optimality.harness import (HarnessConfig, _runtime, _setting, full_tour_s,
                                         instances, run_planner)
-from experiments.cs8050.problem import Plan, check_plan
-from experiments.cs8050.runs import _commit
+from experiments.planner_optimality.problem import Plan, check_plan
+from experiments.planner_optimality.runs import _commit
 
 EPS = 1e-9
 
@@ -350,7 +350,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                             ("route", cmd_route, {"count": 600, "seed": 2, "confirm": 10}),
                             ("tour", cmd_tour, {"count": 10})):
         s = sub.add_parser(name)
-        s.add_argument("--out", default="results/cs8050/phase4")
+        s.add_argument("--out", default="results/planner_optimality/phase4")
         for k, v in extra.items():
             s.add_argument(f"--{k}", type=int, default=v)
         s.set_defaults(fn=fn)

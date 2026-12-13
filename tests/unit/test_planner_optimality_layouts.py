@@ -1,10 +1,10 @@
-"""CMP_SC 8050 Phase 3 step 3.1: the seeded layout generator."""
+"""Planner optimality analysis, Phase 3 step 3.1: the seeded layout generator."""
 
 from __future__ import annotations
 
 import pytest
 
-from experiments.cs8050 import layouts as L
+from experiments.planner_optimality import layouts as L
 from experiments.exp4.topology_builder import device_positions
 
 
@@ -64,3 +64,16 @@ def test_limit_labels():
     assert L.spread(3, 200, 0).limit_share == L.LIMIT_SHARES["loose"]
     with pytest.raises(ValueError):
         L.spread(3, 200, 0, limit="medium")
+
+
+def test_layout_seed_label_is_frozen():
+    """The label is part of every layout's seed: changing it changes every layout
+    and the frozen results in results/planner_optimality could not be reproduced."""
+    import hashlib
+
+    from experiments.planner_optimality import layouts as L
+
+    assert L.LAYOUT_SEED_LABEL == "cs8050"
+    payload = "|".join(["8", "cs8050", L.FAMILY_SPREAD, "300", "0"])
+    expected = int.from_bytes(hashlib.sha256(payload.encode()).digest()[:4], "big")
+    assert L.layout_seed(8, L.FAMILY_SPREAD, 300.0, 0) == expected

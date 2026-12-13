@@ -1,4 +1,4 @@
-"""CMP_SC 8050 project, Phase 4 steps 4.3 and 4.6: the tricky layouts.
+"""Planner optimality analysis, Phase 4 steps 4.3 and 4.6: the tricky layouts.
 
 Each family is a hand-built layout with the time limit that makes it bite
 (``budget_s``, the planner's mission budget in seconds from takeoff, for the
@@ -38,8 +38,8 @@ import math
 from dataclasses import dataclass
 from typing import Dict, List, Tuple
 
-from experiments.cs8050 import layouts as L
-from experiments.cs8050.placement import pentagon, pentagons
+from experiments.planner_optimality import layouts as L
+from experiments.planner_optimality.placement import pentagon, pentagons
 
 __all__ = ["TrickyCase", "CASES", "case", "names", "exchange_trap", "WIDE_REACH_M",
            "WIDE_SEND_S", "UPLOAD_S", "SPEED_M_S"]

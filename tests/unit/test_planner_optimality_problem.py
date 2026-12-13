@@ -1,4 +1,4 @@
-"""CMP_SC 8050 Phase 1: the plan checker on hand-built plans (exit check of Phase 1).
+"""Planner optimality analysis, Phase 1: the plan checker on hand-built plans (exit check of Phase 1).
 
 One small instance, worked by hand. The dock is at the origin, the drone flies
 at 10 m/s, uploads for 5 s on landing and has 60 s. Every device sends
@@ -22,7 +22,7 @@ from dataclasses import replace
 
 import pytest
 
-from experiments.cs8050.problem import (
+from experiments.planner_optimality.problem import (
     RULE_DEADLINE,
     RULE_EMPTY_STOP,
     RULE_REACH,

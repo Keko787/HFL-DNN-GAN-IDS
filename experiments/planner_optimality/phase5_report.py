@@ -1,9 +1,9 @@
-"""CMP_SC 8050 project, Phase 5 report: statistics, tables and charts (steps 5.9 to
+"""Planner optimality analysis, Phase 5 report: statistics, tables and charts (steps 5.9 to
 5.11), built from the saved run files alone::
 
-    python -m experiments.cs8050.phase5_report [--out results/cs8050/phase5]
+    python -m experiments.planner_optimality.phase5_report [--out results/planner_optimality/phase5]
 
-It reads ``grid.json`` and the ``*.jsonl`` files ``experiments.cs8050.phase5``
+It reads ``grid.json`` and the ``*.jsonl`` files ``experiments.planner_optimality.phase5``
 wrote and never runs the planner or a solver. Under ``<out>/report`` it writes
 the CSV tables, ``report.md``, four charts (PNG and PDF) and ``MANIFEST.json``:
 the sha256 of every saved file, the commit and the grid's hash.
@@ -776,7 +776,7 @@ def _markdown(grid_data, counts, expected, pooled, modes, worst10, tricky, sw_al
               parallel, startup, skips, worst10_flown=(), empties=()) -> str:
     g = grid_data["grid"]
     lines = [
-        "# CS8050 Phase 5 report (built from the saved files)",
+        "# Planner optimality: Phase 5 report (built from the saved files)",
         "",
         f"Grid hash `{grid_data['hash']}`, frozen {grid_data.get('frozen_at')} at commit "
         f"`{grid_data.get('commit')}`. Gaps are percentages of served importance; "
@@ -922,7 +922,7 @@ def _markdown(grid_data, counts, expected, pooled, modes, worst10, tricky, sw_al
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("--out", default="results/cs8050/phase5")
+    p.add_argument("--out", default="results/planner_optimality/phase5")
     args = p.parse_args(argv)
     summary = build(Path(args.out))
     print(json.dumps(summary["counts"]), flush=True)

@@ -1,4 +1,4 @@
-"""CMP_SC 8050 Phase 4, steps 4.8 to 4.10: the tipping formula and the skip rule.
+"""Planner optimality analysis, Phase 4, steps 4.8 to 4.10: the tipping formula and the skip rule.
 
 The tour term, the mean send rate over a stop's disc, the tie in data size
 (the time is linear in it), the closed form for the device count where the
@@ -13,10 +13,10 @@ import random
 
 import pytest
 
-from experiments.cs8050 import tipping as TP
-from experiments.cs8050.exact import solve
-from experiments.cs8050.problem import Setting
-from tests.unit._cs8050_brute import random_instance
+from experiments.planner_optimality import tipping as TP
+from experiments.planner_optimality.exact import solve
+from experiments.planner_optimality.problem import Setting
+from tests.unit._planner_optimality_brute import random_instance
 
 WIDE = Setting.constant("wide", 60.0, 2.5e6)
 NARROW = Setting.constant("narrow", 230.0, 0.5e6)
@@ -124,7 +124,7 @@ def test_the_skip_rule_is_sound():
 def test_a_far_setting_is_skipped_when_the_dock_setting_serves_everyone():
     """Every device sits next to the dock: the narrow setting serves all from
     one stop, and a setting that reaches no one within the limit is skipped."""
-    from experiments.cs8050.problem import Device, Instance
+    from experiments.planner_optimality.problem import Device, Instance
 
     devs = tuple(Device(f"d{i}", (3.0 * i, 0.0), 1.0, 1e3, 1e6) for i in range(4))
     tiny = Setting.constant("tiny", 1.0, 1e3)  # 1000 s a device: nothing fits

@@ -1,4 +1,4 @@
-"""CMP_SC 8050 project, Phase 4 steps 4.8 to 4.10: when the long-reach setting wins (T4).
+"""Planner optimality analysis, Phase 4 steps 4.8 to 4.10: when the long-reach setting wins (T4).
 
 **The model (step 4.8).** Serving all n devices of a square field of area A
 on setting c takes about
@@ -40,7 +40,7 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
-from experiments.cs8050.problem import Instance, Setting
+from experiments.planner_optimality.problem import Instance, Setting
 
 __all__ = [
     "BETA_BHH", "Prediction", "tour_s", "mean_inverse_rate", "predict", "best_setting",
@@ -179,7 +179,7 @@ def served_upper_bound(instance: Instance, setting: Setting) -> float:
     T - u - 2R of sending in all; the fractional knapsack over them bounds
     the weight, and the bound is the largest over R.
     """
-    from experiments.cs8050.exact import _sites
+    from experiments.planner_optimality.exact import _sites
 
     T, u = instance.time_limit_s, instance.upload_s
     sites = _sites(instance)
@@ -220,7 +220,7 @@ def skip(instance: Instance, lower: Optional[Mapping[str, float]] = None) -> Dic
 
     ``lower`` gives each setting's known plan value (default: its best
     one-stop plan, T1 Proposition 2)."""
-    from experiments.cs8050.exact import best_one_stop
+    from experiments.planner_optimality.exact import best_one_stop
 
     if lower is None:
         lower = {}

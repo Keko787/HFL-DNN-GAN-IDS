@@ -1,10 +1,10 @@
-"""CMP_SC 8050 Phase 3: the upper bound (step 3.10) and the harness (steps 3.5, 3.6, 3.8).
+"""Planner optimality analysis, Phase 3: the upper bound (step 3.10) and the harness (steps 3.5, 3.6, 3.8).
 
 The bound is never below the exact best, on random cases and on the
 planner's own instances. The harness runs the unchanged planner, whose plan
 passes check_plan on the simplified instance built from its inputs; with the
 extra rules off its served importance equals the best over its own set of
-plans (step 3.8; the 500-layout run is ``experiments.cs8050.runs match``);
+plans (step 3.8; the 500-layout run is ``experiments.planner_optimality.runs match``);
 and the true best on its stops, and on the full site list, is never below it.
 """
 
@@ -15,12 +15,12 @@ import random
 
 import pytest
 
-from experiments.cs8050 import layouts as L
-from experiments.cs8050.bounds import lp_bound
-from experiments.cs8050.exact import solve, solve_grouped
-from experiments.cs8050.harness import HarnessConfig, circle_crossings, instances, run_planner
-from experiments.cs8050.problem import check_plan
-from tests.unit._cs8050_brute import random_instance
+from experiments.planner_optimality import layouts as L
+from experiments.planner_optimality.bounds import lp_bound
+from experiments.planner_optimality.exact import solve, solve_grouped
+from experiments.planner_optimality.harness import HarnessConfig, circle_crossings, instances, run_planner
+from experiments.planner_optimality.problem import check_plan
+from tests.unit._planner_optimality_brute import random_instance
 
 
 def test_bound_is_never_below_the_exact_best_on_random_cases():

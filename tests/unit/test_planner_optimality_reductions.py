@@ -1,4 +1,4 @@
-"""CMP_SC 8050 Phase 2: the two conversions of T1, checked with the plan checker.
+"""Planner optimality analysis, Phase 2: the two conversions of T1, checked with the plan checker.
 
 These tests check the yes-to-yes maps of Lemmas 1 and 2 and the facts the
 no-to-no arguments rest on (a device is only served at its own point; a step
@@ -13,7 +13,7 @@ import math
 
 import pytest
 
-from experiments.cs8050.problem import (
+from experiments.planner_optimality.problem import (
     RULE_REACH,
     RULE_TIME_LIMIT,
     Plan,
@@ -21,7 +21,7 @@ from experiments.cs8050.problem import (
     Stop,
     check_plan,
 )
-from experiments.cs8050.reductions import (
+from experiments.planner_optimality.reductions import (
     from_grid_graph,
     from_knapsack,
     grid_device_id,

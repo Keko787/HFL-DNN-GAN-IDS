@@ -1,4 +1,4 @@
-"""CMP_SC 8050 project, Phase 3 step 3.10: an upper bound for sizes the solver cannot reach.
+"""Planner optimality analysis, Phase 3 step 3.10: an upper bound for sizes the solver cannot reach.
 
 :func:`lp_bound` is a linear program whose optimum is never below the best
 plan's served importance, solved with SciPy's HiGHS. Per setting (a plan uses
@@ -48,7 +48,7 @@ from scipy.optimize import linprog
 from scipy.sparse import coo_matrix
 from scipy.spatial import cKDTree
 
-from experiments.cs8050.problem import TOL, Instance
+from experiments.planner_optimality.problem import TOL, Instance
 
 __all__ = ["Bound", "lp_bound"]
 

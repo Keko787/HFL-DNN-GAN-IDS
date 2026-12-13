@@ -1,4 +1,4 @@
-"""CMP_SC 8050 project, Phase 3 steps 3.5 and 3.6: the harness around the unchanged planner.
+"""Planner optimality analysis, Phase 3 steps 3.5 and 3.6: the harness around the unchanged planner.
 
 :func:`run_planner` builds the planner's inputs for a layout the way the mule
 does (``tests/unit/test_p4_fl_scheduler_plan.py``'s ``_t2_ferry``: a
@@ -21,7 +21,7 @@ its send time at each site is the planner's own member dwell there
 setting's rate steps are built at every device-to-site distance that occurs,
 so the checker's send time equals the planner's wherever a plan can stop.
 
-Two site lists per setting (step 3.6, decision 1.5):
+Two site lists per setting (step 3.6):
 
 * ``planner``: the stops the planner is offered on the class (S3a's).
 * ``full``: those stops, the device positions, and every point where two
@@ -40,8 +40,8 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
-from experiments.cs8050.layouts import Layout
-from experiments.cs8050.problem import Device, Instance, Plan, Setting, Stop, check_plan
+from experiments.planner_optimality.layouts import Layout
+from experiments.planner_optimality.problem import Device, Instance, Plan, Setting, Stop, check_plan
 
 __all__ = [
     "HarnessConfig", "PlannerRun", "PlannerWorld", "CaseInstances",
@@ -208,7 +208,7 @@ def run_planner(layout: Layout, config: HarnessConfig = HarnessConfig()) -> Plan
     records = [DeviceRecord(device_id=d, last_known_position=(x, y, 0.0),
                             spectrum_sig=SpectrumSig(bands=(0,), last_good_snr_per_band=(20.0,)))
                for d, (x, y) in zip(ids, layout.positions)]
-    sch.ingest_slice(MissionSlice(mule_id=MuleID("cs8050"), device_ids=ids, issued_round=0,
+    sch.ingest_slice(MissionSlice(mule_id=MuleID("planner-optimality"), device_ids=ids, issued_round=0,
                                   issued_at=clock()), registry_records=records)
     sch.start_mission()
     sch.set_mission_round(1)

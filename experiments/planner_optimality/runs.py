@@ -1,6 +1,6 @@
-"""CMP_SC 8050 project, Phase 3 runs: step 3.8 (match the planner) and step 3.9 (solver reach).
+"""Planner optimality analysis, Phase 3 runs: step 3.8 (match the planner) and step 3.9 (solver reach).
 
-``match`` (step 3.8, Risk 2): on layouts of at most 6 devices, where the
+``match`` (step 3.8): on layouts of at most 6 devices, where the
 planner runs its ``exact`` search, with the extra rules off (harness.py), the
 planner's served importance must equal the best over the planner's own set
 of plans (``exact.solve_grouped``) on the same stops, and the planner's plan
@@ -8,12 +8,12 @@ must pass ``check_plan``. Every difference is listed. It also records the
 true best on the planner's stops (``exact.solve``: any device at any stop in
 reach, repeat visits) and on the full site list, the two gaps of step 3.6.
 
-``reach`` (step 3.9, Risk 1): the solver's time on the planner's stops, from
+``reach`` (step 3.9): the solver's time on the planner's stops, from
 6 to 24 devices, 20 layouts each, and the largest size every layout
 finishes within 60 s and within the table limit (``exact.MAX_CELLS``).
 
-    python -m experiments.cs8050.runs match --out results/cs8050/phase3
-    python -m experiments.cs8050.runs reach --out results/cs8050/phase3
+    python -m experiments.planner_optimality.runs match --out results/planner_optimality/phase3
+    python -m experiments.planner_optimality.runs reach --out results/planner_optimality/phase3
 """
 
 from __future__ import annotations
@@ -28,10 +28,10 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
-from experiments.cs8050 import layouts as L
-from experiments.cs8050.exact import MAX_CELLS, TooLarge, solve, solve_grouped
-from experiments.cs8050.harness import HarnessConfig, instances, run_planner
-from experiments.cs8050.problem import check_plan
+from experiments.planner_optimality import layouts as L
+from experiments.planner_optimality.exact import MAX_CELLS, TooLarge, solve, solve_grouped
+from experiments.planner_optimality.harness import HarnessConfig, instances, run_planner
+from experiments.planner_optimality.problem import check_plan
 
 EPS = 1e-9
 
@@ -197,11 +197,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
     m = sub.add_parser("match", help="step 3.8: the planner's exact search against the solver")
-    m.add_argument("--out", default="results/cs8050/phase3")
+    m.add_argument("--out", default="results/planner_optimality/phase3")
     m.add_argument("--count", type=int, default=500)
     m.set_defaults(fn=cmd_match)
     r = sub.add_parser("reach", help="step 3.9: how far the solver goes")
-    r.add_argument("--out", default="results/cs8050/phase3")
+    r.add_argument("--out", default="results/planner_optimality/phase3")
     r.add_argument("--n-min", type=int, default=6)
     r.add_argument("--n-max", type=int, default=24)
     r.add_argument("--count", type=int, default=20)

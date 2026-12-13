@@ -1,4 +1,4 @@
-"""CMP_SC 8050 Phase 3 step 3.7: the solver gives T1's conversions the same yes or no.
+"""Planner optimality analysis, Phase 3 step 3.7: the solver gives T1's conversions the same yes or no.
 
 Both directions of Lemmas 1 and 2 (and Remark 3's Euclidean TSP conversion),
 checked by machine on small cases: the exact solver's best value on the
@@ -14,8 +14,8 @@ import random
 
 import pytest
 
-from experiments.cs8050.exact import solve
-from experiments.cs8050.reductions import (
+from experiments.planner_optimality.exact import solve
+from experiments.planner_optimality.reductions import (
     from_euclidean_tsp,
     from_grid_graph,
     from_knapsack,

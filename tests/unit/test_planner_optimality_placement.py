@@ -1,4 +1,4 @@
-"""CMP_SC 8050 Phase 4, steps 4.1 to 4.3: the planner's stop placement and its limit.
+"""Planner optimality analysis, Phase 4, steps 4.1 to 4.3: the planner's stop placement and its limit.
 
 The placement is the planner's own ``cluster_by_rf_range``; its anchors are
 pairwise more than one reach apart; the fewest stops are exact (the set cover
@@ -15,9 +15,9 @@ import random
 
 import pytest
 
-from experiments.cs8050 import layouts as L
-from experiments.cs8050 import placement as P
-from experiments.cs8050.harness import HarnessConfig, instances, run_planner
+from experiments.planner_optimality import layouts as L
+from experiments.planner_optimality import placement as P
+from experiments.planner_optimality.harness import HarnessConfig, instances, run_planner
 
 REACHES = (60.0, 119.47, 232.16)
 

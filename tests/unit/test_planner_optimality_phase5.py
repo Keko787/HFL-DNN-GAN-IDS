@@ -1,4 +1,4 @@
-"""CMP_SC 8050 Phase 5: the frozen grid, one case of each run, and the report.
+"""Planner optimality analysis, Phase 5: the frozen grid, one case of each run, and the report.
 
 The grid has the counts settled on 6 Dec 2026; a gap row keeps the chain
 planner <= own family <= any plan on its stops <= any plan on the full list,
@@ -14,10 +14,10 @@ from pathlib import Path
 
 import pytest
 
-from experiments.cs8050 import layouts as L
-from experiments.cs8050 import phase5 as P5
-from experiments.cs8050 import phase5_report as R
-from experiments.cs8050 import tricky as TR
+from experiments.planner_optimality import layouts as L
+from experiments.planner_optimality import phase5 as P5
+from experiments.planner_optimality import phase5_report as R
+from experiments.planner_optimality import tricky as TR
 
 TOL = 1e-6
 

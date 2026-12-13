@@ -1,4 +1,4 @@
-"""CMP_SC 8050 Phase 4, steps 4.3 to 4.6: the hand-built bad cases.
+"""Planner optimality analysis, Phase 4, steps 4.3 to 4.6: the hand-built bad cases.
 
 The physics the traps are built on matches the runtime; the pentagons make
 5 stops each on the wide setting; and the exchange trap holds on the real
@@ -12,11 +12,11 @@ import math
 
 import pytest
 
-from experiments.cs8050 import layouts as L
-from experiments.cs8050 import placement as P
-from experiments.cs8050 import tricky as TR
-from experiments.cs8050.exact import solve_grouped
-from experiments.cs8050.harness import HarnessConfig, _runtime, _setting, instances, run_planner
+from experiments.planner_optimality import layouts as L
+from experiments.planner_optimality import placement as P
+from experiments.planner_optimality import tricky as TR
+from experiments.planner_optimality.exact import solve_grouped
+from experiments.planner_optimality.harness import HarnessConfig, _runtime, _setting, instances, run_planner
 
 
 @pytest.fixture(scope="module")
@@ -67,7 +67,7 @@ def test_the_dock_pentagon_serves_nothing_on_the_wide_stops():
     w = run_planner(c.layout, HarnessConfig(budget_s=c.budget_s, band_class_policy="fixed:wide"))
     ci = instances(w)
     assert solve_grouped(ci.planner["wide"], {"wide": ci.groups["wide"]}).value == 0.0
-    from experiments.cs8050.exact import solve
+    from experiments.planner_optimality.exact import solve
 
     assert solve(ci.full["wide"]).value == 5.0
 
@@ -76,7 +76,7 @@ def test_the_dock_pentagon_serves_nothing_on_the_wide_stops():
 def test_the_exchange_trap_range(m, served):
     """The trap holds to m = 21 by the hand argument (and 22 by the run); from
     23 a near stop and m - 20 cluster devices fit. The cluster alone is valid."""
-    from experiments.cs8050.problem import Plan, check_plan
+    from experiments.planner_optimality.problem import Plan, check_plan
 
     pts, budget = TR.exchange_trap(m)
     lay = L.Layout(L.FAMILY_TRICKY, len(pts), 300.0, 0, 0, pts, params={"name": f"x{m}"})

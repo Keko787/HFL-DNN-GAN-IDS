@@ -1,9 +1,9 @@
-"""CMP_SC 8050 project, Phase 2: the two conversions of the hardness proof T1.
+"""Planner optimality analysis, Phase 2: the two conversions of the hardness proof T1.
 
 Each conversion turns an instance of a known NP-complete problem into a
-planning instance (:class:`~experiments.cs8050.problem.Instance`) and a target
+planning instance (:class:`~experiments.planner_optimality.problem.Instance`) and a target
 W, and comes with the map that turns a certificate of the known problem into a
-valid plan worth W. The proofs are in ``DeveloperDocs/cs8050/report/t1_hardness.tex``:
+valid plan worth W. The proofs are in ``DeveloperDocs/planner_optimality/proofs/t1_hardness.tex``:
 
 * :func:`from_grid_graph` is Lemma 1 (routing). A grid graph has a Hamiltonian
   cycle exactly when the instance has a valid plan serving every device.
@@ -13,10 +13,10 @@ valid plan worth W. The proofs are in ``DeveloperDocs/cs8050/report/t1_hardness.
   plan worth at least V. :func:`plan_from_items` is the yes-to-yes map.
 
 Both conversions give the same instance for exact and for rounded travel
-times (decision 1.6), up to the ``travel_quantum_s`` field, and both proofs
+times, up to the ``travel_quantum_s`` field, and both proofs
 hold for the two. The no-to-no direction is checked on small cases by the
 exact solver in step 3.7; the tests here check the yes-to-yes maps with
-:func:`~experiments.cs8050.problem.check_plan`.
+:func:`~experiments.planner_optimality.problem.check_plan`.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from __future__ import annotations
 import math
 from typing import Iterable, Optional, Sequence, Tuple
 
-from experiments.cs8050.problem import Device, Instance, Plan, Setting, Stop
+from experiments.planner_optimality.problem import Device, Instance, Plan, Setting, Stop
 
 __all__ = [
     "GridPoint",
