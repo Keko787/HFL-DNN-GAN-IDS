@@ -74,7 +74,10 @@ def load(path: Path) -> list[LinkRecord]:
 def compare(before: Sequence[LinkRecord], after: Sequence[LinkRecord]) -> list[str]:
     """Links that worked must still work; links that fail now must have failed before."""
     ok_before = {(r.file, r.target) for r in before if r.ok}
-    bad_before = {(r.file, r.target) for r in before if not r.ok}
+    # A broken link keeps its text when its doc moves, and keeps its target when
+    # the text is rewritten, so already-broken means a match on either.
+    bad_raw = {(r.file, r.raw) for r in before if not r.ok}
+    bad_target = {(r.file, r.target) for r in before if not r.ok}
     ok_after = {(r.file, r.target) for r in after if r.ok}
     problems: list[str] = []
     flagged_raw: set[tuple[str, str]] = set()
@@ -83,8 +86,8 @@ def compare(before: Sequence[LinkRecord], after: Sequence[LinkRecord]) -> list[s
         flagged_raw.update((r.file, r.raw) for r in before if (r.file, r.target) == key)
     # a link whose text is unchanged but now lands elsewhere is already reported above
     for r in after:
-        key = (r.file, r.target)
-        if not r.ok and key not in bad_before and (r.file, r.raw) not in flagged_raw:
+        if (not r.ok and (r.file, r.target) not in bad_target and (r.file, r.raw) not in bad_raw
+                and (r.file, r.raw) not in flagged_raw):
             problems.append(f"{r.file}: link {r.raw!r} -> {r.target} is broken and was not broken before")
             flagged_raw.add((r.file, r.raw))
     return problems

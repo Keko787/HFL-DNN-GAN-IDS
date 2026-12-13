@@ -516,6 +516,22 @@ def test_links_compare_flags_new_breakage_but_not_old(tmp_path):
     assert len(links.compare([rec(True)], [])) == 1
 
 
+def test_links_compare_keeps_already_broken_links_quiet_when_the_doc_moves(tmp_path):
+    old = make_tree(tmp_path / "old", {"DeveloperDocs/HERMES_Operations_Runbook.md": "[a](hermes/m.py:104) [b](../Config/x.py:214)\n"})
+    moved = make_tree(tmp_path / "moved", {"docs/hermes/HERMES_Operations_Runbook.md": "[a](hermes/m.py:104) [b](../Config/x.py:214)\n"})
+    rewritten = make_tree(tmp_path / "rw", {"docs/hermes/HERMES_Operations_Runbook.md": "[a](hermes/m.py:104) [b](../../hfl_nids/Config/x.py:214)\n"})
+    before = links.collect(old)
+    assert [r.ok for r in before] == [False, False]
+    assert links.compare(before, links.collect(moved)) == []  # raw kept, target changed
+    assert links.compare(before, links.collect(rewritten)) == []  # raw rewritten, target kept
+    # a link that worked and now breaks, and a brand-new broken link, are still reported
+    good = make_tree(tmp_path / "g", {"DeveloperDocs/HERMES_Operations_Runbook.md": "[a](t.md)\n", "DeveloperDocs/t.md": "t\n"})
+    lost = make_tree(tmp_path / "l", {"docs/hermes/HERMES_Operations_Runbook.md": "[a](t.md)\n"})
+    assert len(links.compare(links.collect(good), links.collect(lost))) == 1
+    fresh = make_tree(tmp_path / "f", {"docs/hermes/HERMES_Operations_Runbook.md": "[a](hermes/m.py:104) [b](../Config/x.py:214) [c](new.md)\n"})
+    assert len(links.compare(before, links.collect(fresh))) == 1
+
+
 def test_links_cli_round_trip(tmp_path):
     tree = make_tree(tmp_path / "t", {"a.md": "[b](b.md)\n", "b.md": "b\n"})
     out = tmp_path / "l.json"
