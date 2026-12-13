@@ -114,7 +114,7 @@ def pytest_collection_modifyitems(config, items):
 
 ## 2. Path resolution
 
-**Defect (F-05).** `'../../../../datasets/CICIOT2023'` in six loaders resolves only from
+**Defect (F-05).** `'../../../../../datasets/CICIOT2023'` in six loaders resolves only from
 `hfl_nids/App/TrainingApp/Client/`, while the README documents running from the repository root
 and unzipping to `$HOME/datasets/`.
 
@@ -123,11 +123,11 @@ and unzipping to `$HOME/datasets/`.
 ```python
 """Dataset and artefact path resolution.
 
-Replaces six copies of ``'../../../../datasets/<NAME>'``. That literal
+Replaces six copies of ``'../../../../../datasets/<NAME>'``. That literal
 resolves correctly only when the process CWD is ``hfl_nids/App/TrainingApp/Client/``
-— four levels up from there is the datasets root. The README instructs
+— five levels up from there is the datasets root. The README instructs
 running from the repository root and unzipping to ``$HOME/datasets``, under
-which the literal points three levels *above* the repository's parent. The
+which the literal points four levels *above* the repository's parent. The
 documented setup and the documented invocation could never both work.
 
 Resolution order (first hit wins):
@@ -136,7 +136,7 @@ Resolution order (first hit wins):
   2. ``$HIFINS_DATASET_ROOT``                            — deployment
   3. ``$HOME/datasets``                                  — the documented setup
   4. ``<repo-root>/../datasets``                         — common dev layout
-  5. ``../../../../datasets`` relative to CWD            — legacy, kept last
+  5. ``../../../../../datasets`` relative to CWD            — legacy, kept last
 
 Step 5 is retained deliberately: an existing run launched from
 ``hfl_nids/App/TrainingApp/Client/`` finds exactly the directory it always found, so
@@ -195,15 +195,15 @@ def _candidate_roots(root: Optional[os.PathLike]) -> List[Path]:
         out.append(Path(env).expanduser().resolve())
     out.append(Path.home() / "datasets")
     out.append((REPO_ROOT.parent / "datasets").resolve())
-    out.append(Path("../../../../datasets").resolve())   # legacy, last
+    out.append(Path("../../../../../datasets").resolve())   # legacy, last
     return out
 ```
 
 **Call-site change** (`ciciot2023DatasetLoadV2.py:255`):
 
 ```python
--    DATASET_DIRECTORY = f'../../../../datasets/CICIOT2023_POISONED{poisonedDataType}' \
--        if poisonedDataType else '../../../../datasets/CICIOT2023'
+-    DATASET_DIRECTORY = f'../../../../../datasets/CICIOT2023_POISONED{poisonedDataType}' \
+-        if poisonedDataType else '../../../../../datasets/CICIOT2023'
 +    name = f"CICIOT2023_POISONED{poisonedDataType}" if poisonedDataType else "CICIOT2023"
 +    DATASET_DIRECTORY = str(dataset_dir(name, root=dataset_root_override))
 ```

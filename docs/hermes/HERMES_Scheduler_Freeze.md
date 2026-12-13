@@ -520,7 +520,7 @@ the code never ran:
   channel actor to the mule; where a test passes one, its choice is logged, not actuated. The
   contact link has no band. Notes that presented L1 as a working DDQN are corrected in place:
   `README.md`, `architecture documents/Hermes/HERMES_Architecture.md` and its HTML,
-  `Comparative hfl_nids/Analysis/CEDA_vs_HERMES.md` and its HTML, and the Sprint 2 entry-point item of
+  `docs/hermes/comparisons/CEDA_vs_HERMES.md` and its HTML, and the Sprint 2 entry-point item of
   `HERMES_FL_Scheduler_Implementation_Plan.md`.
 - `TargetSelectorRL` was trained, where it was trained at all, in the single-agent simulators of
   `selector/sim_env.py` (BucketSim, then ContactSim) — not under CTDE on an AERPAW twin — and

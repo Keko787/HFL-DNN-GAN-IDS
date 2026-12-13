@@ -541,17 +541,17 @@
       <section id="2-path-resolution">
         <div class="sec-eyebrow">§&nbsp;02 · Path resolution</div>
         <h2>Path resolution</h2>
-<p><strong>Defect (F-05).</strong> <code>'../../../../datasets/CICIOT2023'</code> in six loaders resolves only from
-<code>App/TrainingApp/Client/</code>, while the README documents running from the repository root
+<p><strong>Defect (F-05).</strong> <code>'../../../../../datasets/CICIOT2023'</code> in six loaders resolves only from
+<code>hfl_nids/App/TrainingApp/Client/</code>, while the README documents running from the repository root
 and unzipping to <code>$HOME/datasets/</code>.</p>
 <p><strong>New file — <code>hifins/paths.py</code>:</strong></p>
 <div class="codewrap wide"><span class="lang">python</span><pre class="code"><code><span class="sd">&quot;&quot;&quot;Dataset and artefact path resolution.</span>
 
-<span class="sd">Replaces six copies of ``&#39;../../../../datasets/&lt;NAME&gt;&#39;``. That literal</span>
+<span class="sd">Replaces six copies of ``&#39;../../../../../datasets/&lt;NAME&gt;&#39;``. That literal</span>
 <span class="sd">resolves correctly only when the process CWD is ``hfl_nids/App/TrainingApp/Client/``</span>
-<span class="sd">— four levels up from there is the datasets root. The README instructs</span>
+<span class="sd">— five levels up from there is the datasets root. The README instructs</span>
 <span class="sd">running from the repository root and unzipping to ``$HOME/datasets``, under</span>
-<span class="sd">which the literal points three levels *above* the repository&#39;s parent. The</span>
+<span class="sd">which the literal points four levels *above* the repository&#39;s parent. The</span>
 <span class="sd">documented setup and the documented invocation could never both work.</span>
 
 <span class="sd">Resolution order (first hit wins):</span>
@@ -560,7 +560,7 @@ and unzipping to <code>$HOME/datasets/</code>.</p>
 <span class="sd">  2. ``$HIFINS_DATASET_ROOT``                            — deployment</span>
 <span class="sd">  3. ``$HOME/datasets``                                  — the documented setup</span>
 <span class="sd">  4. ``&lt;repo-root&gt;/../datasets``                         — common dev layout</span>
-<span class="sd">  5. ``../../../../datasets`` relative to CWD            — legacy, kept last</span>
+<span class="sd">  5. ``../../../../../datasets`` relative to CWD            — legacy, kept last</span>
 
 <span class="sd">Step 5 is retained deliberately: an existing run launched from</span>
 <span class="sd">``hfl_nids/App/TrainingApp/Client/`` finds exactly the directory it always found, so</span>
@@ -619,11 +619,11 @@ and unzipping to <code>$HOME/datasets/</code>.</p>
         <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">env</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
     <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">&quot;datasets&quot;</span><span class="p">)</span>
     <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">REPO_ROOT</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;datasets&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
-    <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;../../../../datasets&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>   <span class="c1"># legacy, last</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;../../../../../datasets&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>   <span class="c1"># legacy, last</span>
     <span class="k">return</span> <span class="n">out</span></code></pre></div>
 <p><strong>Call-site change</strong> (<code>ciciot2023DatasetLoadV2.py:255</code>):</p>
-<div class="codewrap wide"><span class="lang">python</span><pre class="code"><code><span class="o">-</span>    <span class="n">DATASET_DIRECTORY</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;../../../../datasets/CICIOT2023_POISONED</span><span class="si">{</span><span class="n">poisonedDataType</span><span class="si">}</span><span class="s1">&#39;</span> \
-<span class="o">-</span>        <span class="k">if</span> <span class="n">poisonedDataType</span> <span class="k">else</span> <span class="s1">&#39;../../../../datasets/CICIOT2023&#39;</span>
+<div class="codewrap wide"><span class="lang">python</span><pre class="code"><code><span class="o">-</span>    <span class="n">DATASET_DIRECTORY</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;../../../../../datasets/CICIOT2023_POISONED</span><span class="si">{</span><span class="n">poisonedDataType</span><span class="si">}</span><span class="s1">&#39;</span> \
+<span class="o">-</span>        <span class="k">if</span> <span class="n">poisonedDataType</span> <span class="k">else</span> <span class="s1">&#39;../../../../../datasets/CICIOT2023&#39;</span>
 <span class="o">+</span>    <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;CICIOT2023_POISONED</span><span class="si">{</span><span class="n">poisonedDataType</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">poisonedDataType</span> <span class="k">else</span> <span class="s2">&quot;CICIOT2023&quot;</span>
 <span class="o">+</span>    <span class="n">DATASET_DIRECTORY</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="n">dataset_root_override</span><span class="p">))</span></code></pre></div>
 <hr />
@@ -1468,7 +1468,7 @@ delete a class before its golden passes against the new path.</strong></p>
       <section id="8-characterization-harness">
         <div class="sec-eyebrow">§&nbsp;08 · Characterization harness</div>
         <h2>Characterization harness</h2>
-<p><strong>This gates §7.</strong> <code>Config/ModelTrainingConfig/</code> has zero tests; nothing may be
+<p><strong>This gates §7.</strong> <code>hfl_nids/Config/ModelTrainingConfig/</code> has zero tests; nothing may be
 consolidated until its current behaviour is captured.</p>
 <div class="codewrap wide"><span class="lang">python</span><pre class="code"><code><span class="c1"># tests/characterization/conftest.py</span>
 <span class="sd">&quot;&quot;&quot;Golden-snapshot fixtures for the legacy trainers.</span>

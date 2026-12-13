@@ -78,7 +78,7 @@ graph TD
     B --> C{"args.mode"}
     C -->|"hermes"| STUB["_run_hermes_main()<br/>constructs ClientMission,<br/>local_train raises RuntimeError<br/>→ DEAD BRANCH"]
     C -->|"legacy (default)"| D["datasetLoadProcess(args)"]
-    D --> D1["loadCICIOT / loadIOTBOTNET / IoT / live<br/>DATASET_DIRECTORY = '../../../../datasets/…'"]
+    D --> D1["loadCICIOT / loadIOTBOTNET / IoT / live<br/>DATASET_DIRECTORY = '../../../../../datasets/…'"]
     D --> D2["preprocess_dataset | preprocess_AC_dataset<br/>| preprocess_live_dataset"]
     D2 --> E["hyperparameterLoading(args, X_train)<br/>→ 20-element positional tuple"]
     E --> F["modelCreateLoad(13 positional args)<br/>375 lines · complexity 89<br/>→ (nids, disc, gen, GAN)"]
@@ -187,7 +187,7 @@ recorded settings.
 ```
 loadCICIOT(train_sample_size, test_sample_size, training_dataset_size,
            testing_dataset_size, attack_eval_samples_ratio, random_seed)
-    ↓  DATASET_DIRECTORY = '../../../../datasets/CICIOT2023'
+    ↓  DATASET_DIRECTORY = '../../../../../datasets/CICIOT2023'
     ↓  os.listdir → sorted → seeded random.sample of N CSV files
     ↓  pd.read_csv per file → per-file benign/attack subsampling → pd.concat
     ↓  returns (train_df, test_df, irrelevant_features)
@@ -198,7 +198,7 @@ preprocess_dataset / preprocess_AC_dataset
 
 Two structural problems:
 
-1. **`'../../../../datasets/CICIOT2023'` is CWD-relative and four levels up.** It
+1. **`'../../../../../datasets/CICIOT2023'` is CWD-relative and five levels up.** It
    resolves correctly only when the process working directory is
    `hfl_nids/App/TrainingApp/Client/`. The README instructs running
    `python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py` **from the repository root**,

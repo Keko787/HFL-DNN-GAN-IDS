@@ -559,7 +559,7 @@
               <p>Replace <code>_stub_train</code> with <code>create_CICIOT_Model.fit()</code> in <code>ClientMission.local_train</code>; add a post-<code>cross_mule_fedavg</code> eval hook on a held-out CICIOT shard. <code>LocalTrainResult</code> already carries <code>accuracy/auc/loss</code> — currently faked; now real. H0 (traditional FL) gets the same real model for a fair null.</p>
               <div class="grid2">
                 <div class="fld"><span class="k">Builds</span><p>real local-train bridge; global eval hook; convergence / T@τ metrics; H0 real-model driver.</p></div>
-                <div class="fld"><span class="k">Where</span><p><code>hermes/mission/client_mission.py</code>, <code>TrainingClient.py</code>, <code>Config/modelStructures/NIDS/</code>.</p></div>
+                <div class="fld"><span class="k">Where</span><p><code>hermes/mission/client_mission.py</code>, <code>TrainingClient.py</code>, <code>hfl_nids/Config/modelStructures/NIDS/</code>.</p></div>
               </div>
               <div class="dod"><span class="fld"><span class="k">Definition of done</span><p>A trial emits an accuracy/AUC-over-rounds trace and T@τ for both H0 and H1 on real CICIOT data; the aggregated θ improves monotonically on the held-out set within tolerance.</p></span></div>
             </div>

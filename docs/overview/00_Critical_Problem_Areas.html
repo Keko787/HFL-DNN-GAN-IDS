@@ -572,14 +572,14 @@ the specific mechanism of failure — not a code smell, a consequence. Findings 
 <td><span class="g p1">P1</span></td>
 <td>ARCH/DUP</td>
 <td>Config-as-code: 47 trainer classes, 21.3 K LOC, one loss function copied 24×</td>
-<td><code>Config/ModelTrainingConfig/</code></td>
+<td><code>hfl_nids/Config/ModelTrainingConfig/</code></td>
 </tr>
 <tr>
 <td><a href="#m-02">M-02</a></td>
 <td><span class="g p1">P1</span></td>
 <td>MAINT</td>
 <td>CWD-relative dataset paths contradict the documented invocation</td>
-<td><code>Config/DatasetConfig/**</code></td>
+<td><code>hfl_nids/Config/DatasetConfig/**</code></td>
 </tr>
 <tr>
 <td><a href="#q-02">Q-02</a></td>
@@ -593,7 +593,7 @@ the specific mechanism of failure — not a code smell, a consequence. Findings 
 <td><span class="g p2">P2</span></td>
 <td>DUP</td>
 <td><code>CANGANCentralTrainingConfig.py</code> is a 1,900-line byte-clone</td>
-<td><code>Config/…/FullModel/</code></td>
+<td><code>hfl_nids/Config/…/FullModel/</code></td>
 </tr>
 <tr>
 <td><a href="#d-01">D-01</a></td>
@@ -681,7 +681,7 @@ the specific mechanism of failure — not a code smell, a consequence. Findings 
         <h2>P0 — Fix before the next paper run or deployment</h2>
 <h3 id="c-01"><span class="fid">C-01</span> 21 AC-GAN CLI hyperparameters are declared and never read</h3>
 <p class="pillrow"><span class="pill plain"><span class="dot"></span>CORR</span><span class="pill gap"><span class="dot"></span>P0</span></p>
-<p><code>Config/SessionConfig/ArgumentConfigLoad.py:76-96</code> declares 21 AC-GAN training flags:</p>
+<p><code>hfl_nids/Config/SessionConfig/ArgumentConfigLoad.py:76-96</code> declares 21 AC-GAN training flags:</p>
 <div class="codewrap"><span class="lang">python</span><pre class="code"><code><span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--AC_disc_learning_rate&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.00001</span><span class="p">,</span> <span class="err">…</span><span class="p">)</span>
 <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--AC_gen_learning_rate&quot;</span><span class="p">,</span>  <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.00003</span><span class="p">,</span> <span class="err">…</span><span class="p">)</span>
 <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--AC_d_to_g_ratio&quot;</span><span class="p">,</span>       <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>   <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>       <span class="err">…</span><span class="p">)</span>
@@ -995,7 +995,7 @@ purely the service loop's structure.</p>
 <hr />
 <h3 id="a-04"><span class="fid">A-04</span> Config-as-code: 47 trainer classes, 21.3 K LOC</h3>
 <p class="pillrow"><span class="pill plain"><span class="dot"></span>ARCH / DUP</span><span class="pill warn"><span class="dot"></span>P1</span></p>
-<p><code>Config/ModelTrainingConfig/</code> holds 47 classes across 45 files, 21,278 LOC. Each
+<p><code>hfl_nids/Config/ModelTrainingConfig/</code> holds 47 classes across 45 files, 21,278 LOC. Each
 (model type × sub-model × training area) combination is a separate class carrying its
 own full copy of the training loop.</p>
 <p>Helper duplication across the stack:</p>
@@ -1048,20 +1048,20 @@ work (3:1 D:G ratio, label-smoothing rebalance, generator-LR slowdown, discrimin
 health monitoring) had to be applied by hand to each affected copy. <code>git log</code> shows
 <code>ACGANCentralTrainingConfig.py</code> as the single most-churned file in the current tree (40
 commits). Any copy that was missed still contains the pre-fix loop, and there is no test
-anywhere in <code>Config/</code> that would reveal which.</p>
+anywhere in <code>hfl_nids/Config/</code> that would reveal which.</p>
 <p><strong>Test coverage of this subsystem: zero.</strong></p>
 <hr />
 <h3 id="m-02"><span class="fid">M-02</span> CWD-relative dataset paths contradict the documented invocation</h3>
 <p class="pillrow"><span class="pill plain"><span class="dot"></span>MAINT</span><span class="pill warn"><span class="dot"></span>P1</span></p>
-<p>Six loaders hardcode <code>'../../../../datasets/&lt;NAME&gt;'</code>
+<p>Six loaders hardcode <code>'../../../../../datasets/&lt;NAME&gt;'</code>
 (<code>ciciot2023DatasetLoad.py:73</code>, <code>ciciot2023DatasetLoadV2.py:255</code>,
 <code>iotbotnet2020DatasetLoad.py:68</code>, <code>loadLiveData.py:104</code>,
 <code>datasetLoadProcess.py:73</code>, plus a <code>/root/datasets/...</code> variant in the vendored
-framework). Four levels up resolves correctly only from <code>App/TrainingApp/Client/</code>.</p>
+framework). Five levels up resolves correctly only from <code>hfl_nids/App/TrainingApp/Client/</code>.</p>
 <p>The README instructs:</p>
-<div class="codewrap wide"><span class="lang">bash</span><pre class="code"><code>python3<span class="w"> </span>App/TrainingApp/Client/TrainingClient.py<span class="w"> </span>&lt;usual-args&gt;<span class="w">   </span><span class="c1"># from repo root</span>
+<div class="codewrap wide"><span class="lang">bash</span><pre class="code"><code>python3<span class="w"> </span>hfl_nids/App/TrainingApp/Client/TrainingClient.py<span class="w"> </span>&lt;usual-args&gt;<span class="w">   </span><span class="c1"># from repo root</span>
 unzip<span class="w"> </span><span class="nv">$HOME</span>/datasets/CICIoT2023.zip<span class="w"> </span>-d<span class="w"> </span><span class="nv">$HOME</span>/datasets/CICIOT2023</code></pre></div>
-<p>From the repository root, <code>'../../../../datasets/CICIOT2023'</code> resolves three levels
+<p>From the repository root, <code>'../../../../../datasets/CICIOT2023'</code> resolves four levels
 <em>above</em> the repository's parent — not <code>$HOME/datasets/</code>. The documented setup and the
 documented invocation are mutually incompatible; the code only works from an undocumented
 working directory.</p>
@@ -1111,7 +1111,7 @@ files contain the same 499-line <code>fit</code>, the same 307-line <code>evalua
 hardcoded learning rates from <a href="#c-01">C-01</a> — so every AC-GAN fix must be applied twice
 or the clone silently diverges. It already has: 40 commits touch the AC-GAN file, and
 the clone's history is shorter.</p>
-<p>Adjacent, same category: <code>Config/…/CentralTrainingConfig/misc/Copy of ACGANCentralTrainingConfig.py</code>
+<p>Adjacent, same category: <code>hfl_nids/Config/…/CentralTrainingConfig/misc/Copy of ACGANCentralTrainingConfig.py</code>
 — a third copy, with a filename containing a space.</p>
 <hr />
 <h3 id="d-01"><span class="fid">D-01</span> <code>run_contact</code> / <code>deliver_contact</code> are ~90 % duplicated</h3>

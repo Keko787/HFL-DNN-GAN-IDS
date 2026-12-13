@@ -156,7 +156,7 @@ Projected 21,278 → ~4,000 LOC.
 | `docker-compose.yml` | Bind-mounts `C:/Users/kskos/PycharmProjects/FLVision/...` — one developer's machine, a *different project*. References `flwr-server` / `flwr-client` images no Dockerfile builds under those tags. |
 | Missing root files | No `pyproject.toml`, `setup.py`, `pytest.ini`, `conftest.py`, `LICENSE`. README's layout block lists `pytest.ini`; README's footer links `LICENSE`. |
 | `sys.path` hacks | 16 modules carry `sys.path.append(os.path.abspath('../../..'))`. |
-| Dataset paths | `'../../../../datasets/CICIOT2023'` in six loaders; resolves only from `hfl_nids/App/TrainingApp/Client/`, while the README documents running from the repository root and unzipping to `$HOME/datasets/`. |
+| Dataset paths | `'../../../../../datasets/CICIOT2023'` in six loaders; resolves only from `hfl_nids/App/TrainingApp/Client/`, while the README documents running from the repository root and unzipping to `$HOME/datasets/`. |
 | Server addresses | `192.168.129.{3,6,7,8}:8080` hardcoded in two places (`TrainingClient.py:124-133`, `ArgumentConfigLoad.py:211-220`). |
 
 `hermes/` actually needs numpy. The published "lightweight core" pulls TensorFlow,

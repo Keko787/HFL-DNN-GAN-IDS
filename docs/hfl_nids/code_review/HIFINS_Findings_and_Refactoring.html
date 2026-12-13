@@ -416,7 +416,7 @@
     <p class="deck">21,278 LOC of training loops with <b>zero test coverage</b>, and 21 CLI hyperparameters that nothing reads. One pattern choice causes almost all of it.</p>
     <div class="metabar">
       <span><strong>Status:</strong> Review only. No project code has been modified.</span>
-      <span><strong>Scope:</strong> <code>App/</code>, <code>Config/</code>, <code>Analysis/</code>, <code>setup/</code>, <code>experiments/</code>, <code>third_party/flight/</code></span>
+      <span><strong>Scope:</strong> <code>hfl_nids/App/</code>, <code>hfl_nids/Config/</code>, <code>hfl_nids/Analysis/</code>, <code>setup/</code>, <code>experiments/</code>, <code>third_party/flight/</code></span>
       <span>— 46.8 K LOC</span>
       <span><strong>Companions:</strong> <a href="../../overview/00_Critical_Problem_Areas.html"><code>../../overview/00_Critical_Problem_Areas.html</code></a> ·</span>
       <span><a href="../../overview/01_Refactoring_Strategy.html"><code>../../overview/01_Refactoring_Strategy.html</code></a> ·</span>
@@ -443,7 +443,7 @@
         <h2>Verdict</h2>
 <p>This is the half of the repository that can actually train a model, and it is the half
 nobody can safely change.</p>
-<p><code>Config/ModelTrainingConfig/</code> is 21,278 LOC across 47 classes with <strong>zero test
+<p><code>hfl_nids/Config/ModelTrainingConfig/</code> is 21,278 LOC across 47 classes with <strong>zero test
 coverage</strong>. The 500-line <code>fit</code> methods carry the September-2025 mode-collapse fixes in
 some copies and not others, and no mechanism exists to tell which. Meanwhile 21 CLI
 hyperparameters that the code advertises are read by nothing, so any sweep run through
@@ -512,7 +512,7 @@ are recorded as closed in the README.</p>
 <a href="../../overview/01_Refactoring_Strategy.html#r-17">R-17</a> (make it real via <code>hermes_adapters/</code>).</p>
 <hr />
 <h3 id="f-04"><span class="fid">F-04</span> <span class="g p1">P1</span> Config-as-code, and the plumbing that enforces it</h3>
-<p><strong>Scale.</strong> 47 classes / 45 files / 21,278 LOC in <code>Config/ModelTrainingConfig/</code>.</p>
+<p><strong>Scale.</strong> 47 classes / 45 files / 21,278 LOC in <code>hfl_nids/Config/ModelTrainingConfig/</code>.</p>
 <p><strong>Duplication census</strong> (whole stack): <code>discriminator_loss</code> ×24, <code>generator_loss</code> ×17,
 <code>evaluate_validation_disc</code> ×17, <code>evaluate_validation_NIDS</code> ×14, <code>setup_logger</code> ×12,
 <code>probabilistic_fusion</code> ×10, <code>log_epoch_metrics</code> ×10, <code>gradient_penalty</code> ×7.</p>
@@ -565,7 +565,7 @@ Projected 21,278 → ~4,000 LOC.</p>
 </tr>
 <tr>
 <td>Dataset paths</td>
-<td><code>'../../../../datasets/CICIOT2023'</code> in six loaders; resolves only from <code>App/TrainingApp/Client/</code>, while the README documents running from the repository root and unzipping to <code>$HOME/datasets/</code>.</td>
+<td><code>'../../../../../datasets/CICIOT2023'</code> in six loaders; resolves only from <code>hfl_nids/App/TrainingApp/Client/</code>, while the README documents running from the repository root and unzipping to <code>$HOME/datasets/</code>.</td>
 </tr>
 <tr>
 <td>Server addresses</td>
@@ -661,22 +661,22 @@ harness is exemplary; only the figure layer is not.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>Config/ModelTrainingConfig/</code></td>
+<td><code>hfl_nids/Config/ModelTrainingConfig/</code></td>
 <td>21,278</td>
 <td><strong>0</strong></td>
 </tr>
 <tr>
-<td><code>Config/SessionConfig/</code></td>
+<td><code>hfl_nids/Config/SessionConfig/</code></td>
 <td>1,659</td>
 <td>0 (beyond a subprocess banner smoke)</td>
 </tr>
 <tr>
-<td><code>App/</code></td>
+<td><code>hfl_nids/App/</code></td>
 <td>1,938</td>
 <td>0</td>
 </tr>
 <tr>
-<td><code>Analysis/</code></td>
+<td><code>hfl_nids/Analysis/</code></td>
 <td>2,185</td>
 <td>0</td>
 </tr>
@@ -840,7 +840,7 @@ shipped TOML was promoted to <code>"verified"</code>).</p>
 <td>Correct paired-seed derivation, honest resume, small pure functions. Reference-quality.</td>
 </tr>
 <tr>
-<td><code>Config/modelStructures/</code> builder signatures</td>
+<td><code>hfl_nids/Config/modelStructures/</code> builder signatures</td>
 <td>Pure Keras factories with no side effects. Prune versions (<a href="../../overview/01_Refactoring_Strategy.html#r-22">R-22</a>); don't restructure.</td>
 </tr>
 <tr>

@@ -515,11 +515,11 @@ anywhere in `hfl_nids/Config/` that would reveal which.
 
 **Category:** MAINT · **Grade:** P1
 
-Six loaders hardcode `'../../../../datasets/<NAME>'`
+Six loaders hardcode `'../../../../../datasets/<NAME>'`
 (`ciciot2023DatasetLoad.py:73`, `ciciot2023DatasetLoadV2.py:255`,
 `iotbotnet2020DatasetLoad.py:68`, `loadLiveData.py:104`,
 `datasetLoadProcess.py:73`, plus a `/root/datasets/...` variant in the vendored
-framework). Four levels up resolves correctly only from `hfl_nids/App/TrainingApp/Client/`.
+framework). Five levels up resolves correctly only from `hfl_nids/App/TrainingApp/Client/`.
 
 The README instructs:
 
@@ -528,7 +528,7 @@ python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py <usual-args>   # from 
 unzip $HOME/datasets/CICIoT2023.zip -d $HOME/datasets/CICIOT2023
 ```
 
-From the repository root, `'../../../../datasets/CICIOT2023'` resolves three levels
+From the repository root, `'../../../../../datasets/CICIOT2023'` resolves four levels
 *above* the repository's parent — not `$HOME/datasets/`. The documented setup and the
 documented invocation are mutually incompatible; the code only works from an undocumented
 working directory.

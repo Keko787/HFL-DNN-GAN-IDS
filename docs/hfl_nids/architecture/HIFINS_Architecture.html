@@ -416,7 +416,7 @@
     <p class="deck">The half of the system that can actually train a model, and the half nobody can safely change. <b>Configuration-as-code</b> and positional-tuple plumbing, and everything downstream of them.</p>
     <div class="metabar">
       <span><strong>Status:</strong> Review only. No project code has been modified.</span>
-      <span><strong>Scope:</strong> <code>App/</code>, <code>Config/</code>, <code>Analysis/</code>, <code>setup/</code>, <code>hfl_nids/ModelArchive/</code>, <code>experiments/</code>,</span>
+      <span><strong>Scope:</strong> <code>hfl_nids/App/</code>, <code>hfl_nids/Config/</code>, <code>hfl_nids/Analysis/</code>, <code>setup/</code>, <code>hfl_nids/ModelArchive/</code>, <code>experiments/</code>,</span>
       <span><code>third_party/flight/</code> — 46.8 K LOC across 191 modules</span>
       <span><strong>Parent document:</strong> <a href="../../overview/System_Architecture_Overview.html"><code>../../overview/System_Architecture_Overview.html</code></a></span>
     </div>
@@ -457,7 +457,7 @@ choice:</p>
 object, each (model type × sub-model × training area) combination is a <em>separate class
 in a separate file</em> carrying its own copy of the training loop, its own loss functions,
 its own logger setup, and its own metric plumbing. There are 47 such classes across
-21,278 LOC in <code>Config/ModelTrainingConfig/</code> alone.</p>
+21,278 LOC in <code>hfl_nids/Config/ModelTrainingConfig/</code> alone.</p>
 <p><strong>Positional-tuple plumbing.</strong> State flows between stages as long positional tuples and
 41-parameter function calls rather than typed objects. <code>hyperparameterLoading</code> returns a
 20-element tuple; <code>modelCentralTrainingConfigLoad</code> and
@@ -468,7 +468,7 @@ its own logger setup, and its own metric plumbing. There are 47 such classes acr
       <section id="2-module-map">
         <div class="sec-eyebrow">§&nbsp;02 · Module map</div>
         <h2>Module map</h2>
-<div class="codewrap wide"><span class="lang">text</span><pre class="code"><code>App/                                1,938 LOC   entry points
+<div class="codewrap wide"><span class="lang">text</span><pre class="code"><code>hfl_nids/App/                                1,938 LOC   entry points
 ├── TrainingApp/
 │   ├── Client/TrainingClient.py      216       centralized + Flower-client binary
 │   └── HFLHost/HFLHost.py            193       Flower-server binary
@@ -502,7 +502,7 @@ setup/                             187 LOC   testbed bootstrap + Docker + requir
       <section id="3-control-flow--the-loader-chain">
         <div class="sec-eyebrow">§&nbsp;03 · Control flow — the loader chain</div>
         <h2>Control flow — the loader chain</h2>
-<figure class="dgfig"><div class="dgscroll"><svg class="dg" viewBox="0 0 700 712" role="img" aria-label="Flow of the legacy training loader chain. Argument parsing feeds a mode gate whose hermes branch is a dead stub. The legacy branch loads and preprocesses the dataset, builds a twenty-element hyperparameter tuple, calls a 375-line model factory, then a 41-parameter dispatcher that either returns one of about fourteen trainer classes or returns None for four advertised model types, which crashes with an AttributeError after the dataset has already been loaded." xmlns="http://www.w3.org/2000/svg"><defs><marker id="d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk"/></marker><marker id="d5-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-bad"/></marker><marker id="d5-dead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-dead"/></marker><marker id="d5-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-soft"/></marker></defs><rect x="210" y="20" width="120" height="30" rx="7" class="bx"/><text x="270.0" y="39.0" text-anchor="middle">argv</text><polyline points="270.0,50 270.0,64" class="ln" marker-end="url(#d5-a)"/><rect x="120" y="64" width="300" height="56" rx="7" class="bx"/><text x="270.0" y="89.0" text-anchor="middle">parse_training_client_args()</text><text x="270.0" y="103.0" text-anchor="middle" class="t-sm">154 lines · 21 dead AC-GAN flags</text><text x="434" y="92.0" text-anchor="start" class="t-lbl">ArgumentConfigLoad.py:8</text><path d="M 270.0 136 L 374.0 166 L 270.0 196 L 166.0 166 Z" class="bx"/><text x="270.0" y="170" text-anchor="middle">args.mode</text><polyline points="374.0,166 446.0,166" class="ln-dead" marker-end="url(#d5-dead)"/><text x="410.0" y="158.0" text-anchor="middle" class="t-lbl">hermes</text><rect x="450.0" y="138" width="250" height="56" rx="7" class="bx badbx"/><text x="575.0" y="157.0" text-anchor="middle">_run_hermes_main()</text><text x="575.0" y="170.0" text-anchor="middle" class="t-sm">local_train raises RuntimeError</text><text x="575.0" y="183.0" text-anchor="middle" class="t-sm">DEAD BRANCH</text><polyline points="270.0,196 270.0,214" class="ln" marker-end="url(#d5-a)"/><text x="282.0" y="210.0" text-anchor="start" class="t-lbl">legacy (default)</text><rect x="120" y="214" width="300" height="66" rx="7" class="bx"/><text x="270.0" y="237.0" text-anchor="middle">datasetLoadProcess(args)</text><text x="270.0" y="251.0" text-anchor="middle" class="t-sm">loadCICIOT / IOTBOTNET / IoT / live</text><text x="270.0" y="265.0" text-anchor="middle" class="t-sm">→ preprocess_*</text><text x="434" y="240.0" text-anchor="start" class="t-lbl">DATASET_DIRECTORY =</text><text x="434" y="252.0" text-anchor="start" class="t-bad">&#x27;../../../../datasets/…&#x27;</text><text x="434" y="263.5" text-anchor="start" class="t-bad">← CWD-relative</text><polyline points="270.0,280 270.0,298" class="ln" marker-end="url(#d5-a)"/><rect x="120" y="298" width="300" height="52" rx="7" class="bx"/><text x="270.0" y="321.0" text-anchor="middle">hyperparameterLoading(args, X_train)</text><text x="270.0" y="335.0" text-anchor="middle" class="t-sm">→ 20-element positional tuple</text><polyline points="270.0,350 270.0,368" class="ln" marker-end="url(#d5-a)"/><rect x="120" y="368" width="300" height="62" rx="7" class="bx"/><text x="270.0" y="389.0" text-anchor="middle">modelCreateLoad(13 positional args)</text><text x="270.0" y="403.0" text-anchor="middle" class="t-sm">375 lines · complexity 89</text><text x="270.0" y="417.0" text-anchor="middle" class="t-sm">→ (nids, disc, gen, GAN)</text><polyline points="270.0,430 270.0,448" class="ln" marker-end="url(#d5-a)"/><rect x="120" y="448" width="300" height="62" rx="7" class="bx"/><text x="270.0" y="469.0" text-anchor="middle">modelCentralTrainingConfigLoad(41 args)</text><text x="270.0" y="483.0" text-anchor="middle" class="t-sm">modelFederatedTrainingConfigLoad(41 args)</text><text x="270.0" y="497.0" text-anchor="middle" class="t-sm">if / elif over model_type × train_type</text><polyline points="190,510 190,548" class="ln" marker-end="url(#d5-a)"/><polyline points="350,510 350,548" class="ln-bad" marker-end="url(#d5-bad)"/><rect x="60" y="548" width="240" height="52" rx="7" class="bx"/><text x="180.0" y="571.0" text-anchor="middle" class="t-sm">one of ~14 trainer classes</text><text x="180.0" y="585.0" text-anchor="middle" class="t-sm">NIDS · GAN · WGAN-GP · AC-GAN</text><rect x="316" y="548" width="234" height="52" rx="7" class="bx badbx"/><text x="433.0" y="571.0" text-anchor="middle" class="t-sm">client = None</text><text x="433.0" y="585.0" text-anchor="middle" class="t-sm">CANGAN · NIDS-IOT ×3</text><polyline points="180,600 180,622" class="ln" marker-end="url(#d5-a)"/><polyline points="433,600 433,622" class="ln-bad" marker-end="url(#d5-bad)"/><rect x="60" y="622" width="240" height="50" rx="7" class="bx"/><text x="180.0" y="644.0" text-anchor="middle" class="t-sm">client.fit()</text><text x="180.0" y="658.0" text-anchor="middle" class="t-sm">client.evaluate() · save()</text><rect x="316" y="622" width="234" height="50" rx="7" class="bx badbx"/><text x="433.0" y="644.0" text-anchor="middle" class="t-sm">AttributeError:</text><text x="433.0" y="658.0" text-anchor="middle" class="t-sm">&#x27;NoneType&#x27; has no &#x27;fit&#x27;</text><text x="433" y="690.0" text-anchor="middle" class="t-bad">…after the full dataset load</text></svg></div><figcaption><b>Every stage widens the parameter surface.</b> That is the mechanical reason 21 CLI hyperparameters were declared and never wired: threading one value through this chain means editing six call sites. Both red terminals are reachable from the documented <code>--help</code> output.</figcaption></figure>
+<figure class="dgfig"><div class="dgscroll"><svg class="dg" viewBox="0 0 700 712" role="img" aria-label="Flow of the legacy training loader chain. Argument parsing feeds a mode gate whose hermes branch is a dead stub. The legacy branch loads and preprocesses the dataset, builds a twenty-element hyperparameter tuple, calls a 375-line model factory, then a 41-parameter dispatcher that either returns one of about fourteen trainer classes or returns None for four advertised model types, which crashes with an AttributeError after the dataset has already been loaded." xmlns="http://www.w3.org/2000/svg"><defs><marker id="d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk"/></marker><marker id="d5-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-bad"/></marker><marker id="d5-dead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-dead"/></marker><marker id="d5-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="mk-soft"/></marker></defs><rect x="210" y="20" width="120" height="30" rx="7" class="bx"/><text x="270.0" y="39.0" text-anchor="middle">argv</text><polyline points="270.0,50 270.0,64" class="ln" marker-end="url(#d5-a)"/><rect x="120" y="64" width="300" height="56" rx="7" class="bx"/><text x="270.0" y="89.0" text-anchor="middle">parse_training_client_args()</text><text x="270.0" y="103.0" text-anchor="middle" class="t-sm">154 lines · 21 dead AC-GAN flags</text><text x="434" y="92.0" text-anchor="start" class="t-lbl">ArgumentConfigLoad.py:8</text><path d="M 270.0 136 L 374.0 166 L 270.0 196 L 166.0 166 Z" class="bx"/><text x="270.0" y="170" text-anchor="middle">args.mode</text><polyline points="374.0,166 446.0,166" class="ln-dead" marker-end="url(#d5-dead)"/><text x="410.0" y="158.0" text-anchor="middle" class="t-lbl">hermes</text><rect x="450.0" y="138" width="250" height="56" rx="7" class="bx badbx"/><text x="575.0" y="157.0" text-anchor="middle">_run_hermes_main()</text><text x="575.0" y="170.0" text-anchor="middle" class="t-sm">local_train raises RuntimeError</text><text x="575.0" y="183.0" text-anchor="middle" class="t-sm">DEAD BRANCH</text><polyline points="270.0,196 270.0,214" class="ln" marker-end="url(#d5-a)"/><text x="282.0" y="210.0" text-anchor="start" class="t-lbl">legacy (default)</text><rect x="120" y="214" width="300" height="66" rx="7" class="bx"/><text x="270.0" y="237.0" text-anchor="middle">datasetLoadProcess(args)</text><text x="270.0" y="251.0" text-anchor="middle" class="t-sm">loadCICIOT / IOTBOTNET / IoT / live</text><text x="270.0" y="265.0" text-anchor="middle" class="t-sm">→ preprocess_*</text><text x="434" y="240.0" text-anchor="start" class="t-lbl">DATASET_DIRECTORY =</text><text x="434" y="252.0" text-anchor="start" class="t-bad">&#x27;../../../../../datasets/…&#x27;</text><text x="434" y="263.5" text-anchor="start" class="t-bad">← CWD-relative</text><polyline points="270.0,280 270.0,298" class="ln" marker-end="url(#d5-a)"/><rect x="120" y="298" width="300" height="52" rx="7" class="bx"/><text x="270.0" y="321.0" text-anchor="middle">hyperparameterLoading(args, X_train)</text><text x="270.0" y="335.0" text-anchor="middle" class="t-sm">→ 20-element positional tuple</text><polyline points="270.0,350 270.0,368" class="ln" marker-end="url(#d5-a)"/><rect x="120" y="368" width="300" height="62" rx="7" class="bx"/><text x="270.0" y="389.0" text-anchor="middle">modelCreateLoad(13 positional args)</text><text x="270.0" y="403.0" text-anchor="middle" class="t-sm">375 lines · complexity 89</text><text x="270.0" y="417.0" text-anchor="middle" class="t-sm">→ (nids, disc, gen, GAN)</text><polyline points="270.0,430 270.0,448" class="ln" marker-end="url(#d5-a)"/><rect x="120" y="448" width="300" height="62" rx="7" class="bx"/><text x="270.0" y="469.0" text-anchor="middle">modelCentralTrainingConfigLoad(41 args)</text><text x="270.0" y="483.0" text-anchor="middle" class="t-sm">modelFederatedTrainingConfigLoad(41 args)</text><text x="270.0" y="497.0" text-anchor="middle" class="t-sm">if / elif over model_type × train_type</text><polyline points="190,510 190,548" class="ln" marker-end="url(#d5-a)"/><polyline points="350,510 350,548" class="ln-bad" marker-end="url(#d5-bad)"/><rect x="60" y="548" width="240" height="52" rx="7" class="bx"/><text x="180.0" y="571.0" text-anchor="middle" class="t-sm">one of ~14 trainer classes</text><text x="180.0" y="585.0" text-anchor="middle" class="t-sm">NIDS · GAN · WGAN-GP · AC-GAN</text><rect x="316" y="548" width="234" height="52" rx="7" class="bx badbx"/><text x="433.0" y="571.0" text-anchor="middle" class="t-sm">client = None</text><text x="433.0" y="585.0" text-anchor="middle" class="t-sm">CANGAN · NIDS-IOT ×3</text><polyline points="180,600 180,622" class="ln" marker-end="url(#d5-a)"/><polyline points="433,600 433,622" class="ln-bad" marker-end="url(#d5-bad)"/><rect x="60" y="622" width="240" height="50" rx="7" class="bx"/><text x="180.0" y="644.0" text-anchor="middle" class="t-sm">client.fit()</text><text x="180.0" y="658.0" text-anchor="middle" class="t-sm">client.evaluate() · save()</text><rect x="316" y="622" width="234" height="50" rx="7" class="bx badbx"/><text x="433.0" y="644.0" text-anchor="middle" class="t-sm">AttributeError:</text><text x="433.0" y="658.0" text-anchor="middle" class="t-sm">&#x27;NoneType&#x27; has no &#x27;fit&#x27;</text><text x="433" y="690.0" text-anchor="middle" class="t-bad">…after the full dataset load</text></svg></div><figcaption><b>Every stage widens the parameter surface.</b> That is the mechanical reason 21 CLI hyperparameters were declared and never wired: threading one value through this chain means editing six call sites. Both red terminals are reachable from the documented <code>--help</code> output.</figcaption></figure>
 <p>Every stage of this chain widens the parameter surface. Adding one hyperparameter
 requires editing: the parser, <code>hyperparameterLoading</code>'s tuple, both dispatcher
 signatures, the trainer's <code>__init__</code>, and every call site. That is the mechanical
@@ -512,7 +512,7 @@ reason the 21 AC-GAN flags were declared and then never wired.</p>
       <section id="4-model-layer">
         <div class="sec-eyebrow">§&nbsp;04 · Model layer</div>
         <h2>Model layer</h2>
-<p><code>Config/modelStructures/</code> holds pure Keras builders — the cleanest part of this stack,
+<p><code>hfl_nids/Config/modelStructures/</code> holds pure Keras builders — the cleanest part of this stack,
 though it carries heavy version sprawl.</p>
 <p><strong>NIDS (<code>NIDS_Struct.py</code>, 528 LOC, 13 builders).</strong> The canonical one is
 <code>create_CICIOT_Model(input_dim, regularizationEnabled, DP_enabled, l2_alpha)</code> — a 5-layer
@@ -569,7 +569,7 @@ its only reference is a commented-out import at
 <td>— v1 is dead, args hardcoded</td>
 </tr>
 <tr>
-<td><code>Config/…/iotbotnet2020DatasetLoad.py</code> vs <code>third_party/flight/quickstart/iotbotnetDatasetLoad.py</code></td>
+<td><code>hfl_nids/Config/…/iotbotnet2020DatasetLoad.py</code> vs <code>third_party/flight/quickstart/iotbotnetDatasetLoad.py</code></td>
 <td>630</td>
 <td>same 267-line <code>loadIOTBOTNET</code></td>
 </tr>
@@ -601,7 +601,7 @@ recorded settings.</p>
         <h2>Data layer</h2>
 <div class="codewrap wide"><span class="lang">text</span><pre class="code"><code>loadCICIOT(train_sample_size, test_sample_size, training_dataset_size,
            testing_dataset_size, attack_eval_samples_ratio, random_seed)
-    ↓  DATASET_DIRECTORY = &#x27;../../../../datasets/CICIOT2023&#x27;
+    ↓  DATASET_DIRECTORY = &#x27;../../../../../datasets/CICIOT2023&#x27;
     ↓  os.listdir → sorted → seeded random.sample of N CSV files
     ↓  pd.read_csv per file → per-file benign/attack subsampling → pd.concat
     ↓  returns (train_df, test_df, irrelevant_features)
@@ -610,9 +610,9 @@ preprocess_dataset / preprocess_AC_dataset
     ↓  returns 6 arrays</code></pre></div>
 <p>Two structural problems:</p>
 <ol>
-<li><strong><code>'../../../../datasets/CICIOT2023'</code> is CWD-relative and four levels up.</strong> It
+<li><strong><code>'../../../../../datasets/CICIOT2023'</code> is CWD-relative and five levels up.</strong> It
    resolves correctly only when the process working directory is
-   <code>App/TrainingApp/Client/</code>. The README instructs running
+   <code>hfl_nids/App/TrainingApp/Client/</code>. The README instructs running
    <code>python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py</code> <strong>from the repository root</strong>,
    where the path resolves outside the repository's parent. The same literal appears in
    six loaders plus a <code>/root/datasets/...</code> variant in the vendored framework.</li>
@@ -753,19 +753,19 @@ every run.</p>
 <td>10 unit modules covering runner, grid, sim envs, metrics. Good.</td>
 </tr>
 <tr>
-<td><code>Config/ModelTrainingConfig/</code> (21.3 K LOC)</td>
+<td><code>hfl_nids/Config/ModelTrainingConfig/</code> (21.3 K LOC)</td>
 <td><strong>none</strong></td>
 </tr>
 <tr>
-<td><code>Config/SessionConfig/</code> (1.7 K LOC)</td>
+<td><code>hfl_nids/Config/SessionConfig/</code> (1.7 K LOC)</td>
 <td>none beyond <code>test_mode_switch.py</code>'s subprocess smoke</td>
 </tr>
 <tr>
-<td><code>App/</code></td>
+<td><code>hfl_nids/App/</code></td>
 <td>none</td>
 </tr>
 <tr>
-<td><code>Analysis/</code></td>
+<td><code>hfl_nids/Analysis/</code></td>
 <td>none</td>
 </tr>
 </tbody>
@@ -811,7 +811,7 @@ green on <code>main</code>.</p>
 <tr>
 <td><strong>A-04</strong></td>
 <td>Config-as-code: 47 trainer classes, 21.3 K LOC, ×24 duplicated loss functions</td>
-<td><code>Config/ModelTrainingConfig/</code></td>
+<td><code>hfl_nids/Config/ModelTrainingConfig/</code></td>
 </tr>
 <tr>
 <td><strong>A-05</strong></td>
@@ -831,7 +831,7 @@ green on <code>main</code>.</p>
 <tr>
 <td><strong>D-02</strong></td>
 <td><code>CANGANCentralTrainingConfig.py</code> is a 1,900-line byte clone</td>
-<td><code>Config/…/GAN/FullModel/</code></td>
+<td><code>hfl_nids/Config/…/GAN/FullModel/</code></td>
 </tr>
 <tr>
 <td><strong>E-01</strong></td>
@@ -856,7 +856,7 @@ green on <code>main</code>.</p>
 <tr>
 <td><strong>M-02</strong></td>
 <td>CWD-relative dataset paths contradict the documented invocation</td>
-<td><code>Config/DatasetConfig/**</code></td>
+<td><code>hfl_nids/Config/DatasetConfig/**</code></td>
 </tr>
 </tbody>
 </table></div>

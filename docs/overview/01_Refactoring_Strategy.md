@@ -161,7 +161,7 @@ Then remove all 16 `sys.path.append(os.path.abspath('../../..'))` lines, since
 
 Fixes [M-02](00_Critical_Problem_Areas.md#m-02). One `hifins/paths.py` resolving the
 dataset root from, in order: an explicit argument, `$HIFINS_DATASET_ROOT`,
-`$HOME/datasets`, then the legacy `../../../../datasets` for backward compatibility.
+`$HOME/datasets`, then the legacy `../../../../../datasets` for backward compatibility.
 Replace the six hardcoded literals with calls to it.
 
 Reference implementation in

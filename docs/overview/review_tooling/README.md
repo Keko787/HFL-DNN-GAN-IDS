@@ -22,16 +22,16 @@ from `__file__`, not from the CWD.
 
 | Source (Markdown) | Output (HTML) |
 |---|---|
-| `architecture documents/System_Architecture_Overview.md` | `…/System_Architecture_Overview.html` |
-| `architecture documents/Hermes/HERMES_Architecture.md` | `…/HERMES_Architecture.html` |
-| `architecture documents/HIFins/HIFINS_Architecture.md` | `…/HIFINS_Architecture.html` |
-| `Codebase Review/00_Critical_Problem_Areas.md` | `…/00_Critical_Problem_Areas.html` |
-| `Codebase Review/01_Refactoring_Strategy.md` | `…/01_Refactoring_Strategy.html` |
-| `Codebase Review/Hermes/HERMES_Findings_and_Refactoring.md` | `…/HERMES_Findings_and_Refactoring.html` |
-| `Codebase Review/Hermes/HERMES_Production_Code.md` | `…/HERMES_Production_Code.html` |
-| `Codebase Review/HIFINS/HIFINS_Findings_and_Refactoring.md` | `…/HIFINS_Findings_and_Refactoring.html` |
-| `Codebase Review/HIFINS/HIFINS_Production_Code.md` | `…/HIFINS_Production_Code.html` |
-| `Comparative hfl_nids/Analysis/CEDA_vs_HERMES.md` | `…/CEDA_vs_HERMES.html` |
+| `docs/overview/System_Architecture_Overview.md` | `…/System_Architecture_Overview.html` |
+| `docs/hermes/architecture/HERMES_Architecture.md` | `…/HERMES_Architecture.html` |
+| `docs/hfl_nids/architecture/HIFINS_Architecture.md` | `…/HIFINS_Architecture.html` |
+| `docs/overview/00_Critical_Problem_Areas.md` | `…/00_Critical_Problem_Areas.html` |
+| `docs/overview/01_Refactoring_Strategy.md` | `…/01_Refactoring_Strategy.html` |
+| `docs/hermes/code_review/HERMES_Findings_and_Refactoring.md` | `…/HERMES_Findings_and_Refactoring.html` |
+| `docs/hermes/code_review/HERMES_Production_Code.md` | `…/HERMES_Production_Code.html` |
+| `docs/hfl_nids/code_review/HIFINS_Findings_and_Refactoring.md` | `…/HIFINS_Findings_and_Refactoring.html` |
+| `docs/hfl_nids/code_review/HIFINS_Production_Code.md` | `…/HIFINS_Production_Code.html` |
+| `docs/hermes/comparisons/CEDA_vs_HERMES.md` | `…/CEDA_vs_HERMES.html` |
 
 **Markdown is the source of truth.** Edit the `.md`, re-run `build.py`, commit both.
 Never hand-edit the generated `.html` — the next build overwrites it.

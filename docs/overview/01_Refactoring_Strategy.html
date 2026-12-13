@@ -454,7 +454,7 @@
 <li><strong>Do not rewrite <code>hermes/</code>.</strong> It is the best code here, it has 512 passing tests, and
    its abstractions are the right ones. Harden it in place; extend it through the
    Protocols it already defines.</li>
-<li><strong>Tests before structure.</strong> <code>Config/ModelTrainingConfig/</code> has zero test coverage and
+<li><strong>Tests before structure.</strong> <code>hfl_nids/Config/ModelTrainingConfig/</code> has zero test coverage and
    21.3 K LOC. Consolidating it without a characterization harness first is not a
    refactor, it is a rewrite with extra steps.</li>
 <li><strong>Sequence by unblocking, not by severity.</strong> Packaging is P1 but comes first, because
@@ -616,22 +616,22 @@ Each of these has zero importers — verified by repo-wide grep:</p>
 <td>zero <code>import flight</code> outside itself</td>
 </tr>
 <tr>
-<td><code>Config/…/GAN/FullModel/CANGANCentralTrainingConfig.py</code></td>
+<td><code>hfl_nids/Config/…/GAN/FullModel/CANGANCentralTrainingConfig.py</code></td>
 <td>1,900</td>
 <td>only reference is a commented-out import</td>
 </tr>
 <tr>
-<td><code>Config/…/CentralTrainingConfig/misc/Copy of ACGANCentralTrainingConfig.py</code></td>
+<td><code>hfl_nids/Config/…/CentralTrainingConfig/misc/Copy of ACGANCentralTrainingConfig.py</code></td>
 <td>~600</td>
 <td>filename says it</td>
 </tr>
 <tr>
-<td><code>Config/DatasetConfig/CICIOT2023_Sampling/ciciot2023DatasetLoad.py</code></td>
+<td><code>hfl_nids/Config/DatasetConfig/CICIOT2023_Sampling/ciciot2023DatasetLoad.py</code></td>
 <td>271</td>
 <td>superseded by <code>…LoadV2</code>; hardcodes its arguments</td>
 </tr>
 <tr>
-<td><code>Config/DatasetConfig/IOTBotNet2020_Sampling/iotbotnet2020DatasetLoad.py</code></td>
+<td><code>hfl_nids/Config/DatasetConfig/IOTBotNet2020_Sampling/iotbotnet2020DatasetLoad.py</code></td>
 <td>315</td>
 <td>superseded by <code>…LoadV2</code></td>
 </tr>
@@ -658,18 +658,18 @@ registering the <code>slow</code> marker and setting <code>testpaths</code>. Ref
 <h3 id="r-07"><span class="fid">R-07</span> Repo-anchored path resolution</h3>
 <p>Fixes <a href="00_Critical_Problem_Areas.html#m-02">M-02</a>. One <code>hifins/paths.py</code> resolving the
 dataset root from, in order: an explicit argument, <code>$HIFINS_DATASET_ROOT</code>,
-<code>$HOME/datasets</code>, then the legacy <code>../../../../datasets</code> for backward compatibility.
+<code>$HOME/datasets</code>, then the legacy <code>../../../../../datasets</code> for backward compatibility.
 Replace the six hardcoded literals with calls to it.</p>
 <p>Reference implementation in
 <a href="../hfl_nids/code_review/HIFINS_Production_Code.html#2-path-resolution"><code>../hfl_nids/code_review/HIFINS_Production_Code.html</code> §2</a>.</p>
 <p><strong>Behaviour preservation:</strong> the legacy relative path stays last in the resolution order,
-so an existing run from <code>App/TrainingApp/Client/</code> finds exactly the same directory.</p>
+so an existing run from <code>hfl_nids/App/TrainingApp/Client/</code> finds exactly the same directory.</p>
 <p><strong>DoD:</strong> training runs identically from the repository root and from
-<code>App/TrainingApp/Client/</code>; a missing dataset raises a clear error naming every path
+<code>hfl_nids/App/TrainingApp/Client/</code>; a missing dataset raises a clear error naming every path
 tried, instead of <code>FileNotFoundError</code> on a mangled relative path.</p>
 <h3 id="r-08"><span class="fid">R-08</span> Characterization harness for the training stack</h3>
 <p><strong>This is the precondition for phase 5 and the highest-value item in phase 1.</strong></p>
-<p><code>Config/ModelTrainingConfig/</code> has zero tests. Before consolidating 47 classes, capture
+<p><code>hfl_nids/Config/ModelTrainingConfig/</code> has zero tests. Before consolidating 47 classes, capture
 what they currently do:</p>
 <ol>
 <li>A tiny synthetic dataset fixture (200 rows, correct schema, fixed seed).</li>
@@ -850,7 +850,7 @@ touches 21.3 K LOC with no existing test coverage.</p>
 <div class="codewrap wide"><span class="lang">text</span><pre class="code"><code>DatasetConfig | ModelConfig | TrainingConfig | GANHyperParams | CallbackConfig | RunConfig</code></pre></div>
 <p>Mechanical, incremental, behaviour-preserving: build the dataclass from the existing
 tuple, pass it alongside, migrate call sites one at a time, delete the tuple last.</p>
-<p><strong>DoD:</strong> no function in <code>Config/SessionConfig/</code> has more than 6 parameters; golden
+<p><strong>DoD:</strong> no function in <code>hfl_nids/Config/SessionConfig/</code> has more than 6 parameters; golden
 snapshots unchanged.</p>
 <h3 id="r-20"><span class="fid">R-20</span> Registry-based factories</h3>
 <p>Replace <code>modelCreateLoad</code>'s 375-line / complexity-89 branch tree and the dispatchers'
