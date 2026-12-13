@@ -50,6 +50,7 @@ from __future__ import annotations
 
 import logging
 import os
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, List, Optional, Sequence, Tuple
@@ -123,6 +124,18 @@ MODEL_ARCH_CICIOT = "ciciot"
 MODEL_ARCHS: Tuple[str, ...] = (MODEL_ARCH_CICIOT, "optimized", "balanced", "high_performance")
 
 
+def _ensure_nids_importable() -> None:
+    """Put ``<repo>/hfl_nids`` on ``sys.path`` so ``import Config`` finds the NIDS app.
+
+    Connection point to the NIDS app: this is where HERMES's experiment harness
+    reaches the HFL-DNN-GAN-NIDS code (``Config``, ``App``), which lives in
+    ``hfl_nids/``. Called just before this module's lazy ``from Config...``
+    imports; a no-op when the entry is already present."""
+    nids_root = str(Path(__file__).resolve().parents[2] / "hfl_nids")
+    if nids_root not in sys.path:
+        sys.path.append(nids_root)
+
+
 def check_model_arch(arch: Optional[str]) -> str:
     """``arch`` as a known architecture's name (None: the canonical one)."""
     name = MODEL_ARCH_CICIOT if arch is None else arch
@@ -144,6 +157,7 @@ def build_ids_model(
     compiled alike."""
     import tensorflow as tf  # lazy — heavy import
 
+    _ensure_nids_importable()
     from Config.modelStructures.NIDS import NIDS_Struct as S
 
     name = check_model_arch(arch)
@@ -584,6 +598,7 @@ def load_ciciot_task_canonical(
     import pandas as pd
 
     # The fidelity-defining canonical helpers — reused verbatim.
+    _ensure_nids_importable()
     from Config.DatasetConfig.CICIOT2023_Sampling.ciciot2023DatasetLoadV2 import (
         DICT_2CLASSES,
         DICT_7CLASSES,

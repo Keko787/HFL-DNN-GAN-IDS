@@ -32,9 +32,9 @@ import pytest
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-HFL_HOST_PATH = REPO_ROOT / "App" / "TrainingApp" / "HFLHost" / "HFLHost.py"
+HFL_HOST_PATH = REPO_ROOT / "hfl_nids" / "App" / "TrainingApp" / "HFLHost" / "HFLHost.py"
 TRAINING_CLIENT_PATH = (
-    REPO_ROOT / "App" / "TrainingApp" / "Client" / "TrainingClient.py"
+    REPO_ROOT / "hfl_nids" / "App" / "TrainingApp" / "Client" / "TrainingClient.py"
 )
 
 
