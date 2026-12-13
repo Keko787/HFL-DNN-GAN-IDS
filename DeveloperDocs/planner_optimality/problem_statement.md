@@ -1,13 +1,13 @@
 # The simplified trip-planning problem
 
-CMP_SC 8050 project, Phase 1 (steps 1.1 to 1.8 of `DeveloperDocs/FeRRy_CS8050_Project_Plan.md`), 16 November 2026. The plan checker is `experiments/cs8050/problem.py`, tested in `tests/unit/test_cs8050_problem.py`. Decisions 1.5 and 1.6 were settled on 16 November 2026.
+Planner optimality analysis, Phase 1 (steps 1.1 to 1.8), 16 November 2026. The plan checker is `experiments/planner_optimality/problem.py`, tested in `tests/unit/test_planner_optimality_problem.py`. Decisions 1.5 and 1.6 were settled on 16 November 2026.
 
 Every proof and every solver in the project uses this one problem. It keeps the planner's core: one radio setting per trip, stops within reach, deadlines and a time limit. It leaves out the rules listed under step 1.8.
 
 ## Instance (step 1.1)
 
 * **Devices.** $n$ devices. Device $j$ has a position $x_j \in \mathbb{R}^2$, an importance $w_j > 0$, a deadline $D_j \in [0, \infty]$ in seconds after takeoff, and a data size $s_j \ge 0$ in bytes.
-* **Radio settings.** A set $B$ of settings; FeRRy has three (wide, medium, narrow). Setting $b$ has a reach $r_b > 0$ and a rate $\rho_b(d) > 0$ in bytes per second for a device $d \le r_b$ metres from the stop. The rate is a step function that never increases with $d$. A device's send time at a stop $p$ is $\sigma_b(j, p) = s_j / \rho_b(\lVert p - x_j \rVert)$. The proposal's model, one rate per setting, is the one-step case.
+* **Radio settings.** A set $B$ of settings; FeRRy has three (wide, medium, narrow). Setting $b$ has a reach $r_b > 0$ and a rate $\rho_b(d) > 0$ in bytes per second for a device $d \le r_b$ metres from the stop. The rate is a step function that never increases with $d$. A device's send time at a stop $p$ is $\sigma_b(j, p) = s_j / \rho_b(\lVert p - x_j \rVert)$. The simplest model, one rate per setting, is the one-step case.
 * **Flight.** A dock $o$, a speed $v > 0$, a time limit $T$, and an upload time $u \ge 0$ charged when the drone lands with data.
 * **Sites.** A finite set $P$ of places where the drone may stop (decision 1.5).
 * **Travel time.** $\tau(p, q)$, the straight-line distance over $v$. The proofs round it up to a multiple of a fixed quantum $\delta$; the experiments keep it exact (decision 1.6).
@@ -33,7 +33,7 @@ A plan is valid when, besides the reach condition above:
 1. **Deadlines.** Each stop finishes by the deadline of every device it serves: $f_k \le D_j$ for all $j \in S_k$.
 2. **Time limit.** For $m \ge 1$, the drone is home with the upload done in time: $f_m + \tau(p_m, o) + u \le T$.
 
-The deadline binds the stop's finish, not the drone's arrival. This follows the code (step 1.7). The proposal and the first wording of step 1.3 said "reached before its deadline".
+The deadline binds the stop's finish, not the drone's arrival. This follows the code (step 1.7). The first wording of step 1.3 said "reached before its deadline".
 
 The code checks the time limit at every stop, as if the drone flew home right after it. That is the same as checking the last stop: when $\tau$ obeys the triangle inequality, $f_k + \tau(p_k, o)$ never decreases along the route. Rounding up keeps the triangle inequality, because $\lceil x + y \rceil \le \lceil x \rceil + \lceil y \rceil$.
 
@@ -111,5 +111,5 @@ So the best plan here is at least as good as the planner's `exact` answer. Step 
 
 ## Leads for Phase 2
 
-* **The knapsack reduction (step 2.3) needs unequal data sizes.** The proposal's model has them; the code's instances do not. In the code every device sends the same bytes and a setting has at most 15 rates. With one stop and that few distinct send times, the problem may be solvable in polynomial time. Step 2.6 should settle this, and the report should say which model each hardness result covers.
+* **The knapsack reduction (step 2.3) needs unequal data sizes.** The study's first model has them; the code's instances do not. In the code every device sends the same bytes and a setting has at most 15 rates. With one stop and that few distinct send times, the problem may be solvable in polynomial time. Step 2.6 should settle this, and the report should say which model each hardness result covers.
 * **The traveling salesman reduction (step 2.2), through grid graphs.** Hamiltonian cycle stays NP-complete on grid graphs: finite sets of integer grid points, joined when exactly 1 apart (Itai, Papadimitriou and Szwarcfiter, SIAM J. Computing, 1982; a source to add, and to check in Phase 2). Put a device on each of the $n$ points with weight 1, no data and no deadline. Put the sites at the devices and the dock at one of them, with reach below 1, $v = 1$, $u = 0$ and $T = n$. Serving all $n$ devices then means a closed trip through all $n$ points: at least $n$ legs between different points, each at least 1 long. So a plan worth $n$ flies exactly $n$ legs of length 1, which is a Hamiltonian cycle. Two grid points that are not joined are at least $\sqrt{2}$ apart, and rounded up to whole units $\sqrt{2}$ becomes 2, so the same proof holds for exact and for rounded times.

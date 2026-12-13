@@ -1,34 +1,34 @@
 # Phase 4: shortcut limits and tipping point (T3, T4)
 
-CMP_SC 8050 project, steps 4.1 to 4.11 of `DeveloperDocs/FeRRy_CS8050_Project_Plan.md`, 5 December 2026. The code, tests and results are commit `263a4506`. The runs record commit `d98ad847`, its parent: the Phase 4 files were not yet committed then (they are as in `263a4506`), and `hermes/` was clean. The planner (`hermes/scheduler/plan/`) is unchanged; the new code only imports from it.
+Planner optimality analysis, steps 4.1 to 4.11, 5 December 2026. The code, tests and results are commit `263a4506` (made under the old name `cs8050`). The runs record commit `d98ad847`, its parent: the Phase 4 files were not yet committed then (they are as in `263a4506`), and `hermes/` was clean. The planner (`hermes/scheduler/plan/`) is unchanged; the new code only imports from it.
 
-The proofs are in `DeveloperDocs/cs8050/report/t3_t4.tex`, included in `main.tex` after T1.
+The proofs are in `DeveloperDocs/planner_optimality/proofs/t3_t4.tex`, included in `proofs.tex` after T1.
 
 ## What was built
 
 | Step | File | Checked by |
 | --- | --- | --- |
-| 4.1 Placement rule | `experiments/cs8050/placement.py`, `s3a_groups` (runs the planner's `cluster_by_rf_range`) | `tests/unit/test_cs8050_placement.py` |
+| 4.1 Placement rule | `experiments/planner_optimality/placement.py`, `s3a_groups` (runs the planner's `cluster_by_rf_range`) | `tests/unit/test_planner_optimality_placement.py` |
 | 4.2 Placement limit | T3 Theorem 2; `placement.min_stops` (exact fewest stops) | the same, and `phase4 placement` |
-| 4.3 Placement bad case | `placement.pentagon(s)`; `experiments/cs8050/tricky.py` (`pentagon-k1` to `-k4`) | `tests/unit/test_cs8050_tricky.py` |
-| 4.4 Stop count and importance | `tricky.py` (`pentagon-near`, `pentagon-dock`); T3 Props. 6 and 7 | `phase4 stopcount`, `test_cs8050_tricky.py` |
+| 4.3 Placement bad case | `placement.pentagon(s)`; `experiments/planner_optimality/tricky.py` (`pentagon-k1` to `-k4`) | `tests/unit/test_planner_optimality_tricky.py` |
+| 4.4 Stop count and importance | `tricky.py` (`pentagon-near`, `pentagon-dock`); T3 Props. 6 and 7 | `phase4 stopcount`, `test_planner_optimality_tricky.py` |
 | 4.5 Route-search moves | T3, "The moves" (from `plan_search.py`) | read from the code |
-| 4.6 Route-search bad cases | `tricky.py` (`exchange-m4` to `-m14`); `phase4 route` | `test_cs8050_tricky.py` |
+| 4.6 Route-search bad cases | `tricky.py` (`exchange-m4` to `-m14`); `phase4 route` | `test_planner_optimality_tricky.py` |
 | 4.7 Route-search limit | T3 Prop. 8 and "The limit" | `phase4 route` |
-| 4.8 Tipping formula | `experiments/cs8050/tipping.py`; T4 Prop. 9 | `tests/unit/test_cs8050_tipping.py` |
-| 4.9 Fit the constant | `tipping.fit_beta`; `phase4 tour` | `test_cs8050_tipping.py` |
-| 4.10 Skip rule | `tipping.served_upper_bound`, `tipping.skip`; T4 Prop. 10 | `test_cs8050_tipping.py` |
-| 4.11 Write T3 and T4 | `DeveloperDocs/cs8050/report/t3_t4.tex` | needs a LaTeX build (Overleaf) |
+| 4.8 Tipping formula | `experiments/planner_optimality/tipping.py`; T4 Prop. 9 | `tests/unit/test_planner_optimality_tipping.py` |
+| 4.9 Fit the constant | `tipping.fit_beta`; `phase4 tour` | `test_planner_optimality_tipping.py` |
+| 4.10 Skip rule | `tipping.served_upper_bound`, `tipping.skip`; T4 Prop. 10 | `test_planner_optimality_tipping.py` |
+| 4.11 Write T3 and T4 | `DeveloperDocs/planner_optimality/proofs/t3_t4.tex` | needs a LaTeX build (Overleaf) |
 
-`experiments/cs8050/exact.py` changed too: `solve_grouped` now expands its states by the number of devices served and prunes, within a stop, every member set that contains one already refused. Its tests pass and the Phase 3 match of 528 layouts still shows no differences.
+`experiments/planner_optimality/exact.py` changed too: `solve_grouped` now expands its states by the number of devices served and prunes, within a stop, every member set that contains one already refused. Its tests pass and the Phase 3 match of 528 layouts still shows no differences.
 
 ## The exit check
 
 - **The placement limit is proved.** T3 Theorem 2: the planner makes at most 5 times the fewest stops, by packing. The pentagons reach exactly 5 times, in any priority order.
 - **A route-search bad-case family has a measured gap.** The exchange trap: on the wide setting the local search serves 2 devices where m fit, a gap of 1 − 2/m, measured for m = 4 to 22 (up to 91 %).
-- **The formula has unit tests.** `test_cs8050_tipping.py` checks the tour term, the mean send rate, the data-size tie (both sides), the closed form for the device count, the field bisection, the fit of the constant and the skip rule's soundness.
+- **The formula has unit tests.** `test_planner_optimality_tipping.py` checks the tour term, the mean send rate, the data-size tie (both sides), the closed form for the device count, the field bisection, the fit of the constant and the skip rule's soundness.
 
-The CS8050 suite is 129 tests, all passing (`pytest tests/unit -k cs8050`, 25 s).
+The analysis's suite is 129 tests, all passing (`pytest tests/unit -k planner_optimality`, 25 s).
 
 ## Results
 
@@ -106,7 +106,7 @@ No limit on the local search's gap was proved (step 4.7's fallback): the worst g
 
 On 205 random cases with two or three settings (511 settings), the rule skipped 31 settings and none held the best plan; the bound was never below a setting's best (`test_the_skip_rule_is_sound`). Phase 5 tests it on the experiment grid. The planner is not changed.
 
-## What differs from the plan
+## What differs from the study's design
 
 - **Step 4.6, second family.** The plan asked for a layout where the lexicographic ranking takes the first insert that adds any importance, starting from the review's 3 of 600 cases. Not built. Those cases were fixed in the planner before this project: it now runs the weighted scan first, so a setting's result is never below it. The losses found here come from the start route and the missing exchange move.
 - **Step 4.6, the swap case.** A single-device swap trap did not hold: with six stops the planner searches every subset, and with more the weighted scan escapes through the empty route. The exchange trap uses two near devices, so leaving needs two drops.
@@ -116,11 +116,11 @@ On 205 random cases with two or three settings (511 settings), the rule skipped 
 ## Reproduce
 
 ```
-py -3.11 -m experiments.cs8050.phase4 placement
-py -3.11 -m experiments.cs8050.phase4 stopcount
-py -3.11 -m experiments.cs8050.phase4 route
-py -3.11 -m experiments.cs8050.phase4 tour
-py -3.11 -m pytest tests/unit -k cs8050
+py -3.11 -m experiments.planner_optimality.phase4 placement
+py -3.11 -m experiments.planner_optimality.phase4 stopcount
+py -3.11 -m experiments.planner_optimality.phase4 route
+py -3.11 -m experiments.planner_optimality.phase4 tour
+py -3.11 -m pytest tests/unit -k planner_optimality
 ```
 
-Each run writes `<name>.jsonl` and `<name>_summary.json` to `results/cs8050/phase4/` (placement 17 s, stopcount a few seconds, route about 1 min, tour 1 s).
+Each run writes `<name>.jsonl` and `<name>_summary.json` to `results/planner_optimality/phase4/` (placement 17 s, stopcount a few seconds, route about 1 min, tour 1 s).

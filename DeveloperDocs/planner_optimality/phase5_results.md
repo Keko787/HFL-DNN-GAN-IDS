@@ -1,12 +1,12 @@
 # Phase 5: experiments and parallel test
 
-CMP_SC 8050 project, steps 5.1 to 5.11 of `DeveloperDocs/FeRRy_CS8050_Project_Plan.md`, 6 December 2026. The code and tests are commit `212b79d6`; the results and this note follow it. The runs record commit `a7ba08e7+dirty`, its parent: the Phase 5 files were not yet committed then. Every run file also records the hash of the run code (`4456bb5279c83e0e`: sha256 of `experiments/cs8050/*.py` except `phase5_report.py`, line ends normalized), and the committed files give the same hash. The planner (`hermes/scheduler/plan/`) is unchanged; the new code only imports from it.
+Planner optimality analysis, steps 5.1 to 5.11, 6 December 2026. The code and tests are commit `212b79d6` (made under the old name `cs8050`); the results and this note follow it. The runs record commit `a7ba08e7+dirty`, its parent: the Phase 5 files were not yet committed then. Every run file also records the hash of the run code (`4456bb5279c83e0e`: sha256 of `experiments/planner_optimality/*.py` except `phase5_report.py`, line ends normalized), and the committed files give the same hash. The planner (`hermes/scheduler/plan/`) is unchanged; the new code only imports from it.
 
 ## What was built
 
 | Step | File | Output |
 | --- | --- | --- |
-| 5.1 Freeze the grid | `experiments/cs8050/phase5.py` (`GRID`, `phase5 grid`) | `results/cs8050/phase5/grid.json` (hash `0467328033ca150f`) |
+| 5.1 Freeze the grid | `experiments/planner_optimality/phase5.py` (`GRID`, `phase5 grid`) | `results/planner_optimality/phase5/grid.json` (hash `0467328033ca150f`) |
 | 5.2 Tight and loose | the same: 0.4 and 0.8 of `harness.full_tour_s` | `grid.json` |
 | 5.3 Gap study | `phase5 gap` | `gap.jsonl` |
 | 5.4 Bigger cases | the same, bounds only at 24, 48 and 96 devices | `gap.jsonl` |
@@ -14,7 +14,7 @@ CMP_SC 8050 project, steps 5.1 to 5.11 of `DeveloperDocs/FeRRy_CS8050_Project_Pl
 | 5.6 Planning time | `phase5 timing` (one process, run alone) | `timing.jsonl` |
 | 5.7 Tipping point | `phase5 tipping` | `tipping.jsonl` |
 | 5.8 Parallel test | `phase5 parallel` | `parallel.jsonl` |
-| 5.9 Statistics | `experiments/cs8050/phase5_report.py` | `report/*.csv`, `report/report.md` |
+| 5.9 Statistics | `experiments/planner_optimality/phase5_report.py` | `report/*.csv`, `report/report.md` |
 | 5.10 Charts | the same | `report/fig_*.png` and `.pdf` |
 | 5.11 Freeze the dataset | the same (`write_manifest`) | `report/MANIFEST.json` |
 
@@ -23,12 +23,12 @@ Two existing files changed for speed, with the same results:
 - `bounds.py`: the LP is built sparse. When checked, it matched the dense build to within 1.8e-15.
 - `harness.py`: equal-rate steps of a send are merged. Send times were unchanged (difference 0.0).
 
-The tests are `tests/unit/test_cs8050_phase5.py` (15 tests). The CS8050 suite is 144 tests, all passing (`pytest tests/unit -k cs8050`, 29 s).
+The tests are `tests/unit/test_planner_optimality_phase5.py` (15 tests). The analysis's suite is 144 tests, all passing (`pytest tests/unit -k planner_optimality`, 29 s).
 
 ## The exit check
 
-- **One command reruns the whole grid.** `py -3.11 -m experiments.cs8050.phase5 all --workers 10` runs every study, then the report. It skips cases already saved, so a stopped run resumes. This run was paused once, at 999 gap cases, and resumed; the code hash was checked equal first.
-- **Every chart is rebuilt from the saved tables alone.** `py -3.11 -m experiments.cs8050.phase5_report` reads only `grid.json` and the `.jsonl` files and never runs the planner or a solver. A test checks that a rebuild gives byte-identical CSVs.
+- **One command reruns the whole grid.** `py -3.11 -m experiments.planner_optimality.phase5 all --workers 10` runs every study, then the report. It skips cases already saved, so a stopped run resumes. This run was paused once, at 999 gap cases, and resumed; the code hash was checked equal first.
+- **Every chart is rebuilt from the saved tables alone.** `py -3.11 -m experiments.planner_optimality.phase5_report` reads only `grid.json` and the `.jsonl` files and never runs the planner or a solver. A test checks that a rebuild gives byte-identical CSVs.
 - **Counts.** All cases ran, none failed, and the solver reached every case it was asked to solve.
 
 | Study | Cases | Grid |
@@ -201,25 +201,25 @@ Ten layouts per size, 5 repeats, warm workers. Starting three worker processes t
 - **Start-up cancels it below about 50 devices.** Counting start-up, the parallel run is slower than one after another up to 48 devices, and only at 96 is it faster (1.24 times).
 - All 50 parallel runs gave the same plan as the sequential one.
 
-## What differs from the plan
+## What differs from the study's design
 
 - **Step 5.1: two families, not three.** The random spread and clustered families were run (settled 6 December); the tricky layouts run as 12 separate cases at their own budgets. That gives 3,240 exact and 1,080 bounded cases, not 4,860 and 1,620.
-- **Step 5.3: the full list is solved up to 16 devices.** The proposal had exact answers up to 20. At 18 and 20 devices only the planner's stops are solved exactly, so the total gap stops at 16 and the gap on its stops runs to 20.
+- **Step 5.3: the full list is solved up to 16 devices.** The design had exact answers up to 20. At 18 and 20 devices only the planner's stops are solved exactly, so the total gap stops at 16 and the gap on its stops runs to 20.
 - **No 60 s solver limit.** The solver has a cap on table size (40 million cells) instead. No case reached it.
 - **Step 5.7 runs on its own grid.** The gap grid holds 1 MB per device only, and the tipping point needs the data size to vary.
 - **Step 5.10: the worst-case chart.** It draws the ten worst cases where the planner flies something. The ten worst overall are all empty plans of one kind, listed in `report/worst10.csv` and `report/empty_plans.csv`.
 - **Step 5.10: the gap chart** also draws the knapsack bound up to 16 devices.
-- **Where the charts land.** They are in `results/cs8050/phase5/report/`, not `results/cs8050/figures/`; the deliverables table now says so.
+- **Where the charts land.** They are in `results/planner_optimality/phase5/report/`, not `results/planner_optimality/figures/`.
 
 ## Reproduce
 
 ```
-py -3.11 -m experiments.cs8050.phase5 all --workers 10
-py -3.11 -m experiments.cs8050.phase5_report
-py -3.11 -m pytest tests/unit -k cs8050
+py -3.11 -m experiments.planner_optimality.phase5 all --workers 10
+py -3.11 -m experiments.planner_optimality.phase5_report
+py -3.11 -m pytest tests/unit -k planner_optimality
 ```
 
-`all` freezes the grid first if `grid.json` is not there yet, writes the `.jsonl` files and summaries to `results/cs8050/phase5/`, then builds the report. On 10 workers (20 logical cores) the run times were:
+`all` freezes the grid first if `grid.json` is not there yet, writes the `.jsonl` files and summaries to `results/planner_optimality/phase5/`, then builds the report. On 10 workers (20 logical cores) the run times were:
 
 | Study | Time |
 | --- | --- |

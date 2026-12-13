@@ -1,7 +1,7 @@
-% T1: how hard the simplified trip-planning problem is (plan steps 2.1 to 2.7).
-% The problem is fixed in DeveloperDocs/cs8050/problem_statement.md (Phase 1).
-% Both conversions are coded in experiments/cs8050/reductions.py, and their
-% yes-to-yes maps are tested in tests/unit/test_cs8050_reductions.py.
+% T1: how hard the simplified trip-planning problem is (steps 2.1 to 2.7).
+% The problem is fixed in DeveloperDocs/planner_optimality/problem_statement.md (Phase 1).
+% Both conversions are coded in experiments/planner_optimality/reductions.py, and their
+% yes-to-yes maps are tested in tests/unit/test_planner_optimality_reductions.py.
 
 \section{How hard is the problem? (T1)}
 \label{sec:t1}
@@ -17,7 +17,7 @@ simpler versions that can still be solved fast.
 \label{sec:t1-problem}
 
 We restate the problem fixed in Phase~1 (the problem statement,
-\texttt{DeveloperDocs/cs8050/problem\_statement.md}) in the notation of the
+\texttt{DeveloperDocs/planner\_optimality/problem\_statement.md}) in the notation of the
 proofs. All numbers in an instance are rational.
 
 \paragraph{Instance.} There are $n$ devices. Device $j$ has a position
@@ -268,7 +268,7 @@ the yes-to-yes plan visits each site once. The planner's restrictions
 (each device served only at its own group's stop, no repeat visits) remove
 nothing the proof uses. So the problem stays strongly NP-hard on the
 planner's smaller set of plans too. The tests in
-\texttt{tests/unit/test\_cs8050\_reductions.py} check the yes-to-yes maps of
+\texttt{tests/unit/test\_planner\_optimality\_reductions.py} check the yes-to-yes maps of
 both lemmas on the instances of Figures~\ref{fig:routing}
 and~\ref{fig:packing}, and both changes above.
 \end{remark}
@@ -277,7 +277,7 @@ and~\ref{fig:packing}, and both changes above.
 \label{rem:tsp}
 Lemma~\ref{lem:routing}'s instances are Euclidean traveling salesman
 instances on grid points with tour length bound $n$. For exact times the
-same construction works from any set of points (step 2.2 as planned). Put
+same construction works from any set of points (step 2.2). Put
 the reach below the smallest distance between two cities and the sites at
 the cities, set $T=L/v$ for a tour bound $L$, and use the triangle
 inequality to shorten any closed route through all cities into a tour that

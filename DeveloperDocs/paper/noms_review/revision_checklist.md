@@ -14,10 +14,10 @@ This checklist covers the next revision of the Ferry paper, for a 10-page, doubl
 - [ ] **Decide whether the band finding is the central claim.** At six data sources, the gain comes from making the radio band part of the plan: baselines given Ferry's band match it (V.B, lines 2678–2686). This is the paper's most defensible finding.
 - [ ] **Consider adding a formal problem statement in Section III.**
   - Section III gives no objective or constraints, so the method reads as a procedure.
-  - The CS8050 work supplies one:
-    - a problem statement (`DeveloperDocs/cs8050/problem_statement.md`);
+  - The planner optimality analysis supplies one:
+    - a problem statement (`DeveloperDocs/planner_optimality/problem_statement.md`);
     - an NP-hardness proof (T1);
-    - an exact solver that matched the planner's exact search on all 528 small layouts (`DeveloperDocs/cs8050/phase3_results.md`).
+    - an exact solver that matched the planner's exact search on all 528 small layouts (`DeveloperDocs/planner_optimality/phase3_results.md`).
   - A short statement plus one hardness sentence would justify a heuristic planner.
   - The optimality gap at larger N (Phase 4) is not done yet, so don't promise it.
 

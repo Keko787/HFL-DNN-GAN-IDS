@@ -1,8 +1,8 @@
-% T3: limits on the planner's two shortcuts (plan steps 4.1 to 4.7).
-% T4: when the long-reach setting wins (plan steps 4.8 to 4.10).
-% Code: experiments/cs8050/{placement,tricky,tipping,phase4}.py; tests in
-% tests/unit/test_cs8050_{placement,tricky,tipping}.py; data in
-% results/cs8050/phase4/ (DeveloperDocs/cs8050/phase4_results.md).
+% T3: limits on the planner's two shortcuts (steps 4.1 to 4.7).
+% T4: when the long-reach setting wins (steps 4.8 to 4.10).
+% Code: experiments/planner_optimality/{placement,tricky,tipping,phase4}.py; tests in
+% tests/unit/test_planner_optimality_{placement,tricky,tipping}.py; data in
+% results/planner_optimality/phase4/ (DeveloperDocs/planner_optimality/phase4_results.md).
 
 \section{How good are the planner's shortcuts? (T3)}
 \label{sec:t3}
@@ -78,7 +78,10 @@ every earlier one: had it been within $r$ of an earlier anchor, it would have
 joined that anchor's group in step 2. So the anchors are pairwise more than
 $r$ apart. Each anchor is a device, so it lies in some disc of a smallest
 cover, and by Lemma~\ref{lem:five} each of the $\mathrm{OPT}_r$ discs holds
-at most $5$ anchors.
+at most $5$ anchors. This packing step is the one Marathe et al.\ use to show
+that a maximal independent set in a unit disk graph is within a factor $5$ of
+a smallest dominating set~\cite{Marathe1995}; here it bounds the planner's
+rule against discs centred anywhere.
 
 For the second part, put $5$ devices at the corners of a regular pentagon
 of circumradius $r(1-\delta)$ with $0<\delta<1-1/(2\sin 36^\circ)\approx
@@ -385,7 +388,7 @@ We took the planner's stops on $360$ spread layouts ($6$ to $96$ devices,
 half-widths $100$ to $500$\,m, $10$ each), toured them from the dock with
 the planner's own 2-opt routine, and fitted $\beta$ by least squares over
 every setting with two or more stops. The fit is $\beta=1.02$, not the
-$0.7124$ of uniform random points. The planner's stops are not uniform: they
+$0.7124$ estimated for uniform random points~\cite{JohnsonMcGeochRothberg1996}. The planner's stops are not uniform: they
 are more than one reach apart (Theorem~\ref{thm:t3}), closer to a packing,
 and a tour of a hexagonal packing has $L/\sqrt{kA}\approx(\sqrt3/2)^{-1/2}
 \approx1.07$. The constant holds well from $16$ stops up and loosely below:

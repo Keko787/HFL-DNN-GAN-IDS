@@ -25,6 +25,7 @@ The repo ships:
 - [Legacy training pipeline](#legacy-training-pipeline)
 - [Experiments](#experiments)
   - [Experiment 5 — FeRRy](#experiment-5--ferry-ipdps-2027)
+  - [Planner optimality analysis (supplementary)](#planner-optimality-analysis-supplementary)
 - [Tests](#tests)
 - [Operations & Configuration](#operations--configuration)
 - [Developer documentation](#developer-documentation)
@@ -144,6 +145,7 @@ FL-DNN-GAN-IDS/
 │   ├── exp1/                # client/server, data_partition, protocol, topology
 │   ├── exp3/                # arm_a1, arm_mule, train_a4, driver, sim_env, metrics
 │   ├── analysis/            # exp1.py, exp1_*, exp3.py, stats
+│   ├── planner_optimality/  # planner optimality analysis (supplementary)
 │   ├── calibration_sensitivity/  # eps / p_idle high/low TOMLs
 │   └── calibration.{py,toml}
 ├── tests/
@@ -542,6 +544,28 @@ Git leaves the event traces out. `exp5 pack <stage>` archives a stage's traces w
 - `--smoke` for a one-trial dry run.
 
 Every run's manifest records the commit, environment, dataset fingerprint, settings, overrides and every job's command. `exp5 --help` lists every command, stage and option.
+
+### Planner optimality analysis (supplementary)
+
+A supporting study of Ferry's route planner, separate from the paper's experiments: how hard the planning problem is, and how far the planner's plans fall from the best plan. It runs the planner unchanged (`hermes/scheduler/plan/`) on seeded layouts and compares its plans with an exact solver (6 to 20 devices) and with an upper bound (24 to 96 devices). It needs only numpy, scipy, matplotlib and pytest; none of the Experiment 1–5 setup.
+
+| What | Where |
+|---|---|
+| Problem statement and results write-ups | [`DeveloperDocs/planner_optimality/`](DeveloperDocs/planner_optimality/) |
+| Proofs (T1: how hard the problem is; T3: the planner's stop placement and route search; T4: when the long-reach setting wins) | [`DeveloperDocs/planner_optimality/proofs/proofs.tex`](DeveloperDocs/planner_optimality/proofs/proofs.tex) |
+| Code | [`experiments/planner_optimality/`](experiments/planner_optimality/) |
+| Tests | `tests/unit/test_planner_optimality_*.py` |
+| Frozen results and their provenance | [`results/planner_optimality/`](results/planner_optimality/) ([`PROVENANCE.md`](results/planner_optimality/PROVENANCE.md)) |
+
+```bash
+python -m pytest tests/unit -k planner_optimality                       # 145 tests
+python -m experiments.planner_optimality.runs match --out OUT/phase3    # planner vs exact solver, 528 small layouts
+python -m experiments.planner_optimality.phase4 placement --out OUT/phase4   # also stopcount, route, tour
+python -m experiments.planner_optimality.phase5 all --workers 10 --out OUT/phase5   # the gap study, about 2.5 hours on 10 workers
+python -m experiments.planner_optimality.phase5_report --out OUT/phase5             # tables and charts from saved runs
+```
+
+Pass `--out` with a new folder so the frozen results stay as they are.
 
 ---
 

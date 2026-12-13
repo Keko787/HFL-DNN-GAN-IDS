@@ -1,6 +1,6 @@
 # Phase 3: exact solver, test layouts and harness (T2)
 
-CMP_SC 8050 project, steps 3.1 to 3.10 of `DeveloperDocs/FeRRy_CS8050_Project_Plan.md`, 16 November 2026. The code, tests and results are commit `124940e4`. The planner (`hermes/scheduler/plan/`) is unchanged; every run below used it as committed at `1820ad55`, with a clean `hermes/` tree.
+Planner optimality analysis, steps 3.1 to 3.10, 16 November 2026. The code, tests and results are commit `124940e4` (made under the old name `cs8050`). The planner (`hermes/scheduler/plan/`) is unchanged; every run below used it as committed at `1820ad55`, with a clean `hermes/` tree.
 
 On 24 November the tests and both runs were repeated on `main` at `4d5f65b2`, after the DDIL builds (D1, D2 and B10) had landed. The 95 tests pass, and the match and reach rows are the same, timings aside. The DDIL changes are switches that are off by default, and the harness turns none of them on.
 
@@ -8,16 +8,16 @@ On 24 November the tests and both runs were repeated on `main` at `4d5f65b2`, af
 
 | Step | File | Checked by |
 | --- | --- | --- |
-| 3.1 Layout generator | `experiments/cs8050/layouts.py` | `tests/unit/test_cs8050_layouts.py` |
-| 3.2 Exact solver | `experiments/cs8050/exact.py`, `solve` | `tests/unit/test_cs8050_exact.py` |
-| 3.3 One-stop methods | `exact.py`, `best_one_stop` (T1 Prop. 2), `best_one_site` (Prop. 4) | `test_cs8050_exact.py` |
-| 3.4 Solver tests | `tests/unit/_cs8050_brute.py` (enumeration) | `test_cs8050_exact.py` |
-| 3.5 Harness | `experiments/cs8050/harness.py` | `tests/unit/test_cs8050_bounds_harness.py` |
+| 3.1 Layout generator | `experiments/planner_optimality/layouts.py` | `tests/unit/test_planner_optimality_layouts.py` |
+| 3.2 Exact solver | `experiments/planner_optimality/exact.py`, `solve` | `tests/unit/test_planner_optimality_exact.py` |
+| 3.3 One-stop methods | `exact.py`, `best_one_stop` (T1 Prop. 2), `best_one_site` (Prop. 4) | `test_planner_optimality_exact.py` |
+| 3.4 Solver tests | `tests/unit/_planner_optimality_brute.py` (enumeration) | `test_planner_optimality_exact.py` |
+| 3.5 Harness | `experiments/planner_optimality/harness.py` | `tests/unit/test_planner_optimality_bounds_harness.py` |
 | 3.6 Two stop lists | `harness.instances`: `planner` and `full` | the same, and the 3.8 run |
-| 3.7 Conversion check | `reductions.from_euclidean_tsp` added | `tests/unit/test_cs8050_conversions_check.py` |
-| 3.8 Match the planner | `experiments/cs8050/runs.py match`, `exact.solve_grouped` | `results/cs8050/phase3/match_summary.json` |
-| 3.9 Solver reach | `runs.py reach` | `results/cs8050/phase3/reach_summary.json` |
-| 3.10 Upper bound | `experiments/cs8050/bounds.py`, `lp_bound` | `test_cs8050_bounds_harness.py` |
+| 3.7 Conversion check | `reductions.from_euclidean_tsp` added | `tests/unit/test_planner_optimality_conversions_check.py` |
+| 3.8 Match the planner | `experiments/planner_optimality/runs.py match`, `exact.solve_grouped` | `results/planner_optimality/phase3/match_summary.json` |
+| 3.9 Solver reach | `runs.py reach` | `results/planner_optimality/phase3/reach_summary.json` |
+| 3.10 Upper bound | `experiments/planner_optimality/bounds.py`, `lp_bound` | `test_planner_optimality_bounds_harness.py` |
 
 ### How the solver works
 
@@ -86,7 +86,7 @@ The run used 20 spread layouts per size on a 300 m field, with the loose limit, 
 
 **The largest size every layout finishes is 20 devices.** Beyond it, memory stops the solver before time does: the table has 2^n entries per site, about 440 MB at the 40-million-cell limit (`exact.MAX_CELLS`). The time grows about four to five times per two devices, so 22 devices would take roughly 40 s given about 1 GB.
 
-Risk 1's sign was "under 15 devices", so it has not happened. The exact best covers the whole 7-to-20 range the project targets, on the planner's own stops.
+The warning sign set in advance was "under 15 devices", so it has not happened. The exact best covers the whole 7-to-20 range the study targets, on the planner's own stops.
 
 The full site list has up to about n² sites, so it runs out sooner. On one 300 m layout it reaches 16 devices, in about 40 s across the three settings (narrow alone takes 33 s on 206 sites). At 18 devices the narrow setting's 294 sites exceed the table. Above 16, the bound of step 3.10 stands in for the full list (step 5.4).
 
@@ -113,7 +113,7 @@ The loss at these sizes is almost all **stop placement**. The worst cases are ti
 
 ## Data
 
-`results/cs8050/phase3/`:
+`results/planner_optimality/phase3/`:
 - `match.jsonl`, one row per layout, with:
   - the layout and its seed;
   - the planner's plan, mode and time;
@@ -121,4 +121,4 @@ The loss at these sizes is almost all **stop placement**. The worst cases are ti
 - `match_summary.json`
 - `reach.jsonl` and `reach_summary.json`
 
-Rerun with `python -m experiments.cs8050.runs match` and `python -m experiments.cs8050.runs reach`.
+Rerun with `python -m experiments.planner_optimality.runs match` and `python -m experiments.planner_optimality.runs reach`.
