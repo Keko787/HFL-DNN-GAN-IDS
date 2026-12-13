@@ -16,7 +16,9 @@ flowchart LR
     end
     subgraph X["experiments"]
         MT["exp4: model_task.py"]
-        EX["exp1, exp3, exp4, exp5, planner_optimality"]
+        DR["exp4: driver.py and prep.py"]
+        E1["exp1: its own TCP harness, runs neither app"]
+        EX["exp3, exp4, exp5, planner_optimality"]
     end
     subgraph N["hfl_nids"]
         NM["Config: NIDS model and dataset loaders"]
@@ -25,7 +27,9 @@ flowchart LR
     end
     SC["scripts: launch and score"]
     SU["setup and the datasets folder"]
-    HP -->|"1 loads model and data"| MT
+    HP -->|"1 builds and trains the model"| MT
+    DR -->|"1 reads the CSVs once"| MT
+    DR -->|"1 writes npz shards the processes read"| HP
     MT -->|"1 imports"| NM
     HS -.->|"2 stands in for"| NG
     NT -->|"3 mode hermes"| H
@@ -33,18 +37,20 @@ flowchart LR
     SU --- H
     EX -->|"5 run"| H
     SC -->|"5 launch and score"| EX
+    SC --> E1
 ```
 
 Solid arrows are code that runs today. The dotted arrow is a planned link that is not built.
 
 ## 1. HERMES federates the NIDS model
 
-HERMES's cluster and device processes train and aggregate the DNN-IDS model on CICIoT2023 data. They get both from the NIDS app, through one module in `experiments/`.
+HERMES's cluster and device processes train and aggregate the DNN-IDS model on CICIoT2023 data. They build the model through `experiments/exp4/model_task.py`, which imports it from the NIDS app. The data takes a different route: the Exp 4 / Exp 5 driver reads the CSVs once per trial, through the same module, and hands the processes `.npz` files.
 
 | HERMES side | Link | NIDS side |
 |---|---|---|
-| `hermes/processes/cluster.py` (seeds the global model with `load_weights`, loads the held-out set with `load_xy` and `load_family`, scores with `evaluate_theta`) | `experiments/exp4/model_task.py` | `hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py` (`create_CICIOT_Model`) |
-| `hermes/processes/device.py` (loads a shard with `load_xy`, trains with `make_local_train_fn`) | the same module | `hfl_nids/Config/DatasetConfig/CICIOT2023_Sampling/ciciot2023DatasetLoadV2.py` and `hfl_nids/Config/DatasetConfig/Dataset_Preprocessing/datasetPreprocess.py` |
+| `hermes/processes/cluster.py` (reads the seed weights with `load_weights` and the held-out set with `load_xy` and `load_family`, plain numpy; scores with `evaluate_theta`, which builds the model) | `experiments/exp4/model_task.py` | `hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py` (`create_CICIOT_Model`, through `build_ids_model`) |
+| `hermes/processes/device.py` (reads its shard with `load_xy`, plain numpy; trains with `make_local_train_fn`, which builds the model) | the same module | the same `NIDS_Struct.py` |
+| `experiments/exp4/driver.py` (`_build_task`, once per trial) and `experiments/exp4/prep.py` (`prepare_trial`, which writes `shard-NNN.npz`, `test.npz` and `theta_init.npz`) | `load_ciciot_task_canonical` in `experiments/exp4/model_task.py` | `hfl_nids/Config/DatasetConfig/CICIOT2023_Sampling/ciciot2023DatasetLoadV2.py` and `hfl_nids/Config/DatasetConfig/Dataset_Preprocessing/datasetPreprocess.py` |
 
 - `model_task.py` calls `_ensure_nids_importable()` before its lazy `from Config...` imports. That puts `hfl_nids/` on `sys.path`, so a spawned device or cluster process finds `Config` with no `PYTHONPATH`. `tests/unit/test_model_task_nids_path.py` covers it.
 - The weights travel in HERMES's bundles (`hermes/types/bundles.py`). Devices train locally. The mule averages per contact (`hermes/mission/partial_fedavg.py`). The cluster averages across mules (`hermes/cluster/cross_mule_fedavg.py`).
@@ -80,7 +86,7 @@ The two NIDS training programs default to `--mode legacy`, the Flower path. With
 
 | Shared thing | Where | Used by |
 |---|---|---|
-| Requirements files | `setup/requirements_core.txt`, `requirements_edge.txt`, `requirements_exp4.txt` | HERMES and the tests (core), the NIDS app (edge), Exp 4 and Exp 5 (exp4) |
+| Requirements files | `setup/requirements_core.txt`, `requirements_edge.txt`, `requirements_exp4.txt` | HERMES, the tests and the NIDS app's TensorFlow and Flower stack (core); an AERPAW edge node's frozen environment (edge); Exp 4 and Exp 5 (exp4) |
 | Testbed node setup, Docker files | `setup/AERPAW_node_Setup.py`, `setup/Chameleon_node_Setup.py`, `setup/DockerSetup/` | HERMES's testbed runs; the Docker files are for the legacy NIDS Flower client and server |
 | CICIoT2023 data | a `datasets/CICIOT2023` folder next to the repository folder | the NIDS loaders (a `../` path from their run folder) and `experiments/exp4/model_task.py` (or the folder named in `HERMES_CICIOT_DIR`) |
 | Import path | `pytest.ini` has `pythonpath = hfl_nids` | the tests, so `import Config` and `import App` work |
@@ -89,8 +95,8 @@ The two NIDS training programs default to `--mode legacy`, the Flower path. With
 
 | Study | What it runs | NIDS model in use |
 |---|---|---|
-| Exp 1 (`experiments/exp1/`) | HERMES-side transport over real TCP; clients send filler bytes | no |
-| Exp 3 (`experiments/exp3/`) | the A1 to A4 scheduler ablation on a simulator | no |
+| Exp 1 (`experiments/exp1/`) | neither app: a self-contained TCP harness that times federated and centralized transfers; clients send filler bytes | no |
+| Exp 3 (`experiments/exp3/`) | HERMES's scheduler policies (`hermes/scheduler/`) in the A1 to A4 ablation, on a simulator | no |
 | Exp 4 (`experiments/exp4/`) | the integrated HERMES stack | yes, through point 1 |
 | Exp 5 (`experiments/exp4/` harness, FeRRy arms) | FeRRy, which lives inside `hermes/` | yes, through point 1 |
 | Planner optimality (`experiments/planner_optimality/`) | FeRRy's route planner, compared with exact solvers | no |

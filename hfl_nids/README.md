@@ -44,7 +44,7 @@ The paths in the code are relative to the run folder, five `../` up from it (for
 
 ## Running it from the terminal
 
-Install the requirements from the repository root first: `pip install -r setup/requirements_edge.txt`.
+Install the requirements from the repository root first: `pip install -r setup/requirements_core.txt`.
 
 The programs use paths relative to their own folder, so run them from there. Put the repository root and `hfl_nids/` on `PYTHONPATH`. Write `<repo>` as the full path of the repository folder.
 
@@ -82,7 +82,7 @@ PYTHONPATH="<repo>:<repo>/hfl_nids" python3 TrainingClient.py --model_type AC-GA
 
 Both programs default to `--mode legacy`, the Flower path. `--mode hermes` is a wiring check; see the next section.
 
-If the program stops on a TensorFlow import error before it prints anything, that is the Python environment, not these instructions. Check the install against `setup/requirements_edge.txt`.
+If the program stops on a TensorFlow import error before it prints anything, that is the Python environment, not these instructions. Check the install against `setup/requirements_core.txt`.
 
 ## Running it from PyCharm
 
@@ -95,7 +95,7 @@ If the program stops on a TensorFlow import error before it prints anything, tha
 
 HERMES ([`../hermes/`](../hermes/)) federates the model and data this app supplies. The full account, with the files on both sides, is [`../docs/overview/How_The_Apps_Connect.md`](../docs/overview/How_The_Apps_Connect.md). In short:
 
-1. **HERMES federates the NIDS model.** HERMES's cluster and device processes (`hermes/processes/cluster.py`, `device.py`) load the DNN-IDS and CICIoT2023 through `experiments/exp4/model_task.py`. That module imports `hfl_nids/Config/modelStructures/NIDS` and `hfl_nids/Config/DatasetConfig` from here.
+1. **HERMES federates the NIDS model.** HERMES's cluster and device processes (`hermes/processes/cluster.py`, `device.py`) build the DNN-IDS through `experiments/exp4/model_task.py`, which imports `hfl_nids/Config/modelStructures/NIDS` from here. The Exp 4 / Exp 5 driver (`experiments/exp4/driver.py`, `prep.py`) reads CICIoT2023 once per trial through `hfl_nids/Config/DatasetConfig` and hands the processes `.npz` shards.
 2. **The GAN side is planned, not wired.** Nothing in `hermes/` or `experiments/` imports the GAN models in this folder. `StubGeneratorHost` (`hermes/cluster/host_cluster.py`) stands in for them.
 3. **`--mode hermes`.** `TrainingClient.py` and `HFLHost.py` import `hermes` only in that mode, and start a HERMES `ClientMission` or `HFLHostCluster`. This is a wiring check. `TrainingClient.py`'s local-training function raises if it is called, so nothing trains in this mode.
 4. **Shared environment.** Both apps use `setup/` and the `datasets` folder next to the repository.

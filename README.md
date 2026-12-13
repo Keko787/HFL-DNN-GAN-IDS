@@ -118,15 +118,17 @@ The two applications are not joined by one bridge folder. They touch at five pla
 ```mermaid
 flowchart LR
     H["hermes: the scheduler, the transports, the mission, cluster and device programs"]
-    X["experiments: exp1, exp3, exp4, exp5, planner_optimality"]
+    X["experiments: exp3, exp4, exp5, planner_optimality"]
+    E1["experiments exp1: its own TCP harness, runs neither app"]
     N["hfl_nids: the NIDS model, the GAN models, the loaders, the training programs"]
-    H -->|"1 loads the model and data through exp4 model_task.py"| N
+    H -->|"1 builds the model through exp4 model_task.py"| N
+    X -->|"1 the exp4 driver reads the data once"| N
     H -.->|"2 the GAN side is a stub today"| N
     N -->|"3 --mode hermes starts a HERMES program"| H
     X -->|"5 runs HERMES, and the NIDS model in Exp 4 and 5"| H
 ```
 
-1. **HERMES federates the NIDS model.** `hermes/processes/cluster.py` and `device.py` load the model and data through `experiments/exp4/model_task.py`, which imports `hfl_nids/Config`.
+1. **HERMES federates the NIDS model.** `hermes/processes/cluster.py` and `device.py` build the model through `experiments/exp4/model_task.py`, which imports `hfl_nids/Config`. The Exp 4 / Exp 5 driver (`experiments/exp4/driver.py`, `prep.py`) reads the data once through the same module and hands the processes `.npz` shards.
 2. **The GAN side is planned, not wired.** `StubGeneratorHost` (`hermes/cluster/host_cluster.py`) stands in for the NIDS app's GAN models.
 3. **`--mode hermes`.** `TrainingClient.py` and `HFLHost.py` start a HERMES `ClientMission` or `HFLHostCluster`. It is a wiring check; its local-training function is a stub.
 4. **Shared environment.** Both apps use `setup/` and the `datasets` folder next to the repository.
@@ -204,11 +206,9 @@ source .venv310/bin/activate                # Linux / macOS
 pip install -r setup/requirements_core.txt
 pip install pytest
 
-# Edge / training deps (legacy Flower path, AC-GAN, dataset loaders):
-pip install -r setup/requirements_edge.txt
 ```
 
-If you only intend to run the multi-process HERMES path, `requirements_core.txt` + pytest is enough — `flwr` is only needed for the legacy path and the M3–M5 mode-switch tests.
+`requirements_core.txt` also pins the NIDS app's stack (TensorFlow 2.15, Keras 2.15, Flower 1.9), so it is the install for the legacy Flower path, AC-GAN and the dataset loaders too. `requirements_edge.txt` is the frozen environment of one AERPAW edge node; it has machine-specific lines and is not for a workstation install.
 
 **Testbed-node bootstrap (optional):**
 ```bash
