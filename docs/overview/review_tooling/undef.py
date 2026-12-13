@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 SKIP = {".git", "__pycache__", ".claude", ".idea", ".pytest_cache", ".venv310",
-        "architecture review"}
+        "review_tooling"}
 BUILTINS = set(dir(builtins)) | {"__name__", "__file__", "__doc__", "__package__", "__spec__", "__loader__", "__builtins__", "self", "cls"}
 
 

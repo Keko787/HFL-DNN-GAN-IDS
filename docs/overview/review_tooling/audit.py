@@ -8,10 +8,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-# "architecture review" is this tooling — excluded so the audit measures the
+# "review_tooling" is this tooling — excluded so the audit measures the
 # codebase under review and re-runs reproduce the figures quoted in the report.
 SKIP_PARTS = {".git", "__pycache__", ".claude", ".idea", ".pytest_cache", ".venv310",
-              "architecture review"}
+              "review_tooling"}
 
 BRANCH_NODES = (
     ast.If, ast.For, ast.AsyncFor, ast.While, ast.Try, ast.ExceptHandler,
