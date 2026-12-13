@@ -9,7 +9,7 @@ import ast
 import builtins
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 SKIP = {".git", "__pycache__", ".claude", ".idea", ".pytest_cache", ".venv310",
         "architecture review"}
 BUILTINS = set(dir(builtins)) | {"__name__", "__file__", "__doc__", "__package__", "__spec__", "__loader__", "__builtins__", "self", "cls"}

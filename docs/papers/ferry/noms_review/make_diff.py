@@ -184,6 +184,14 @@ def notes(s: str) -> set:
         i = j
 
 
+def _path_at(base: str, rel: str) -> str:
+    """The path `rel` had at commit `base`: the paper lived in DeveloperDocs/paper/ before docs/papers/ferry/."""
+    new_root, old_root = "docs/papers/ferry/", "DeveloperDocs/paper/"
+    if rel.startswith(new_root):
+        return old_root + rel[len(new_root):]
+    return rel
+
+
 def main() -> None:
     base = sys.argv[1] if len(sys.argv) > 1 else "e5732d4"
     cur = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / NAME
@@ -191,7 +199,7 @@ def main() -> None:
 
     rel = subprocess.run(["git", "ls-files", "--full-name", str(HERE / NAME)],
                          capture_output=True, text=True, cwd=HERE, check=True).stdout.strip()
-    old = subprocess.run(["git", "show", f"{base}:{rel}"], capture_output=True, text=True,
+    old = subprocess.run(["git", "show", f"{base}:{_path_at(base, rel)}"], capture_output=True, text=True,
                          cwd=HERE, check=True).stdout
     date = subprocess.run(["git", "show", "-s", "--format=%ad", "--date=format:%-d %b %Y", base],
                           capture_output=True, text=True, cwd=HERE, check=True).stdout.strip()

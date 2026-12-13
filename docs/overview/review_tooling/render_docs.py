@@ -27,11 +27,14 @@ from diagrams_cmp import d7_policy_authority, d8_ablation  # noqa: E402
 
 DIAGRAMS["CEDA_vs_HERMES.md"] = [d7_policy_authority, d8_ablation]
 
-# DeveloperDocs/architecture review/render_docs.py -> repo root
-REPO = Path(__file__).resolve().parents[2]
-ARCH = REPO / "DeveloperDocs" / "architecture documents"
-REVIEW = REPO / "DeveloperDocs" / "Codebase Review"
-COMPARE = REPO / "DeveloperDocs" / "Comparative Analysis"
+# docs/overview/review_tooling/render_docs.py -> repo root
+REPO = Path(__file__).resolve().parents[3]
+OVERVIEW = REPO / "docs" / "overview"
+HERMES_ARCH = REPO / "docs" / "hermes" / "architecture"
+NIDS_ARCH = REPO / "docs" / "hfl_nids" / "architecture"
+HERMES_REVIEW = REPO / "docs" / "hermes" / "code_review"
+NIDS_REVIEW = REPO / "docs" / "hfl_nids" / "code_review"
+COMPARE = REPO / "docs" / "hermes" / "comparisons"
 HOUSE_CSS = Path(__file__).parent / "house.css.html"
 
 # --------------------------------------------------------------------------- #
@@ -145,15 +148,15 @@ FRONT: Dict[str, Dict[str, str]] = {
 }
 
 SOURCES: List[Tuple[Path, Path]] = [
-    (ARCH / "System_Architecture_Overview.md", ARCH),
-    (ARCH / "Hermes" / "HERMES_Architecture.md", ARCH / "Hermes"),
-    (ARCH / "HIFins" / "HIFINS_Architecture.md", ARCH / "HIFins"),
-    (REVIEW / "00_Critical_Problem_Areas.md", REVIEW),
-    (REVIEW / "01_Refactoring_Strategy.md", REVIEW),
-    (REVIEW / "Hermes" / "HERMES_Findings_and_Refactoring.md", REVIEW / "Hermes"),
-    (REVIEW / "Hermes" / "HERMES_Production_Code.md", REVIEW / "Hermes"),
-    (REVIEW / "HIFINS" / "HIFINS_Findings_and_Refactoring.md", REVIEW / "HIFINS"),
-    (REVIEW / "HIFINS" / "HIFINS_Production_Code.md", REVIEW / "HIFINS"),
+    (OVERVIEW / "System_Architecture_Overview.md", OVERVIEW),
+    (HERMES_ARCH / "HERMES_Architecture.md", HERMES_ARCH),
+    (NIDS_ARCH / "HIFINS_Architecture.md", NIDS_ARCH),
+    (OVERVIEW / "00_Critical_Problem_Areas.md", OVERVIEW),
+    (OVERVIEW / "01_Refactoring_Strategy.md", OVERVIEW),
+    (HERMES_REVIEW / "HERMES_Findings_and_Refactoring.md", HERMES_REVIEW),
+    (HERMES_REVIEW / "HERMES_Production_Code.md", HERMES_REVIEW),
+    (NIDS_REVIEW / "HIFINS_Findings_and_Refactoring.md", NIDS_REVIEW),
+    (NIDS_REVIEW / "HIFINS_Production_Code.md", NIDS_REVIEW),
     (COMPARE / "CEDA_vs_HERMES.md", COMPARE),
 ]
 

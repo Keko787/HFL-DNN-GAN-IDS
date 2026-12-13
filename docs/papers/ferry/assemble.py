@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[2]
 GENERATED = ROOT / "results" / "exp5" / "paper"
 OUT = HERE / "ferry_paper.tex"
 BIB = HERE / "biblio.bib"

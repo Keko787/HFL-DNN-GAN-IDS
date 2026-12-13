@@ -1,42 +1,40 @@
-"""Experiment 4, figure 2: isolating the adaptive radio layer (L1).
+"""Experiment 4, figure 1: where the integrated stack pays for itself.
 
-H2 (fixed best-average band) vs H3 (adaptive band via the U(c,t) controller).
-Same selector, same seeds, same channel trace; the ONLY difference is whether
-the mule re-selects its band per mission.
+H0 (flat FL, no mule) vs H1 (mule + gated scheduler + two-pass hierarchical FL),
+across a benign→severe sweep of the terrain dead-zone. The crossover is the
+finding: the mule costs under a clean link and rescues the session under
+blockage.
 
-Deliberately the SAME three-panel layout and the SAME axes as figure 1
-(experiments/analysis/figstyle.py), so the two can be read side by side:
+Three panels, all metrics normalized to [0,1] (see
+experiments/analysis/figstyle.py), with every axis shared with figure 2 so the
+two can be read side by side:
 
-  1. Final model AUC                — [0,1]
-  2. Participation                  — updates/round ÷ N devices, [0,1]
-  3. Paired H3−H2 difference        — bootstrap 95% CIs, zero line,
-                                      on the SAME fixed axis as figure 1
+  1. Final model AUC          — bars, zoomed to AUC_ZOOM_YLIM w/ axis break
+  2. Participation            — updates/round ÷ N devices, full [0,1] bars
+  3. Paired H1−H0 difference  — bootstrap 95% CIs on the shared difference axis
 
-That shared difference axis is the point: it shows at a glance that the L1
-effect is far smaller than the mule effect of figure 1, and that every interval
-here crosses zero.
+**The AUC panel is zoomed, and marked as such.** On a full [0,1] axis the AUC
+differences (0.01–0.12) are invisible. Bars are kept for consistency with the
+rest of the figure set, but a bar encodes magnitude by its length *from zero*,
+so on a truncated axis those lengths are not proportional to the values — the
+classic way a chart overstates a difference. Two mitigations, both required:
+the ``//`` break marks on the axis declare the truncation, and panel 3 carries
+the actual effect sizes with confidence intervals, so no conclusion rests on
+comparing truncated bar heights.
 
-Design notes (each fixes a defect found in an earlier version of this figure):
+**Why the zoom floor is 0.60, not 0.80.** It is the tightest window that still
+contains every mean and every bootstrap CI bound in *both* figures (the lowest
+is 0.657). A 0.80 floor would have cropped a bar mean of 0.7997 and four CI
+bounds — hiding real results, which is the failure this figure already had once.
 
-* **Same estimator as the tables.** Every number comes from
-  ``experiments.analysis.exp4`` — the module behind the methodology tables — so
-  figure and text cannot disagree. An earlier version computed Cliff's delta
-  *unpaired* over unequal-n groups while the protocol is paired, which flipped
-  the sign of the clean cell.
-* **Uncertainty is shown.** An earlier version drew effect sizes with no error
-  bars under a title asserting they were positive everywhere; with CIs, they all
-  straddle zero.
-* **Bounded axes + bootstrap CIs**, never a symmetric ±SD whisker: final_auc is
-  bimodal, so ±SD implies a spread that does not exist and renders above 1.0.
-* **Excluded trials are reported, not silently dropped** — any non-``ok`` row
-  (including ``no_eval``: a session that produced no model) is counted and
-  printed rather than swallowed by a bare ``except``.
+Per-seed points are overlaid because final_auc is bimodal: a session either
+trains (~0.98) or receives no aggregated update and stays at the untrained init
+(~0.25). Those below-window sessions are counted as ↓n rather than dropped. A
+symmetric ±1 SD whisker is never used: it implies a unimodal spread that does
+not exist and extends above AUC = 1.0.
 
-Data: results/exp4_paper/h2h3_dz_*.csv — the clean re-run of the H2/H3
-dead-zone sweep (200/200 ok, 20/20 paired seeds per cell). The earlier
-h2h3_m_*.csv sweep is superseded and removed.
+Grayscale-safe: hatches, greys and distinct markers only.
 """
-import glob
 import os
 import sys
 
@@ -48,7 +46,7 @@ import pandas as pd
 
 # This script lives in DeveloperDocs/, so put the repo root on sys.path — the
 # figure must use the same estimator as the tables, not a reimplementation.
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from experiments.analysis.exp4 import analyze_metric, load_exp4  # noqa: E402
 from experiments.analysis.figstyle import (  # noqa: E402
@@ -56,27 +54,18 @@ from experiments.analysis.figstyle import (  # noqa: E402
     draw_metric_panel,
 )
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-D = os.path.join(REPO, "results", "exp4_paper")
-OUT = os.environ.get("EXP4_L1_OUT", os.path.join(D, "fig_exp4_layer1.png"))
-GLOB = os.path.join(D, "h2h3_dz_*.csv")
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SRC = os.path.join(REPO, "results", "exp4_paper", "h0h1_all.csv")
+OUT = os.environ.get(
+    "EXP4_FIG_OUT", os.path.join(REPO, "results", "exp4_paper", "fig_exp4_crossover.png"))
 
-BASELINE, TREATMENT = "H2", "H3"
-ARM_LABELS = ["H2: fixed band", "H3: adaptive band (L1)"]
+BASELINE, TREATMENT = "H0", "H1"
+ARM_LABELS = ["H0: flat FL (no mule)",
+              "H1: mule + scheduler + hierarchical FL"]
 
-# ---- Load, and account for every row we drop ----------------------------- #
-frames, raw_n, kept_n = [], 0, 0
-for f in sorted(glob.glob(GLOB)):
-    raw_n += len(pd.read_csv(f))
-    ok = load_exp4(f)
-    kept_n += len(ok)
-    frames.append(ok)
-if not frames:
-    raise SystemExit(f"no input CSVs matched {GLOB}")
-df = pd.concat(frames, ignore_index=True)
-print(f"loaded {kept_n} ok rows from {raw_n} total ({raw_n - kept_n} excluded as non-ok)")
-
+df = load_exp4(SRC)
 N_DEVICES = int(pd.to_numeric(df["param_N"], errors="coerce").dropna().iloc[0])
+# Normalize the one raw-count metric onto [0,1] so every panel shares a scale.
 df["participation"] = pd.to_numeric(df["update_yield"], errors="coerce") / N_DEVICES
 
 CONDS = [("Clean\nlink", "clean", None),
@@ -109,7 +98,7 @@ auc_series = [[vals(rg, dz, arm, "final_auc") for _, rg, dz in CONDS]
               for arm in (BASELINE, TREATMENT)]
 zoom = draw_metric_panel(
     axes[0], x, labels, auc_series, ARM_LABELS,
-    ylabel="Final model AUC", title="Model quality by band policy",
+    ylabel="Final model AUC", title="Model quality after the session",
     ylim=AUC_ZOOM_YLIM, divider_after=1,
 )
 axes[0].set_xlabel(XLABEL, fontsize=9.5)
@@ -125,7 +114,7 @@ drawn[PART_LABEL] = draw_metric_panel(
 )
 axes[1].set_xlabel(XLABEL, fontsize=9.5)
 
-# ---- Panel 3: the paired difference, on the axis shared with figure 1 ----- #
+# ---- Panel 3: the paired difference, on the shared difference axis -------- #
 diff_results = []
 for metric in ("final_auc", "participation"):
     diff_results.append([
@@ -136,14 +125,11 @@ for metric in ("final_auc", "participation"):
 draw_diff_panel(
     axes[2], x, labels, diff_results, ["Δ final model AUC", "Δ participation"],
     ylabel=f"Paired difference  ({TREATMENT} − {BASELINE})",
-    title="Effect of adapting the band (95% CI)", divider_after=1,
+    title="Effect of the mule (95% CI)", divider_after=1,
 )
 axes[2].set_xlabel(XLABEL, fontsize=9.5)
-# Say the null out loud, on the same axis where figure 1 shows a real effect.
-axes[2].annotate("every interval crosses 0 — no detectable effect",
-                 xy=(len(CONDS) / 2 - 0.5, DIFF_YLIM[0] * 0.72), ha="center",
-                 fontsize=8.2, style="italic", color="0.25")
 
+# Panels 1 and 2 share arm labels, so dedupe by label to keep one legend row.
 handles, lab = [], []
 for a in axes:
     for h, l in zip(*a.get_legend_handles_labels()):
@@ -153,23 +139,22 @@ for a in axes:
 fig.legend(handles, lab, loc="lower center", ncol=5, fontsize=8.0,
            frameon=False, bbox_to_anchor=(0.5, -0.005))
 fig.suptitle(
-    "Isolating the radio layer: same selector, same seeds, only the band policy differs",
-    fontsize=11.5, y=0.985)
+    "Experiment 4 (integrated, real model): the mule costs under a clean link and "
+    "rescues the session under severe blockage", fontsize=11.5, y=0.985)
 fig.text(0.5, 0.085,
          f"Metrics normalized to [0,1] (participation = updates/round ÷ {N_DEVICES} devices). "
-         f"AUC panel is zoomed to {AUC_ZOOM_YLIM[0]:.2f}–{AUC_ZOOM_YLIM[1]:.2f} — the same "
-         f"window as figure 1; the // break marks the truncated axis, so bar lengths there are "
-         f"NOT proportional to magnitude — read the whiskers (bootstrap 95% CI) and the "
-         f"difference panel. ↓n counts sessions that received no aggregated update and sit at "
-         f"the untrained init, below the window. "
-         f"Both the AUC and difference panels share their axes with figure 1, so the two "
-         f"effect sizes are directly comparable.",
+         f"AUC panel is zoomed to {AUC_ZOOM_YLIM[0]:.2f}–{AUC_ZOOM_YLIM[1]:.2f} — shared with "
+         f"figure 2; the // break marks the truncated axis, so bar lengths there are NOT "
+         f"proportional to magnitude — read the whiskers (bootstrap 95% CI) and the difference "
+         f"panel. ↓n counts sessions that received no aggregated update and sit at the "
+         f"untrained init, below the window. "
+         f"Right panel also shares its axis with figure 2; * = CI excludes 0 and p<0.05.",
          ha="center", fontsize=7.2, color="0.30")
 fig.tight_layout(rect=[0, 0.115, 1, 0.935])
 fig.savefig(OUT, dpi=220, bbox_inches="tight")
 print("wrote", OUT)
 
-# ---- Guards --------------------------------------------------------------- #
+# ---- Guards: nothing may be drawn outside a normalized metric's bounds ---- #
 for ylabel, res in drawn.items():
     top = res["max"]
     assert top <= METRIC_YLIM[1] + 1e-9, f"{ylabel} panel draws to {top} > {METRIC_YLIM[1]}"
@@ -186,7 +171,7 @@ print(f"  difference panel: all CIs inside the shared axis {DIFF_YLIM}")
 # ---- Numbers backing the caption ---- #
 print(f"\n{'cond':11s} {'metric':16s} {'n':>3s} {BASELINE:>7s} {TREATMENT:>7s} "
       f"{'diff':>8s} {'95% CI':>20s} {'p':>7s}  verdict")
-for lbl, rg, dz in CONDS:
+for (lbl, rg, dz), *_ in zip(CONDS):
     for metric in ("final_auc", "participation"):
         r = analyze_metric(subset(rg, dz), rg, metric,
                            treatment=TREATMENT, baseline=BASELINE)

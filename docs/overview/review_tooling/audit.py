@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 # "architecture review" is this tooling — excluded so the audit measures the
 # codebase under review and re-runs reproduce the figures quoted in the report.
 SKIP_PARTS = {".git", "__pycache__", ".claude", ".idea", ".pytest_cache", ".venv310",

@@ -58,7 +58,7 @@ PINS_PY = REPO / "tests" / "unit" / "test_p5_ferrysim_runner.py"
 #: Where the cells' names are renamed (DeveloperDocs is only listed).
 RENAME_GLOBS = ("experiments/**/*.py", "scripts/exp5/*.py", "scripts/exp5/params.toml",
                 "tests/**/*.py")
-DOC_GLOBS = ("DeveloperDocs/**/*.md", "DeveloperDocs/**/*.html", "README.md")
+DOC_GLOBS = ("docs/**/*.md", "docs/**/*.html", "README.md")
 SIZES = {6: ("jit",), 12: ("jit", "cln")}
 REGIMES = {(6, "jittery"), (12, "jittery"), (12, "clean")}
 LAG_EPISODES = 200
