@@ -98,7 +98,7 @@ def compare(before: Sequence[LinkRecord], after: Sequence[LinkRecord]) -> list[s
 _PLAIN = ("DeveloperDocs", "FlightFramework", "AppSetup", "ModelArchive", "Presentation Documents")
 _MENTION = re.compile(
     r"(?P<plain>" + "|".join(re.escape(n) for n in _PLAIN) + r")/"
-    r"|(?:^|(?<=[\s`\"'(\[/]))(?P<bare>App|Config|Analysis)/")
+    r"|(?:^|(?<=[\s`\"'(\[/>]))(?P<bare>App|Config|Analysis)/")
 ALWAYS_SKIPPED = (TOOL_DIR + "**", "tests/unit/test_reorg_checks.py")  # hold old paths as data
 
 

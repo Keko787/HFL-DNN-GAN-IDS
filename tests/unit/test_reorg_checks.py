@@ -559,6 +559,14 @@ def test_old_mentions_skip_the_package_its_test_and_hfl_nids_matches(tmp_path):
     assert sorted(h.split(":")[0] for h in links.old_mentions(tree, ())) == ["docs/bad.md"]
 
 
+def test_old_mentions_see_paths_right_after_an_html_tag(tmp_path):
+    tree = make_tree(tmp_path / "t", {
+        "docs/a.html": "<p><code>Config/SessionConfig/x.py</code></p>\n",
+        "docs/b.html": "<td>App/TrainingApp</td> <i>Analysis/z</i>\n",
+        "docs/ok.html": "<code>hfl_nids/Config/x.py</code> <b>MyApp/</b>\n"})
+    assert sorted(h.split(":")[0] for h in links.old_mentions(tree, ())) == ["docs/a.html", "docs/b.html"]
+
+
 # ----------------------------------------------------------------- leftovers
 
 def init_repo(path):
