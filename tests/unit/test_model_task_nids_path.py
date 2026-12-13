@@ -16,11 +16,11 @@ def test_model_task_puts_hfl_nids_on_the_path():
         "import importlib.util\n"
         "import experiments.exp4.model_task as m\n"
         "m._ensure_nids_importable()\n"
-        "print(importlib.util.find_spec('Config').submodule_search_locations[0])\n"
+        "print(importlib.util.find_spec('Config.modelStructures.NIDS.NIDS_Struct').origin)\n"
     )
     env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
     out = subprocess.run(
         [sys.executable, "-c", code], cwd=REPO, env=env,
         capture_output=True, text=True, check=True,
     ).stdout.strip().splitlines()[-1]
-    assert out.endswith("hfl_nids" + os.sep + "Config")
+    assert Path(out).resolve().is_relative_to((REPO / "hfl_nids" / "Config").resolve())
