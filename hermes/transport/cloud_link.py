@@ -30,11 +30,21 @@ Pattern (slides 30–32, "reverse-SSH or HTTP polling"):
   try again later"; ``200 OK`` returns a pickled
   :class:`GeneratorRefinement`.
 
-Both directions ride on the same length-prefix / pickle pair as the
-RF and dock links — see :mod:`hermes.transport.wire`. Tier-3 isn't
+Both directions ride on pickle, as the RF and dock links do — see
+:mod:`hermes.transport.wire`. Tier-3 isn't
 constrained to AERPAW's no-inbound rule (it lives on Chameleon /
 AWS), but keeping the polarity outbound-from-cluster keeps the design
 portable when AERPAW returns.
+
+Untrusted bodies (13 Dec 2026; review finding S-01). A refinement body
+comes from whatever answers at ``tier3_url``, over plain HTTP unless the
+URL is ``https``, so it is decoded with
+:func:`hermes.transport.safe_unpickle.loads`, which builds only HERMES
+message types and plain numpy arrays, and must be a
+:class:`GeneratorRefinement`. The mock server decodes partials the same
+way. ``base_url`` must be an ``http`` or ``https`` URL: ``urllib`` would
+otherwise also open ``file:`` and ``ftp:`` URLs. The body is still not
+authenticated; an ``https`` URL at least checks the server's certificate.
 
 This module ships:
 
@@ -58,11 +68,14 @@ import socketserver
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from abc import ABC, abstractmethod
 from typing import Optional
 
 from hermes.types import ClusterPartialUpload, GeneratorRefinement
+
+from . import safe_unpickle
 
 log = logging.getLogger(__name__)
 
@@ -118,6 +131,9 @@ class HTTPCloudLink(CloudLink):
 
     * ``POST  {base_url}/partials``           — body: pickled ``ClusterPartialUpload``
     * ``GET   {base_url}/refinement/{cluster_id}`` — body: pickled ``GeneratorRefinement`` or 204
+
+    ``base_url`` must be an ``http`` or ``https`` URL with a host (a
+    ``ValueError`` otherwise). ``cluster_id`` is quoted into one path segment.
     """
 
     def __init__(
@@ -126,6 +142,11 @@ class HTTPCloudLink(CloudLink):
         *,
         request_timeout_s: float = 10.0,
     ) -> None:
+        parts = urllib.parse.urlsplit(base_url)
+        if parts.scheme not in ("http", "https") or not parts.netloc:
+            raise ValueError(
+                f"tier3 base_url must be an http:// or https:// URL, got {base_url!r}"
+            )
         self._base_url = base_url.rstrip("/")
         self._timeout = request_timeout_s
         self._closed = False
@@ -156,7 +177,7 @@ class HTTPCloudLink(CloudLink):
         self, cluster_id: str, *, timeout_s: float = 5.0
     ) -> Optional[GeneratorRefinement]:
         self._raise_if_closed()
-        url = f"{self._base_url}/refinement/{cluster_id}"
+        url = f"{self._base_url}/refinement/{urllib.parse.quote(cluster_id, safe='')}"
         req = urllib.request.Request(url, method="GET")
         try:
             with urllib.request.urlopen(req, timeout=timeout_s) as resp:
@@ -167,14 +188,18 @@ class HTTPCloudLink(CloudLink):
                         f"poll_refinement: unexpected status {resp.status}"
                     )
                 body = resp.read()
-                try:
-                    return pickle.loads(body)
-                except Exception as e:  # pragma: no cover
-                    raise CloudLinkError(
-                        f"poll_refinement: pickle decode failed: {e}"
-                    ) from e
         except urllib.error.URLError as e:
             raise CloudLinkError(f"poll_refinement: {e}") from e
+        try:
+            refinement = safe_unpickle.loads(body)
+        except Exception as e:
+            raise CloudLinkError(f"poll_refinement: decode failed: {e}") from e
+        if not isinstance(refinement, GeneratorRefinement):
+            raise CloudLinkError(
+                f"poll_refinement: body is a {type(refinement).__name__}, "
+                f"not a GeneratorRefinement"
+            )
+        return refinement
 
     def close(self) -> None:
         self._closed = True
@@ -239,7 +264,7 @@ class MockTier3Server:
                 length = int(self.headers.get("Content-Length", "0"))
                 body = self.rfile.read(length)
                 try:
-                    payload = pickle.loads(body)
+                    payload = safe_unpickle.loads(body)
                 except Exception:
                     self.send_response(400)
                     self.end_headers()

@@ -8,13 +8,21 @@ Single source of truth for:
   catches accidental cross-protocol misconnects (e.g. a curl request
   hitting the RF port); version lets a future receiver reject older
   senders cleanly instead of garbage-decoding them.
-* **Serialization** — ``pickle.HIGHEST_PROTOCOL``. We control both ends
-  (the AVN binaries are the same wheel), numpy arrays serialise natively,
-  and the existing dataclasses/enums round-trip without custom encoders.
-  Pickle's "untrusted-data" risk is bounded because the only senders
-  are co-deployed mule / cluster / device processes; for an actual
-  hostile-network deployment this would swap to msgpack + a hand-rolled
-  numpy adapter (S2-M1, Sprint 3+ backlog).
+* **Serialization** — ``pickle.HIGHEST_PROTOCOL`` on the sending side.
+  numpy arrays serialise natively, and the existing dataclasses/enums
+  round-trip without custom encoders.
+* **Deserialization** — :func:`hermes.transport.safe_unpickle.loads`, not
+  ``pickle.loads`` (13 Dec 2026). The servers bind whatever host their
+  config names, a routable address on a testbed, and read a frame from
+  any peer that connects before registration or a link token is checked,
+  so ``pickle.loads`` let any such peer run code in the mule, cluster or
+  device process. The restricted loader builds only the HERMES message
+  types and numpy arrays and scalars of plain dtypes and refuses anything
+  else; a refused frame raises :class:`WireError`, which the links treat
+  as the peer going away. The sender is unchanged, so frames are the same
+  bytes as before. Peers are still not authenticated: a peer that
+  connects can still send well-formed messages, such as a registration
+  under another device's id.
 
 S2-H1: ``recv_message`` saves and restores the socket's timeout so the
 sticky behaviour of ``socket.settimeout`` doesn't leak across calls.
@@ -22,10 +30,15 @@ sticky behaviour of ``socket.settimeout`` doesn't leak across calls.
 
 from __future__ import annotations
 
+import logging
 import pickle
 import socket
 import struct
 from typing import Any, Optional
+
+from . import safe_unpickle
+
+log = logging.getLogger(__name__)
 
 
 # Frame layout:
@@ -69,11 +82,16 @@ def decode_message(payload: bytes) -> Any:
     """Inverse of :func:`encode_message`'s body (header already consumed).
 
     Caller is expected to have already validated magic + version + length;
-    this fn just pickle-decodes the body.
+    this fn decodes the body with the restricted loader, which builds only
+    what a HERMES message holds (module docstring). A refused body is logged
+    as a warning, so a peer dropped for it shows in the log.
     """
     try:
-        return pickle.loads(payload)
-    except Exception as e:  # pragma: no cover — pickle errors are hard to mock
+        return safe_unpickle.loads(payload)
+    except safe_unpickle.UnsafePayloadError as e:
+        log.warning("refused a frame: %s", e)
+        raise WireError(f"decode_message: {e}") from e
+    except Exception as e:
         raise WireError(f"decode_message: pickle failed: {e}") from e
 
 
