@@ -79,6 +79,18 @@ def test_to_new_uses_longest_prefix_and_whole_segments():
     assert mapping.to_new(mapping.to_new("Config/a.py")) == "hfl_nids/Config/a.py"
 
 
+def test_overview_files_have_their_own_rows_so_to_old_is_unambiguous():
+    for old, new in [
+        ("DeveloperDocs/Codebase Review/00_Critical_Problem_Areas.md", "docs/overview/00_Critical_Problem_Areas.md"),
+        ("DeveloperDocs/architecture documents/System_Architecture_Overview.html",
+         "docs/overview/System_Architecture_Overview.html"),
+        ("DeveloperDocs/Codebase Review/01_Refactoring_Strategy.md", "docs/overview/01_Refactoring_Strategy.md"),
+    ]:
+        assert mapping.to_new(old) == new
+        assert mapping.to_old(new) == old
+    assert mapping.to_new("DeveloperDocs/architecture documents/other.md") == "docs/overview/other.md"
+
+
 def test_no_new_path_starts_with_an_old_top_folder():
     for _old, new in mapping.MOVES:
         assert new.split("/")[0] not in mapping.OLD_TOP
@@ -247,6 +259,13 @@ def test_exists_is_checked_only_when_real(tmp_path):
     assert paths_audit.compare(gone, missing) == []
 
 
+def test_the_check_package_itself_is_not_audited(tmp_path):
+    pkg = "docs/overview/review_tooling/reorg_checks/tool.py"
+    other = "docs/overview/review_tooling/build.py"
+    tree = new_tree(tmp_path, {pkg: "X = '../x'\n", other: "X = '../x'\n"})
+    assert {r.file for r in paths_audit.audit(tree)} == {other}
+
+
 def test_paths_records_survive_a_json_round_trip(tmp_path):
     recs = paths_audit.audit(old_tree(tmp_path, {"Config/DatasetConfig/x.py": DATASET}))
     out = tmp_path / "p.json"
@@ -382,6 +401,41 @@ def test_smoke_runs_the_program_at_its_new_home_when_it_has_moved(tmp_path, monk
     res = smoke.run(tree)
     assert list(res) == ["hfl_nids/" + prog + " --help"]
     assert res["hfl_nids/" + prog + " --help"]["banner"] == "usage: moved"
+
+
+PROBE_SRC = """
+import os, sys
+sys.path.append(os.path.abspath('../../..'))
+from Config.x import y
+import hermes.z
+"""
+
+
+def probe_tree(root, client, config, extra=""):
+    files = {f"{client}/TrainingClient.py": PROBE_SRC + extra, f"{config}/x.py": "y = 1\n",
+             "hermes/__init__.py": "", "hermes/z.py": "z = 1\n"}
+    return make_tree(root, files)
+
+
+def test_import_probe_finds_modules_per_route_and_catches_a_lost_hermes(tmp_path, monkeypatch):
+    prog = "App/TrainingApp/Client/TrainingClient.py"
+    monkeypatch.setattr(smoke, "PROGRAMS", ((prog, ("--help",)),))
+    old = probe_tree(tmp_path / "old", "App/TrainingApp/Client", "Config")
+    before = {"imports": smoke.probe_imports(old)}
+    key = "hfl_nids/" + prog
+    assert before["imports"][key]["no_pythonpath"] == {
+        "Config.x": "hfl_nids/Config/x.py", "hermes.z": "hermes/z.py"}
+
+    new = probe_tree(tmp_path / "new", "hfl_nids/App/TrainingApp/Client", "hfl_nids/Config")
+    after = {"imports": smoke.probe_imports(new)}
+    problems = smoke.compare(before, after)
+    assert len(problems) == 1 and "hermes.z" in problems[0] and "no_pythonpath" in problems[0]
+    # the documented PYTHONPATH route still finds everything
+    assert after["imports"][key]["documented_pythonpath"] == before["imports"][key]["documented_pythonpath"]
+
+    fixed = probe_tree(tmp_path / "fixed", "hfl_nids/App/TrainingApp/Client", "hfl_nids/Config",
+                       "sys.path.append(os.path.abspath('../../../..'))\n")
+    assert smoke.compare(before, {"imports": smoke.probe_imports(fixed)}) == []
 
 
 def test_smoke_program_list_is_the_nine_nids_programs():

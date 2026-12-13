@@ -77,10 +77,14 @@ def _report_ok(lines: list[str]) -> int:
 def cmd_smoke(a) -> int:
     if a.tree:
         results = smoke.run(Path(a.tree), timeout_s=a.timeout)
+        imports = smoke.probe_imports(Path(a.tree))
         if a.out:
-            _write_json(results, a.out)
+            _write_json({"runs": results, "imports": imports}, a.out)
         for key, r in results.items():
             print(f"{key} | rc={r['returncode']} killed={r['killed']} banner={r['banner']!r} error={r['error']!r}")
+        for key, routes in imports.items():
+            for route in smoke.ROUTES:
+                print(f"{key} | {route} | {routes.get(route, routes)}")
         return 0
     if a.before and a.after:
         load = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))  # noqa: E731

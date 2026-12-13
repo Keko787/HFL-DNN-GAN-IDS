@@ -76,7 +76,15 @@ _FILE_MOVES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("docs/notes", ("VR Education.md",)),
 )
 
-MOVES: tuple[tuple[str, str], ...] = _FOLDER_MOVES + tuple(
+# Files that land directly in docs/overview; file-level rows make to_old unambiguous for them.
+_OVERVIEW_FILES = tuple(
+    (f"{_DEV}/{folder}/{stem}.{ext}", f"docs/overview/{stem}.{ext}")
+    for folder, stem in (("architecture documents", "System_Architecture_Overview"),
+                         ("Codebase Review", "00_Critical_Problem_Areas"),
+                         ("Codebase Review", "01_Refactoring_Strategy"))
+    for ext in ("md", "html"))
+
+MOVES: tuple[tuple[str, str], ...] = _FOLDER_MOVES + _OVERVIEW_FILES + tuple(
     (f"{_DEV}/{name}", f"{dest}/{name}") for dest, names in _FILE_MOVES for name in names)
 
 # New-layout globs that no commit may edit.
@@ -117,6 +125,6 @@ def to_new(rel: str) -> str:
 
 
 def to_old(rel: str) -> str:
-    """Inverse of ``to_new``. Where two old folders share one new folder
-    (``docs/overview``), the first entry of ``MOVES`` wins."""
+    """Inverse of ``to_new``. A new path inside ``docs/overview`` that has no
+    file-level row maps back to ``architecture documents`` (the first entry wins)."""
     return _swap(rel, ((dst, src) for src, dst in MOVES))

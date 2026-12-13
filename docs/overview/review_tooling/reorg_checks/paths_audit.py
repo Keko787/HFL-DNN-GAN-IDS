@@ -24,6 +24,7 @@ from pathlib import Path
 from .mapping import OLD_TOP, to_new, to_old
 
 PROVIDED_NAMES = ("App", "Config", "hermes", "experiments")
+TOOL_DIR = "docs/overview/review_tooling/reorg_checks/"  # the checks themselves are not audited
 _ABSOLUTE = re.compile(r"^(/|[A-Za-z]:)")
 
 
@@ -67,7 +68,12 @@ def tracked_files(tree: Path, glob: str | None = None) -> list[str]:
 def run_folder(tree: Path, rel: str) -> str:
     """The folder the program is launched from, in this tree's layout."""
     old = to_old(rel)
+    in_new_layout = to_new(rel) == rel and old != rel
     if old.startswith("App/TrainingApp/") or old.startswith("Config/"):
+        # Launched from the Client folder, wherever that sits in this tree.
+        for candidate in (to_new("App/TrainingApp/Client"), "App/TrainingApp/Client"):
+            if (Path(tree) / candidate).is_dir():
+                return candidate
         folder = "App/TrainingApp/Client"
     else:
         parts = old.split("/")
@@ -75,12 +81,8 @@ def run_folder(tree: Path, rel: str) -> str:
             folder = "/".join(parts[:3])
         else:
             folder = posixpath.dirname(old) or "."
-    moved = to_new(folder)
-    for candidate in (moved, folder):
-        if (Path(tree) / candidate).is_dir():
-            return candidate
-    # Neither exists (a partly built tree): follow the layout the file itself is in.
-    return moved if to_new(rel) == rel and to_old(rel) != rel else folder
+    # Its own folder: follow the layout the file itself is in.
+    return to_new(folder) if in_new_layout else folder
 
 
 # ---------------------------------------------------------------- path maths
@@ -354,7 +356,7 @@ def audit(tree: Path, real: bool = False) -> list[PathRecord]:
     tree = Path(tree)
     records: list[PathRecord] = []
     for rel in tracked_files(tree, "*.py"):
-        if to_old(rel).split("/")[0] not in OLD_TOP:
+        if to_old(rel).split("/")[0] not in OLD_TOP or rel.startswith(TOOL_DIR):
             continue
         text = (tree / rel).read_bytes().decode("utf-8", errors="replace").lstrip("﻿")
         auditor = _Auditor(tree, rel, real)
