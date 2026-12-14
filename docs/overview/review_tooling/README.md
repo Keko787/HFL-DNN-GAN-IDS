@@ -70,6 +70,7 @@ covered automatically once it is registered — there is no second list to keep 
 | `audit.py` | Repo-wide AST audit: function length, cyclomatic complexity, parameter counts, exception shape, thread/sleep sites, cross-object private access, TODO markers. Source of the statistics in `00_Critical_Problem_Areas.md` |
 | `undef.py` | Names referenced but never bound in a module. Found the missing `Sequence` import in `host_mission.py` (finding Q-01) |
 | `read_pptx.py` | Slide text, tables, charts, notes, and picture inventory from a `.pptx`. Used for the CEDA comparison |
+| [`reorg_checks/`](reorg_checks/README.md) | One-off checks for the December 2026 repository reorganization: the old-to-new path map, path, link and syntax-tree comparisons. Not part of the review |
 
 ```bash
 python "docs/overview/review_tooling/audit.py"

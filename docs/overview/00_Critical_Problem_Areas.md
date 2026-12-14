@@ -33,7 +33,7 @@ the specific mechanism of failure — not a code smell, a consequence. Findings 
 | [C-02](#c-02) | **P0** | CORR | 4 advertised `--model_type` values crash with `AttributeError: 'NoneType'` | `modelCentralTrainingConfigLoad.py:70-77` |
 | [A-03](#a-03) | **P0** | SCALE | All authoritative state is in-process; `DeviceRegistry.save()` is a no-op | `device_registry.py:210-219` |
 | [P-03](#p-03) | **P0** | PERF | `wait_for_dock(timeout=None)` is an uncancellable busy-poll — mule hangs forever on cluster loss | `client_cluster.py:215` |
-| [C-03](#c-03) | **P1** | CORR/ARCH | `--mode hermes` is a stub on both binaries; README presents it as the HERMES path | `TrainingClient.py:192` |
+| [C-03](#c-03) | **P1** | CORR/ARCH | `--mode hermes` is a stub on both binaries; README presents it as the HERMES path | `TrainingClient.py:193` |
 | [A-01](#a-01) | **P1** | ARCH | Two disconnected stacks; the only real bridge points the wrong way | `cluster.py:113`, `device.py:89` |
 | [E-01](#e-01) | **P1** | ENV | `requirements_core.txt` is a workstation `pip freeze`; 4 pins cannot install | `setup/requirements_core.txt` |
 | [A-06](#a-06) | **P1** | ARCH/ENV | No packaging metadata; `sys.path` hacks in 16 modules; CWD-dependent everything | repository root |
@@ -50,7 +50,7 @@ the specific mechanism of failure — not a code smell, a consequence. Findings 
 | [A-08](#a-08) | **P2** | SCALE | Round-robin device→mule assignment ignores geography | `device_registry.py:159-165` |
 | [M-01](#m-01) | **P2** | MAINT | 863-line / complexity-170 function | `analysis/exp3.py:342` |
 | [E-02](#e-02) | **P2** | ENV | `docker-compose.yml` hardcodes another project's absolute Windows paths | `DockerSetup/docker-compose.yml` |
-| [E-03](#e-03) | **P2** | MAINT | Hardcoded `192.168.129.x` server table in two places | `TrainingClient.py:124-133` |
+| [E-03](#e-03) | **P2** | MAINT | Hardcoded `192.168.129.x` server table in two places | `TrainingClient.py:125-134` |
 | [Q-01](#q-01) | **P2** | MAINT | `Sequence` used in annotations, never imported | `host_mission.py:344` |
 | [Q-03](#q-03) | **P2** | MAINT | Private-attribute access across objects despite a public property | `cluster.py:346,350` |
 | [T-01](#t-01) | **P2** | MAINT | Test suite is not green on `main`; one stale assertion | `test_experiments_calibration.py:36` |
@@ -273,14 +273,14 @@ README, §"Legacy training pipeline":
 What the flag actually does:
 
 ```python
-# hfl_nids/App/TrainingApp/Client/TrainingClient.py:192-197
+# hfl_nids/App/TrainingApp/Client/TrainingClient.py:193-198
 def _stub_train(theta, synth):
     raise RuntimeError(
         "hermes-mode local_train not wired yet — Sprint 1.5 deliverable")
 ```
 
 ```python
-# hfl_nids/App/TrainingApp/HFLHost/HFLHost.py:155-189  (_run_hermes_main)
+# hfl_nids/App/TrainingApp/HFLHost/HFLHost.py:156-190  (_run_hermes_main)
 cluster = HFLHostCluster(registry=…, generator=StubGeneratorHost(disc_weights=[]),
                          dock=LoopbackDockLink(), synth_batch_size=1)
 # No serve_forever yet …
@@ -727,7 +727,7 @@ tags. The README presents this as the containerized deployment path.
 **Category:** MAINT · **Grade:** P2
 
 The same four-way if/elif mapping `--host 1..4` to `192.168.129.{3,6,7,8}:8080` appears
-in `TrainingClient.py:124-133` (which is used) and `ArgumentConfigLoad.py:211-220`
+in `TrainingClient.py:125-134` (which is used) and `ArgumentConfigLoad.py:211-220`
 (inside a banner-printing function, which only displays it). Two copies of the same lab
 subnet, guaranteed to drift, both requiring a code edit for any topology change. Port
 8080 is hardcoded in both.

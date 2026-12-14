@@ -6,8 +6,8 @@ import sys
 import os
 from datetime import datetime
 import argparse
-sys.path.append(os.path.abspath('../../..'))
-sys.path.append(os.path.abspath('../../../..'))
+sys.path.append(os.path.abspath('../../..'))  # hfl_nids/: App, Config
+sys.path.append(os.path.abspath('../../../..'))  # repo root: --mode hermes imports hermes
 
 # TensorFlow & Flower
 if 'TF_USE_LEGACY_KERAS' in os.environ:

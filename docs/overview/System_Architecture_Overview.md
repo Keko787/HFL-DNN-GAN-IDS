@@ -60,9 +60,9 @@ not carry traffic.
 
 The declared bridge between them is `--mode hermes` on both legacy binaries. **It is a
 stub.** On the client it raises `RuntimeError` the moment training is attempted
-([`TrainingClient.py:192-197`](../../hfl_nids/App/TrainingApp/Client/TrainingClient.py#L192)); on
+([`TrainingClient.py:193-198`](../../hfl_nids/App/TrainingApp/Client/TrainingClient.py#L193)); on
 the host it constructs a cluster object, prints a banner, and returns without serving
-([`HFLHost.py:176-189`](../../hfl_nids/App/TrainingApp/HFLHost/HFLHost.py#L176)). The README
+([`HFLHost.py:177-190`](../../hfl_nids/App/TrainingApp/HFLHost/HFLHost.py#L177)). The README
 presents this as "the HERMES path". It is not.
 
 The **real** integration point is much narrower and points the wrong way:

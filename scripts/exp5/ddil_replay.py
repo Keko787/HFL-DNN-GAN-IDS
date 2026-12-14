@@ -704,7 +704,7 @@ def write_report(out_dir: str) -> str:
     w("# DDIL step 0: the trace replay")
     w("")
     w("*Read-only, from P1's kept traces; nothing flown. Script: `scripts/exp5/ddil_replay.py`; "
-      "plan: `docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md`, \"Step 0, extended\". Per-trial rows "
+      "plan: `DeveloperDocs/FeRRy_DDIL_Unified_Plan.md`, \"Step 0, extended\". Per-trial rows "
       "are in `step0_replay_trials.csv`, the rebuild checks in `step0_replay_checks.csv`.*")
     w("")
     w("All values are per mission, averaged over a trial's 4 missions and then over the 20 "

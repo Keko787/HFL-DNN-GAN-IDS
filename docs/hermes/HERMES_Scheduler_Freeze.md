@@ -519,7 +519,7 @@ the code never ran:
   `ChannelDDQN` (8→16→3) has no trainer in this repository, and the process runtime passes no
   channel actor to the mule; where a test passes one, its choice is logged, not actuated. The
   contact link has no band. Notes that presented L1 as a working DDQN are corrected in place:
-  `README.md`, `architecture documents/Hermes/HERMES_Architecture.md` and its HTML,
+  `README.md`, `docs/hermes/architecture/HERMES_Architecture.md` and its HTML,
   `docs/hermes/comparisons/CEDA_vs_HERMES.md` and its HTML, and the Sprint 2 entry-point item of
   `HERMES_FL_Scheduler_Implementation_Plan.md`.
 - `TargetSelectorRL` was trained, where it was trained at all, in the single-agent simulators of
@@ -529,7 +529,7 @@ the code never ran:
 - The April presentation (`docs/presentations/HERMES Improved Presentation 4-7-26.pptx`:
   MA-P-DQN with a joint (Δposition, channel) action on slides 20–22, repeated on 41, 46, 51–53
   and 67–70) and SEC'26 Fig. 2 ("Training: CTDE on AERPAW digital twin"; divergence D-1 in
-  `architecture documents/System_Architecture_Overview.md`) show designs the code never ran.
+  `docs/overview/System_Architecture_Overview.md`) show designs the code never ran.
   `HERMES_FL_Scheduler_Design.md` §2.6 already retired MA-P-DQN; a status note there, and one on
   its §8 mapping, now point here.
 - SEC'26 Table VI matches, by numbers, scenario and metrics, the hybrid run of the `hermes_rl`

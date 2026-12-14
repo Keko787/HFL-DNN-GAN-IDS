@@ -426,7 +426,7 @@ def run_config_from_args(args) -> RunConfig:
 # hifins/config/hosts.py
 """Server-address resolution for the legacy Flower path.
 
-The four-way host table was duplicated in TrainingClient.py:124-133 (used)
+The four-way host table was duplicated in TrainingClient.py:125-134 (used)
 and ArgumentConfigLoad.py:211-220 (displayed). Two copies of one lab subnet,
 guaranteed to drift, both needing a code edit for any topology change.
 One table, overridable by environment so a redeploy is not a commit.

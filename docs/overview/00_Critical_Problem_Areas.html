@@ -523,7 +523,7 @@ the specific mechanism of failure — not a code smell, a consequence. Findings 
 <td><span class="g p1">P1</span></td>
 <td>CORR/ARCH</td>
 <td><code>--mode hermes</code> is a stub on both binaries; README presents it as the HERMES path</td>
-<td><code>TrainingClient.py:192</code></td>
+<td><code>TrainingClient.py:193</code></td>
 </tr>
 <tr>
 <td><a href="#a-01">A-01</a></td>
@@ -642,7 +642,7 @@ the specific mechanism of failure — not a code smell, a consequence. Findings 
 <td><span class="g p2">P2</span></td>
 <td>MAINT</td>
 <td>Hardcoded <code>192.168.129.x</code> server table in two places</td>
-<td><code>TrainingClient.py:124-133</code></td>
+<td><code>TrainingClient.py:125-134</code></td>
 </tr>
 <tr>
 <td><a href="#q-01">Q-01</a></td>
@@ -826,11 +826,11 @@ indefinitely.</p>
 <p><code>python3 hfl_nids/App/TrainingApp/Client/TrainingClient.py &lt;usual-args&gt; --mode hermes  # HERMES path</code></p>
 </blockquote>
 <p>What the flag actually does:</p>
-<div class="codewrap"><span class="lang">python</span><pre class="code"><code><span class="c1"># hfl_nids/App/TrainingApp/Client/TrainingClient.py:192-197</span>
+<div class="codewrap"><span class="lang">python</span><pre class="code"><code><span class="c1"># hfl_nids/App/TrainingApp/Client/TrainingClient.py:193-198</span>
 <span class="k">def</span> <span class="nf">_stub_train</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">synth</span><span class="p">):</span>
     <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
         <span class="s2">&quot;hermes-mode local_train not wired yet — Sprint 1.5 deliverable&quot;</span><span class="p">)</span></code></pre></div>
-<div class="codewrap wide"><span class="lang">python</span><pre class="code"><code><span class="c1"># hfl_nids/App/TrainingApp/HFLHost/HFLHost.py:155-189  (_run_hermes_main)</span>
+<div class="codewrap wide"><span class="lang">python</span><pre class="code"><code><span class="c1"># hfl_nids/App/TrainingApp/HFLHost/HFLHost.py:156-190  (_run_hermes_main)</span>
 <span class="n">cluster</span> <span class="o">=</span> <span class="n">HFLHostCluster</span><span class="p">(</span><span class="n">registry</span><span class="o">=</span><span class="err">…</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">StubGeneratorHost</span><span class="p">(</span><span class="n">disc_weights</span><span class="o">=</span><span class="p">[]),</span>
                          <span class="n">dock</span><span class="o">=</span><span class="n">LoopbackDockLink</span><span class="p">(),</span> <span class="n">synth_batch_size</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="c1"># No serve_forever yet …</span>
@@ -1225,7 +1225,7 @@ tags. The README presents this as the containerized deployment path.</p>
 <h3 id="e-03"><span class="fid">E-03</span> Hardcoded <code>192.168.129.x</code> server table, duplicated</h3>
 <p class="pillrow"><span class="pill plain"><span class="dot"></span>MAINT</span><span class="pill plain"><span class="dot"></span>P2</span></p>
 <p>The same four-way if/elif mapping <code>--host 1..4</code> to <code>192.168.129.{3,6,7,8}:8080</code> appears
-in <code>TrainingClient.py:124-133</code> (which is used) and <code>ArgumentConfigLoad.py:211-220</code>
+in <code>TrainingClient.py:125-134</code> (which is used) and <code>ArgumentConfigLoad.py:211-220</code>
 (inside a banner-printing function, which only displays it). Two copies of the same lab
 subnet, guaranteed to drift, both requiring a code edit for any topology change. Port
 8080 is hardcoded in both.</p>

@@ -531,9 +531,9 @@ not carry traffic.</p>
 </table></div>
 <p>The declared bridge between them is <code>--mode hermes</code> on both legacy binaries. <strong>It is a
 stub.</strong> On the client it raises <code>RuntimeError</code> the moment training is attempted
-(<a href="../../hfl_nids/App/TrainingApp/Client/TrainingClient.py#L192"><code>TrainingClient.py:192-197</code></a>); on
+(<a href="../../hfl_nids/App/TrainingApp/Client/TrainingClient.py#L193"><code>TrainingClient.py:193-198</code></a>); on
 the host it constructs a cluster object, prints a banner, and returns without serving
-(<a href="../../hfl_nids/App/TrainingApp/HFLHost/HFLHost.py#L176"><code>HFLHost.py:176-189</code></a>). The README
+(<a href="../../hfl_nids/App/TrainingApp/HFLHost/HFLHost.py#L177"><code>HFLHost.py:177-190</code></a>). The README
 presents this as "the HERMES path". It is not.</p>
 <p>The <strong>real</strong> integration point is much narrower and points the wrong way:
 <code>hermes/processes/cluster.py</code> and <code>hermes/processes/device.py</code> import

@@ -140,7 +140,7 @@ The files on both sides of each point are in [`docs/overview/How_The_Apps_Connec
 
 ## Models
 
-- **NIDS (canonical)** — DNN binary classifier defined by `create_CICIOT_Model` in [`hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py`](hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py). 5-layer Dense stack (`64 → 32 → 16 → 8 → 4 → 1`) with `BatchNormalization`, `Dropout(0.4)`, and L2-regularized kernels — ~4.7K params, ~18.8 KB at float32. This is what `--mode hermes` and Experiment 4 wire in. Conv1D → GRU → LSTM hybrids and IoT variants in the same module are alternatives, not the project default.
+- **NIDS (canonical)** — DNN binary classifier defined by `create_CICIOT_Model` in [`hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py`](hfl_nids/Config/modelStructures/NIDS/NIDS_Struct.py). 5-layer Dense stack (`64 → 32 → 16 → 8 → 4 → 1`) with `BatchNormalization`, `Dropout(0.4)`, and L2-regularized kernels — ~4.7K params, ~18.8 KB at float32. This is the model Experiments 4 and 5 wire in, through [`experiments/exp4/model_task.py`](experiments/exp4/model_task.py). Conv1D → GRU → LSTM hybrids and IoT variants in the same module are alternatives, not the project default.
 - **Discriminator** — multi-class real-vs-synthetic classifier ([`hfl_nids/Config/modelStructures/GAN/discriminatorStruct.py`](hfl_nids/Config/modelStructures/GAN/discriminatorStruct.py)).
 - **Generator** — GAN-based traffic synthesizer ([`hfl_nids/Config/modelStructures/GAN/generatorStruct.py`](hfl_nids/Config/modelStructures/GAN/generatorStruct.py)).
 - **GAN / AC-GAN / WGAN** — combined adversarial models ([`hfl_nids/Config/modelStructures/GAN/ganStruct.py`](hfl_nids/Config/modelStructures/GAN/ganStruct.py)). The AC-GAN central trainer carries the September-2025 mode-collapse fixes (3:1 D-to-G ratio, label-smoothing rebalance, generator-LR slowdown, discriminator health monitoring). See [`docs/hfl_nids/gan_training/ACGAN_Mode_Collapse_Fix_Implementation_Plan.md`](docs/hfl_nids/gan_training/ACGAN_Mode_Collapse_Fix_Implementation_Plan.md) and [`docs/hfl_nids/gan_training/GAN_Training_Mode_Collapse_Analysis.md`](docs/hfl_nids/gan_training/GAN_Training_Mode_Collapse_Analysis.md).
@@ -489,14 +489,14 @@ python -m experiments.exp3.audit_arm_agreement \
 # Step B — full panel (all regimes pooled, paired clean+jittery boxes per arm):
 python -m experiments.analysis.exp3 \
     --csv results/exp3.csv \
-    --figures-dir docs/experiments/exp1/figures/exp3 \
+    --figures-dir docs/experiments/exp3/figures/exp3 \
     --jittery-filter all
 
 # Step C — regime-specific panels for the appendix:
 python -m experiments.analysis.exp3 --csv results/exp3.csv \
-    --figures-dir docs/experiments/exp1/figures/exp3_clean   --jittery-filter clean
+    --figures-dir docs/experiments/exp3/figures/exp3_clean   --jittery-filter clean
 python -m experiments.analysis.exp3 --csv results/exp3.csv \
-    --figures-dir docs/experiments/exp1/figures/exp3_jittery --jittery-filter jittery
+    --figures-dir docs/experiments/exp3/figures/exp3_jittery --jittery-filter jittery
 ```
 The panel writes six figures (A2-vs-A1, A3-vs-A2, A4-vs-A3, β-sweep, rrf-sweep, ρ_contact bar chart) plus `exp3_paired_tests.csv` for paper-table reproducibility. Sensitivity TOMLs under [`experiments/calibration_sensitivity/`](experiments/calibration_sensitivity/) swap the energy / idle priors for the calibration sweep. See [`docs/experiments/exp3/Experiment_3_Run_Guide.md` §9](docs/experiments/exp3/Experiment_3_Run_Guide.md) for the end-to-end procedure.
 
@@ -673,7 +673,7 @@ Folders and files that moved. File names did not change. Where an old folder has
 | `DeveloperDocs/figures/` | `docs/experiments/exp1/figures/` |
 | `DeveloperDocs/planner_optimality/` | `docs/experiments/planner_optimality/` |
 | `DeveloperDocs/paper/` | `docs/papers/ferry/` |
-| `DeveloperDocs/` (everything else, by association) | `docs/` |
+| `DeveloperDocs/` (split by association) | see the per-file table below |
 
 Files that sat directly in `DeveloperDocs/`, by where they went:
 
@@ -699,5 +699,4 @@ Files that sat directly in `DeveloperDocs/`, by where they went:
 Notes:
 
 - `results/`, `scripts/exp5/`, `experiments/`, `hermes/`, `tests/` and `pytest.ini` did not move.
-- The Exp 3 analysis command writes its figures to `docs/experiments/exp1/figures/exp3*`, beside Exp 1's. No Exp 3 figure folder is committed.
 - A `.html` file moved with its `.md` twin where both exist.

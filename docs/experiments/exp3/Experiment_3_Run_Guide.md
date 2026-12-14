@@ -203,7 +203,7 @@ Loads the CSV, applies the calibration TOML, runs the paired tests, prints a one
 ```bash
 python -m experiments.analysis.exp3 \
     --csv results/exp3.csv \
-    --figures-dir docs/experiments/exp1/figures/exp3
+    --figures-dir docs/experiments/exp3/figures/exp3
 ```
 
 | Flag | Default | Meaning |
@@ -264,18 +264,18 @@ python -m experiments.exp3.audit_arm_agreement \
 # Step B — render the full panel for the all-regimes view:
 python -m experiments.analysis.exp3 \
     --csv results/exp3.csv \
-    --figures-dir docs/experiments/exp1/figures/exp3 \
+    --figures-dir docs/experiments/exp3/figures/exp3 \
     --jittery-filter all
 
 # Step C — regime-specific panels for the paper appendix:
 python -m experiments.analysis.exp3 \
     --csv results/exp3.csv \
-    --figures-dir docs/experiments/exp1/figures/exp3_clean \
+    --figures-dir docs/experiments/exp3/figures/exp3_clean \
     --jittery-filter clean
 
 python -m experiments.analysis.exp3 \
     --csv results/exp3.csv \
-    --figures-dir docs/experiments/exp1/figures/exp3_jittery \
+    --figures-dir docs/experiments/exp3/figures/exp3_jittery \
     --jittery-filter jittery
 ```
 

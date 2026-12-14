@@ -228,7 +228,7 @@ The same module ships several other architectures (`create_high_performance_nids
 * **Experiment 1 (FL vs Centralized)** — does *not* call the model at training time (paper §IV-B excludes SGD compute from `Tproc`). The IDS model only matters for `--theta-bytes`: pass `--theta-bytes 18800` for a paper-faithful FL byte count, or compute it precisely from `model.count_params() * 4` once the data is loaded so `input_dim` is known.
 * **Experiment 3 (scheduling ablation)** — A1 (centralized FL) needs the model for the actual Flower training round. A2/A3/A4 are scheduling sims — they don't touch the model.
 * **Experiment 4 (integrated end-to-end)** — calls the model at every device's local-train step. This is the primary consumer.
-* **HERMES `--mode hermes` path** — when wired, `ClientMission`'s `local_train` callback should call into this model's `.fit` step. Sprint-1B left a stub at [hfl_nids/App/TrainingApp/Client/TrainingClient.py:192-197](../../hfl_nids/App/TrainingApp/Client/TrainingClient.py#L192) (`_stub_train`) that explicitly raises pending Sprint-1.5 / Sprint-2 wiring; replace with a wrapper around `create_CICIOT_Model` + `model.fit()` when integrating.
+* **HERMES `--mode hermes` path** — when wired, `ClientMission`'s `local_train` callback should call into this model's `.fit` step. Sprint-1B left a stub at [hfl_nids/App/TrainingApp/Client/TrainingClient.py:193-198](../../hfl_nids/App/TrainingApp/Client/TrainingClient.py#L193) (`_stub_train`) that explicitly raises pending Sprint-1.5 / Sprint-2 wiring; replace with a wrapper around `create_CICIOT_Model` + `model.fit()` when integrating.
 
 ---
 

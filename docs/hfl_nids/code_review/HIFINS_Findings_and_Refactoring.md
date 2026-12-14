@@ -100,8 +100,8 @@ and undocumented.
 ### F-03 (P1) — `--mode hermes` is a stub the tests certify as working
 
 The client's hermes branch installs a training callback that raises
-(`TrainingClient.py:192-197`); the host's constructs a cluster over a loopback link and
-returns without serving (`HFLHost.py:155-189`). Both print success-shaped banners.
+(`TrainingClient.py:193-198`); the host's constructs a cluster over a loopback link and
+returns without serving (`HFLHost.py:156-190`). Both print success-shaped banners.
 
 `tests/unit/test_mode_switch.py` asserts the **banner text**, which is why CI has never
 noticed. The in-code comments say "awaiting Sprint 1.5 + Sprint 2 wiring"; both sprints
@@ -157,7 +157,7 @@ Projected 21,278 → ~4,000 LOC.
 | Missing root files | No `pyproject.toml`, `setup.py`, `pytest.ini`, `conftest.py`, `LICENSE`. README's layout block lists `pytest.ini`; README's footer links `LICENSE`. |
 | `sys.path` hacks | 16 modules carry `sys.path.append(os.path.abspath('../../..'))`. |
 | Dataset paths | `'../../../../../datasets/CICIOT2023'` in six loaders; resolves only from `hfl_nids/App/TrainingApp/Client/`, while the README documents running from the repository root and unzipping to `$HOME/datasets/`. |
-| Server addresses | `192.168.129.{3,6,7,8}:8080` hardcoded in two places (`TrainingClient.py:124-133`, `ArgumentConfigLoad.py:211-220`). |
+| Server addresses | `192.168.129.{3,6,7,8}:8080` hardcoded in two places (`TrainingClient.py:125-134`, `ArgumentConfigLoad.py:211-220`). |
 
 `hermes/` actually needs numpy. The published "lightweight core" pulls TensorFlow,
 PyTorch, PyQt5, and Ansible.

@@ -69,7 +69,7 @@ Folders and files that moved. File names did not change. Where an old folder has
 | `DeveloperDocs/figures/` | `docs/experiments/exp1/figures/` |
 | `DeveloperDocs/planner_optimality/` | `docs/experiments/planner_optimality/` |
 | `DeveloperDocs/paper/` | `docs/papers/ferry/` |
-| `DeveloperDocs/` (everything else, by association) | `docs/` |
+| `DeveloperDocs/` (split by association) | see the per-file table below |
 
 Files that sat directly in `DeveloperDocs/`, by where they went:
 
@@ -95,5 +95,4 @@ Files that sat directly in `DeveloperDocs/`, by where they went:
 Notes:
 
 - `results/`, `scripts/exp5/`, `experiments/`, `hermes/`, `tests/` and `pytest.ini` did not move.
-- The Exp 3 analysis command writes its figures to `docs/experiments/exp1/figures/exp3*`, beside Exp 1's. No Exp 3 figure folder is committed.
 - A `.html` file moved with its `.md` twin where both exist.

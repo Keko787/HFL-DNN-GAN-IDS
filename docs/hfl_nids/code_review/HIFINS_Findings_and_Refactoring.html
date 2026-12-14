@@ -503,8 +503,8 @@ and undocumented.</p>
 <hr />
 <span class="anchor-alias" id="f-03"></span><h3 id="f-03-p1----mode-hermes-is-a-stub-the-tests-certify-as-working"><span class="fid">F-03</span> <span class="g p1">P1</span> <code>--mode hermes</code> is a stub the tests certify as working</h3>
 <p>The client's hermes branch installs a training callback that raises
-(<code>TrainingClient.py:192-197</code>); the host's constructs a cluster over a loopback link and
-returns without serving (<code>HFLHost.py:155-189</code>). Both print success-shaped banners.</p>
+(<code>TrainingClient.py:193-198</code>); the host's constructs a cluster over a loopback link and
+returns without serving (<code>HFLHost.py:156-190</code>). Both print success-shaped banners.</p>
 <p><code>tests/unit/test_mode_switch.py</code> asserts the <strong>banner text</strong>, which is why CI has never
 noticed. The in-code comments say "awaiting Sprint 1.5 + Sprint 2 wiring"; both sprints
 are recorded as closed in the README.</p>
@@ -569,7 +569,7 @@ Projected 21,278 → ~4,000 LOC.</p>
 </tr>
 <tr>
 <td>Server addresses</td>
-<td><code>192.168.129.{3,6,7,8}:8080</code> hardcoded in two places (<code>TrainingClient.py:124-133</code>, <code>ArgumentConfigLoad.py:211-220</code>).</td>
+<td><code>192.168.129.{3,6,7,8}:8080</code> hardcoded in two places (<code>TrainingClient.py:125-134</code>, <code>ArgumentConfigLoad.py:211-220</code>).</td>
 </tr>
 </tbody>
 </table></div>

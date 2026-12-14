@@ -660,14 +660,14 @@ def probe_report(L, SC, probe: Probe, *, score: bool = False) -> List[str]:
               and c.favours != REFERENCE and not is_ferry(c.variant)
               and kind_of(c.metric) != "hover"]
     lines = [f"# {probe.name}: {probe.title}", "",
-             "Exploratory, not pre-registered (docs/experiments/exp5/Experiment_5_Loss_Probes_Plan.md). "
+             "Exploratory, not pre-registered (DeveloperDocs/Experiment_5_Loss_Probes_Plan.md). "
              f"Reference F. Time to tau = {TAU:g} over the trials both arms reach it, and reach "
              "at tau (exact McNemar on the paired outcomes), each with a 95% bootstrap CI. "
              "Holm per family: the baselines on time, on reach, and FX on each apart. "
              "Difference = F - arm: time, negative when F is faster; reach, positive when F "
              "reaches tau more often.", ""]
     if probe.ddil_endpoints:
-        lines += ["DDIL build D0's endpoints (docs/hermes/ferry/FeRRy_DDIL_Unified_Plan.md), paired "
+        lines += ["DDIL build D0's endpoints (DeveloperDocs/FeRRy_DDIL_Unified_Plan.md), paired "
                   "by trial and seed, each in a Holm family of its own: hover per mission "
                   "(sim_dwell_s_mean, lower is better), updates merged per mission "
                   "(update_yield, higher), and time to tau with a trial that missed it given "

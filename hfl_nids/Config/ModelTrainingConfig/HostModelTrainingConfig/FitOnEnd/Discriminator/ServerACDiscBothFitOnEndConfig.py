@@ -16,7 +16,7 @@ from sklearn.metrics import f1_score, classification_report
 
 # Helper function to get project root directory
 def get_project_root():
-    """Get the project root directory (FL-DNN-GAN-IDS)."""
+    """Get hfl_nids/, the folder that holds Config and ModelArchive."""
     current_file = Path(__file__).resolve()
     # Navigate up from hfl_nids/Config/ModelTrainingConfig/HostModelTrainingConfig/FitOnEnd/Discriminator/
     # to hfl_nids/, the folder that holds Config and ModelArchive

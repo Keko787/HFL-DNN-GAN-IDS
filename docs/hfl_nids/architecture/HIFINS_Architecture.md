@@ -347,7 +347,7 @@ Full evidence in
 |---|---|---|
 | **C-01** | 21 AC-GAN CLI hyperparameters declared and never read | `ArgumentConfigLoad.py:76-96` vs `ACGANCentralTrainingConfig.py:107-113` |
 | **C-02** | `--model_type CANGAN` and `NIDS-IOT-*` return `client = None` → `AttributeError` | `modelCentralTrainingConfigLoad.py:70-77,158-166` |
-| **C-03** | `--mode hermes` is a non-functional stub on both binaries | `TrainingClient.py:192`, `HFLHost.py:176` |
+| **C-03** | `--mode hermes` is a non-functional stub on both binaries | `TrainingClient.py:193`, `HFLHost.py:177` |
 | **A-04** | Config-as-code: 47 trainer classes, 21.3 K LOC, ×24 duplicated loss functions | `hfl_nids/Config/ModelTrainingConfig/` |
 | **A-05** | 41–42 positional-parameter dispatchers | `modelCentralTrainingConfigLoad.py:49`, `HFLStrategyTrainingConfigLoad.py:69` |
 | **A-06** | No packaging metadata; `sys.path` hacks in 16 modules | repository root |
@@ -355,7 +355,7 @@ Full evidence in
 | **D-02** | `CANGANCentralTrainingConfig.py` is a 1,900-line byte clone | `hfl_nids/Config/…/GAN/FullModel/` |
 | **E-01** | `requirements_core.txt` is a workstation `pip freeze` with 4 uninstallable pins | `setup/requirements_core.txt` |
 | **E-02** | `docker-compose.yml` hardcodes another project's absolute Windows paths | `setup/DockerSetup/docker-compose.yml` |
-| **E-03** | Hardcoded `192.168.129.x` server table in two places | `TrainingClient.py:124-133`, `ArgumentConfigLoad.py:211-220` |
+| **E-03** | Hardcoded `192.168.129.x` server table in two places | `TrainingClient.py:125-134`, `ArgumentConfigLoad.py:211-220` |
 | **M-01** | 863-line / complexity-170 `write_figures` | `experiments/analysis/exp3.py:342` |
 | **M-02** | CWD-relative dataset paths contradict the documented invocation | `hfl_nids/Config/DatasetConfig/**` |
 

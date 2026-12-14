@@ -20,7 +20,7 @@ The other application in this repository is HERMES, in [`../hermes/`](../hermes/
 | [`hfl_nids/Config/SessionConfig/`](../hfl_nids/Config/SessionConfig/) | Argument parsing, dataset loading, model creation and hyperparameters. |
 | [`hfl_nids/Config/DatasetConfig/`](../hfl_nids/Config/DatasetConfig/) | Loaders and sampling for CICIoT2023, IoTBotNet 2020, RT-IoT 2022 and live data, and the preprocessing step. |
 | [`hfl_nids/Analysis/`](../hfl_nids/Analysis/) | Dataset, model-performance and system-performance analysis scripts. |
-| [`hfl_nids/ModelArchive/`](../hfl_nids/ModelArchive/) | Saved model checkpoints. The training programs save and load here. |
+| [`hfl_nids/ModelArchive/`](../hfl_nids/ModelArchive/) | Saved model checkpoints. The Config files read and write their checkpoints here; the training programs' own save paths are relative to the working directory, so they resolve outside the repository, as they did before the move. |
 
 The names `App`, `Config`, `Analysis` and `ModelArchive` are kept as they were. The code imports `App` and `Config` by those names, so `hfl_nids/` itself must be on the import path (see below).
 
